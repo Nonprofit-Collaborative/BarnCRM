@@ -66,13 +66,13 @@ Transaction Sync page says the sync is not available, and nothing else happens.
    same as what you see; Setup, Object Manager, Gift Transaction, Fields, Status lists both. The
    setting starts as `Paid`.
 3. Open **BarnCRM Settings**, choose **Fundraising**, and set:
-   - **Gift Transaction Sync paid status**, if your paid value is not `Paid` (a dropdown of
+   - **Status given to copied Gift Transactions**, if your paid value is not `Paid` (a dropdown of
      your org's active Status values);
-   - **Gift Transaction Sync start date**: only gifts dated on or after it are copied; while it
+   - **Copy gifts dated on or after**: only gifts dated on or after it are copied; while it
      says **Not set**, nothing is copied. If you
      loaded your Nonprofit Cloud gifts into BarnCRM, choose the day after the last load, so those
      gifts are not copied back as second Gift Transactions;
-   - **Gift Transaction Sync direction** to **Gifts to Gift Transactions**.
+   - **Gift Transaction sync** to **Copy received gifts to Gift Transactions**.
    Until the start date is set, nothing is copied.
 4. To have designations copied, open the **Funds** tab, choose the **Funds and Their Gift
    Designations** list view, and paste each fund's Gift Designation record ID (the 18-character
@@ -88,7 +88,7 @@ Sync permission set, and, in Nonprofit Cloud, access to create and edit Gift Tra
 to create Gift Transaction Designations. Gift entry staff need none of this: their gifts are
 copied by the next run.
 
-**Two switches, one of them in charge.** **Gift Transaction Sync direction** decides whether
+**Two switches, one of them in charge.** **Gift Transaction sync** decides whether
 the sync copies. The **Gift Transaction Sync** row on the Automation page is the switch every
 BarnCRM automation has: switched off, the runs stop. While automation is paused, or the switch is
 off, a run does nothing and the Error Log says so once.
@@ -97,9 +97,9 @@ off, a run does nothing and the Error Log says so once.
 
 Do this as Maria, in an org with Nonprofit Cloud fundraising and the sample data loaded.
 
-1. In **BarnCRM Settings**, **Fundraising**, check **Gift Transaction Sync paid status** against
-   your paid value, set **Gift Transaction Sync start date** to the first of this month, and
-   set **Gift Transaction Sync direction** to **Gifts to Gift Transactions**. Save.
+1. In **BarnCRM Settings**, **Fundraising**, check **Status given to copied Gift Transactions** against
+   your paid value, set **Copy gifts dated on or after** to the first of this month, and
+   set **Gift Transaction sync** to **Copy received gifts to Gift Transactions**. Save.
 2. In the **Funds and Their Gift Designations** list view, paste a Gift Designation's record ID
    into the default fund's **Gift Designation ID**.
 3. Enter a gift of 100 from Luis Garcia with **Quick Gift Entry**, dated today.

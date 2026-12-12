@@ -10,7 +10,7 @@
     <field>Description__c</field>
     <value
       xsi:type="xsd:string"
-    >Choose who moves when an address changes. Everyone in the household moves together: editing one person's address moves the whole household, which is what most organizations want because a household shares a mailbox. Only that person moves: the edit gives that person an address of their own, and a change to the household still reaches everyone without one. Nobody moves until you choose: the edit stays that person's own, and a change to the household reaches its people only when you choose Update Everyone's Address on the household's address card (the seasonal swap still moves everyone without an address of their own).</value>
+    >Choose who moves when an address changes. Everyone in the household moves together: editing one person's address moves the whole household, which is what most organizations want because a household shares a mailbox. Only that person moves: the edit gives that person an address of their own, and a change to the household still reaches everyone without one. That person now, others when you choose: the edit stays that person's own, and a change to the household reaches its people only when you choose Update Everyone's Address on the household's address card (the seasonal swap still moves everyone without an address of their own).</value>
   </values>
   <values>
     <field>Help_Line__c</field>

@@ -31,14 +31,14 @@ cannot trust, which is why the last run is shown rather than assumed.
 ## How to Turn It On
 
 Addresses is part of Core, but on a new install it is off until you turn it on. In
-**BarnCRM Settings**, **Addresses**, tick **Turn on addresses** and save (or leave it ticked in
+**BarnCRM Settings**, **Addresses**, tick **Turn on multiple addresses** and save (or leave it ticked in
 Turn On BarnCRM); untick it to turn it off again. See
 [BarnCRM Settings](barncrm-settings.md#turn-on-switches). There is nothing to
 install and no Setup step. Once it is on, two things are worth setting once.
 
 1. Open the **BarnCRM Admin Console** app and choose **BarnCRM Settings**.
 2. In the left navigation choose **Addresses**.
-3. Set **Address updates** to the behavior your organization wants. It always shows one of
+3. Set **When one person's address changes** to the behavior your organization wants. It always shows one of
    these three; a new install shows the first.
    - **Everyone in the household moves together** (the default): editing one person's
      address moves the whole household, which is what most organizations want, because a
@@ -48,7 +48,7 @@ install and no Setup step. Once it is on, two things are worth setting once.
      household's own address still reaches everyone in it who has no address of their own.
      Choose this if you often track students away at school, adult children at a parent's
      household, or staff contacts who move without their family.
-   - **Nobody moves until you choose**: editing one person's address gives that person an
+   - **That person now, others when you choose**: editing one person's address gives that person an
      address of their own, as above, and a change to the household's address (a new primary
      on its card, an edit to its billing address) changes the household only. Its people keep
      their mailing address until you choose **Give This Address to Members** from the **More**
@@ -58,16 +58,16 @@ install and no Setup step. Once it is on, two things are worth setting once.
      move before a mailing goes out.
 4. Choose **Save**. The change applies to the next address you edit.
 
-**Addresses of deleted records** (on the same page, default **Delete their addresses**) says
+**When a record with addresses is deleted** (on the same page, default **Delete them too (restored with the record)**) says
 what happens to a household's, organization's or person's addresses when it is deleted; its
 info icon explains both choices. Deleting a household whose people are its contacts deletes
-those people too, and their addresses go with them. With **Keep their addresses**, restoring
+those people too, and their addresses go with them. With **Keep them, attached to no one**, restoring
 the record does not link them again.
 
 BarnCRM's own clean-ups (the nightly tidy-up of empty households, and erasing a person) delete
 the addresses whichever you choose. The work is done by two automations on the
 **Automation** page, **Contact: remove addresses on delete** and **Account: remove addresses on delete**;
-switching one off keeps the addresses as **Keep their addresses** does.
+switching one off keeps the addresses as **Keep them, attached to no one** does.
 
 Then turn on the seasonal address swap, which is off until you turn it on.
 
@@ -170,7 +170,7 @@ own gets the new mailing address.
 ## Moving a Household on Purpose
 
 Two choices in an address's **More** menu on the **Addresses** card move a household when you
-decide to, whatever **Address updates** is set to. They need the same access as **Set as
+decide to, whatever **When one person's address changes** is set to. They need the same access as **Set as
 Primary**: edit on addresses, and on the household and its people. Nothing is deleted: the
 address each one replaces stays on the card as history.
 
@@ -195,7 +195,7 @@ two people in the list share a name, each shows their birthdate, for example "Sa
 Both confirmations open in a dialog over the page, so nothing on the card moves while you
 decide; **Escape** or **Cancel** closes it with nothing changed.
 
-With **Nobody moves until you choose**, **Give This Address to Members** is how a household's
+With **That person now, others when you choose**, **Give This Address to Members** is how a household's
 new address reaches its people. In the other two settings it is how you bring someone with an
 address of their own back to the household's address.
 
@@ -248,7 +248,7 @@ started when that is known. Below them, **Former Addresses** is a closed group, 
 **Former** address and any address whose end date has passed, each with its dates (for
 example "January 5, 2020 to October 1, 2026"). Select the group's heading to open it.
 
-**Address card fields** (BarnCRM Settings, **Addresses**, nothing ticked by default) adds
+**Extra fields on the Addresses card** (BarnCRM Settings, **Addresses**, nothing ticked by default) adds
 fields of your choice to every address on the card; a field the card already shows is not
 repeated.
 
@@ -298,9 +298,9 @@ truth and copies the primary into the standard address boxes, but an edit typed 
 boxes is not lost. A new billing address on a household or an organization, typed on the
 page or written by a data loader, an import or an integration, becomes a new primary address
 of type Home (Work for an organization), and the household's members move with it, the same
-as when the household was created with that address (unless **Address updates** is **Nobody
+as when the household was created with that address (unless **When one person's address changes** is **Nobody
 moves until you choose**). The address it replaced stays on the card as history. A person's
-new mailing address follows the **Address updates** setting. Emptying the billing address changes nothing on the card, and a household
+new mailing address follows the **When one person's address changes** setting. Emptying the billing address changes nothing on the card, and a household
 that Nonprofit Cloud manages is left alone. Prefer the address card all the same: a cleanup
 that rewrites every household's billing address adds an address record to each household it
 changes. This is also why address verification apps should be pointed at the address
@@ -316,7 +316,7 @@ address is edited, and when the seasonal swap moves it. This is how a student st
 dorm, or an adult child at their own home, while the rest of the household moves. To bring a
 person back to the household's address, choose **Give This Address to Members** on the
 household's primary address and tick them; see "Moving a household on purpose". With
-**Address updates** set to **Nobody moves until you choose**, a household change reaches
+**When one person's address changes** set to **That person now, others when you choose**, a household change reaches
 nobody until you choose it, except the seasonal swap.
 
 **Typing a state or country as a code in an org with State and Country Picklists.** With the

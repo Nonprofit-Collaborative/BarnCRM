@@ -24,7 +24,7 @@
     </values>
     <values>
         <field>Description__c</field>
-        <value xsi:type="xsd:string">With Track expenses and Approve time and expenses both on, saves a new project expense as Open so it goes through submit and approval. Does nothing while either setting is off. Always runs: the approval status of an expense cannot be left to a switch.</value>
+        <value xsi:type="xsd:string">With Track expenses and Approve timesheets before time counts both on, saves a new project expense as Open so it goes through submit and approval. Does nothing while either setting is off. Always runs: the approval status of an expense cannot be left to a switch.</value>
     </values>
     <values>
         <field>Module__c</field>

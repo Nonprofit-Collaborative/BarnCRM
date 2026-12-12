@@ -39,7 +39,7 @@ A year-end statement lists a donor's gifts for the year in one document. With th
 
 1. Open the **Receipt Letters** tab.
 2. Click the **Year End Statements** tab.
-3. Check the **Statement year**.
+3. Check the **Year-end statement tax year**.
 4. Click **Generate**.
 5. Click **Refresh** to follow the run.
 
@@ -115,7 +115,7 @@ Marking gifts posted, and unposting, need the **Post Gifts** permission, which o
 - "This gift has a receipt number, so its amount, date, donor and in-kind description cannot change." Void and reissue, or record a refund.
 - "Sending thank yous needs the Send Thank-Yous permission." Ask your admin for the Fundraising Staff role.
 - **Send Emails Now** is greyed out. The email queue is empty, or you lack **Send Thank-Yous**.
-- "Thank-yous are switched off, so nothing is joining the queue." Your admin turns on **Send thank-yous**.
+- "Thank-yous are switched off, so nothing is joining the queue." Your admin turns on **Queue new gifts for thank-yous**.
 - Gifts sit under **Waiting, Matched by No Rule**. No rule covers them; tell your admin.
 - Gifts under **Opted Out of Email, Sent by Letter** are not emailed. Click **Download Letters to Merge** to thank those donors by post.
 - **Template not found** beside a rule. Its email template is gone; your admin picks another. The **Failed Thank-Yous** list view on the **Messages** tab shows what did not send.

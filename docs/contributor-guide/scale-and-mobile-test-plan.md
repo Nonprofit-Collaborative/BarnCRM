@@ -66,7 +66,7 @@ and a rule switched on earlier run in the gift triggers and change the load timi
 - **Donor levels.** The feature is off until the organization turns it on, and
   `DonorLevelController.recalculate()` refuses in two cases: the running user lacks the
   `Manage_BarnCRM_Settings` custom permission (in the BarnCRM Admin permission set; a plain
-  System Administrator does not have it), or **Turn on donor levels** is off in the Giving settings
+  System Administrator does not have it), or **Place donors on levels automatically** is off in the Giving settings
   (`Donor_Levels_Enabled__c`). Running the batch directly skips the ladder, so do not.
   Supported start: as a user with BarnCRM Admin, open BarnCRM Settings,
   Giving, **Donor Levels**, create three rungs (for example Friend 100 to 1,000, Sustainer 1,000

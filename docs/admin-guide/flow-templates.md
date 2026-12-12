@@ -55,7 +55,7 @@ copy pauses and bypasses exactly as BarnCRM's own automation does. Keep that ste
 | Account: keep households in step | None | The same household automation, from the household side. |
 | Household Member: update households | None | The same household automation, from the membership side. |
 | Contact: keep households on a move | None | Which household a person's new address goes to depends on how your organization holds household membership, and on the **Addresses** setting. A flow cannot read either the way BarnCRM does. Change the Addresses setting instead. |
-| Contact: remove addresses on delete | None | A flow cannot restore records from the Recycle Bin, and knows a merge from a delete only after the addresses have lost their owner. Change the **Addresses of deleted records** setting instead. |
+| Contact: remove addresses on delete | None | A flow cannot restore records from the Recycle Bin, and knows a merge from a delete only after the addresses have lost their owner. Change the **When a record with addresses is deleted** setting instead. |
 | Account: remove addresses on delete | None | The same, for households, organizations and person accounts, and the people deleted with a household. |
 | Contact: copy preferred email | None | Which of a person's three addresses is the preferred one, and the standard email it fills, are fixed by BarnCRM. It has its own switch, separate from the household automations, so switching those off does not stop it. Switch this one off to leave the standard email as typed. |
 | Contact: copy preferred phone | None | Which of a person's numbers (home, mobile, work or other) is the preferred one, and the standard phone it fills, are fixed by BarnCRM. It has its own switch, separate from the household automations. Switch this one off to leave the standard phone as typed. |
@@ -142,7 +142,7 @@ as ours in a few places, and you should know where before you switch ours off.
   field on both people. A copy of the template refreshes the person the affiliation now
   belongs to; the first person's field catches up the next time one of their affiliations is
   saved.
-- **The relationships template does not read Keep both sides of relationships in step in
+- **The relationships template does not read Record each relationship for both people in
   BarnCRM Settings.** Activating your flow is the choice.
 - **Two people editing both sides of one relationship in the same save.** Ours lets one of
   the two edits win, always the same one. A copy of the template keeps whichever

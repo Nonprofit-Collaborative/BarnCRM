@@ -12,7 +12,7 @@ Data Manager tab opens it), and it walks you down one page in five numbered card
    example **Mailing City** **equals** `springfield`). The number of matching records
    updates by itself as you type. With no condition, a warning says the change would reach
    every record of that object, and how many that is. Another warning says when more records
-   match than one run may change (the **Bulk Editor run limit**).
+   match than one run may change (the **Most records one Bulk Editor run changes**).
 3. **What to Change**: one row per field, up to five. For each field choose **Set To** (a
    value typed to the field: a dropdown for a picklist, a date picker for a date, a yes or no
    choice for a checkbox, a search for a lookup), **Clear**, **Copy From Another Field** (each
@@ -32,8 +32,7 @@ Data Manager tab opens it), and it walks you down one page in five numbered card
    of the records shown already hold the new values, and so will not be saved.
 5. **Run**: press **Run Bulk Editor**. A confirmation names the object, the number of
    records and the fields. Over 200 records, you also type the number to confirm. The update
-   then runs in the background, in chunks of up to 200 records (the **Records per batch in
-   background jobs** setting), and the page shows its progress and the result.
+   then runs in the background, in chunks of up to 200 records (the **Batch size for bulk edit and delete** setting), and the page shows its progress and the result.
 
 The same page opens from [Record Finder](find.md): run a search, then choose **Change Records**,
 **Bulk Editor**, and Bulk Editor opens already filled in with the search's kind of record and
@@ -68,11 +67,10 @@ run log starting "Edited in Record Finder", with the same undo.
    **Job History** on the **Data Manager** tab, and no error.
 2. The **Data Manager** feature must be on (BarnCRM Settings, **General**), because the tab is
    one of its tools.
-3. Optional: open **BarnCRM Settings**, choose **General**, open **Limits and Retention**, and set **Bulk Editor run limit**
+3. Optional: open **BarnCRM Settings**, choose **General**, open **Limits and Retention**, and set **Most records one Bulk Editor run changes**
    (default 48,000). A Bulk Editor run that matches more records than this is refused before it
    starts. It cannot be set higher than 48,000, because one Salesforce request can count just
-   under 50,000 records, and the count before you confirm has to be exact. **Records per batch
-   in background jobs**, on the same page, also applies to every run, whether it starts on the
+   under 50,000 records, and the count before you confirm has to be exact. **Batch size for bulk edit and delete**, on the same page, also applies to every run, whether it starts on the
    tab or in Record Finder.
 4. **Days an import can be undone**, on the same page, is also how long a Bulk Editor run can be
    undone. Each Bulk Editor run keeps the deadline it started with.
@@ -307,8 +305,8 @@ records with **Operation** Update.
 | Saved Transform | Saved Transform Name | The list's name (1 to 80 characters, unique). |
 | Saved Transform | Object | The API name of the object the list changes; set when the list is saved. |
 | Saved Transform | Definition | The list as one JSON document; written only by Bulk Editor. |
-| BarnCRM Settings, General, Limits and Retention | Bulk Editor run limit | The most records one Bulk Editor run may change. Default 48,000, at most 48,000. |
-| BarnCRM Settings, General, Limits and Retention | Records per batch in background jobs | Records each chunk of a Bulk Editor run or bulk delete handles. Default and highest 200, lowest 10; a job keeps the size it started with. |
+| BarnCRM Settings, General, Limits and Retention | Most records one Bulk Editor run changes | The most records one Bulk Editor run may change. Default 48,000, at most 48,000. |
+| BarnCRM Settings, General, Limits and Retention | Batch size for bulk edit and delete | Records each chunk of a Bulk Editor run or bulk delete handles. Default and highest 200, lowest 10; a job keeps the size it started with. |
 
 The **BarnCRM Bulk Editor** and **BarnCRM Admin** permission sets grant read, create, edit,
 delete, view all and modify all on Saved Transform (the last two so anyone can delete another

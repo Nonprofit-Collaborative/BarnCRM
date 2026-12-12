@@ -171,7 +171,7 @@ For every script on this page:
 ## T-GRD-10: Recurring Donor Health
 
 **Purpose:** Confirm processor events match recurring gifts, update them and put them on the Gifts That Need Attention list, and that monthly recurring revenue counts each frequency. Setup detail: [Recurring donor health](../admin-guide/recurring-donor-health.md).
-**Prerequisites:** admin and staff users. Two donors with email addresses: donor A with an Active Recurring commitment of 25 Monthly and **Processor Subscription Id** `sub_test_1`; donor B with an Active Recurring commitment of 120 Yearly and no subscription id. **Card expiry warning days** at its default, 60.
+**Prerequisites:** admin and staff users. Two donors with email addresses: donor A with an Active Recurring commitment of 25 Monthly and **Processor Subscription Id** `sub_test_1`; donor B with an Active Recurring commitment of 120 Yearly and no subscription id. **Days before card expiry to flag a gift** at its default, 60.
 **Smoke:** no
 
 | Step | Action | Expected result |
@@ -184,7 +184,7 @@ For every script on this page:
 | 6 | New event: **Card Expiring**, Donor Email donor B's email, Card Expires the last day of next month. | Matched to donor B's gift by email; its **Card Expires** is set and the gift is listed with the card reason at 10.00 a month. |
 | 7 | New event: **Cancelled**, Subscription Id `sub_none`. | Match Status **Unmatched**. The page says one processor event matches no recurring gift. |
 | 8 | Edit that event, set **Commitment** to donor A's gift, save. | Matched; donor A's gift shows **Cancelled at Processor** and is listed with the cancelled reason. Its Status is still Active. |
-| 9 | In **BarnCRM Settings**, **Fundraising**, set **Card expiry warning days** to 0 and reopen the page. | Donor B's gift leaves the list. Set it back to 60. |
+| 9 | In **BarnCRM Settings**, **Fundraising**, set **Days before card expiry to flag a gift** to 0 and reopen the page. | Donor B's gift leaves the list. Set it back to 60. |
 | 10 | As staff without access to donor B's gift, open the page. | Donor B's gift is not counted or listed. |
 
 **Cleanup:** Delete the four events, the task and the two commitments.

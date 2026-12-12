@@ -12,11 +12,11 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Fundraising**, and find **Ask stages**. | It shows the default `Identified;Qualified;Cultivating;Ask Planned;Asked`. |
+| 1 | Open **BarnCRM Settings**, **Fundraising**, and find **Ask Pipeline stages, in order**. | It shows the default `Identified;Qualified;Cultivating;Ask Planned;Asked`. |
 | 2 | Open the **Ask Pipeline** tab in the **BarnCRM Fundraising** app. | Five columns in that order, each with a count of 0. Page title **Ask Pipeline**. |
-| 3 | Set **Ask stages** to `Prospect;Cultivating;Asked` and save. Reload **Ask Pipeline**. | Three columns: **Prospect**, **Cultivating**, **Asked**. |
+| 3 | Set **Ask Pipeline stages, in order** to `Prospect;Cultivating;Asked` and save. Reload **Ask Pipeline**. | Three columns: **Prospect**, **Cultivating**, **Asked**. |
 | 4 | Open the **Asks** tab, click **New**, choose **Donor Contact** `Luis Garcia`, set **Stage** to `Maybe`, save. | Refused: the stage is not in the list. |
-| 5 | Set **Ask stages** back to the default (or clear it) and save. | The five default columns return. |
+| 5 | Set **Ask Pipeline stages, in order** back to the default (or clear it) and save. | The five default columns return. |
 
 **Cleanup:** none.
 

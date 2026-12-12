@@ -18,7 +18,7 @@ Appeals arrive with the Fundraising module. There is nothing to install separate
 2. Create one appeal per effort you want to measure. Do not create one per mailing list or
    per segment: an appeal you cannot report on is an appeal nobody fills in.
 3. If you want a particular appeal proposed on new gifts, open **BarnCRM Settings**,
-   choose **Fundraising**, and set **Default appeal**.
+   choose **Fundraising**, and set **Appeal filled in on Quick Gift Entry**.
 
 No Salesforce Setup step is needed.
 

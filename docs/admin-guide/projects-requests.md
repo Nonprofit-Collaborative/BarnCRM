@@ -23,10 +23,10 @@ Retention** box):
 | Setting | Default | What it does |
 |---|---|---|
 | Track requests and issues | Off | The Requests tab and request records. New requests are refused while it is off; saved ones can still be worked. |
-| Urgent request due days | 1 | Weekdays from creation to the due date of an Urgent request (1 to 365). |
-| High request due days | 2 | The same for High. |
-| Medium request due days | 5 | The same for Medium. |
-| Low request due days | 10 | The same for Low. |
+| Urgent requests due in (weekdays) | 1 | Weekdays from creation to the due date of an Urgent request (1 to 365). |
+| High requests due in (weekdays) | 2 | The same for High. |
+| Medium requests due in (weekdays) | 5 | The same for Medium. |
+| Low requests due in (weekdays) | 10 | The same for Low. |
 
 The due date is filled in only when it is blank, so staff can always set their own.
 

@@ -19,7 +19,7 @@ With Fundraising installed Getting Started has six steps; with Core alone it has
 | 3 | As admin, open the **BarnCRM Console** app, **Home**. | A **Getting Started** card, "0 of 6 steps done", with step 1, **Turn On BarnCRM**, open. "Checking that Salesforce accepts BarnCRM's settings saves." shows for a few seconds, then goes. |
 | 4 | Read step 1. | "This step finishes when you click Turn On BarnCRM." A **Show Nonprofit Modules** checkbox, ticked, with a help icon. **What should BarnCRM turn on?** with eight ticked boxes: **Data Manager**, **Duplicate Manager**, **Governance Hub**, **Households**, **Addresses**, **Relationships**, **Affiliations**, **Preferred Email and Phone**, each with a help icon. "You can turn each one on or off later in BarnCRM Settings." There is a **Turn On BarnCRM** button and a **Skip for Now** button, and no **Next**. |
 | 5 | Click **Turn On BarnCRM**. | Step 1 shows **Done** and step 2, **Households**, opens. |
-| 6 | Open **BarnCRM Settings**, **People and Households**. | **Turn on households**, **Turn on relationships**, **Turn on affiliations** and **Turn on preferred email** are ticked, and so is every other **Turn on** switch. |
+| 6 | Open **BarnCRM Settings**, **People and Households**. | **Turn on households**, **Turn on relationships**, **Turn on affiliations** and **Turn on preferred email and phone** are ticked, and so is every other **Turn on** switch. |
 | 7 | Wait a few minutes, then open `Hold Test`. | Hold Test now has a household (the catch-up). |
 | 8 | Open **BarnCRM Settings**, **Modules**. | The **Nonprofit Modules** section lists BarnCRM Fundraising and the other nonprofit modules, with **Show Nonprofit Modules** ticked. |
 | 9 | In Setup, **Scheduled Jobs**. | **BarnCRM Nightly Jobs** is listed. |
@@ -34,7 +34,7 @@ With Fundraising installed Getting Started has six steps; with Core alone it has
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open the **BarnCRM Console** app, **Home**. Untick **Show Nonprofit Modules**, **Data Manager** and **Duplicate Manager**. Click **Turn On BarnCRM**. | Step 1 shows **Done**. |
-| 2 | Open **BarnCRM Settings**, **Import** and **Duplicate Manager**. | **Turn on Data Manager** and **Turn on Duplicate Manager** are unticked; the other six **Turn on** switches are ticked. Only **Turn on Data Manager** shows on **Import**; the section's other rows are hidden. |
+| 2 | Open **BarnCRM Settings**, **Data Manager** and **Duplicate Manager**. | **Turn on Data Manager** and **Turn on Duplicate Manager** are unticked; the other six **Turn on** switches are ticked. Only **Turn on Data Manager** shows on **Import**; the section's other rows are hidden. |
 | 3 | Open the app's navigation menu, then the **Data Manager** tab. | **Data Manager** is listed (it comes with the BarnCRM Admin role). The page says "Data Manager is turned off. An administrator can turn it on in BarnCRM Settings." |
 | 4 | Open **BarnCRM Settings**, **Modules**. | Core and the modules every organization can use; the **Nonprofit Modules** section shows only its **Show Nonprofit Modules** checkbox, unticked, and no nonprofit module rows. The Home page **Modules** card lists no nonprofit module either (none is installed in this org). |
 | 5 | Tick **Show Nonprofit Modules**. Reload. | The nonprofit modules are listed again, here and on Home. Nothing was installed. **General**, **Recent Changes** lists the change. |
@@ -141,7 +141,7 @@ With Fundraising installed Getting Started has six steps; with Core alone it has
 ## T-GS-09: Load Sample Data From the App
 
 **Purpose:** confirm the load runs in the background, reports its counts and sends one notification.
-**Prerequisites:** admin user. Sample data not loaded (after T-GS-08). **Send long job notifications** ticked in **BarnCRM Settings**, **General**.
+**Prerequisites:** admin user. Sample data not loaded (after T-GS-08). **Notify people when their long jobs end** ticked in **BarnCRM Settings**, **General**.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -196,7 +196,7 @@ With Fundraising installed Getting Started has six steps; with Core alone it has
 |---|---|---|
 | 1 | Run `scripts/org/deploy-packages.sh <alias>-src --core-only`. | The output includes **== Giving the person deploying the BarnCRM Admin permission set ==** and **== Running Core's post-install steps ==** with no error, and ends **== Every stage deployed ==**. The **Error Log** tab has no **You need the Manage BarnCRM Settings permission** entry from this run. |
 | 2 | Open the **BarnCRM Console** app as the admin who deployed. | **Getting Started** opens on step 1, **Turn On BarnCRM**, as in T-GS-01. |
-| 3 | Keep every feature ticked and click **Turn On BarnCRM**. | Step 1 shows **Done**. In **BarnCRM Settings**, every **Turn on** switch is ticked (**Turn on Data Manager** on **Import**, for example). |
+| 3 | Keep every feature ticked and click **Turn On BarnCRM**. | Step 1 shows **Done**. In **BarnCRM Settings**, every **Turn on** switch is ticked (**Turn on Data Manager** on **Data Manager**, for example). |
 | 4 | Open the app's navigation menu. | **Data Manager** is listed and its page shows its tiles (**Record Finder** opens from it). In Setup, **Scheduled Jobs** lists **BarnCRM Nightly Jobs**. |
 | 5 | Open **BarnCRM Settings**, **Automation**. | The automation switches are listed. |
 | 6 | Run the deploy script from step 1 again. | Before **Core (Apex)** it prints **== Pausing scheduled jobs whose class this stage deploys: BarnCRM Nightly Jobs ==**, after it **== Scheduling the paused jobs again ==**, and it ends **== Every stage deployed ==**. In BarnCRM Settings every **Turn on** switch is still ticked, step 1 of Getting Started is still **Done**, and **Scheduled Jobs** still lists one **BarnCRM Nightly Jobs**. |

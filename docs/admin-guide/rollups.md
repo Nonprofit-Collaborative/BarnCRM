@@ -134,7 +134,7 @@ rollup stays inactive across every upgrade, and the values it has already calcul
 on the records.
 
 Its settings are in the **Rollups** section of **BarnCRM Settings** (it has no
-settings tab of its own): **Default rollup mode** (**Both (recommended)**, see the three modes
+settings tab of its own): **How new rollups update** (**Instantly, and checked every night (recommended)**, see the three modes
 below), **When instant totals are calculated** (**After the save (recommended)**, see [After
 the save, or during it](#after-the-save-or-during-it)), and the nightly run's time, full
 recalculation night and hours between large record runs (see [How the Nightly Run
@@ -215,7 +215,7 @@ over every record. On the other nights it recalculates only:
 The first run after an update, and the first one after all automation was paused, recalculate
 everything. Every night also retries the totals waiting in **Needs Attention** and the ones
 waiting for a later try. The Rollups page says which night recalculates everything. To change
-it, open **BarnCRM Settings**, **Rollups** section, **Night of the full recalculation**; choose
+it, open **BarnCRM Settings**, **Rollups** section, **Night to recalculate every total**; choose
 **Every night** to recalculate everything each night, which takes longer on a large org.
 
 The full nightly run, **Recalculate** and **Recalculate All** work
@@ -239,8 +239,7 @@ contacts, then all funds), and calculate all of a record's totals together:
   would otherwise start another long background job for it. So once that job has run, the
   next waits until an hour has passed, and every gift saved in between is counted in that one
   job: the fund's totals can lag a save by up to an hour, and the Rollups page says so. To
-  change the hour, open **BarnCRM Settings**, **Rollups** section, **Hours between large record
-  runs** (0 to 24; 0 recalculates as soon as possible).
+  change the hour, open **BarnCRM Settings**, **Rollups** section, **Hours between big-record recalculations** (0 to 24; 0 recalculates as soon as possible).
 - **A record that cannot be saved is tried again.** If someone was editing it, or a
   validation rule refused it, BarnCRM tries again automatically; after five tries it waits
   in the **Needs Attention** list. The next nightly run that saves it takes it off the list.

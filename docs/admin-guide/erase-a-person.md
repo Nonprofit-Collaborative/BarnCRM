@@ -22,7 +22,7 @@ The person's record is kept but made anonymous, so every total stays right:
   remaining members; type a new custom name afterwards if you want one. A household Nonprofit
   Cloud names keeps its wording: the preview tells you to check it and change it by hand. The
   preview lists each household with exactly the fields that changed.
-  If the person was the only member, the household follows your **Delete empty households**
+  If the person was the only member, the household follows your **Delete households left empty by a move**
   setting; a household that is kept (the setting is off, or gifts or other records credited
   to the household, such as volunteer hours, keep it) is made anonymous too: it is renamed
   "Erased household" and its greetings and address are emptied. The preview lists it as

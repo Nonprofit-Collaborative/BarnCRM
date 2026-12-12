@@ -29,7 +29,7 @@
     "Volunteers_LogHours_PageIntro": "Log the hours a volunteer worked: pick the person, the job or shift, the date and the hours. The same hours rules and approval status apply as on a new Volunteer Hours record.",
     "Volunteers_Recognition_AnniversaryOne": "Thank {0} for a year of volunteering",
     "Volunteers_Recognition_Anniversary": "Thank {0} for {1} years of volunteering",
-    "Volunteers_Recognition_Description": "Created by BarnCRM because Send thank-you tasks is on (Volunteers settings). A call, a note or a mention in your newsletter all count.",
+    "Volunteers_Recognition_Description": "Created by BarnCRM because Create thank-you tasks at milestones is on (Volunteers settings). A call, a note or a mention in your newsletter all count.",
     "Volunteers_Recognition_Milestone": "Thank {0} for {1} volunteer hours",
     "Volunteers_Readiness_Empty": "No requirement types are set up yet, so there is nothing to track. Ask your BarnCRM admin to add types to Volunteer Requirement.",
     "Volunteers_Readiness_LoadFailed": "Readiness was not loaded. Try again. If it happens again, ask your BarnCRM admin to check the Error Log.",

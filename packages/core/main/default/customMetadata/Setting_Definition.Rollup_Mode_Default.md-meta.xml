@@ -24,7 +24,7 @@
     </values>
     <values><field>Data_Type__c</field><value xsi:type="xsd:string">Picklist</value></values>
     <values><field>Picklist_Values__c</field><value xsi:type="xsd:string">Real-time:Instantly, as records are saved;Scheduled:Every night;Both:Instantly, and checked every night (recommended)</value></values>
-    <values><field>Description__c</field><value xsi:type="xsd:string">How a newly created rollup starts out. Instantly updates the number as records are saved, Every night updates it in the nightly run, Both does the first and checks it again every night.</value></values>
+    <values><field>Description__c</field><value xsi:type="xsd:string">How a newly created rollup starts out. Instantly updates the number as records are saved, Every night updates it in the nightly run, Instantly, and checked every night updates it as records are saved and checks it again every night.</value></values>
     <values><field>Sort_Order__c</field><value xsi:type="xsd:double">10</value></values>
     <values><field>Help_Path__c</field><value xsi:type="xsd:string">rollups.md</value></values>
     <values><field>Default_Value__c</field><value xsi:type="xsd:string">"Both"</value></values>

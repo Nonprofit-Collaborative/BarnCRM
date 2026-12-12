@@ -19,7 +19,7 @@ For every script on this page:
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open **BarnCRM Settings**, then the **Organization** section. | Your legal name and tax ID are filled in. If the legal name is blank, fill it in and select **Save** (receipts need it). |
-| 2 | Open the **Receipts** section. Set **Receipt number prefix** to `TEST`, leave **Receipt next counter** at 1, and leave **Statement year** at 0 (last year) or set it to last year. Select **Save**, then reload the page. | **Saving** shows, then **Saved**. After the reload **Receipt number prefix** still reads `TEST`. |
+| 2 | Open the **Receipts** section. Set **Receipt number prefix** to `TEST`, leave **First receipt number each year** at 1, and leave **Year-end statement tax year** at 0 (last year) or set it to last year. Select **Save**, then reload the page. | **Saving** shows, then **Saved**. After the reload **Receipt number prefix** still reads `TEST`. |
 | 3 | Open the **Fundraising** section and select **Open Fundraising Settings**. | Fundraising Settings opens on the **Receipts and Letters** tab, with its purpose line, then the **Receipt Templates** tab. |
 | 4 | Open the **Letter** list. | Two letters are listed: the per gift receipt and the consolidated statement. Neither ends in ", not in use". |
 | 5 | Read the notes under the editor. | The tax note starts "The tax wording is not in this letter and cannot be edited." and a token list follows "Tokens you can use." |
@@ -85,7 +85,7 @@ For every script on this page:
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | In **BarnCRM Settings**, **Fundraising**, select **Open Fundraising Settings**, then on the **Receipts and Letters** tab the **Year End Statements** tab. | **Statement year** shows last year. The runs table, or the **No Statement Runs Yet** empty state. |
+| 1 | In **BarnCRM Settings**, **Fundraising**, select **Open Fundraising Settings**, then on the **Receipts and Letters** tab the **Year End Statements** tab. | **Year-end statement tax year** shows last year. The runs table, or the **No Statement Runs Yet** empty state. |
 | 2 | Select **Generate**. | A success notice above the tabs: "Year end statements are being generated. Click Refresh to see the run's progress below." |
 | 3 | Select **Refresh** until the run's **Status** badge stops changing (Queued, then Running, then Completed in green). | One row for last year with **Donors** and **Issued** above zero and **Errors** 0. |
 | 4 | Open the **Receipts** tab in the BarnCRM Fundraising app, list view **Year End Statements**. Open one record. | **Type** Consolidated statement, **Statement Year** last year, **Status** Issued, a **Total Amount**, and no **Gift**. |
@@ -133,7 +133,7 @@ For every script on this page:
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | In **BarnCRM Settings**, **Fundraising**, turn on **Send thank-yous** and select **Save**. On the **Thank-Yous and Reminders** row select **Open Thank-Yous and Reminders**. | The **Thank-Yous and Reminders** page opens with **Waiting to Go**, then **Recent Runs**, then **Rules (Admin)**, which is open for an admin, then the **Pledge Reminders** section with no card or icon of its own. |
+| 1 | In **BarnCRM Settings**, **Fundraising**, turn on **Queue new gifts for thank-yous** and select **Save**. On the **Thank-Yous and Reminders** row select **Open Thank-Yous and Reminders**. | The **Thank-Yous and Reminders** page opens with **Waiting to Go**, then **Recent Runs**, then **Rules (Admin)**, which is open for an admin, then the **Pledge Reminders** section with no card or icon of its own. |
 | 2 | Select **New Rule**. **Rule Name**: `Test email`, **Order** 10, **Active** on, **Channel** Email, **Email Template** **BarnCRM: thank you for your gift**, **Minimum Amount** 7777, **Maximum Amount** 7777. Select **Save**. | Toast "The rule has been saved." The rule is listed with **Matches** "7777 and up, up to 7777". |
 | 3 | Select **New Rule**, **Channel** Email, leave **Email Template** at **Choose a template**, select **Save**. | Refused: "An email rule needs an email template. Choose one from the list." Select **Cancel**. |
 | 4 | Open **Susan Ortiz**. Set **Work Email** to `susan.work@example.org`, **Preferred Email** to **Work**, select **Save**. | The ordinary **Email** now reads `susan.work@example.org` ([Email addresses](../admin-guide/emails.md)). |
@@ -176,7 +176,7 @@ For every script on this page:
 | 1 | In **BarnCRM Settings**, **Fundraising**, select **Open Fundraising Settings**, then the **Donor Levels and Scores** tab. | The **Donor Levels and Scores** section. With no rungs: the **No Levels Yet** empty state reading "You have not created any levels yet. Choose New Level to add the first rung of your ladder." An inactive level shows an **Inactive** badge. |
 | 2 | Select **New Level**: **Level Name** `Friend`, **Minimum Amount** 100, **Maximum Amount** 1000, **Active** on. Save. Repeat for `Sustainer` 1000 to 5000 and `Leadership Circle` 5000 with no maximum. | The page lists three rungs, lowest first; the top one reads "and above". |
 | 3 | Try a fourth level with **Minimum Amount** 500 and **Maximum Amount** 200. | Refused: "The maximum amount has to be greater than the minimum amount. Leave the maximum empty for the top level of your ladder." Cancel. |
-| 4 | In **BarnCRM Settings**, **Fundraising**, turn on **Turn on donor levels**, leave **Donor level source** at total giving, **Save**. Back on the page select **Recalculate Now**. | "Placing every donor on the ladder. This runs in the background and the counts below update when it finishes." After a refresh, **Donors** counts appear and **Donors last placed** shows a time. |
+| 4 | In **BarnCRM Settings**, **Fundraising**, turn on **Place donors on levels automatically**, leave **Giving total that sets each level** at total giving, **Save**. Back on the page select **Recalculate Now**. | "Placing every donor on the ladder. This runs in the background and the counts below update when it finishes." After a refresh, **Donors** counts appear and **Donors last placed** shows a time. |
 | 5 | Open Susan Ortiz's household. | **Donor Level** reads `Leadership Circle` (total giving 7777). |
 | 6 | Open the 7777 gift and select **Refund or Write Off**. Refund 5000 with reason `Level test`. Open the household again after a few seconds. | **Total Giving** 2777, **Donor Level** `Sustainer`. |
 | 7 | On the **Households** tab choose the list view **Donor Level Changed This Month** and find the household. | **Donor Level** `Sustainer`, **Previous Donor Level** `Leadership Circle`, **Donor Level Changed** today. The **Contacts** tab has a list view of the same name for people. |
@@ -184,7 +184,7 @@ For every script on this page:
 | 9 | As admin, note **Donors last placed**, then wait for the next nightly run without changing a level or a donor setting. | **Donors last placed** is unchanged: a quiet night only rescores donors crossing a recency cutoff. |
 | 10 | Edit the `Friend` level's **Minimum Amount** to 150 and wait for the next nightly run. | **Donors last placed** shows that night's time: a ladder change places every donor again. |
 
-**Cleanup:** In **BarnCRM Settings**, **Fundraising**, turn **Turn on donor levels** off. Clear **Active** on the three test levels.
+**Cleanup:** In **BarnCRM Settings**, **Fundraising**, turn **Place donors on levels automatically** off. Clear **Active** on the three test levels.
 
 ## T-RCPT-11: A Stewardship Plan Lays Out Tasks on a First Gift
 

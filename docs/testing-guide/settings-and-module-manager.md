@@ -16,7 +16,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 |---|---|---|
 | 1 | From the App Launcher, open the **BarnCRM Admin Console** app and click the **BarnCRM Settings** tab. | The page name **BarnCRM Settings** shows once, in the page header, with the line "Choose how BarnCRM works for your whole organization." under it. A **Search settings** box and the section list are on the left; the first section shows on the right. No read-only notice is shown. |
 | 2 | Read the section list. | Sections sit under group headings, each with an icon: **Organization** (**General**, **Organization**, **Governance Hub**), **People** (**People and Households**, **Addresses**, **Forms** with Form Builder installed, **Portals** with Portal Builder installed, **Memberships** with Memberships installed), **Data** (**Import**, **Duplicate Manager**, **Field History**, **Rollups**, **Org Optimizer** with Org Optimizer installed, **Advanced Reporting** with Advanced Reporting installed), **Fundraising** (**Fundraising**, **Receipts**, **Grants** and **Grantmaking** with BarnCRM Nonprofit installed, **Payments** with Fundraising, Events, Memberships or Projects installed), **Programs** (**Programs**, **Logic Model Builder** and **Volunteers** with BarnCRM Nonprofit installed, **Events** with Events installed, **Projects** with Projects installed) and **System** (**Modules**, **Access**, **Automation**, **Integrations** with Admin and Data Management or Integration Builder installed, **Org Checkup**, **Error Log**). **Error Log** is the last item. A Core-only org has no Fundraising or Programs group. |
-| 3 | Click **General**. | **Sample Data**, **Custom Metadata** and the setting rows show. No description is printed under a row: each row has an info icon, and clicking it shows the plain description. Unless a Custom Metadata save has already worked here, a **Needs a Change in Setup** note at the top shows one line, an **Open in Setup** button and **Show Steps** (T-SET-20). No note asks you to match a fiscal year: **Fiscal year start month** is a read-only row (T-SET-15). In **Features**, no description says "tab" or "Data Hygiene". |
+| 3 | Click **General**. | **Sample Data**, **Lists You Can Add To** and the setting rows show. No description is printed under a row: each row has an info icon, and clicking it shows the plain description. Unless a Custom Metadata save has already worked here, a **Needs a Change in Setup** note at the top shows one line, an **Open in Setup** button and **Show Steps** (T-SET-20). No note asks you to match a fiscal year: **Fiscal year start month** is a read-only row (T-SET-15). In **Features**, no description says "tab" or "Data Hygiene". |
 | 4 | Click **Learn More** beside the info icon of any setting. | **Learn More** stands apart from any text, with a new-window icon. A new browser tab opens the matching admin-guide page on GitHub. The console tab is unchanged. |
 | 5 | Scroll to the bottom of the page. | A **Recent Changes** heading with a table (columns **Setting**, **Old Value**, **New Value**, **Changed By**, **Changed At**), or "No settings have been changed yet. Every change you make is listed here." |
 | 6 | In a console app, look at the workspace tab label. | The tab reads **BarnCRM Settings: General** (the open section). |
@@ -62,10 +62,10 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Fundraising** and find **Thank-you from address**. | The empty box shows, in grey with the **Default** badge and no keep button: "Blank means each thank you is sent from the email address of the person who sends it." |
+| 1 | Open **BarnCRM Settings**, **Fundraising** and find **Send thank-yous from this address**. | The empty box shows, in grey with the **Default** badge and no keep button: "Blank means each thank you is sent from the email address of the person who sends it." |
 | 2 | Find **Receipt signer name**, **Receipt signer title**, **Receipt place of issue** and **Organization EIN** (the last two may be on **Receipts**). | Each shows its own "Blank means ..." sentence: no signer name; name with no title; no "Issued at" line, and an organization in Canada cannot issue receipts until it is filled in; no tax identification number printed. |
-| 3 | Open **Volunteers** and find **Self-service profile form**. | "Blank means volunteers get no personal page: shift reminders carry no link to one, and the public page offers no profile form." |
-| 4 | Open **Projects** and find **Invoice payment return page**. | The box shows your My Domain address, not an empty box. |
+| 3 | Open **Volunteers** and find **Volunteer profile form ID**. | "Blank means volunteers get no personal page: shift reminders carry no link to one, and the public page offers no profile form." |
+| 4 | Open **Projects** and find **Page clients see after paying online**. | The box shows your My Domain address, not an empty box. |
 | 5 | Type a value in **Receipt signer name** and click away. | The grey sentence is replaced by what you typed. Click **Discard** and it returns. |
 | 6 | Install the package into a fresh org as a person who has no BarnCRM permission yet (the installing user), then open **BarnCRM Settings**, **General**, **Features**. | **Features turned on** is not blank: it reads `None` until Turn On BarnCRM. |
 
@@ -156,7 +156,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | 3 | Choose **1 hour** and click **Pause All Automation**. | A yellow box: "Automation is paused until" a date and time one hour from now, then "Paused by" your name and "It turns itself back on then.", with a **Resume Automation** button inside it. **How long** and **Pause All Automation** are gone, and there is no other **Resume Automation** button. Every switch stays where it was. |
 | 4 | Open the **Home** tab. | Under **Welcome to BarnCRM**: "BarnCRM automation is paused. Households and greetings are not being updated until it resumes." in a yellow warning box with a **Resume Automation** link. Click the link: **BarnCRM Settings** opens on **Automation**. |
 | 5 | Back in **Automation**, click **Resume Automation** in the yellow box. | The yellow box disappears, and **How long** with **Pause All Automation** is back; no **Resume Automation** button shows. On **Home** the banner is gone after a reload. |
-| 6 | Switch off **Keep both sides of relationships in step**. | Next to the switch, for a few seconds: "Keep both sides of relationships in step is off. Turn it back on here." A screen reader announces it. Reload the page: the switch is still off. |
+| 6 | Switch off **Record each relationship for both people**. | Next to the switch, for a few seconds: "Record each relationship for both people is off. Turn it back on here." A screen reader announces it. Reload the page: the switch is still off. |
 | 7 | Switch it back on, open **General** and scroll to **Recent Changes**. | Rows for **Automation Paused Until** record the pause and the resume, and rows record both switch changes, each with your name. |
 
 **Cleanup:** leave every switch on and automation not paused.
@@ -277,7 +277,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **General**, **Custom Metadata**. | One list, **Relationship types**, with **Added by Your Organization** ("Nothing added yet.") and **Shipped with BarnCRM**, which lists eleven rows (Spouse, Parent, Child and so on). There is no **Match sources** list. |
+| 1 | Open **BarnCRM Settings**, **General**, **Lists You Can Add To**. | One list, **Relationship types**, with **Added by Your Organization** ("Nothing added yet.") and **Shipped with BarnCRM**, which lists eleven rows (Spouse, Parent, Child and so on). There is no **Match sources** list. |
 | 2 | Under **Relationship types**, click **Add**. Enter **Name** `Godparent`, **Type** `Godparent`, **Reciprocal Type** `Mentee`. Click **Save**. | Refused: "Godparent is not a choice in the Type list on Relationship. Add it in Setup (Object Manager, Relationship, Fields, Type), then save again." |
 | 3 | Change **Name** and **Type** to `Mentor`, keep **Reciprocal Type** `Mentee`, and **Save**. | "Saving. Salesforce applies the change in the background, usually within a minute." then "Saved. Mentor is in the list." The row is under **Added by Your Organization** with **Status** **In use**. |
 | 4 | Add `Mentee` with **Reciprocal Type** `Mentor` the same way. | "Saved. Mentee is in the list." |
@@ -331,7 +331,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | 2 | Open **Access**. | "You can see this page but you cannot change roles. Ask someone with the BarnCRM Admin role to make the change, or to give you that role." No **Find a person**, **Role**, **Give Access** or **Remove**. Role cards list holders, or say "You can see this page but you cannot see who holds each role." |
 | 3 | Open **Modules**. | "You can see the modules but not change them. Ask your BarnCRM admin for the Manage BarnCRM Settings permission." No **Turn Off**, **Turn On** or **What an Uninstall Deletes**. **Show Nonprofit Modules** is greyed out. |
 | 4 | Open **Automation**. | "You can read this page but not change it. Ask your BarnCRM admin for the Manage BarnCRM Settings permission." **Pause All Automation**, **How long** and every switch are disabled (with automation running, **Resume Automation** is not shown). |
-| 5 | Open **General** and look for **Custom Metadata**. | It is not shown (it needs BarnCRM Admin or BarnCRM Metadata Admin). |
+| 5 | Open **General** and look for **Lists You Can Add To**. | It is not shown (it needs BarnCRM Admin or BarnCRM Metadata Admin). |
 | 6 | Repeat step 1 as staff. | The same read-only notice and greyed-out controls. |
 
 **Cleanup:** None.
@@ -388,15 +388,15 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 ## T-SET-17: People and Households, and Boxes on Every Page
 
 **Purpose:** confirm Households and Relationships are one **People and Households** section, every section groups its settings into headed boxes, and links to the old sections land in the right box.
-**Prerequisites:** admin user. The **Households** and **Relationships** features on, and **Send long job notifications** ticked on **General**. A job notification for a household name recompute is easiest to get by clicking **Update All Household Names** in step 4.
+**Prerequisites:** admin user. The **Households** and **Relationships** features on, and **Notify people when their long jobs end** ticked on **General**. A job notification for a household name recompute is easiest to get by clicking **Update All Household Names** in step 4.
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open **BarnCRM Settings** and read the **Sections** list. | **People and Households** is the first item under **People**, right after **Organization**, then **Addresses**. There is no **Households** and no **Relationships** section. |
-| 2 | Click **People and Households**. | Four bordered boxes, in order, each with a Title Case heading: **People** (**How people belong to a household**, **Create households automatically**), **Households** (**Delete empty households**, **Keep households of deleted people**), **Household Names and Greetings** (the **Preview and Recompute** panel, **Include people who have died in names**) and **Relationships** (**Keep both sides of relationships in step**). Every setting shows its value; none is blank. There is no duplicates row and no note about duplicate rules: those are on **Duplicate Manager**. |
+| 2 | Click **People and Households**. | Four bordered boxes, in order, each with a Title Case heading: **People** (**How people belong to a household**, **Create households automatically**), **Households** (**Delete households left empty by a move**, **Keep households of deleted people**), **Household Names and Greetings** (the **Preview and Recompute** panel, **Include people who have died in names**) and **Relationships** (**Record each relationship for both people**). Every setting shows its value; none is blank. There is no duplicates row and no note about duplicate rules: those are on **Duplicate Manager**. |
 | 3 | Tick **Keep households of deleted people**, click **Save**, then untick it and save again. | Both saves say the settings were saved. **General**, **Recent Changes** lists both changes. |
 | 4 | Back on **People and Households**, click **Update All Household Names** and confirm. Wait for the bell, then open its **Household name recompute finished** notification. | The console opens on **People and Households**, scrolled to the **Household Names and Greetings** box, with focus on its heading. |
-| 5 | Open each other section in turn: **General**, **Organization**, **Duplicate Manager**, **Addresses**, **Fundraising**, **Receipts**, **Rollups**, **Volunteers**, **Error Log**, **Import**, **Modules**, **Automation**, **Access**, **Org Optimizer**, **Integrations**, **Org Checkup**. | Every setting is inside a bordered box with a Title Case heading, as listed in the admin guide's "Sections and their boxes". A section with no list, such as **Access**, shows one box headed with its own name. No setting that showed before is missing. |
+| 5 | Open each other section in turn: **General**, **Organization**, **Duplicate Manager**, **Addresses**, **Fundraising**, **Receipts**, **Rollups**, **Volunteers**, **Error Log**, **Data Manager**, **Modules**, **Automation**, **Access**, **Org Optimizer**, **Integrations**, **Org Checkup**. | Every setting is inside a bordered box with a Title Case heading, as listed in the admin guide's "Sections and their boxes". A section with no list, such as **Access**, shows one box headed with its own name. No setting that showed before is missing. |
 | 6 | In the browser address bar, change the end of the console's address to `?c__section=Relationships` and press Enter. | **People and Households** opens, scrolled to the **Relationships** box. |
 | 7 | Do the same with `?c__section=Households`. | **People and Households** opens, scrolled to the **Households** box. |
 | 8 | Open **Getting Started** on the Home page, go to **Households** and click **Where This Lives in Settings**. | **People and Households** opens at the **Household Names and Greetings** box. |
@@ -406,18 +406,18 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 ## T-SET-18: Keep a Shown Default as a Saved Choice
 
 **Purpose:** confirm a setting that shows a default nobody saved can be kept as a saved choice in one click, through the normal save.
-**Prerequisites:** admin user, then read-only user. **Digest frequency** (Error Log), **Years before a person is not changed** and **Days before a user is unused** (Org Optimizer) never saved in this org.
+**Prerequisites:** admin user, then read-only user. **Digest frequency** (Error Log), **Years unchanged before flagging a person** and **Days without login to flag a user** (Org Optimizer) never saved in this org.
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open **BarnCRM Settings**, **Error Log**. | No banner shows at the top of the section. **Digest frequency** shows **Daily**, with a **Default** badge under it and a **Keep This Setting** button beside the badge, inside the **Error Digest** box. A setting already saved shows no badge. |
 | 2 | Click **Keep This Setting** under **Digest frequency**. | "Your settings are saved." The badge and the button are gone, and **Digest frequency** still shows **Daily**. |
 | 3 | Open **General** and read **Recent Changes**. | The top row is **Digest frequency**, old value empty, new value **Daily**, with your name. |
-| 4 | Open **Org Optimizer**. Change **Days before a user is unused** to `120` without saving. | Its badge and button are gone; **Years before a person is not changed** still shows **5** with its badge and button. |
-| 5 | Click **Keep This Setting** under **Years before a person is not changed**. | "Your settings are saved." Its badge is gone, **Days before a user is unused** still shows `120` and the save bar still says "1 unsaved change". Click **Discard**: it shows **90** again, with its badge. |
-| 5A | Open **Org Optimizer** again after **Discard** (or reload it) with **Days before a user is unused** and **Years before a person is not changed** still showing their **Default** badges. Do not change anything. | A bar docks to the bottom with the one **Save All Defaults** button (no **Discard**), saying how many settings in this section show a default that was never saved. Click it: "Your settings are saved." Both badges are gone, and **Recent Changes** on **General** has a row for each. |
+| 4 | Open **Org Optimizer**. Change **Days without login to flag a user** to `120` without saving. | Its badge and button are gone; **Years unchanged before flagging a person** still shows **5** with its badge and button. |
+| 5 | Click **Keep This Setting** under **Years unchanged before flagging a person**. | "Your settings are saved." Its badge is gone, **Days without login to flag a user** still shows `120` and the save bar still says "1 unsaved change". Click **Discard**: it shows **90** again, with its badge. |
+| 5A | Open **Org Optimizer** again after **Discard** (or reload it) with **Days without login to flag a user** and **Years unchanged before flagging a person** still showing their **Default** badges. Do not change anything. | A bar docks to the bottom with the one **Save All Defaults** button (no **Discard**), saying how many settings in this section show a default that was never saved. Click it: "Your settings are saved." Both badges are gone, and **Recent Changes** on **General** has a row for each. |
 | 5B | Open a section with an unsaved default (for example reset by an org that never saved it), change another value there and look at the bar. | The button now reads **Save**, with **Discard**, and the text ends "Save also keeps the defaults shown here that were never saved." Click **Save**: the change and the defaults are saved in one save, each as its own **Recent Changes** row. A section with no unsaved default and no change shows no bar. |
-| 6 | Sign in as the read-only user and open **Org Optimizer**. | **Days before a user is unused** has its **Default** badge with no **Keep This Setting** button. |
+| 6 | Sign in as the read-only user and open **Org Optimizer**. | **Days without login to flag a user** has its **Default** badge with no **Keep This Setting** button. |
 | 7 | As an admin in an org with Person Accounts where **How people belong to a household** was never saved, open **People and Households**. | In the **People** box it shows **One household per person (simple)** with a **Default** badge under it and no **Keep This Setting** button, because BarnCRM would choose the flexible way for this org. In an org without Person Accounts or Nonprofit Cloud the same row has the button. |
 **Cleanup:** none. The values kept are the defaults BarnCRM was already using, so nothing behaves differently.
 
@@ -463,8 +463,8 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As the user with settings access but neither BarnCRM Admin nor Metadata Admin, open **BarnCRM Settings**, **General**, and click **Open in Setup** on the **Custom Metadata** note. | The note shows **Not done yet** with a warning icon and **Check Again**. A new browser tab opens **Permission Sets**. The BarnCRM tab is unchanged. Every note in this test shows one line under **Needs a Change in Setup**, the button, and **Show Steps**, closed; opening **Show Steps** shows one sentence on why and 2 to 4 numbered steps (here: click BarnCRM Admin, or BarnCRM Metadata Admin; click Manage Assignments, then Add Assignment; tick the person, then click Next and Assign). |
-| 1a | As the admin with BarnCRM Admin, open **General**. | No **Custom Metadata** note is shown: BarnCRM Admin already holds the permission. The note does not mention the Apex Settings switch. |
+| 1 | As the user with settings access but neither BarnCRM Admin nor Metadata Admin, open **BarnCRM Settings**, **General**, and click **Open in Setup** on the **Lists You Can Add To** note. | The note shows **Not done yet** with a warning icon and **Check Again**. A new browser tab opens **Permission Sets**. The BarnCRM tab is unchanged. Every note in this test shows one line under **Needs a Change in Setup**, the button, and **Show Steps**, closed; opening **Show Steps** shows one sentence on why and 2 to 4 numbered steps (here: click BarnCRM Admin, or BarnCRM Metadata Admin; click Manage Assignments, then Add Assignment; tick the person, then click Next and Assign). |
+| 1a | As the admin with BarnCRM Admin, open **General**. | No **Lists You Can Add To** note is shown: BarnCRM Admin already holds the permission. The note does not mention the Apex Settings switch. |
 | 1b | Assign the first user **BarnCRM Metadata Admin** in Setup, then back on **General** click **Check Again**. | The note is gone, and stays gone after a reload. |
 | 2 | Click **Duplicate Manager**, then **Open in Setup**. | A new tab opens **Duplicate Rules**. |
 | 3 | Click **Rollups**, then **Open in Setup**. | A new tab opens **Object Manager**; the first step says to click the object the rollup totals onto. |
@@ -503,10 +503,10 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **People and Households**. | Setting names are in sentence case (**Create households automatically**, **Delete empty households**); box titles stay in Title Case. The household naming panel shows **Saves on its own** by its heading and its **Save** button at the top of the panel. |
-| 2 | Tick **Delete empty households** (do not save). | The save bar reads "1 unsaved change in this section". |
+| 1 | Open **BarnCRM Settings**, **People and Households**. | Setting names are in sentence case (**Create households automatically**, **Delete households left empty by a move**); box titles stay in Title Case. The household naming panel shows **Saves on its own** by its heading and its **Save** button at the top of the panel. |
+| 2 | Tick **Delete households left empty by a move** (do not save). | The save bar reads "1 unsaved change in this section". |
 | 3 | Open **General** without saving. | The save bar reads "0 unsaved changes in this section and 1 in other sections". Click **Discard**. |
-| 4 | Open **General** and open **Limits and Retention** at the bottom. | **Records per batch in imports** and **Records per batch in background jobs** each read 200; each description says to lower it only after a limit error. Open **Import**: the first row's button reads **Open Super Importer**. |
+| 4 | Open **General** and open **Limits and Retention** at the bottom. | **Records per batch in imports** and **Batch size for bulk edit and delete** each read 200; each description says to lower it only after a limit error. Open **Import**: the first row's button reads **Open Super Importer**. |
 | 5 | Open **Org Checkup** and click **Open Org Checkup**. | The **Org Checkup** tab opens, showing the last run (it does not start a new one). |
 | 6 | Open **BarnCRM Settings**, **Error Log**. | The first box has **Open Error Log**; below it the digest settings only. Click it: the **Error Log** tab opens. Open **Automation**: an **Open Automation** button opens the **Automation Control** tab. |
 | 7 | Narrow the browser window to phone width (or open on a phone) and reopen **BarnCRM Settings**. | The section list is replaced by a **Section** box under the search. Choose **Addresses**: the Addresses section shows and focus moves to its first box heading. |
@@ -544,7 +544,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | 5 | On the **Error Log** section, press **Stop Daily Run**; back on **Nightly Jobs**. | The Error Log digest reads Off; the run stays scheduled. |
 | 6 | The next morning, read the panel. | Each job shows a last run and a result (Done, Done With Errors, Skipped for jobs that are off). |
 | 7 | Sign in as a user without Manage BarnCRM Settings and open the panel. | The list shows; there is no Schedule button. |
-| 8 | As the admin, open **General**, **Limits and Retention**, then **Org Optimizer**, **Limits and Retention**. | General shows its "Days to keep" settings with their defaults (settings changes 730, merge history 365, import history 365) and Org Optimizer shows field usage counts at 730; the panel lists **Record Cleanup** at 1:20, On. |
+| 8 | As the admin, open **General**, **Limits and Retention**, then **Org Optimizer**, **Thresholds and Retention**. | General shows its "Days to keep" settings with their defaults (settings changes 730, merge history 365, import history 365) and Org Optimizer shows field usage counts at 730; the panel lists **Record Cleanup** at 1:20, On. |
 | 9 | Set **Days to keep merge history** to 5 and save. | A value below 30 is not accepted (the range is 30 to 3650). Set it back to 365. |
 
 **Cleanup:** press **Schedule Daily Run** on the Error Log section again.
@@ -556,7 +556,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Fundraising**, **Gift Syncs and Exports**. | **Gift Transaction Sync paid status** is a dropdown showing `Paid` (the default, with the Default badge); it lists only the active Gift Transaction Status values. |
+| 1 | Open **BarnCRM Settings**, **Fundraising**, **Sync with Salesforce Records**. | **Status given to copied Gift Transactions** is a dropdown showing `Paid` (the default, with the Default badge); it lists only the active Gift Transaction Status values. |
 | 2 | Choose another value and save. | The save succeeds and the page keeps the choice. Recent changes lists it. |
 | 3 | In Setup, make that Status value inactive; reload the setting. | The dropdown still shows the saved value, and saving the section keeps it. |
 | 4 | In an org without Nonprofit Cloud, open the same setting. | A text box showing `Paid`; any text saves. |
@@ -570,8 +570,8 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 |---|---|---|
 | 1 | Open **BarnCRM Settings**, **Modules**. | **BarnCRM Form Builder** and **BarnCRM Logic Model Builder** read **Installed**. |
 | 2 | Open the **Forms** section (under People), then select **Open Forms**. | The Forms tab opens on its list view. |
-| 3 | Open the **Logic Model Builder** section (under Programs), then select **Open Logic Model Builder**. | The Logic Models tab opens on its list view. |
-| 4 | In an org with Core only, open **BarnCRM Settings**. | No Form Builder or Logic Model Builder section; **Modules** lists both as not installed. |
+| 3 | Open the **Logic Models** section (under Programs), then select **Open Logic Model Builder**. | The Logic Models tab opens on its list view. |
+| 4 | In an org with Core only, open **BarnCRM Settings**. | No Form Builder or Logic Models section; **Modules** lists both as not installed. |
 
 ## T-SET-29: Admin and Read Only Permission Sets Match Staff
 
@@ -611,8 +611,8 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open **BarnCRM Settings**, **General**. | **Limits and Retention** is the last box, closed, with a chevron beside its heading. No setting of it shows. |
-| 2 | Choose the **Limits and Retention** heading. | The box opens and lists the two Records per batch settings, Rows in a trial import, Export row limit, the Bulk Editor and Bulk Delete run limits, Days an import can be undone, Delete import rows and the five Days to keep settings. Choose the heading again: it closes. |
-| 3 | Open **Import**. | Importing and Gift Matching on Import only; none of the limits shows here. |
+| 2 | Choose the **Limits and Retention** heading. | The box opens and lists the two Records per batch settings, Rows imported first as a trial, Most rows in a Record Finder export, the Bulk Editor and Bulk Delete run limits, Days an import can be undone, When to delete an import's rows and the five Days to keep settings. Choose the heading again: it closes. |
+| 3 | Open **Data Manager**. | Importing and Gift Matching on Import only; none of the limits shows here. |
 | 4 | In the settings search, type `merge history` and choose **Days to keep merge history**. | **General** opens with **Limits and Retention** open and the setting focused. |
 | 5 | Open **Automation**, then **Org Checkup**, then **Error Log**, and choose each **Open** button. | They open the **Automation Control**, **Org Checkup** and **Error Log** tabs. The Automation section shows no switches of its own. |
 | 6 | Look at the section list. | Organization, People, Data, Fundraising (when installed), Programs (when installed), System, Error Log last; each section with its icon. |

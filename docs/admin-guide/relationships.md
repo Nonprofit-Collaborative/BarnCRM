@@ -23,7 +23,7 @@ to install and no Setup step.
 1. Open the **BarnCRM Admin Console** app and choose **BarnCRM Settings**.
 2. In the left navigation choose **People and Households**. The setting is in the
    **Relationships** box.
-3. Leave **Keep both sides of relationships in step** switched on, which is how it ships.
+3. Leave **Record each relationship for both people** switched on, which is how it ships.
    Switch it off only if your organization deliberately keeps one side of every connection,
    for example because another system writes both sides and you do not want two sources
    writing the same records.
@@ -83,7 +83,7 @@ The list ships ready to use, and none of it depends on anyone's gender.
 | Employer contact | Colleague |
 | Other | Other |
 
-To add your own types, such as Mentor and Mentee, see [Custom metadata](custom-metadata.md).
+To add your own types, such as Mentor and Mentee, see [Lists You Can Add To](custom-metadata.md).
 To stop offering a shipped type your organization does not use, turn it off on the same
 page ([Turning Off a Shipped Relationship Type](custom-metadata.md#turning-off-a-shipped-relationship-type)):
 the **Type** list on the card leaves it out and a new relationship of that type is refused,
@@ -133,7 +133,7 @@ ones you created). Pick one from the list view menu at the top left.
 
 The 11 relationship types in the table above ship with BarnCRM as custom metadata
 (Relationship Type), so a new org can add relationships straight away, with no sample data.
-Any of them can be turned off on the Custom Metadata page, and an upgrade never turns one
+Any of them can be turned off on the Lists You Can Add To page, and an upgrade never turns one
 back on. Relationships between people are not shipped, because they describe your own people.
 
 ## Common Mistakes

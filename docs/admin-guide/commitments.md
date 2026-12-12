@@ -42,9 +42,9 @@ commitment you create or change; existing schedules are left alone until you edi
 
 | Setting | Default |
 |---|---|
-| Installment generation horizon (months) | 12 |
-| Overdue grace days | 5 |
-| Auto-apply gifts to installments | On |
+| Months of future payments to create | 12 |
+| Days after due date before Overdue | 5 |
+| Apply gifts to the oldest unpaid payment | On |
 
 ## The Nightly Jobs Commitments Use
 
@@ -56,7 +56,7 @@ them are on that page):
 |---|---|
 | Installment top up | Extends every active recurring commitment up to the generation horizon, so an open ended schedule always has the next year of payments in front of it |
 | Installments overdue | Marks every unpaid payment Overdue once it is further past its due date than the grace period |
-| Pledge reminders | Sends the [pledge reminder](pledge-reminders.md) steps that are due; nothing while **Send pledge reminders** is off, which is how it ships |
+| Pledge reminders | Sends the [pledge reminder](pledge-reminders.md) steps that are due; nothing while **Allow pledge reminders to be sent** is off, which is how it ships |
 
 **Turn Off** on a row stops that job. Nothing already generated or already marked Overdue is
 changed; the schedules simply stop being extended, or payments stop turning Overdue. A job that

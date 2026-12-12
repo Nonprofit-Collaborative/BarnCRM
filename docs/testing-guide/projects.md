@@ -17,7 +17,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 | 1 | Open the BarnCRM app. | Projects Home, Projects and Time Entries tabs, at the end of the app (in a package install, add them in App Manager first). |
 | 1a | Before any project exists (templates do not count), open **Projects Home** as admin. | **Start Your First Project** shows. **Start a Project** moves to **New Project From Template** and puts the cursor in **Template**. After the first project is created and the page reloaded, the panel is gone. |
 | 2 | Open Setup, staff A's permission set assignments. | Projects Staff is assigned (after the nightly Role Access Check, or after Finish Setup). |
-| 3 | Open BarnCRM Settings, Projects. | Track time and budgets on, Days late before at risk 7, Budget warning percent 90, Weekly capacity hours 40. |
+| 3 | Open BarnCRM Settings, Projects. | Track time and budgets on, Days a task is late before At Risk 7, Budget hours used before At Risk (%) 90, Standard weekly hours per person 40. |
 | 4 | As the Read Only user, open the Projects tab and a project. | The records show; New and Edit are not offered. |
 
 **Cleanup:** None.
@@ -123,15 +123,15 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 
 ## T-PM-15: Resource Management and Staffing
 
-**Purpose:** confirm nothing changes while Manage resources is off, people are
+**Purpose:** confirm nothing changes while Plan staffing by skills and capacity is off, people are
 kept one row each, Fill ranks by skills, role and free capacity, and the allocation view works.
 **Prerequisites:** admin, staff A and a second user (staff B); a project with a Data Migration
 resource request of 20 hours for next Monday to Friday, skills Data Migration and Training.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | With Manage resources off, open the Staffing tab. | Only the message that resource management is off. |
-| 2 | In BarnCRM Settings, Projects, turn Manage resources on. Open Staffing. | The open request, People Who Can Be Staffed (empty) and Weekly Allocation. |
+| 1 | With Plan staffing by skills and capacity off, open the Staffing tab. | Only the message that resource management is off. |
+| 2 | In BarnCRM Settings, Projects, turn Plan staffing by skills and capacity on. Open Staffing. | The open request, People Who Can Be Staffed (empty) and Weekly Allocation. |
 | 3 | Add staff A: skills Data Migration and Training, Weekly Capacity Hours 40, Default Role Data Migration. Add staff B: skills Training, capacity 10. Save each. | Both are listed. Saving staff A again edits the same row. |
 | 4 | Plan 30 hours for staff A on another active project in the request week (a Project Assignment with those dates). | The assignment shows in Weekly Allocation for that week as 30 / 40. |
 | 5 | Choose Fill on the request. | Staff A first (every skill and the role) with 10 free hours; staff B second with 1 of 2 skills. The help line explains the order. |
@@ -139,7 +139,7 @@ resource request of 20 hours for next Monday to Friday, skills Data Migration an
 | 7 | Open Weekly Allocation for that week. | Staff A shows 50 / 40 in red (over capacity); Unfilled Requests shows 0. |
 | 8 | Set staff B to inactive. | Staff B leaves Weekly Allocation and the Fill list. |
 | 9 | On Projects Home, show utilization for the week. | Staff A's capacity is 40; staff B's own capacity applies if staff B logged time. |
-| 10 | Turn Manage resources off again. | The Staffing tab shows the off message; records are kept. |
+| 10 | Turn Plan staffing by skills and capacity off again. | The Staffing tab shows the off message; records are kept. |
 
 **Cleanup:** Delete the test assignment and request, and the Project Resource rows.
 
@@ -152,14 +152,14 @@ Developer; the project's Hourly Rate 100.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Log 2 hours as staff A. Turn on **Use rate cards** in BarnCRM Settings, Projects, after step 1 only, with **Enable PSA** still off. Reload Projects Home. | The entry from step 1 has no Bill Rate. No Apply Rates button and no PSA tiles on Projects Home. Turn on **Enable PSA** and save. |
+| 1 | Log 2 hours as staff A. Turn on **Bill and cost time by person and role** in BarnCRM Settings, Projects, after step 1 only, with **Allow professional services tools** still off. Reload Projects Home. | The entry from step 1 has no Bill Rate. No Apply Rates button and no PSA tiles on Projects Home. Turn on **Allow professional services tools** and save. |
 | 2 | Project Rates tab: add a Role rate Developer, Bill Rate 150, Cost Rate 80, Effective From 60 days ago. Add a Person rate for staff A, Bill Rate 175, no Cost Rate, Effective From 30 days ago. | Both saved. A rate with both a Person and a Role is refused. |
 | 3 | Projects Home, **Apply Rates**. | "Time entries given rates: 1." The step 1 entry now has Bill Rate 175 and Amount 350; Cost Rate is visible to admin only (80). |
 | 4 | As staff A, log 1 hour today. As the admin, log 1 hour. | Staff A: Bill Rate 175, Cost Rate 80. Admin: Bill Rate 100 (the project rate), no Cost Rate. |
 | 5 | Change staff A's Person rate to 999. Open the step 4 entry. | Still 175: a rate change never reprices logged time. |
 | 6 | Change the step 4 entry's Date to 45 days ago. | Bill Rate 150 (the Role rate): a new date prices it again. |
 | 7 | As staff A, open a Project Rate and an entry. | Bill rates visible; no Cost Rate or Cost Amount fields. |
-| 8 | Turn **Use rate cards** off and save; reload BarnCRM Settings. Log 1 hour. | The save shows "Saving..." then "Your settings are saved."; after the reload Use rate cards is still off. No rates written on the new entry; the project's Actual Cost is Actual Hours times the Hourly Rate again. No Apply Rates button. |
+| 8 | Turn **Bill and cost time by person and role** off and save; reload BarnCRM Settings. Log 1 hour. | The save shows "Saving..." then "Your settings are saved."; after the reload Bill and cost time by person and role is still off. No rates written on the new entry; the project's Actual Cost is Actual Hours times the Hourly Rate again. No Apply Rates button. |
 | 9 | On another project with time but no time logged since step 8, wait a few minutes and check Actual Cost. | It is that project's Actual Hours times its Hourly Rate: the setting's save started a pass over every project. |
 
 **Cleanup:** keep the project for T-PM-10.
@@ -168,7 +168,7 @@ Developer; the project's Hourly Rate 100.
 
 **Purpose:** confirm timesheets and approvals.
 **Prerequisites:** T-PM-09; admin owns the project; staff A and staff B (no owner, no admin).
-Turn on **Approve time and expenses**.
+Turn on **Approve timesheets before time counts**.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -183,14 +183,14 @@ Turn on **Approve time and expenses**.
 | 9 | As the admin, Approve the week. | Entries are Approved with Approved By. Actual Hours and Billable Hours now include them. |
 | 10 | As staff A, try to change an approved entry. As the admin, change its hours. | Staff A is refused (locked); the admin can. |
 | 11 | Projects Home, Export Billable Time. | Only approved billable entries, at the rate each was logged at. |
-| 12 | Turn **Approve time and expenses** off and reload. | The Timesheet and Approvals pages say the setting is off; Log Time and totals behave as before 1.20 (approved and unstatused time counts). |
+| 12 | Turn **Approve timesheets before time counts** off and reload. | The Timesheet and Approvals pages say the setting is off; Log Time and totals behave as before 1.20 (approved and unstatused time counts). |
 
 **Cleanup:** keep the project for T-PM-11.
 
 ## T-PM-11: Expenses
 
 **Purpose:** confirm expenses.
-**Prerequisites:** T-PM-10; turn on **Track expenses** and **Approve time and expenses**.
+**Prerequisites:** T-PM-10; turn on **Track expenses** and **Approve timesheets before time counts**.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -211,7 +211,7 @@ and Track change requests are off.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open BarnCRM Settings, Projects. | Create invoices, Take invoice payments online, Show financials and recognize revenue and Track change requests are off; Invoice due days 30; Invoice payment return page shows your My Domain address (https://...my.salesforce.com), not blank. |
+| 1 | Open BarnCRM Settings, Projects. | Create invoices, Take invoice payments online, Show financials and recognize revenue and Track change requests are off; Days until an invoice is due 30; Page clients see after paying online shows your My Domain address (https://...my.salesforce.com), not blank. |
 | 2 | Open the project from T-PM-05. | No New Invoice card and no Financials card. |
 | 3 | Open Projects Home. | No Export Invoices card. |
 

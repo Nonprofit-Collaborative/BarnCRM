@@ -12,7 +12,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Addresses**. | **Verify addresses when saved** on, **Apply corrections** off, **Re-check verified addresses (months)** 12, **Most addresses checked a night** 200, and an **Address Verification Setup** link. |
+| 1 | Open **BarnCRM Settings**, **Addresses**. | **Check addresses with Smarty on save** on, **Save Smarty's corrected spelling** off, **Re-check verified addresses (months)** 12, **Most addresses checked each night** 200, and an **Address Verification Setup** link. |
 | 2 | Open **Org Checkup**. | `Address Provider Is Not Connected`. |
 | 3 | Open **Address Verification Setup**. | A Smarty card, **Not connected**, naming its External Credential, principal and parameters (`AuthId, AuthToken`) with the Setup steps. No box for a key; **Verify Waiting Addresses** is greyed out. |
 | 4 | In **Setup > Named Credentials > External Credentials**, open **BarnCRM Smarty**, edit the principal `Barn_Smarty_Key`, add `AuthId` and `AuthToken` with your Smarty secret key pair and save. On Address Verification Setup select **Check Connection** on the Smarty card. | `Smarty is connected.` with a note that one test lookup was made; the card reads **Connected**. |
@@ -44,9 +44,9 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | In **Addresses** settings turn **Apply corrections** on. | **Saving**, then **Saved**; reload and it is still on. |
+| 1 | In **Addresses** settings turn **Save Smarty's corrected spelling** on. | **Saving**, then **Saved**; reload and it is still on. |
 | 2 | Add the address `1600 amphitheatre parkway`, `mountain view`, `ca`, `94043`, country `United States`. Wait a minute and open it. | Verified, and the street, city, state and postal code are in the service's form (for example `1600 Amphitheatre Pkwy`, `Mountain View`, `CA`, `94043-1351`). The country is still `United States`. |
-| 3 | Turn **Apply corrections** off. | Saved. |
+| 3 | Turn **Save Smarty's corrected spelling** off. | Saved. |
 
 **Cleanup:** Delete the test address.
 
@@ -68,7 +68,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Set **Most addresses checked a night** to 3. | Saved. |
+| 1 | Set **Most addresses checked each night** to 3. | Saved. |
 | 2 | On **Address Verification Setup** select **Verify Waiting Addresses**. | "Started." |
 | 3 | After a minute, run a Record Finder query on Addresses where Verification Status is Unverified. | 3 fewer than before. |
 | 4 | Open **Nightly Jobs** in Settings. | An **Address Verification** step at 3:50 AM, switched on. |

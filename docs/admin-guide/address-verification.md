@@ -6,7 +6,7 @@ Address Verification, part of the optional **BarnCRM Admin and Data Management**
 States addresses with your organization's own **Smarty** account, and marks each one **Verified** or
 **Failed** in its **Verification Status**, with the **Latest Verified Date** of the last success.
 A report or a Record Finder query on those two fields shows which mailing addresses to fix before a
-mailing. With **Apply corrections** on, a verified address also takes the service's standard
+mailing. With **Save Smarty's corrected spelling** on, a verified address also takes the service's standard
 spelling, such as "123 Main St" for "123 main street".
 
 BarnCRM sells no lookups. You bring your own Smarty account and key, and every lookup counts
@@ -72,7 +72,7 @@ Do this as Maria, with the sample data loaded and your Smarty Auth ID and Auth T
 4. Open a person who has a current United States address and change the address's street, for
    example to `123 main street`, then save. The address goes back to **Unverified** at once.
 5. Wait a moment and open the address again. **Verification Status** reads **Verified** and
-   **Latest Verified Date** is today. With **Apply corrections** on, the street also reads
+   **Latest Verified Date** is today. With **Save Smarty's corrected spelling** on, the street also reads
    `123 Main St`.
 6. Change the address's street to something Smarty cannot find and save. Wait a moment. The
    status reads **Failed** and **Latest Verified Date** keeps the earlier date.
@@ -87,10 +87,10 @@ is connected is not a setting: Check Connection and Disconnect record it at once
 
 | Setting | Default | What it does |
 |---|---|---|
-| Verify addresses when saved | On | Checks a current address within moments of it being added, or its street, city, state, postal code or country changing. |
-| Apply corrections | Off | A verified address also takes Smarty's street, city, state and postal code. The country is never changed. |
+| Check addresses with Smarty on save | On | Checks a current address within moments of it being added, or its street, city, state, postal code or country changing. |
+| Save Smarty's corrected spelling | Off | A verified address also takes Smarty's street, city, state and postal code. The country is never changed. |
 | Re-check verified addresses (months) | 12 | The nightly check looks up a verified address again after this many months. 0 never re-checks. |
-| Most addresses checked a night | 200 | The most addresses the nightly check looks up in one night, oldest first. 0 stops the nightly check. Set it to what your Smarty plan covers. |
+| Most addresses checked each night | 200 | The most addresses the nightly check looks up in one night, oldest first. 0 stops the nightly check. Set it to what your Smarty plan covers. |
 
 ## When Addresses Are Checked
 
@@ -143,8 +143,7 @@ Add the permission on the **Access** page.
 
 **`Smarty did not answer for ... addresses. They stay Unverified and are tried again tonight.`**
 The key is wrong or missing, the person saving lacks access to it, or your Smarty allowance is
-used up. Check the key, the permission, and your Smarty plan, and set **Most addresses checked a
-night** to what the plan covers.
+used up. Check the key, the permission, and your Smarty plan, and set **Most addresses checked each night** to what the plan covers.
 
 **An address outside the United States stays Unverified.** Smarty checks United States
 addresses only, and an address whose country is not blank, US, USA or United States is left
@@ -155,7 +154,7 @@ or start a check.`** Ask a BarnCRM Admin to do it, or to assign you the BarnCRM 
 set.
 
 **`Nothing was started: the module is off, the provider is not connected, or the nightly limit
-is 0.`** Turn the module on, check the connection, and set **Most addresses checked a night**
+is 0.`** Turn the module on, check the connection, and set **Most addresses checked each night**
 above 0, then click **Verify Waiting Addresses** again.
 
 ## Org Checkup

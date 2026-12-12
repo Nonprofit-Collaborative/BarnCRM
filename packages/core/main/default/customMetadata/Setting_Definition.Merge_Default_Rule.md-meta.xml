@@ -28,7 +28,7 @@
   </values>
   <values>
     <field>Description__c</field>
-    <value xsi:type="xsd:string">When auto-merge merges two people, which value each field keeps when it has no merge rule of its own. Per-field rules are on the Custom Metadata page under Merge Rules. Except under Keep master, a blank never replaces a value. The household and the record owner always stay the kept person's.</value>
+    <value xsi:type="xsd:string">When auto-merge merges two people, which value each field keeps when it has no merge rule of its own. Per-field rules are on the Lists You Can Add To page under Merge Rules. Except under Keep master, a blank never replaces a value. The household and the record owner always stay the kept person's.</value>
   </values>
   <values>
     <field>Help_Line__c</field>

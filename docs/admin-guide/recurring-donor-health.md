@@ -18,7 +18,7 @@ A gift is on the Gifts That Need Attention list when any of these is true:
 | Reason | Where it comes from |
 |---|---|
 | Failed charges | The processor reported a failed charge and no successful one since. |
-| Card expires soon | The card's expiry month is within **Card expiry warning days** (default 60). |
+| Card expires soon | The card's expiry month is within **Days before card expiry to flag a gift** (default 60). |
 | Cancelled at the processor | The processor reported the recurring gift cancelled. |
 | Payment overdue | A scheduled payment is Overdue (see [Commitments](commitments.md)). |
 
@@ -75,7 +75,7 @@ can: matching by id is exact, matching by email is a fallback.
 
 | Setting | Default | What it does |
 |---|---|---|
-| Card expiry warning days (`Recurring_Card_Expiry_Days__c`) | 60 | How many days before a card's expiry month ends the gift joins the list. 0 to 365. |
+| Days before card expiry to flag a gift (`Recurring_Card_Expiry_Days__c`) | 60 | How many days before a card's expiry month ends the gift joins the list. 0 to 365. |
 
 The matching and updating can be switched off on the **Automation** page (registry row
 **Recurring Gift Event: match and apply**).
@@ -135,8 +135,7 @@ each commitment so matching is exact.
 the ones they may see, and the page lists at most 200 gifts. Check as Fundraising Admin, who
 sees all.
 
-**A gift is not on the list although the card is about to expire.** The list uses **Card
-expiry warning days** (default 60). Raise it in **BarnCRM Settings**, Fundraising, if you want
+**A gift is not on the list although the card is about to expire.** The list uses **Days before card expiry to flag a gift** (default 60). Raise it in **BarnCRM Settings**, Fundraising, if you want
 earlier warning.
 
 **A commitment stays Active after the donor has really stopped.** BarnCRM never changes the

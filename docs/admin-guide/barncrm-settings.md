@@ -77,16 +77,16 @@ are, and ticking it again brings everything back.
 
 | Switch | Section | What it covers | Hidden or stopped while off |
 |---|---|---|---|
-| **Turn on Data Manager** | Import | Data Manager, Super Importer, Record Finder and Bulk Editor | Those four pages say the tool is off, and the Import section's other rows are hidden |
+| **Turn on Data Manager** | Data Manager | Data Manager, Super Importer, Record Finder and Bulk Editor | Those four pages say the tool is off, and the Data Manager section's other rows are hidden |
 | **Turn on Duplicate Manager** | Duplicate Manager | Duplicate suggestions, review and matching logic | The Duplicate Manager page says it is off, and the section's other rows are hidden |
 | **Turn on Governance Hub** | Governance Hub | Boards, policies, compliance, agreements and the data protection log | Its automations, its settings rows, and its place in the module list and access syncs. Ticking it runs its setup: its templates, and its permission sets for you and BarnCRM's roles |
 | **Turn on Rollup Builder** | Rollups | The rollup engine, the Rollup Builder page and the totals it keeps | Its automations (instant totals, the Rollup Queue and the nightly recalculation), the Rollups section's other rows and its permission sets for BarnCRM's roles. Its pages say it is off. Ticking it catches up on the totals it skipped |
 | **Turn on Payments** | Payments | Checkout, the payment receiver, processing and Payments Setup | Checkouts are refused, the receiver answers 503 ("try later") so Stripe and PayPal send again later, modules hide their pay online options, its permission sets are not given to BarnCRM's roles, and the Payments section's other rows are hidden |
 | **Turn on households** | People and Households | Creating, naming and tidying households | Its three automations and the household naming and tidy-up rows |
-| **Turn on addresses** | Addresses | Address capture, the primary address, and the addresses of deleted records | Its five automations, the Addresses section and the Addresses card on every record page that shows it |
+| **Turn on multiple addresses** | Addresses | Address capture, the primary address, and the addresses of deleted records | Its five automations, the Addresses section and the Addresses card on every record page that shows it |
 | **Turn on relationships** | People and Households | Keeping both sides of a relationship in step | Its automation, the Relationships box on People and Households, the Relationships card on a person's Connections tab, the Relationships tile on the Sample Data card, the Relationship types list in Custom Metadata, and import mappings that load relationships (in Data Manager and the Import wizard; kept, and listed again when it is turned back on) |
 | **Turn on affiliations** | People and Households | The primary affiliation | Its automation and the Affiliations card on every record page that shows it |
-| **Turn on preferred email** | People and Households | Copying the preferred email into the standard email and the preferred phone into the standard phone | Its three automations |
+| **Turn on preferred email and phone** | People and Households | Copying the preferred email into the standard email and the preferred phone into the standard phone | Its three automations |
 
 **Turn on households** cannot be saved on while NPSP households are in use: the save says why
 (see [Households](households.md)).
@@ -100,9 +100,9 @@ single automation for fine-grained control.
 
 ### Account Tabs
 
-**Account tabs**, on **General**, chooses which tab people with a BarnCRM role see for
-organizations: **Organizations Tab** (the default), **Accounts Tab (Standard)** or **Both:
-Organizations and Accounts Tabs**. The setting's description says what each shows.
+**Tab people use for organizations**, on **General**, chooses which tab people with a BarnCRM role see for
+organizations: **Organizations tab** (the default), **Salesforce Accounts tab instead** or **Both
+tabs**. The setting's description says what each shows.
 
 BarnCRM gives the chosen tab to everyone with a BarnCRM Admin, Staff or Read Only role within
 a few minutes of saving, through two permission sets, **BarnCRM Auto: Organizations Tab** and
@@ -232,13 +232,13 @@ with the section's name.
 | General | Preferences; Nightly Jobs; Tools; Limits and Retention |
 | Organization | Organization Details; Organization Address; Receipt Logo and Signature; Public Site |
 | People and Households | People; Households; Household Names and Greetings; Relationships |
-| Addresses | Address Updates; Address Card; Seasonal Addresses |
-| Fundraising | Gift Defaults (with **Open Fundraising Settings**); Commitments and Installments; Donor Levels and Scores; Thank-Yous and Stewardship; Gift Syncs and Exports |
+| Addresses | Address Upkeep and Verification; Address Card; Seasonal Addresses |
+| Fundraising | Gift Entry and Online Giving (with **Open Fundraising Settings**); Commitments and Scheduled Payments; Donor Levels and Scores; Thank-Yous and Stewardship; Sync with Salesforce Records |
 | Receipts | Receipt Details; Receipt Printing |
-| Rollups | Rollup Processing; Rollup Builder |
-| Volunteers | Hours and Shifts |
+| Rollups | Rollup Timing; Rollup Builder |
+| Volunteers | Hours, Shifts and Volunteer Emails |
 | Error Log | Error Log (the **Open Error Log** button); Error Digest |
-| Import | Importing; Gift Matching on Import |
+| Data Manager | Importing; Gift Matching on Import |
 
 ### Limits and Retention
 
@@ -247,12 +247,13 @@ Retention**, always the last box on its section and closed until you open it. Ch
 heading to open or close it. Search finds every setting in it and opens the box for you.
 
 The Limits and Retention box on **General** holds Core's: Records per batch in imports,
-Records per batch in background jobs, the trial import's rows, the most rows Record Finder
+Batch size for bulk edit and delete, the trial import's rows, the most rows Record Finder
 exports, the Bulk Editor and Bulk Delete run limits, how long an import can be undone, when
 import rows are deleted, and how many days to keep import and bulk job history, merge
 history, Error Log entries, field history and setting change history. A module with values of
-the same kind (Org Optimizer, Portals, Forms, Payments, Projects) has its own Limits and
-Retention box on its section.
+the same kind has its own box on its section: Payments has a Limits and Retention box, Org
+Optimizer has Thresholds and Retention, Portals and Forms have Limits, and Projects has
+Request Due Dates.
 
 ### Org Checkup and Error Log
 
@@ -271,9 +272,9 @@ are not here: they have their own **Duplicate Manager** section, right after thi
 | Box | Settings |
 |---|---|
 | People | How people belong to a household; Create households automatically |
-| Households | Delete empty households; Keep households of deleted people |
+| Households | Delete households left empty by a move; Keep households of deleted people |
 | Household Names and Greetings | The **Preview and Recompute** naming panel (the three patterns); Include people who have died in names |
-| Relationships | Keep both sides of relationships in step |
+| Relationships | Record each relationship for both people |
 
 A link to households or relationships settings, such as a job notification or an Org Checkup
 fix, opens People and Households scrolled to the **Households** or **Relationships** box. The Households step of Getting Started opens the
@@ -363,16 +364,15 @@ at something, you choose it:
   Ticking none means every record type.
 - **One record type**, such as **Record type for organizations**, is a dropdown of your active
   record types by the name you see in Setup, with **No record type** only where it can work.
-- **A choice from a fixed list**, such as **Default rollup mode**, is a dropdown.
-- **A choice from another field's values**, such as **Gift Transaction Sync paid status**, is
+- **A choice from a fixed list**, such as **How new rollups update**, is a dropdown.
+- **A choice from another field's values**, such as **Status given to copied Gift Transactions**, is
   a dropdown of the active values of that field in your org (here, Status on Gift Transaction),
   so you pick instead of typing. If your org no longer lists the value you saved as active, the
   dropdown still shows it and it keeps working until you choose another. In an org without the
   field (no Nonprofit Cloud), the setting is a plain text box that shows its default.
 
 Every setting shows its default until you change it. A dropdown, a number or a text setting
-that has not been saved yet shows the value BarnCRM is already using (for example **Default
-rollup mode** shows **Both (recommended)** on a new org, and **Household name pattern** shows
+that has not been saved yet shows the value BarnCRM is already using (for example **How new rollups update** shows **Instantly, and checked every night (recommended)** on a new org, and **Household name pattern** shows
 the shipped pattern), not an empty box. Opening the page saves nothing. Settings that point at a record (such as a default fund), a list of record
 types, or a date have no default to show and stay empty until you choose.
 
@@ -402,13 +402,13 @@ A text setting that is blank says what the blank means, in grey in its empty box
   is left off letters and receipts, and Fundraising will not produce a receipt without a legal
   name.
 - A module's text setting with no sensible default says what BarnCRM does while it is blank, in
-  a sentence starting "Blank means": Fundraising's **Thank-you from address**,
+  a sentence starting "Blank means": Fundraising's **Send thank-yous from this address**,
   **Receipt signer name**, **Receipt signer title**, **Receipt place of issue** and
-  **Organization EIN**, and Volunteers' **Self-service profile form**. Two of them matter: with
+  **Organization EIN**, and Volunteers' **Volunteer profile form ID**. Two of them matter: with
   the EIN blank receipts print no tax identification number, and with the place of issue blank
   a receipt has no "Issued at" line, which a Canadian receipt needs: an organization in Canada
   (Company Information) cannot issue receipts until it is filled in.
-  Projects' **Invoice payment return page** never shows an empty box: it shows your My Domain
+  Projects' **Page clients see after paying online** never shows an empty box: it shows your My Domain
   address, which is what is used while it is blank.
 
 When Salesforce Setup's Company Information has a value BarnCRM can use, the blank setting
@@ -461,7 +461,7 @@ The General note only checks whether you hold **Manage BarnCRM Metadata** (BarnC
 BarnCRM Metadata Admin); a person who holds it sees no note. It does not check the Apex
 Settings switch **Deploy Metadata from Non-Certified Package Versions via Apex**, because
 Apex cannot read it. If BarnCRM is an installed package and that switch is off, a Custom
-Metadata save fails and says to turn it on; see [Custom metadata](custom-metadata.md#how-to-turn-it-on).
+Metadata save fails and says to turn it on; see [Lists You Can Add To](custom-metadata.md#how-to-turn-it-on).
 Nothing on the note changes your org: you make the change in Setup yourself.
 
 Salesforce has no stable link to a single object, permission set or Lightning page, so for

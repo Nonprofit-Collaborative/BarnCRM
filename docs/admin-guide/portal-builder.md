@@ -17,7 +17,7 @@ portal runs off Salesforce, for example on your WordPress site, and reaches Sale
   each, and what the person may change. Every request names the signed-in person, and Salesforce
   returns or changes only that person's records, only on those pages.
 - **Sessions you control from Salesforce.** Sessions end after a time limit, after sitting idle,
-  or the moment you suspend the person, set the portal Inactive or turn Portal sign-in off.
+  or the moment you suspend the person, set the portal Inactive or turn Let people sign in to portals off.
 
 BarnCRM ships the portal client as source code (in the `portal-client` folder of the BarnCRM
 repository, with a small WordPress plugin). BarnCRM does not host portals and offers no
@@ -96,7 +96,7 @@ licenses (where your organization has them) may be simpler than a portal.
    the plugin's Package Namespace setting in step 7).
 
    The second call should answer `{"ok":false,"error":"portal_unavailable"}` (no portal yet, or
-   Portal sign-in off). That answer means the user, the permission set and the app work. An
+   Let people sign in to portals off). That answer means the user, the permission set and the app work. An
    answer about a missing class or insufficient access means Salesforce would not give this
    license what the API needs: use the fallback user in step 2.
 7. **Install the portal client on your website.** For WordPress, run
@@ -119,7 +119,7 @@ licenses (where your organization has them) may be simpler than a portal.
 9. **Let people in.** For an Invited portal, add a Portal Access for each person (Portal
    Accesses, New, or the Portal Accesses list on the portal). For Any Matching Person, anyone
    whose email matches exactly one person in BarnCRM can sign in.
-10. **Turn Portal sign-in on** in BarnCRM Settings, Portals.
+10. **Turn Let people sign in to portals on** in BarnCRM Settings, Portals.
 
 ## A Five-Minute Walkthrough
 
@@ -133,7 +133,7 @@ Salesforce side; the integration user and the website are set up first (steps 1 
    a My Roles page) and invites people only. Set **Status** to Active and save.
 3. Open its **Portal Accesses** list. Three people have access and one of them is Suspended. A
    Suspended person gets no code.
-4. In BarnCRM Settings, **Portals**, turn **Portal sign-in** on.
+4. In BarnCRM Settings, **Portals**, turn **Let people sign in to portals** on.
 5. Run the second call from step 6 above with this portal's **Key** in place of `none`. It no
    longer answers `portal_unavailable`: the portal is open and the integration user works.
 6. Set the portal's **Status** back to Inactive. The same call answers `portal_unavailable`
@@ -265,7 +265,7 @@ membership needs a narrower template (add a where test, for example one level).
 **Volunteer.** Sign Up adds the person to an open shift that has room and has not started, once
 per shift (a cancelled sign-up is reopened). Cancel Sign-Up works until the shift starts. A new
 hours entry takes a date, hours and notes; it starts Submitted, or Approved when Volunteers'
-**Require hours approval** setting is off, as any entry does, and the person cannot edit it
+**Hold hours until a coordinator approves** setting is off, as any entry does, and the person cannot edit it
 afterwards. Coordinators approve hours as usual.
 
 **Donor.** Read only, except phone and mailing address on My Contact Details. Email is shown but
@@ -281,8 +281,7 @@ paying online isn't available. When the processor reports the payment, a **Recei
 appears on the pledge, dated the day it was paid, and is linked to the payment it covers. A
 refund at the processor sets it to **Refunded**.
 
-**Automatic payments and Update Card (donor template).** With **Automatic Recurring
-Payments** on in the Payments settings, **Pay Online** on a recurring gift sets up automatic
+**Automatic payments and Update Card (donor template).** With **Charge recurring payments automatically** on in the Payments settings, **Pay Online** on a recurring gift sets up automatic
 payments for the gift's amount and frequency instead of one payment: Stripe saves the card and
 charges it each period, and each charge becomes a **Received** gift (see
 [Payments](payments.md#automatic-recurring-payments)). Pay Online is then refused on that gift.
@@ -320,17 +319,17 @@ edited in a portal").
 ## Settings
 
 BarnCRM Settings, Portals (see [Saving Your Changes](barncrm-settings.md#saving-your-changes)).
-Every setting but Portal sign-in is in the section's **Limits and Retention** box:
+Every setting but Let people sign in to portals is in the section's **Limits** box:
 
 | Setting | Default | What it does |
 |---|---|---|
-| Portal sign-in | Off | Whether any portal accepts sign-ins and requests |
-| Minutes a code works | 10 | How long an emailed code works |
+| Let people sign in to portals | Off | Whether any portal accepts sign-ins and requests |
+| Minutes a sign-in code works | 10 | How long an emailed code works |
 | Code requests per person per hour | 5 | Codes one person may ask for per hour |
 | Code emails per portal per hour | 200 | Codes one portal sends per hour |
 | Wrong tries per code | 5 | Wrong tries before a code stops working |
 | Wrong codes before lockout | 10 | Wrong codes in a row before a lockout |
-| Lockout minutes | 30 | How long a lockout lasts |
+| Minutes a lockout lasts | 30 | How long a lockout lasts |
 | Idle minutes before signing in again | 30 | How long a session may sit unused |
 
 A limit reached when someone asks for a code sends nothing and looks the same to them, so the
@@ -360,11 +359,10 @@ The limits that apply (defaults from the table above):
 If someone tells you they keep getting codes they did not ask for, or keep being locked out:
 
 1. Clear **Locked Until** on their Portal Access to let them in at once (see the next section).
-2. To make lockouts rarer, raise **Wrong codes before lockout** (up to 50) or lower **Lockout
-   minutes** (down to 5). Both make guessing a code a little easier, so change them back when it
+2. To make lockouts rarer, raise **Wrong codes before lockout** (up to 50) or lower **Minutes a lockout lasts** (down to 5). Both make guessing a code a little easier, so change them back when it
    stops.
 3. To make guessing harder instead, lower **Wrong codes before lockout** (down to 3) or raise
-   **Lockout minutes** (up to 1,440, one day). Lockouts then last longer.
+   **Minutes a lockout lasts** (up to 1,440, one day). Lockouts then last longer.
 
 ## Ending Sessions and Unlocking People
 
@@ -373,7 +371,7 @@ If someone tells you they keep getting codes they did not ask for, or keep being
 - **Stop a person:** set their Portal Access Status to Suspended.
 - **Unlock a person:** clear Locked Until on their Portal Access.
 - **Reset their authenticator:** clear Second Factor Enrolled; they enrol again next time.
-- **Stop a portal or all portals:** set the portal Inactive, or turn Portal sign-in off.
+- **Stop a portal or all portals:** set the portal Inactive, or turn Let people sign in to portals off.
 - **Stop the website entirely:** revoke the External Client App's tokens or deactivate the
   integration user.
 
@@ -396,7 +394,7 @@ portal and its accesses; your own portals stay.
 organization-wide address, the person has an active Portal Access (Invited portals), their email
 matches exactly one person, and they are not locked. Email limits of your org apply.
 
-**The portal says it is unavailable.** Portal sign-in is off, the portal is Inactive, the module
+**The portal says it is unavailable.** Let people sign in to portals is off, the portal is Inactive, the module
 is turned off, a required module is missing, or the template has a mistake (see the Error Log).
 
 **The test call in step 6 is refused.** The integration user lacks the Portal Builder

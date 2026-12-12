@@ -64,7 +64,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 ## T-GIFT-04: Quick Gift Entry
 
 **Purpose:** confirm the one-screen form saves gifts with defaults, Save and new keeps the shared values, and a double save is blocked.
-**Prerequisites:** staff; General Fund is the default. In **BarnCRM Settings**, **Fundraising**, set **Default appeal** to `Annual Fund` (as admin).
+**Prerequisites:** staff; General Fund is the default. In **BarnCRM Settings**, **Fundraising**, set **Appeal filled in on Quick Gift Entry** to `Annual Fund` (as admin).
 **Smoke:** yes
 
 | Step | Action | Expected result |
@@ -88,7 +88,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 | 17 | Set the second row back to 10.00 and click **Save**. Open the gift. | **Gift Allocations** shows General Fund 30.00 and Building Fund 10.00, no third row. |
 | 18 | Open a draft gift batch, click **Not in the list? Add a new person** under a line's donor, create `Test Batchdonor`. | The window closes and the line's donor is Test Batchdonor; the batch shows unsaved changes. |
 
-**Cleanup:** set **Default appeal** back to empty if later scripts expect none.
+**Cleanup:** set **Appeal filled in on Quick Gift Entry** back to empty if later scripts expect none.
 
 ## T-GIFT-04b: Tribute and Matching Gift in Quick Gift Entry
 

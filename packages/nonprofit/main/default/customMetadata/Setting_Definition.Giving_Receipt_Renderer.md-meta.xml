@@ -40,7 +40,7 @@
   </values>
   <values>
     <field>Description__c</field>
-    <value xsi:type="xsd:string">Which engine turns a receipt into a PDF. Leave it empty unless BarnCRM support asks you to change it: empty means the one the product ships with.</value>
+    <value xsi:type="xsd:string">Which engine turns a receipt into a PDF. Standard, the default, is the engine BarnCRM ships and the one to use. Choose Visualforce only as a fallback if receipt PDFs fail. See the Receipts page of the admin guide.</value>
   </values>
   <values>
     <field>Help_Line__c</field>

@@ -27,7 +27,7 @@ Backup Sets come with the optional **BarnCRM Admin and Data Management** package
   them is an import;
 - **Record Finder and Export Records**, to save and run Record Finder queries.
 
-Each run saves at most the **Export row limit** (BarnCRM Settings, General, Limits and Retention; default 50,000).
+Each run saves at most the **Most rows in a Record Finder export** (BarnCRM Settings, General, Limits and Retention; default 50,000).
 A larger set is saved up to the limit, and the run says so.
 
 Runs happen when you press **Run Now**, or on the set's schedule (see [Scheduling a Backup
@@ -67,7 +67,7 @@ How scheduled runs work:
 - They run as the user who scheduled the nightly jobs, not as the set's owner. That user needs
   **Manage BarnCRM Settings** and **Record Finder and Export Records**; without them nothing runs and the
   Error Log says why. The files are owned by that user, and hold what that user can see.
-- **Backup runs kept** (BarnCRM Settings, Org Optimizer, Limits and Retention; default 7, from 1 to 365) is how many runs of
+- **Backup runs to keep in Files** (BarnCRM Settings, Org Optimizer, Thresholds and Retention; default 7, from 1 to 365) is how many runs of
   each scheduled set keep their files. When a run finishes, the files of that set's older runs
   are deleted from Files and each such run says "Files removed" in its log. A set you only run
   with Run Now keeps every file.
@@ -94,7 +94,7 @@ Without the Integration Builder, **Edit Schedule** has no **Save To** choice and
 3. Under **Save To**, choose **Files and backup destination**, then **Save Schedule**.
 4. Press **Run Now** to try it. **Recent Runs** shows "Sending to backup destination", then "Sent
    to backup destination". Check that the files arrived in your storage.
-5. If you do not want a second copy in Files, turn on **Remove Files copy after sending**
+5. If you do not want a second copy in Files, turn on **Delete backup files once sent elsewhere**
    (BarnCRM Settings, Org Optimizer). A run's files are then removed from Files once every part reached
    your storage. It is off by default.
 
@@ -133,12 +133,12 @@ undone like any other.
   or remove it from Backup Sets; a query someone shared with you can be run but not removed.
 - Files count against your org's file storage. For a set you run only with Run Now, delete old
   runs' files in **Files** when you no longer need them; BarnCRM keeps them. A scheduled set
-  keeps the files of its newest **Backup runs kept** runs.
+  keeps the files of its newest **Backup runs to keep in Files** runs.
 
 ## 6. Common Mistakes
 
 - **"The set may hold more records than were saved."** The query returns more records than the
-  Export row limit. Split it (for example by year) or raise the limit.
+  Most rows in a Record Finder export. Split it (for example by year) or raise the limit.
 - **The run failed.** Your file storage may be full, or the query no longer runs (a field was
   deleted). The run log, in Data Manager's Job History, says why. A run that Salesforce stopped
   part way (a limit on one batch of records) also fails rather than keep an incomplete file, and
@@ -159,10 +159,10 @@ undone like any other.
 | Data Job | Row Count | The records saved. |
 | Data Job | File Name, File Id | The first part's title and document; empty once the run's files are removed. |
 | Data Job | Run Log | When it started, what started it, the parts written, and any warning. |
-| BarnCRM Settings, General, Limits and Retention | Export row limit | The most records one run saves. Default 50,000. |
-| BarnCRM Settings, Org Optimizer, Limits and Retention | Backup Runs Kept | How many runs of each scheduled set keep their files. Default 7. |
-| BarnCRM Settings, Org Optimizer | Remove Files Copy After Sending | Delete a run's files from Files once every part reached your backup destination. Off by default. |
-| BarnCRM Settings, Org Optimizer | Skip Backup Before Archive | Archive rule runs start without their backup first ([Archive Rules](archive-rules.md#a-backup-before-every-run)). Off by default. |
+| BarnCRM Settings, General, Limits and Retention | Most rows in a Record Finder export | The most records one run saves. Default 50,000. |
+| BarnCRM Settings, Org Optimizer, Thresholds and Retention | Backup runs to keep in Files | How many runs of each scheduled set keep their files. Default 7. |
+| BarnCRM Settings, Org Optimizer | Delete backup files once sent elsewhere | Delete a run's files from Files once every part reached your backup destination. Off by default. |
+| BarnCRM Settings, Org Optimizer | Archive without backing up first | Archive rule runs start without their backup first ([Archive Rules](archive-rules.md#a-backup-before-every-run)). Off by default. |
 | Saved query | Query document, `backup` key | `destination`: Files and backup destination, when chosen. |
 | BarnCRM Settings, General | Nightly Jobs, Backup Sets | The step that starts scheduled sets at 2:00 AM; on by default. |
 

@@ -1,6 +1,6 @@
 # BarnCRM Overview
 
-Applies to: BarnCRM main at ada0b080. BarnCRM is in Beta.
+Applies to: BarnCRM main at 675f7989. BarnCRM is in Beta.
 
 ## What BarnCRM Is
 

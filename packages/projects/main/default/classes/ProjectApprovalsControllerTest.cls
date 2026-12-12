@@ -163,7 +163,7 @@ private class ProjectApprovalsControllerTest {
 				ProjectApprovalsController.decide(new List<Id>(), true, null);
 				Assert.fail('Refused while off');
 			} catch (AuraHandledException refused) {
-				Assert.isTrue(refused.getMessage().contains('Approve time and expenses'), refused.getMessage());
+				Assert.isTrue(refused.getMessage().contains('Approve timesheets before time counts'), refused.getMessage());
 			}
 			turnOn();
 			Project__c project = ProjectsTestData.project('Active', null);

@@ -135,7 +135,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | 1b | Press Tab through the first tile. | Each tile has three stops: a drag handle (a button named for the person), the checkbox and the **Move to** menu. Only the handle starts a drag, with the mouse, press and hold, or Space and the arrow keys. |
 | 2 | Tick Cara, leave **A new household**, and select **Split**. | Cara's tile moves to the Moves column. A dialog headed **Split This Household?** opens. |
 | 3 | Select **Split** in the dialog. | Toast **Moved. Both household names and member counts are up to date.** Cara's new household **The Testwell Family** has Member Count **1**; the original has **2**. |
-| 4 | Undo: on Cara's new household, **Merge or Split**, **Split**, tick Cara, choose **An existing household**, pick the original in **Find the Other Household**, and split. | The Moves column heading changes to **Moves to** the original's name. Cara is back in the original (Member Count **3**). Her emptied household remains with Member Count **0** and keeps its name, because **Delete empty households** ships off. |
+| 4 | Undo: on Cara's new household, **Merge or Split**, **Split**, tick Cara, choose **An existing household**, pick the original in **Find the Other Household**, and split. | The Moves column heading changes to **Moves to** the original's name. Cara is back in the original (Member Count **3**). Her emptied household remains with Member Count **0** and keeps its name, because **Delete households left empty by a move** ships off. |
 
 **Cleanup:** delete the empty household.
 
@@ -148,9 +148,9 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 |---|---|---|
 | 1 | In an org without Person Accounts that has not changed it, open **BarnCRM Settings**, **People and Households**, and read **How people belong to a household** without touching it. | **One household per person (simple)** is selected, never an empty choice. (An org with Person Accounts, or one set up alongside Nonprofit Cloud, shows **A person can belong to more than one household (flexible)** instead.) |
 | 2 | Switch **How people belong to a household** to the other way and save. | Refused with a message starting **You cannot switch to the flexible way of belonging yet.** (or **...to the simple way...**) naming how many people it affects. The setting is unchanged. |
-| 3 | Tick **Delete empty households** and save. | Saved. |
+| 3 | Tick **Delete households left empty by a move** and save. | Saved. |
 | 4 | Create contact `Dee` `Testempty`, then move Dee into The Testwell Family with **Move to Another Household**. | Dee's own household is deleted (it is gone from the **Households** tab). |
-| 5 | Untick **Delete empty households** and save. | Saved. |
+| 5 | Untick **Delete households left empty by a move** and save. | Saved. |
 
 **Cleanup:** delete Dee Testempty.
 
