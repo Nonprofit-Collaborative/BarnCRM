@@ -2,8 +2,9 @@
 
 What each BarnCRM version contains, for the person who installs and runs it. Version numbers
 and install links are on the [Versions](versions.md) page; how upgrades work is on
-[Upgrades](admin-guide/upgrades.md). The same notes appear on the **What's New** card on the
-BarnCRM home page ([What's New](admin-guide/whats-new.md)).
+[Upgrades](admin-guide/upgrades.md). From the first upgrade after 1.0, the same notes appear on
+the **What's New** card on the BarnCRM home page ([What's New](admin-guide/whats-new.md)).
+Version 1.0 shows no card, because everything in it is new.
 
 ## Version 1.0
 
