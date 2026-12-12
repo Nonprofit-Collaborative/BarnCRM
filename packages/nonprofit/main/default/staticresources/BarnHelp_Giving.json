@@ -207,6 +207,7 @@
     "Giving_SetupNote_Templates_Steps": "In the Folder list, choose BarnCRM Thank-Yous.|Click BarnCRM: thank you for your gift, then Edit, or click New Template to write your own.|Change the wording, then click Save.",
     "Giving_SetupNote_Templates_What": "Write or change what an emailed thank you says in an email template. BarnCRM ships one to start from: BarnCRM: thank you for your gift.",
     "Giving_SetupNote_Templates_Why": "Salesforce keeps template editing, preview and test sends in its own editor, for everybody.",
+    "Giving_SoftCredits_AutomaticHelpName": "About automatic soft credits",
     "Giving_SoftCredits_AutomaticHelp": "BarnCRM created this credit from the household and keeps it up to date. Change the gift, or who is in the household, and it follows.",
     "Giving_SoftCredits_Empty": "Nobody else is recognized for this gift yet.",
     "Giving_SoftCredits_RecomputeDeferred": "Salesforce was too busy to update household soft credits for {0} households just now. They catch up the next time each gift is saved.",

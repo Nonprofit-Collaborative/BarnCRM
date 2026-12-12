@@ -105,6 +105,7 @@ describe('c-gift-soft-credits', () => {
     await flush();
 
     expect(element.shadowRoot.querySelectorAll('.automatic-badge').length).toBe(1);
+    expect(element.shadowRoot.querySelector('lightning-helptext').alternativeText).toBeTruthy();
     const removeButtons = element.shadowRoot.querySelectorAll('.remove-button');
     expect(removeButtons.length).toBe(1);
     expect(removeButtons[0].dataset.credit).toBe(SOLICITOR.recordId);

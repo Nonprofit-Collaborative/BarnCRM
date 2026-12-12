@@ -123,7 +123,11 @@ private class AcknowledgmentSendTest {
 			Gift__c gift = GivingTestDataFactory.buildGift(donor.Id, 500);
 			insert gift;
 
-			Gift__c before = [SELECT Id, Status__c, Amount__c, Acknowledgment_Status__c FROM Gift__c WHERE Id = :gift.Id];
+			Gift__c before = [
+				SELECT Id, Status__c, Amount__c, Acknowledgment_Status__c
+				FROM Gift__c
+				WHERE Id = :gift.Id
+			];
 			Gift__c unchanged = before.clone(true, true, false, false);
 			Integer queriesBefore = Limits.getQueries();
 			AcknowledgmentService.applyRules(

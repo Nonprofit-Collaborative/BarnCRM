@@ -41,7 +41,10 @@
                   status="info"
                   label={labels.automaticBadge}
                 ></c-barn-status-badge>
-                <lightning-helptext content={labels.automaticHelp}></lightning-helptext>
+                <lightning-helptext
+                  content={labels.automaticHelp}
+                  alternative-text={labels.automaticHelpName}
+                ></lightning-helptext>
               </template>
               <template lwc:if={credit.showRemove}>
                 <lightning-button

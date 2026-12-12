@@ -163,7 +163,7 @@ private class GiftTransactionMirrorRunTest {
 		}
 		List<Error_Log__c> warnings = logged('Warning');
 		Assert.areEqual(1, warnings.size(), 'One Warning.');
-		Assert.isTrue(warnings[0].Message__c.contains('start date'), warnings[0].Message__c);
+		Assert.isTrue(warnings[0].Message__c.contains('Copy gifts dated on or after'), warnings[0].Message__c);
 	}
 
 	@IsTest
