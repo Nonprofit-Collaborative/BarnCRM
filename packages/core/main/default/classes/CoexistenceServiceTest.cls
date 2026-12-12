@@ -247,4 +247,24 @@ private class CoexistenceServiceTest {
 			);
 		}
 	}
+
+	@IsTest
+	static void aCountPastTheCapReadsMoreThanTheCap() {
+		System.runAs(TestUsers.admin()) {
+			System.assertEquals('0', CoexistenceService.shownCount(0));
+			System.assertEquals(
+				String.valueOf(CoexistenceService.COUNT_CAP),
+				CoexistenceService.shownCount(CoexistenceService.COUNT_CAP),
+				'At the cap the count is exact.'
+			);
+			System.assertEquals(
+				String.format(
+					System.Label.Core_HealthCheck_OrphansMoreThan,
+					new List<Object>{ CoexistenceService.COUNT_CAP.format() }
+				),
+				CoexistenceService.shownCount(CoexistenceService.COUNT_CAP + 1),
+				'The counts stop one past the cap, so a large org is refused, not failed.'
+			);
+		}
+	}
 }
