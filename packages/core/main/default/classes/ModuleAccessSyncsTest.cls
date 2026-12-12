@@ -169,8 +169,13 @@ private class ModuleAccessSyncsTest {
 			Assert.isNotNull(triggerId, 'The rest is scheduled');
 			Assert.areEqual(
 				1,
-				[SELECT COUNT() FROM CronTrigger WHERE CronJobDetail.Name LIKE 'BarnCRM Module Access Sync %'],
-				'One one-time job carries the walk on'
+				// The org's own scheduled jobs show in a test too, so only this one is counted.
+				[
+					SELECT COUNT()
+					FROM CronTrigger
+					WHERE Id = :triggerId AND CronJobDetail.Name LIKE 'BarnCRM Module Access Sync %'
+				],
+				'A one-time job carries the walk on'
 			);
 		}
 	}
