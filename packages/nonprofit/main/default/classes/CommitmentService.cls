@@ -249,7 +249,10 @@ public with sharing class CommitmentService {
 		} else if ('Yearly'.equals(frequency)) {
 			monthStep = 12;
 		}
-		return monthlyDate(start, monthStep * index, commitment.Day_of_Month__c);
+		// A Day of Month earlier than the start puts the first one on the first such day after the
+		// start, a month on; every later one is counted from that first.
+		Integer lead = monthlyDate(start, 0, commitment.Day_of_Month__c) < start ? 1 : 0;
+		return monthlyDate(start, lead + monthStep * index, commitment.Day_of_Month__c);
 	}
 
 	/**

@@ -6,17 +6,17 @@ BarnCRM records money received as gifts. Salesforce's own sales object, the Oppo
 is what NPSP, many fundraising apps and many online giving tools use for the same thing. The
 Opportunity Sync keeps the two in step, in one direction you choose.
 
-- **Gifts to Opportunities.** Every gift gets a matching Opportunity, kept up to date when the
+- **Copy each gift to an Opportunity.** Every gift gets a matching Opportunity, kept up to date when the
   gift changes. Choose this when something in your org still reads Opportunities: NPSP
   rollups and soft credits during a move from NPSP, Campaign totals, or an app that only knows
   Opportunities.
-- **Opportunities to Gifts.** Every won Opportunity becomes a gift. Choose this when your
+- **Make a gift from each won Opportunity.** Every won Opportunity becomes a gift. Choose this when your
   online giving tool writes Opportunities, so its donations arrive in BarnCRM as gifts.
 
 Only one direction can be on. Changing it later never copies anything twice, because each gift
 remembers its Opportunity in its **Opportunity ID**, whichever side came first.
 
-**Gifts to Opportunities** copies:
+**Copy each gift to an Opportunity** copies:
 
 | On the gift | On the Opportunity |
 |---|---|
@@ -46,7 +46,7 @@ amount, so an NPSP total goes down exactly as the BarnCRM total does. NPSP still
 Opportunity as one more gift, and counts an in-kind gift's Opportunity, whose amount is zero:
 the totals agree, the counts are NPSP's own.
 
-**Opportunities to Gifts** makes one gift from each won Opportunity closed on or after the start
+**Make a gift from each won Opportunity** makes one gift from each won Opportunity closed on or after the start
 date you set: the donor is the Opportunity's primary contact (or its Account when it has none),
 the amount and date are the Opportunity's, the type is Other, the status Received, and the
 appeal is the one whose Campaign is the Opportunity's Campaign. To make gifts from some kinds of
@@ -62,7 +62,7 @@ changed afterwards, even if its Opportunity is: the reconciliation shows the dif
 
 Nothing is ever deleted. Deleting a gift leaves its Opportunity, and the Error Log gets one
 Warning naming the gifts deleted and their Opportunities, for you to delete or close yourself.
-In Opportunities to Gifts, the next run makes a new gift from an Opportunity that is still won,
+In Make a gift from each won Opportunity, the next run makes a new gift from an Opportunity that is still won,
 so close it as lost or delete it if the gift should stay gone. Turning the sync off leaves
 every Opportunity and gift where it is.
 
@@ -75,7 +75,7 @@ Opportunity Sync page says so.
 1. Give yourself the **Salesforce Records Sync** permission set on the Access page, under Extra
    Permissions: the roles there do not include it.
 2. Open **BarnCRM Settings**, choose **Fundraising**, and set **Opportunity sync direction**.
-   For **Opportunities to Gifts**, also set **Earliest close date to turn into gifts**: only won Opportunities closed on or after it become gifts; while it says **Not set**, none do.
+   For **Make a gift from each won Opportunity**, also set **Earliest close date to turn into gifts**: only won Opportunities closed on or after it become gifts; while it says **Not set**, none do.
    Until it is set, no Opportunity becomes a gift, so that a switch in an org with years of
    Opportunities does not create, and thank donors for, a gift for every one of them.
 3. Still in **Fundraising**, open **Opportunity Sync** (the row shows only to someone with the
@@ -121,7 +121,7 @@ Do this as Maria, in an org that has Opportunities, with the sample data loaded.
 5. On the Opportunity, change the Amount to 175. Back on the page, click **Compare** again: the
    gift and its Opportunity are listed with "Amount differs". Click **Copy these gifts again**;
    when it finishes, the Opportunity is back to 150.
-6. Set the direction to **Opportunities to Gifts**, set the start date to today, and save. Create
+6. Set the direction to **Make a gift from each won Opportunity**, set the start date to today, and save. Create
    a won Opportunity of 60 for Luis, closed today, and click **Run Now**. A gift of 60 for Luis
    appears on his record, and the gift's **Opportunity ID** names that Opportunity.
 
@@ -144,7 +144,7 @@ other than the ones the sync writes itself, and that the person saving can read 
 and edit the Opportunity field. A value the field cannot take, such as text in a number field, is
 left out for that gift: add a step to the line in the Field Mapper.
 
-**A won Opportunity with no gift visible to you, in Gifts to Opportunities.** It was not made by
+**A won Opportunity with no gift visible to you, in Copy each gift to an Opportunity.** It was not made by
 the sync: it was entered directly, came from another tool, or its gift was deleted. Or its gift
 exists and you cannot see it: the reconciliation shows what your own access shows. The mirror never
 deletes an Opportunity. Decide whether it should stay, and delete it yourself if not.
@@ -159,11 +159,11 @@ list view and save: a new Opportunity is made.
 **Linking a gift to an Opportunity you already had.** Open the **Gifts** tab and choose the
 **Gifts and Their Opportunities** list view, which the sync adds. Double-click the gift's
 **Opportunity ID** cell, paste the Opportunity's record ID (the 18-character code in its web
-address, starting `006`), and save. Be sure it is the right one: in Gifts to Opportunities the gift's amount, date, stage,
+address, starting `006`), and save. Be sure it is the right one: in Copy each gift to an Opportunity the gift's amount, date, stage,
 account and campaign are written onto it at once. An Opportunity belongs to one gift only;
 pasting an ID another gift holds fails the save with a duplicate value error.
 
-**Choosing Opportunities to Gifts in an org that sells with Opportunities.** Every won
+**Choosing Make a gift from each won Opportunity in an org that sells with Opportunities.** Every won
 Opportunity after the start date becomes a gift, including a sale. Use this direction only when
 won Opportunities in your org are donations.
 

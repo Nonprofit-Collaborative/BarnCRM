@@ -409,8 +409,9 @@ reads **Failed** and the **Error Log** says why; fix the cause and use **Send Pa
 BarnCRM issues no refunds and stores no card details: refund in your Stripe or PayPal dashboard
 and the refund is recorded here. Cancelling a paid registration does not refund it. Payment Status,
 Amount Paid, Payment Key and Payment Link are set only by BarnCRM. Org Checkup warns when **Take
-payment online** is on and Payments is turned off or its processor is not connected; until it is ready,
-form registrations are confirmed at once.
+payment online** is on and Payments is on but its processor is not connected; until it is ready,
+form registrations are confirmed at once. While Payments is turned off, **Take payment online** is
+hidden and counts as off: no warning, no payment links, registrations are confirmed at once.
 
 ### Public Event Page
 

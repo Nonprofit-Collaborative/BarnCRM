@@ -840,7 +840,7 @@
     "Core_Import_ErrorOrganizationNotSaved": "The organization on this row could not be saved, so the rest of the row was left alone.",
     "Core_Import_ErrorOrganizationRecordTypeUnavailable": "This row''s organization is not in Salesforce yet, and you cannot use the {0} record type that new organizations get (Record type for organizations, BarnCRM Settings). Ask your Salesforce administrator for it, or choose another, then load the row again.",
     "Core_Import_ErrorParentNotSaved": "Not saved, because a record it points at on this row was not saved. Fix that record, then load this row again.",
-    "Core_Import_ErrorPaymentMatchingRange": "The days either side and the amount difference allowed cannot be less than zero, and the days cannot be more than 999.",
+    "Core_Import_ErrorPaymentMatchingRange": "Due date leeway (days) and Amount leeway cannot be less than zero, and the days cannot be more than 999.",
     "Core_Import_ErrorPaymentMatchingUnknown": "Choose how gifts are matched: Match or create, Always create, Match only or Never match.",
     "Core_Import_ErrorPeopleUpdateOnly": "{0} can only be updated by record ID here. Add new people and organizations with a people template, which also builds their households.",
     "Core_Import_ErrorPersonModeUnavailable": "This template stores people as person accounts, and this org does not have them. Change the template to store people as contacts.",

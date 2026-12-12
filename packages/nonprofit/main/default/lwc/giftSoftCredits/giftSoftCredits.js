@@ -63,6 +63,9 @@ export default class GiftSoftCredits extends LightningElement {
     get automaticHelp() {
       return helpText('Giving', 'Giving_SoftCredits_AutomaticHelp');
     },
+    get automaticHelpName() {
+      return helpText('Giving', 'Giving_SoftCredits_AutomaticHelpName');
+    },
     personLabel: PERSON_LABEL,
     roleLabel: ROLE_LABEL,
     customRoleLabel: CUSTOM_ROLE_LABEL,

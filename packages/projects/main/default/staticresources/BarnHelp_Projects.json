@@ -236,6 +236,7 @@
     "Projects_Invoice_TooMany": "This period has too much work to invoice in one save ({0} records). Choose a shorter period and build the invoice in parts.",
     "Projects_Invoice_DeleteBlocked": "Only a Draft invoice can be deleted, and a project that has a Sent, Paid or Void invoice cannot be deleted either. To undo an invoice, Void it: Void keeps its record and frees its work to be billed again.",
     "Projects_Invoice_NotBilled": "This project's Billing Type is Not Billed, so it has no invoices.",
+    "Projects_Invoice_ExpenseFallback": "Expense",
     "Projects_Invoice_Nothing": "Nothing to invoice in this period: no approved billable time or expenses, Done milestones with a Billing Amount, or retainer months that are not already invoiced.",
     "Projects_Invoice_NoLines": "Add at least one line before sending the invoice.",
     "Projects_Invoice_WrongStatus": "This invoice is {0}. That needs an invoice that is {1}.",

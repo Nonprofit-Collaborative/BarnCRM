@@ -526,6 +526,9 @@ default, **Last Month**, **This Year**, **Last Year** or **Last 12 Months**). Ti
 | Services Delivered | Service deliveries marked Present in the period. |
 | Attendance Rate | Present deliveries as a share of all deliveries in the period, absences included. A dash, labeled "None yet", when there were no deliveries. |
 
+When a period holds more than about 20,000 service deliveries the people and delivery figures
+are left out and a note asks for a shorter period; the enrollment figures still show.
+
 Below the tiles, **Tools** has a tile for each Programs tab the person can open (Programs,
 Cohorts, Sessions, Enrollments, Service Deliveries, Case Notes, Referrals, Service Counts and
 Goals), so the dashboard is the Programs app's home page. Then a **By Program** table gives the

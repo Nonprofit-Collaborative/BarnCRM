@@ -538,10 +538,32 @@ private class MergeSettlementTest {
 	}
 
 	@IsTest
+	static void eventsFromOnePublisherShareOneJob() {
+		System.runAs(TestUsers.admin()) {
+			Test.startTest();
+			List<Contact> people = peopleNamedInEvents(5);
+			Test.getEventBus().deliver();
+			Test.stopTest();
+
+			Assert.areEqual(
+				new Map<Id, Contact>(people).keySet(),
+				MergeSettlement.queuedByEvents,
+				'Every survivor is settled'
+			);
+			Assert.areEqual(
+				1,
+				[SELECT COUNT() FROM AsyncApexJob WHERE ApexClass.Name = 'MergeSettlement'],
+				'One job for the five events, not one each'
+			);
+		}
+	}
+
+	@IsTest
 	static void moreEventsThanJobsLeftAreQueuedOverLaterDeliveries() {
 		System.runAs(TestUsers.admin()) {
 			Test.startTest();
 			List<Contact> people = peopleNamedInEvents(5);
+			MergeSettlement.survivorsPerJobForTest = 1;
 			MergeSettlement.jobsLeftForTest = 2;
 
 			Test.getEventBus().deliver();

@@ -159,7 +159,7 @@ Every rollup has a mode.
 |---|---|
 | **Instantly** | A gift saved by a person updates the totals a few seconds after the save: refresh the household a moment later and its total giving already includes it. A bulk change (an import, a data loader run, a background job) goes through the same queue and catches up within minutes. Anything the queue misses, the next queue run or the nightly run picks up. |
 | **Every night** | Recalculated in the nightly run (2:00 AM unless you change **Time of the nightly run**), and when you click **Recalculate**. A gift entered this afternoon shows up tomorrow morning. |
-| **Both (recommended)** | Instantly, and checked again every night. The nightly run is the safety net: if anything was missed during the day (an automation switched off, a record changed while automation was paused), the next morning's numbers are right. Most nights it checks only what changed; once a week it checks every record (see [How the Nightly Run Works](#how-the-nightly-run-works)). Every shipped total uses this mode. |
+| **Instantly, and checked every night (recommended)** | Instantly, and checked again every night. The nightly run is the safety net: if anything was missed during the day (an automation switched off, a record changed while automation was paused), the next morning's numbers are right. Most nights it checks only what changed; once a week it checks every record (see [How the Nightly Run Works](#how-the-nightly-run-works)). Every shipped total uses this mode. |
 
 "Instantly" needs BarnCRM to see the change as it happens. It does for gifts, pledges and
 other BarnCRM records. For a total that counts records from any other object (a standard
@@ -446,7 +446,7 @@ to change, before it lets you go on.
 
 Above the steps, the whole rollup is written as one sentence that fills in as you go: "Show
 Sum (Amount) from Gift, by Donor, counting only those that meet its conditions (2), in Contact:
-Total Giving. Updated: Both (recommended)." A part you have not chosen yet reads "(not chosen
+Total Giving. Updated: Instantly, and checked every night (recommended)." A part you have not chosen yet reads "(not chosen
 yet)". Click any part you have already filled in to go straight to the step that sets it;
 when you edit or copy a rollup, every part can be clicked. Choosing another object in step 1,
 or other records in step 2, clears what the later steps chose, so those parts are filled in
@@ -533,7 +533,7 @@ The Builder steers you away from choices it would refuse:
      records have no instant totals yet, it says Instantly is not available until they do.
    - **Every night**: the field is recalculated at the time of the nightly run (2:00 AM unless
      you changed **Time of the nightly run**), so a change made today shows tomorrow.
-   - **Both (recommended)**: instantly, and the nightly run puts right anything a save
+   - **Instantly, and checked every night (recommended)**: the total changes as records are saved, and the nightly run puts right anything a save
      missed; for records with no instant totals yet, every night until they have them.
 
    **Skip for people with this custom permission (optional)** is for a data migration user: see
@@ -558,7 +558,7 @@ It says what to change instead of saving:
   Choose a date field, such as the gift date.
 - An **Instantly** total with a fiscal year window, or with an **is this year**, **is last year** or
   **is in the last N days** condition. Such a total changes when the date moves on, with no record
-  saved, so only the nightly run can keep it right. Choose **Both (recommended)** or **Every
+  saved, so only the nightly run can keep it right. Choose **Instantly, and checked every night (recommended)** or **Every
   night**. Changing the mode on the Rollups list refuses it too.
 - An **Instantly** total of records that have no instant updates yet (records of a Salesforce
   object such as Opportunity or Task, or of your own object): "Instant totals are not
@@ -719,7 +719,7 @@ offered too.
 The **Instant Totals** section sits in the **Advanced** section at the bottom of the Rollup
 Builder (click **Advanced** to open it). Its setup panel starts by pointing to the no-code
 option, the Flow template (see [With the Flow Template](#with-the-flow-template)). It lists every object an
-**Instantly** or **Both (recommended)** rollup counts, and every object that still has a
+**Instantly** or **Instantly, and checked every night (recommended)** rollup counts, and every object that still has a
 BarnCRM trigger, with what each one does today:
 
 | Shown | What it means |
@@ -810,7 +810,7 @@ What to know:
   record is deleted** and set the action's **Record is being deleted** to true. That copy
   puts the totals in the queue, and they are right a minute or two after the delete.
 - **A record restored from the recycle bin** is never seen by a flow, so keep such rollups in
-  **Both (recommended)**.
+  **Instantly, and checked every night (recommended)**.
 - **Pausing all automation** stops the action as well; the nightly run catches up.
 
 If you prefer no code in your org, the Flow template does the same job, except for restores.
@@ -1051,7 +1051,7 @@ need the Fundraising module; without it, do them on a rollup you have added.
    last calculated. The names begin with the kind of record the number lands on, so
    **Household total giving**, **Account total giving**, and **Contact total giving** sit
    next to each other.
-3. Find **Household total giving** and change its **Mode** from **Both (recommended)** to
+3. Find **Household total giving** and change its **Mode** from **Instantly, and checked every night (recommended)** to
    **Every night**. The change saves as you make it and the row shows the new mode. That total will now be recalculated
    in the nightly run rather than the moment a gift is saved. Change it back to **Both
    (recommended)** when you have looked at it; it is the setting that keeps the number
@@ -1103,7 +1103,7 @@ which shows how many records are still waiting and which could not be saved.
 work because Fundraising runs an automation each time a gift, a commitment, a gift allocation or
 a soft credit is saved. They are listed on the **Automation** page as **Rollups: update when a gift changes**, **Rollups: update on commitment changes**, **Rollups: update for gift allocations** and **Rollups: update for soft credits**. Switching one off,
 or pausing all automation for a data load, leaves the totals it feeds where they were. A
-rollup in **Both (recommended)** mode is put right by the nightly run; one in **Instantly**
+rollup in **Instantly, and checked every night (recommended)** mode is put right by the nightly run; one in **Instantly**
 mode stays behind until you click **Recalculate** on its row. Switch the automation back on
 afterwards.
 

@@ -486,7 +486,7 @@
         <language>en_US</language>
         <protected>true</protected>
         <shortDescription>Import wizard: payment matching date window label</shortDescription>
-        <value>Days either side of a payment's due date</value>
+        <value>Due date leeway (days)</value>
     </labels>
     <labels>
         <fullName>Core_Import_MatchToleranceLabel</fullName>
@@ -494,7 +494,7 @@
         <language>en_US</language>
         <protected>true</protected>
         <shortDescription>Import wizard: payment matching amount tolerance label</shortDescription>
-        <value>Amount difference allowed</value>
+        <value>Amount leeway</value>
     </labels>
     <labels>
         <fullName>Core_Import_PersonMatchFieldLabel</fullName>

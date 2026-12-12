@@ -87,6 +87,9 @@ Do this as Maria (Fundraising Admin, who sees every commitment), with the sample
 1. Open **Recurring Donor Health** from Fundraising Home. It shows **Monthly Recurring
    Revenue**, **Active Recurring Gifts**, **Monthly Revenue at Risk** and **Recurring Gifts
    Received, Last 12 Months** by month. The sample data's active recurring gifts are counted.
+   When the last 12 months hold more than about 40,000 received recurring gifts, the monthly
+   chart says it is too large to total here (use the Giving reports for monthly totals) and
+   the rest of the page still loads.
 2. Open the **Commitments** tab and open an active recurring commitment. Type `sub_test_1` in
    **Processor Subscription Id** and save.
 3. Open the **Recurring Gift Events** tab and create an event: **Event Type** **Charge

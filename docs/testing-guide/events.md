@@ -475,7 +475,8 @@ address you can read.
 | 7 | On **Registrations**, open the menu of Pat's registration (made with the setting off) and choose **Send Payment Link**. | `The payment link was emailed to the registrant.`; Payment Status **Link Sent**; the registration stays **Registered**. |
 | 8 | Open the menu of a free registration, then of Sam's paid one. | Neither menu offers **Send Payment Link**. |
 | 9 | Register `Lee Zzpay` (General, your test email) and process it; keep the first link email (link A). On **Registrations**, choose **Send Payment Link** on Lee's registration (link B). Pay link A with `4242 4242 4242 4242`. Then set link B's payment created date back three days in a scratch org, or wait two days, and let processing run. | Within 15 minutes of paying, Lee's registration is **Registered**, Payment Status **Paid**, **Payment Link** empty, and the **Error Log** has a warning that an older link was paid. After link B is cancelled, the registration stays **Registered** and **Paid** and Lee keeps the seat. |
-| 10 | With the setting on, untick **Turn on Payments** in BarnCRM Settings, Payments, and run **Org Checkup**. | Warning **Event Payments Are Not Ready**; form registrations are confirmed at once as in step 1. |
+| 10 | With the setting on, untick **Turn on Payments** in BarnCRM Settings, Payments, and run **Org Checkup**. | No **Event Payments Are Not Ready** warning (**Take payment online** is hidden and counts as off); form registrations are confirmed at once as in step 1. |
+| 11 | Turn Payments back on without entering its processor keys and run **Org Checkup**. | Warning **Event Payments Are Not Ready**, which says to finish Payments Setup or turn Payments off. |
 
 **Cleanup:** delete the Zzpay registrations and contacts; turn **Take payment online** off.
 

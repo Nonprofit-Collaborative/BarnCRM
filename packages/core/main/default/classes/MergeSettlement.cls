@@ -67,6 +67,10 @@ public with sharing class MergeSettlement implements Queueable {
 	@TestVisible
 	private static Integer retriesForTest;
 
+	/** Test seam: survivors one subscriber job takes at most; null is 200. */
+	@TestVisible
+	private static Integer survivorsPerJobForTest;
+
 	/** Every survivor the subscriber queued a job for, across its calls, for a test. */
 	@TestVisible
 	private static Set<Id> queuedByEvents;
@@ -113,9 +117,10 @@ public with sharing class MergeSettlement implements Queueable {
 	}
 
 	/**
-	 * The subscriber of `Merge_Settlement_Ready__e`: queues one job per event, in the merge's
-	 * place. Its delivery batch is 50 events (`PlatformEventSubscriberConfig`), within the jobs
-	 * one transaction may queue, so normally every event is queued. Should the jobs run out
+	 * The subscriber of `Merge_Settlement_Ready__e`: queues one job per run of events from
+	 * one publisher (up to 200 survivors), in the merge's place. Its delivery batch is 50 events
+	 * (`PlatformEventSubscriberConfig`), within the jobs one transaction may queue, so normally
+	 * every event is queued. Should the jobs run out
 	 * anyway, it sets a resume checkpoint after each event it queued and stops: the platform
 	 * sends the events after the checkpoint again in a new call. When not even the first
 	 * could be queued there is no checkpoint, so it asks for the whole batch again with
@@ -132,8 +137,25 @@ public with sharing class MergeSettlement implements Queueable {
 			: Limits.getLimitQueueableJobs() - Limits.getQueueableJobs();
 		Integer queuedJobs = 0;
 		Integer handled = 0;
-		for (Merge_Settlement_Ready__e event : events) {
-			if (queuedJobs >= room || !queriesLeftToCheck(event)) {
+		Integer perJob = survivorsPerJobForTest != null ? survivorsPerJobForTest : IDS_PER_EVENT;
+		Integer index = 0;
+		while (index < events.size()) {
+			// One job for a run of events from the same publisher, up to `perJob` survivors, so a
+			// big Auto Merge run queues a job per 200 survivors rather than one per merged pair.
+			Id publisherId = events[index].CreatedById;
+			List<Merge_Settlement_Ready__e> sameSender = new List<Merge_Settlement_Ready__e>();
+			Set<Id> named = new Set<Id>();
+			while (index < events.size() && events[index].CreatedById == publisherId) {
+				Set<Id> together = named.clone();
+				together.addAll(survivorsIn(new List<Merge_Settlement_Ready__e>{ events[index] }));
+				if (!sameSender.isEmpty() && together.size() > perJob) {
+					break;
+				}
+				sameSender.add(events[index]);
+				named = together;
+				index++;
+			}
+			if (queuedJobs >= room || !queriesLeftToCheck(named)) {
 				if (handled == 0) {
 					Integer retries = retriesForTest != null
 						? retriesForTest
@@ -148,11 +170,16 @@ public with sharing class MergeSettlement implements Queueable {
 				}
 				break;
 			}
-			handled++;
-			Set<Id> permitted = permittedIds(event);
-			Set<Id> householdIds = idsIn(event.Household_Ids__c);
-			Set<Id> ownerIds = idsIn(event.Owner_Ids__c);
-			Set<Id> personIds = idsIn(event.Person_Ids__c);
+			handled += sameSender.size();
+			Set<Id> permitted = permittedIds(named, publisherId);
+			Set<Id> householdIds = new Set<Id>();
+			Set<Id> ownerIds = new Set<Id>();
+			Set<Id> personIds = new Set<Id>();
+			for (Merge_Settlement_Ready__e event : sameSender) {
+				householdIds.addAll(idsIn(event.Household_Ids__c));
+				ownerIds.addAll(idsIn(event.Owner_Ids__c));
+				personIds.addAll(idsIn(event.Person_Ids__c));
+			}
 			householdIds.retainAll(permitted);
 			ownerIds.retainAll(permitted);
 			personIds.retainAll(permitted);
@@ -161,7 +188,7 @@ public with sharing class MergeSettlement implements Queueable {
 				queued.addAll(permitted);
 				System.enqueueJob(new MergeSettlement(householdIds, ownerIds, personIds));
 			}
-			EventBus.TriggerContext.currentContext().setResumeCheckpoint(event.ReplayId);
+			EventBus.TriggerContext.currentContext().setResumeCheckpoint(sameSender[sameSender.size() - 1].ReplayId);
 		}
 		lastQueued = queued;
 		if (queuedByEvents == null) {
@@ -179,12 +206,15 @@ public with sharing class MergeSettlement implements Queueable {
 	 */
 	@TestVisible
 	private static Set<Id> permittedIds(Merge_Settlement_Ready__e event) {
-		Set<Id> named = survivorsIn(new List<Merge_Settlement_Ready__e>{ event });
+		return permittedIds(survivorsIn(new List<Merge_Settlement_Ready__e>{ event }), event.CreatedById);
+	}
+
+	/** The same for the survivors of several events one publisher sent, read in groups of 200. */
+	private static Set<Id> permittedIds(Set<Id> named, Id publisherId) {
 		Set<Id> permitted = new Set<Id>();
 		if (named.isEmpty()) {
 			return permitted;
 		}
-		Id publisherId = event.CreatedById;
 		if (publisherId != null) {
 			for (Set<Id> chunk : chunksOf(named)) {
 				try {
@@ -211,8 +241,8 @@ public with sharing class MergeSettlement implements Queueable {
 	}
 
 	/** Whether this transaction can still read the publisher's access to all the event names. */
-	private static Boolean queriesLeftToCheck(Merge_Settlement_Ready__e event) {
-		Integer needed = chunksOf(survivorsIn(new List<Merge_Settlement_Ready__e>{ event })).size();
+	private static Boolean queriesLeftToCheck(Set<Id> named) {
+		Integer needed = chunksOf(named).size();
 		return Limits.getQueries() + needed < Limits.getLimitQueries();
 	}
 
