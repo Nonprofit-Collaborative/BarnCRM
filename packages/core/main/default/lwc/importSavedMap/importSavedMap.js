@@ -2,13 +2,9 @@ import { LightningElement, api } from 'lwc';
 import listMaps from '@salesforce/apex/MapController.listMaps';
 import loadMap from '@salesforce/apex/MapController.loadMap';
 import saveMap from '@salesforce/apex/MapController.saveMap';
-import UNEXPECTED_ERROR from '@salesforce/label/c.Core_UnexpectedError';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
+import { bodyMessage as errorText } from 'c/findCsv';
 import { applyToColumns, format, fromImportMapping, parseMap, serialize } from 'c/mapDocument';
-
-function errorText(error) {
-  return (error && error.body && error.body.message) || UNEXPECTED_ERROR;
-}
 
 /**
  * Saved Maps on Super Importer's Check Columns step (admin guide importing.md section 3

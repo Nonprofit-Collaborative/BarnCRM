@@ -3,6 +3,7 @@ import getBackupDestination from '@salesforce/apex/ConnectorConnectionsControlle
 import saveBackupDestination from '@salesforce/apex/ConnectorConnectionsController.saveBackupDestination';
 import stopBackupDestination from '@salesforce/apex/ConnectorConnectionsController.stopBackupDestination';
 import { helpText } from 'c/barnHelpText';
+import { bodyMessage } from 'c/findCsv';
 import { headerLines } from 'c/connectorFileRules';
 import { OAUTH } from 'c/connectorRules';
 
@@ -177,8 +178,5 @@ export default class ConnectorBackupDestination extends LightningElement {
 }
 
 function messageOf(failure) {
-  return (
-    (failure && failure.body && failure.body.message) ||
-    helpText('Connector', 'Connector_Error_Unexpected')
-  );
+  return bodyMessage(failure, helpText('Connector', 'Connector_Error_Unexpected'));
 }

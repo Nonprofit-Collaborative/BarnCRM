@@ -8,6 +8,7 @@ import removeFutureSessions from '@salesforce/apex/SessionScheduleController.rem
 import BarnConfirmModal from 'c/barnConfirmModal';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
 import { formatDate as formatDay } from 'c/barnFormat';
+import { bodyMessage } from 'c/findCsv';
 import SESSION_OBJECT from '@salesforce/schema/Session__c';
 import MODIFIED from '@salesforce/schema/Session_Schedule__c.LastModifiedDate';
 
@@ -60,7 +61,7 @@ export default class SessionScheduleSessions extends LightningElement {
       this.preview = await getSchedulePreview({ scheduleId: this.recordId });
       this.errorMessage = undefined;
     } catch (error) {
-      this.errorMessage = messageOf(error) || helpText('Programs', 'Programs_Fail_Schedule');
+      this.errorMessage = bodyMessage(error, helpText('Programs', 'Programs_Fail_Schedule'));
     }
   }
 
@@ -150,15 +151,11 @@ export default class SessionScheduleSessions extends LightningElement {
       this.resultMessage = message(this.preview);
       notifyRecordUpdateAvailable([{ recordId: this.recordId }]);
     } catch (error) {
-      this.errorMessage = messageOf(error) || helpText('Programs', 'Programs_Fail_Schedule');
+      this.errorMessage = bodyMessage(error, helpText('Programs', 'Programs_Fail_Schedule'));
     } finally {
       this.working = false;
     }
   }
-}
-
-function messageOf(error) {
-  return error && error.body && error.body.message ? error.body.message : undefined;
 }
 
 function formatDate(isoDate) {
