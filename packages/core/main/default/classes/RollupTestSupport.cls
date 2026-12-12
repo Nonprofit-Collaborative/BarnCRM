@@ -28,4 +28,39 @@ public class RollupTestSupport {
 	private static void saveProcessing(String value) {
 		ModuleSettings.setForTest('Rollup_Processing', value);
 	}
+
+	/**
+	 * An unsaved organization account, the child of another when a parent is given: rollups
+	 * count an organization's child organizations through `ParentId`.
+	 *
+	 * @param name the account name
+	 * @param parentId the parent organization, or null
+	 */
+	public static Account organization(String name, Id parentId) {
+		return TestDataFactory.organization(
+			new Account(
+				Name = name,
+				ParentId = parentId,
+				RecordTypeId = AccountKindsTestData.organizationRecordTypeId()
+			)
+		);
+	}
+
+	/**
+	 * A filter document with one condition, as the Rollup Builder saves it.
+	 *
+	 * @param field the field the condition tests
+	 * @param operator the operator, as the builder names it
+	 * @param value the value compared
+	 */
+	public static String filter(String field, String operator, Object value) {
+		return JSON.serialize(
+			new Map<String, Object>{
+				'version' => 1,
+				'conditions' => new List<Object>{
+					new Map<String, Object>{ 'id' => 1, 'field' => field, 'operator' => operator, 'value' => value }
+				}
+			}
+		);
+	}
 }

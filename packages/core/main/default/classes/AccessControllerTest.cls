@@ -19,25 +19,7 @@ private class AccessControllerTest {
 	 * @return the inserted user
 	 */
 	private static User insertUser(String firstName, String lastName) {
-		String suffix = String.valueOf(Math.abs(Crypto.getRandomLong()));
-		User person = new User(
-			FirstName = firstName,
-			LastName = lastName,
-			Alias = 'oi' + suffix.right(6),
-			Email = firstName.toLowerCase() + '.' + suffix + '@example.invalid',
-			Username = firstName.toLowerCase() + '.' + suffix + '@barncrm.test.invalid',
-			ProfileId = TestUsers.standardProfileId(),
-			TimeZoneSidKey = 'America/Los_Angeles',
-			LocaleSidKey = 'en_US',
-			EmailEncodingKey = 'UTF-8',
-			LanguageLocaleKey = 'en_US',
-			IsActive = true
-		);
-		// Users and assignments are made as an administrator: the test user cannot.
-		System.runAs(TestUsers.setupRunner()) {
-			insert as system person;
-		}
-		return person;
+		return TestUsers.insertNamed(firstName, lastName);
 	}
 
 	/**

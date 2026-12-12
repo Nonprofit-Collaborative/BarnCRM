@@ -34,4 +34,35 @@ public class TestSettings {
 		}
 		SettingsService.saveBookkeeping(values);
 	}
+
+	/** The six parts of the organization's address, as settings keys. */
+	public static final List<String> ADDRESS_KEYS = new List<String>{
+		'Organization_Street__c',
+		'Organization_Street_2__c',
+		'Organization_City__c',
+		'Organization_State__c',
+		'Organization_Postal_Code__c',
+		'Organization_Country__c'
+	};
+
+	/**
+	 * Defines the address parts as text settings of the Organization section, in memory: a test
+	 * about the address then does not depend on the setting rows deployed.
+	 */
+	public static void stubAddressDefinitions() {
+		List<Setting_Definition__mdt> rows = new List<Setting_Definition__mdt>();
+		for (String key : ADDRESS_KEYS) {
+			rows.add(
+				new Setting_Definition__mdt(
+					DeveloperName = key.removeEnd('__c'),
+					MasterLabel = key,
+					Setting_Key__c = key,
+					Section__c = SettingSections.ORGANIZATION,
+					Module__c = 'Core',
+					Data_Type__c = 'Text'
+				)
+			);
+		}
+		SettingDefinitionSelector.stubbedRows = rows;
+	}
 }
