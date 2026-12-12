@@ -152,6 +152,7 @@
     "Core_RollupEase_ExplainCounts": "{0} of the {1} records read count; {2} are left out.",
     "Core_RollupEase_ExplainEmpty": "No BarnCRM rollup you can see fills a field on this record.",
     "Core_RollupEase_ExplainLast": "Last calculated {0}.",
+    "Core_RollupEase_ExplainMore": "{0} more rollups are not explained here: explaining them would pass what one page can read at once. Open one in the Rollup Builder and preview it on this record to see its records.",
     "Core_RollupEase_ExplainNever": "Not calculated yet.",
     "Core_RollupEase_ExplainSeen": "The counts and the list include only records you can open; the total includes them all.",
     "Core_RollupEase_FieldDeploy": "Or deploy it with the Salesforce CLI: sf project deploy start --metadata-dir {0} --single-package. A deployed field is visible to nobody until you give access to it in Setup.",

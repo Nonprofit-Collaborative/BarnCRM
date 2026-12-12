@@ -606,6 +606,7 @@ The **Records to count** option in step 2 is named from your org's object and fi
 | 6 | Log in as the staff user and open **The Garcia Family**. | No card: it shows only to people with Manage BarnCRM Settings until you change its visibility. As admin, edit the page, remove the card's visibility filter and save; as the staff user, reload. | 
 | 6a | Read the card as the staff user. | The same entry without the admin line. |
 | 7 | Open an account no rollup fills (or switch the test rollup off and click **Refresh**). | "No BarnCRM rollup you can see fills a field on this record." |
+| 8 | As admin, open a household or organization with Fundraising's totals (and Volunteers', if installed). | The card loads with no error. Every total is explained, or the ones that fit are explained in full and a note at the end says how many more rollups are not explained. |
 
 **Cleanup:** switch the test rollup back on if you switched it off; put the card's visibility filter back (Manage BarnCRM Settings is true), or remove the component if you added it only for this script.
 
