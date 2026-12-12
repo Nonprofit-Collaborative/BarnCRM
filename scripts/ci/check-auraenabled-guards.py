@@ -20,9 +20,10 @@ against the @AuraEnabled method that reaches it. A system-mode write is DML `as 
 still found in the method's own body only.
 
 Such a method must call a guard in its own body or in a same-class helper it calls (up to three
-levels deep):
-FeatureManagement.checkPermission, BarnCRMPermissions.*, any require*, canManage*, canSave*,
-canRun*, or assert*Permission* method.
+levels deep): FeatureManagement.checkPermission, BarnCRMPermissions.*, canManage*, canSave* or
+canRun*. A require* or assert* helper counts only when it reaches one of those: it is followed
+into its class (same-class or `Class.method(`), and from there through the methods it calls, up
+to four levels. So a data check such as requireComplete or requireWithinLimits is not a guard.
 
 A method that legitimately has none is listed in scripts/ci/auraenabled-guard-allowlist.txt as
 `Class.method | reason` (the reason is mandatory). An entry fails once the method no longer
@@ -69,10 +70,14 @@ RISKS = [
     ),
 ]
 GUARD = re.compile(
-    r"\bcheckPermission\s*\(|\bBarnCRMPermissions\s*\.\s*\w+\s*\(|\brequire\w*\s*\(|\bcanManage\w*\s*\(|"
-    r"\bcanSave\w*\s*\(|\bcanRun\w*\s*\(|\bassert\w*Permission\w*\s*\(",
+    r"\bcheckPermission\s*\(|\bBarnCRMPermissions\s*\.\s*\w+\s*\(|\bcanManage\w*\s*\(|"
+    r"\bcanSave\w*\s*\(|\bcanRun\w*\s*\(",
     re.I,
 )
+# A require* or assert* call. It is a guard only when the method it names reaches a GUARD
+# (helper_guarded).
+HELPER_GUARD = re.compile(r"\b((?:require|assert)\w*)\s*\(", re.I)
+QUALIFIER = re.compile(r"\b([A-Za-z_]\w*)\s*\.\s*$")
 KEYWORDS = {"if", "for", "while", "switch", "catch", "return", "new", "else", "System", "Test"}
 # Risks followed into the methods an @AuraEnabled method calls, and how deep.
 FOLLOWED = ("email", "callout", "bulk delete")
@@ -133,16 +138,41 @@ def risks_of(body):
     return [label for label, pattern in RISKS if pattern.search(body)]
 
 
-def guarded(body, all_methods, name, depth=3):
+def reaches_guard(index, cls, name, depth, seen=frozenset()):
+    """True when a method, or a method it calls (up to `depth` levels), calls a GUARD."""
+    if cls not in index or name not in index[cls] or (cls, name) in seen:
+        return False
+    for body in index[cls][name]:
+        if GUARD.search(body):
+            return True
+        if depth == 0:
+            continue
+        for other, callee in sorted(callees(index, cls, body)):
+            if reaches_guard(index, other, callee, depth - 1, seen | {(cls, name)}):
+                return True
+    return False
+
+
+def helper_guarded(body, index, cls):
+    """True when the body calls a require* or assert* helper that reaches a GUARD."""
+    for match in HELPER_GUARD.finditer(body):
+        qualifier = QUALIFIER.search(body[: match.start()])
+        owner = cls if not qualifier or qualifier.group(1).lower() == "this" else qualifier.group(1)
+        if reaches_guard(index, owner, match.group(1), LEVELS):
+            return True
+    return False
+
+
+def guarded(body, index, cls, name, depth=3):
     """True when the body, or a same-class helper it calls (up to three levels), calls a guard."""
-    if GUARD.search(body):
+    if GUARD.search(body) or helper_guarded(body, index, cls):
         return True
     if depth == 0:
         return False
-    for helper, bodies in all_methods.items():
+    for helper, bodies in index[cls].items():
         if helper == name or not re.search(r"\b" + re.escape(helper) + r"\s*\(", body):
             continue
-        if any(guarded(other, all_methods, helper, depth - 1) for other in bodies):
+        if any(guarded(other, index, cls, helper, depth - 1) for other in bodies):
             return True
     return False
 
@@ -174,7 +204,7 @@ def followed_risks(index, cls, body, depth, seen):
         if (other, name) in seen or other in NOT_FOLLOWED:
             continue
         for callee in index[other][name]:
-            if guarded(callee, index[other], name):
+            if guarded(callee, index, other, name):
                 continue
             for label in followed_labels(callee):
                 found.setdefault(label, f"{other}.{name}")
@@ -224,7 +254,7 @@ def scan():
                         found.append(f"{label} in {where}")
                 if found:
                     risky_total += 1
-                    if not guarded(body, all_methods, name):
+                    if not guarded(body, index, cls, name):
                         flagged[key] = (path, found)
     return flagged, names, risky_total
 
@@ -237,8 +267,9 @@ def main():
         if key not in allowed:
             problems.append(
                 f"{path}: @AuraEnabled {key} does something risky ({', '.join(found)}) and calls no "
-                "permission guard (FeatureManagement.checkPermission, BarnCRMPermissions.*, require*, "
-                f"canManage*). Add one, or list it in {ALLOWLIST} as 'Class.method | reason'."
+                "permission guard (FeatureManagement.checkPermission, BarnCRMPermissions.*, canManage*, "
+                f"or a require* helper that reaches one). Add one, or list it in {ALLOWLIST} as "
+                "'Class.method | reason'."
             )
     for key, (reason, number) in sorted(allowed.items()):
         if not reason:
