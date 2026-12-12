@@ -24,8 +24,8 @@ A module's settings are a section of this page, for example **Rollups** (see
 settings page for setup tools: **Programs Settings** and **Fundraising Settings**, the latter
 also a tab in the BarnCRM Fundraising app.
 
-The footer of the page has a **Report a Problem or Give Feedback** link. It opens the
-BarnCRM support page on GitHub in a new tab.
+The footer of the page has a **Report a Problem or Give Feedback** link. It opens
+BarnCRM's problem and feedback page on GitHub in a new tab.
 
 ## How to Turn It On
 
