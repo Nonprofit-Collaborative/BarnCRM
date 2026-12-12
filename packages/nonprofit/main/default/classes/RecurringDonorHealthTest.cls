@@ -169,6 +169,23 @@ private without sharing class RecurringDonorHealthTest {
 	}
 
 	@IsTest
+	static void theChartIsLeftOutWhenThePeriodHoldsMoreGiftsThanTheCap() {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			recurring(donor('chart@example.org').Id, 'sub_chart');
+
+			RecurringHealthController.HealthPage fits = RecurringHealthController.getPage();
+			Assert.isFalse(fits.monthsTooLarge, 'Within the cap the chart is totalled.');
+
+			// A cap below the count of received gifts (none here) stands in for a very large org.
+			RecurringHealthController.chartCap = -1;
+			RecurringHealthController.HealthPage tooMany = RecurringHealthController.getPage();
+			Assert.isTrue(tooMany.monthsTooLarge, 'Over the cap the chart is left out, not failed.');
+			Assert.isTrue(tooMany.months.isEmpty(), 'No totals are read.');
+			Assert.areEqual(1, tooMany.byFrequency.size(), 'The rest of the page still loads.');
+		}
+	}
+
+	@IsTest
 	static void thePageListsGiftsAtRiskAndRevenue() {
 		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Commitment__c failing = recurring(donor('page@example.org').Id, 'sub_page');

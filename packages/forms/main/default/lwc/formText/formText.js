@@ -67,6 +67,7 @@ import PROCESS_AGAIN from '@salesforce/label/c.Forms_Submission_ProcessAgain';
 import NEXT from '@salesforce/label/c.Core_Import_NextButton';
 import PREVIEW from '@salesforce/label/c.Core_BulkUpdate_Preview';
 import { helpText } from 'c/barnHelpText';
+import { bodyMessage } from 'c/findCsv';
 
 // Forms reads only its own catalog: a public form page does not download Core's (about 190 KB).
 export const HELP = ['Forms'];
@@ -414,7 +415,7 @@ export function actionText(action) {
 
 /** The message of a failed server call, or the general one. */
 export function messageFrom(error) {
-  return error && error.body && error.body.message ? error.body.message : LABELS.actionFailed;
+  return bodyMessage(error, LABELS.actionFailed);
 }
 
 /** The first message a GraphQL read returned in its `errors` array, or the general one. */

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <label>Days before an award ends to renew</label>
+    <label>Renewal due days before an award ends</label>
     <protected>true</protected>
     <values>
         <field>Setting_Key__c</field>
@@ -50,4 +50,8 @@
         <field>Default_Value__c</field>
         <value xsi:type="xsd:string">90</value>
     </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">For a renewable awarded grant, its Renewal requirement is due this many days before the award ends. Default 90.</value>
+  </values>
 </CustomMetadata>

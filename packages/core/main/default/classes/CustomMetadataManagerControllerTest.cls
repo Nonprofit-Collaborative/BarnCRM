@@ -210,4 +210,40 @@ private class CustomMetadataManagerControllerTest {
 			'Spouse is listed as off'
 		);
 	}
+
+	@IsTest
+	static void turningAShippedTypeOffAlsoNeedsManageBarnCrmSettings() {
+		// Metadata Admin alone adds and edits the org's own rows; the turned-off list is a
+		// BarnCRM setting, so a shipped row needs Manage BarnCRM Settings as well.
+		User metadataOnly = TestUsers.withPermissionSets(new List<String>{ 'BarnCRM_Metadata_Admin' });
+		CustomMetadataManagerSelector.StoredRow spouse = new CustomMetadataManagerSelector.StoredRow();
+		spouse.developerName = 'Spouse';
+		spouse.label = 'Spouse';
+		spouse.values.put('Type__c', 'Spouse');
+		spouse.values.put('Reciprocal_Type__c', 'Spouse');
+		spouse.values.put('Active__c', true);
+		spouse.values.put('Is_Shipped__c', true);
+		CustomMetadataManagerSelector.rowsOverride = new Map<String, List<CustomMetadataManagerSelector.StoredRow>>{
+			Relationship_Type__mdt.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED)
+				.getName() => new List<CustomMetadataManagerSelector.StoredRow>{ spouse }
+		};
+		CustomMetadataManagerService.deployer = new StubDeployer();
+		String refused;
+		Boolean holdsSettings;
+
+		Test.startTest();
+		System.runAs(metadataOnly) {
+			holdsSettings = FeatureManagement.checkPermission('Manage_BarnCRM_Settings');
+			try {
+				CustomMetadataManagerController.setArchived(TYPE_NAME, 'Spouse', true);
+			} catch (AuraHandledException e) {
+				refused = e.getMessage();
+			}
+		}
+		Test.stopTest();
+
+		Assert.isFalse(holdsSettings, 'BarnCRM Metadata Admin alone does not carry Manage BarnCRM Settings');
+		Assert.areEqual(BarnHelp.text('Core', 'Core_CmdtManager_ShippedNeedsSettings'), refused, 'Refused, saying why');
+		Assert.isNull(SettingsService.coreText('Relationship_Types_Turned_Off__c'), 'Nothing was saved');
+	}
 }

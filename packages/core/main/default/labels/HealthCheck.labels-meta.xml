@@ -321,14 +321,6 @@
         <value>NPSP detected</value>
     </labels>
     <labels>
-        <fullName>Core_HealthCheck_OrgCheckupTitle</fullName>
-        <categories>HealthCheck</categories>
-        <language>en_US</language>
-        <protected>true</protected>
-        <shortDescription>Title of the Org Checkup page, which shows Org Checkup.</shortDescription>
-        <value>Org Checkup</value>
-    </labels>
-    <labels>
         <fullName>Core_HealthCheck_OrgShapeCardTitle</fullName>
         <categories>Core</categories>
         <language>en_US</language>

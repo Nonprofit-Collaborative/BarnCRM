@@ -150,6 +150,25 @@ describe('c-barn-page-shell', () => {
     setItem.mockRestore();
   });
 
+  it('story: an empty body is hidden and the header keeps its own corners', async () => {
+    const element = render({ title: 'Welcome' });
+    expect(one(element, 'body').className).toBe('slds-hide');
+    expect(one(element, 'header').className).toBe('slds-page-header');
+
+    // A notice rendered after load makes the body show again.
+    const slot = element.shadowRoot.querySelector('slot:not([name])');
+    slot.assignedNodes = () => [document.createElement('p')];
+    slot.dispatchEvent(new CustomEvent('slotchange'));
+    await flush();
+    expect(one(element, 'body').className).toBe('slds-card__body slds-card__body_inner');
+    expect(one(element, 'header').className).toBe('slds-page-header slds-page-header_joined');
+
+    slot.assignedNodes = () => [];
+    slot.dispatchEvent(new CustomEvent('slotchange'));
+    await flush();
+    expect(one(element, 'body').className).toBe('slds-hide');
+  });
+
   it('story: footer actions and a status message', async () => {
     const element = render(
       { title: 'Bulk Editor', statusMessage: 'Preview ready.' },

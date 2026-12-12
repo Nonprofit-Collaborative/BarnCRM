@@ -135,7 +135,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | 1b | Press Tab through the first tile. | Each tile has three stops: a drag handle (a button named for the person), the checkbox and the **Move to** menu. Only the handle starts a drag, with the mouse, press and hold, or Space and the arrow keys. |
 | 2 | Tick Cara, leave **A new household**, and select **Split**. | Cara's tile moves to the Moves column. A dialog headed **Split This Household?** opens. |
 | 3 | Select **Split** in the dialog. | Toast **Moved. Both household names and member counts are up to date.** Cara's new household **The Testwell Family** has Member Count **1**; the original has **2**. |
-| 4 | Undo: on Cara's new household, **Merge or Split**, **Split**, tick Cara, choose **An existing household**, pick the original in **Find the Other Household**, and split. | The Moves column heading changes to **Moves to** the original's name. Cara is back in the original (Member Count **3**). Her emptied household remains with Member Count **0** and keeps its name, because **Delete empty households** ships off. |
+| 4 | Undo: on Cara's new household, **Merge or Split**, **Split**, tick Cara, choose **An existing household**, pick the original in **Find the Other Household**, and split. | The Moves column heading changes to **Moves to** the original's name. Cara is back in the original (Member Count **3**). Her emptied household remains with Member Count **0** and keeps its name, because **Delete households left empty** ships off. |
 
 **Cleanup:** delete the empty household.
 
@@ -148,9 +148,9 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 |---|---|---|
 | 1 | In an org without Person Accounts that has not changed it, open **BarnCRM Settings**, **People and Households**, and read **How people belong to a household** without touching it. | **One household per person (simple)** is selected, never an empty choice. (An org with Person Accounts, or one set up alongside Nonprofit Cloud, shows **A person can belong to more than one household (flexible)** instead.) |
 | 2 | Switch **How people belong to a household** to the other way and save. | Refused with a message starting **You cannot switch to the flexible way of belonging yet.** (or **...to the simple way...**) naming how many people it affects. The setting is unchanged. |
-| 3 | Tick **Delete empty households** and save. | Saved. |
+| 3 | Tick **Delete households left empty** and save. | Saved. |
 | 4 | Create contact `Dee` `Testempty`, then move Dee into The Testwell Family with **Move to Another Household**. | Dee's own household is deleted (it is gone from the **Households** tab). |
-| 5 | Untick **Delete empty households** and save. | Saved. |
+| 5 | Untick **Delete households left empty** and save. | Saved. |
 
 **Cleanup:** delete Dee Testempty.
 
@@ -266,15 +266,15 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 ## T-HH-18: Households Tab With the Role, Household Record Type Never Offered
 
-**Purpose:** the Household record type is never offered; the only record type a role gives is **BarnCRM Organization**; the Households tab comes with the BarnCRM roles, and households are still made only by BarnCRM.
-**Prerequisites:** a fresh scratch org of the Platform-only shape (no Account record types of its own) with Core deployed and Start BarnCRM not clicked; a staff user with the Team Member role.
+**Purpose:** the Household record type is never offered; the only record type a role gives is **Organization**; the Households tab comes with the BarnCRM roles, and households are still made only by BarnCRM.
+**Prerequisites:** a fresh scratch org of the Platform-only shape (no Account record types of its own) with Core deployed and Turn On BarnCRM not clicked; a staff user with the Team Member role.
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | As the staff user, open the **BarnCRM Console** app. | The **Households** tab is there, from the Team Member role. |
-| 2 | As the staff user, open Accounts and click **New**. | **Household** is not offered. If a record type choice shows, it offers **BarnCRM Organization**, which the Team Member role gives. |
-| 3 | As admin, in Setup, open Object Manager, Account, Record Types. | **Household** and **BarnCRM Organization** are listed and active. |
-| 4 | As admin, click **Start BarnCRM** in Getting Started with **Households** ticked (or tick **Turn on households** on **People and Households** and save). | **Turn on households** is ticked; its description says households are created with **New Household** on BarnCRM Home, not the standard **New** button. |
+| 2 | As the staff user, open Accounts and click **New**. | **Household** is not offered. If a record type choice shows, it offers **Organization**, which the Team Member role gives. |
+| 3 | As admin, in Setup, open Object Manager, Account, Record Types. | **Household** and **Organization** are listed and active. |
+| 4 | As admin, click **Turn On BarnCRM** in Getting Started with **Households** ticked (or tick **Turn on households** on **People and Households** and save). | **Turn on households** is ticked; its description says households are created with **New Household** on BarnCRM Home, not the standard **New** button. |
 | 5 | As the staff user, reload the **BarnCRM Console** app. | The **Households** tab is still there. |
 | 6 | As the staff user, open Accounts and click **New**. | Still no **Household**; the account saves and appears on **Organizations**, not **Households**. |
 | 7 | As the staff user, click **New Household** on BarnCRM Home, save, then edit the household's phone and save. | The household is created and appears on the **Households** tab; the edit saves. |
@@ -286,20 +286,20 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 ## T-HH-19: Record Type for Organizations Is Detected and Can Be Changed
 
-**Purpose:** BarnCRM picks the org's own record type for organizations, and uses its own BarnCRM Organization where the org has none.
+**Purpose:** BarnCRM picks the org's own record type for organizations, and uses its own Organization where the org has none.
 **Prerequisites:** admin. Run once in a Person Accounts org (it has **Business Account**) and once in a Platform-only org.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **General**. | **Record type for organizations** shows **Business Account** in the Person Accounts org and **BarnCRM Organization** in the Platform-only org; never blank. |
-| 2 | Open the dropdown. | In the Person Accounts org it lists the org's active Account record types and no **No record type** or **BarnCRM Organization**; in the Platform-only org it lists **BarnCRM Organization** and no **No record type**. Never **Household** or a person account record type. In Setup, Object Manager, Account, Record Types, **BarnCRM Organization** is active, and no profile has it. |
+| 1 | Open **BarnCRM Settings**, **General**. | **Record type for organizations** shows **Business Account** in the Person Accounts org and **Organization** in the Platform-only org; never blank. |
+| 2 | Open the dropdown. | In the Person Accounts org it lists the org's active Account record types and no **No record type** or **Organization**; in the Platform-only org it lists **Organization** and no **No record type**. Never **Household** or a person account record type. In Setup, Object Manager, Account, Record Types, **Organization** is active, and no profile has it. |
 | 3 | Open the **Organizations** tab. | Accounts of the chosen record type are listed; households and person accounts are not. |
 | 4 | Open one of those organizations. | The **Affiliations** panel and the website show; no **Name and Greetings**, no **Members**, no **Erase Person**. |
 | 5 | Import a file with one person and the organization `Zztest Rt Org`. | `Zztest Rt Org` is created with the chosen record type and appears on the **Organizations** tab. |
 | 6 | In an org with a second business record type, choose it in the setting and save. | Saved, and listed in **Recent Changes**. The **Organizations** tab now lists accounts of that record type instead. Open one: **Is Organization** is checked, and the **Affiliations** panel and website show, with Fundraising and Volunteers the organization sections too; an account of the first record type now shows **Is Organization** unchecked. |
 | 7 | With that record type still chosen, import a file with one person and the organization `Zztest Rt Org 2`, give an organization an address in its billing fields, and load sample data in a sandbox without it. | `Zztest Rt Org 2` is created with that record type; the organization with the billing address gets a first address of type **Work**; sample data's organizations get that record type and the sample data count lists them. |
 | 8 | As a user whose profile and permission sets do not give that record type, import a file with two people: one at `Zztest Rt Org 2` (now in Salesforce) and one at the new organization `Zztest Rt Org 3`. | The first row loads, linked to `Zztest Rt Org 2`. The second is rejected with **This row's organization is not in Salesforce yet, and you cannot use the ... record type**, naming it by its label; the run log says no new organization was created for the same reason. `Zztest Rt Org 3` is not created. |
-| 9 | In the Platform-only org, with **BarnCRM Organization** still in the setting, as the staff user (the Team Member role, no record type from their profile) import a file with one person and the organization `Zztest Rt Org 4`. | `Zztest Rt Org 4` is created as **BarnCRM Organization** and is on the **Organizations** tab. As admin, run **Org Checkup**: no **You Cannot Use the Record Type for Organizations**. |
+| 9 | In the Platform-only org, with **Organization** still in the setting, as the staff user (the Team Member role, no record type from their profile) import a file with one person and the organization `Zztest Rt Org 4`. | `Zztest Rt Org 4` is created as **Organization** and is on the **Organizations** tab. As admin, run **Org Checkup**: no **You Cannot Use the Record Type for Organizations**. |
 
 **Cleanup:** set the setting back to its first value; delete `Zztest Rt Org`, `Zztest Rt Org 4` and the imported people.
 
@@ -331,7 +331,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | In an org without NPSP, open **BarnCRM Settings**, **People and Households**, tick **Turn on households** and save. | "Your settings are saved." Untick it and save again. |
-| 2 | In the NPSP org, tick **Turn on households** and save. | The save is refused with the reason: NPSP households are still in use, with the steps; after a reload the box is unticked. In Start BarnCRM the **Households** box is unticked and cannot be ticked, and starting turns the other ticked features on. |
+| 2 | In the NPSP org, tick **Turn on households** and save. | The save is refused with the reason: NPSP households are still in use, with the steps; after a reload the box is unticked. In Turn On BarnCRM the **Households** box is unticked and cannot be ticked, and starting turns the other ticked features on. |
 | 3 | Adopt every NPSP household (T-HH-21 steps 4 and 5) and try the save again. | Still refused: NPSP's Account Model is still Household Account. |
 | 4 | In NPSP Settings, set **Account Model** to **One-to-One** and save. Return to **People and Households**. | Nothing has changed: **Turn on households** is unticked. |
 | 5 | Tick **Turn on households** and save. | "Your settings are saved." Add a contact: it gets one BarnCRM household, and NPSP makes no household account for it. |

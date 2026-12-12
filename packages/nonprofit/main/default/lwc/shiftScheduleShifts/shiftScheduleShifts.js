@@ -6,6 +6,7 @@ import getPreview from '@salesforce/apex/ShiftScheduleController.getPreview';
 import createNow from '@salesforce/apex/ShiftScheduleController.createNow';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
 import { formatDate as formatDay } from 'c/barnFormat';
+import { bodyMessage } from 'c/findCsv';
 import SHIFT_OBJECT from '@salesforce/schema/Volunteer_Shift__c';
 import MODIFIED from '@salesforce/schema/Shift_Schedule__c.LastModifiedDate';
 
@@ -56,8 +57,10 @@ export default class ShiftScheduleShifts extends LightningElement {
       this.preview = await getPreview({ scheduleId: this.recordId });
       this.errorMessage = undefined;
     } catch (error) {
-      this.errorMessage =
-        messageOf(error) || helpText('Volunteers', 'Volunteers_Schedule_LoadFailed');
+      this.errorMessage = bodyMessage(
+        error,
+        helpText('Volunteers', 'Volunteers_Schedule_LoadFailed')
+      );
     }
   }
 
@@ -109,16 +112,14 @@ export default class ShiftScheduleShifts extends LightningElement {
       this.resultMessage = helpText('Volunteers', 'Volunteers_Schedule_Created', created);
       notifyRecordUpdateAvailable([{ recordId: this.recordId }]);
     } catch (error) {
-      this.errorMessage =
-        messageOf(error) || helpText('Volunteers', 'Volunteers_Schedule_CreateFailed');
+      this.errorMessage = bodyMessage(
+        error,
+        helpText('Volunteers', 'Volunteers_Schedule_CreateFailed')
+      );
     } finally {
       this.working = false;
     }
   }
-}
-
-function messageOf(error) {
-  return error && error.body && error.body.message ? error.body.message : undefined;
 }
 
 function formatDate(isoDate) {

@@ -38,9 +38,9 @@ Everything is in the app. You never open Setup.
    compared, so a rung entered in euros and a donor whose totals are in dollars still match.
 4. Repeat until your ladder is complete. There is no limit and no required number of
    rungs; four or five is usual.
-5. Back in **BarnCRM Settings**, then **Fundraising**, set **Donor level source**. This is
+5. Back in **BarnCRM Settings**, then **Fundraising**, set **Giving total that sets each level**. This is
    the total your ladder is measured on:
-   - **Total giving, everything ever given**, everything the donor has ever given. This is
+   - **Total giving, all years**, everything the donor has ever given. This is
      the default and the safe choice: it never resets.
    - **Fundraising this fiscal year**, the current fiscal year only. Choose this for an annual
      society, and know that on the first day of your new fiscal year every donor starts
@@ -48,7 +48,7 @@ Everything is in the app. You never open Setup.
    - **Fundraising last fiscal year**, the fiscal year before this one.
    - **Largest single gift**, the single biggest gift the donor has given, for a ladder
      built on one gift rather than on a total.
-6. Turn **Turn on donor levels** on in the same section.
+6. Turn **Place donors on levels automatically** on in the same section.
 7. Back on the **Donor Levels and Scores** page, choose **Recalculate Now**. Levels are assigned to
    everyone who already has giving. The page then shows how many donors are on each rung
    and the time the recalculation finished.
@@ -71,7 +71,7 @@ Start with the sample data loaded (the **Sample Data** tab).
 3. Choose **New Level** again. Name it `Sustainer`, minimum `1000`, maximum `5000`. Save.
 4. Choose **New Level** once more. Name it `Leadership Circle`, minimum `5000`, leave
    maximum empty. Save. You now have three rungs and the page lists them lowest first.
-5. Go back to **Fundraising** and turn **Turn on donor levels** on. Leave the source as **Total
+5. Go back to **Fundraising** and turn **Place donors on levels automatically** on. Leave the source as **Total
    giving, everything ever given**.
 6. Open **Donor Levels and Scores** again and choose **Recalculate Now**. Each rung now shows a donor
    count, and the page says when the recalculation finished.
@@ -97,11 +97,11 @@ Start with the sample data loaded (the **Sample Data** tab).
 **A big in-kind donor is not on the ladder.** Levels are measured on a giving total, and a
 gift of goods carries no amount, so it moves no level. That is deliberate: a level is a
 promise about recognition, and most organizations make that promise about cash. If yours
-recognizes goods, there is no setting for it: **Donor level source** offers the four cash
+recognizes goods, there is no setting for it: **Giving total that sets each level** offers the four cash
 totals and not in-kind value, so the honest way to do it is to recognize those donors
 alongside the ladder rather than on it. See [In-kind gifts](in-kind-gifts.md).
 
-**Nobody has a level after you build the ladder.** Two causes. Either **Turn on donor levels** is
+**Nobody has a level after you build the ladder.** Two causes. Either **Place donors on levels automatically** is
 still off in BarnCRM Settings, or you have not pressed **Recalculate Now**. Editing the
 ladder does not reassign anybody by itself: a donor moves when their giving changes, or
 when the nightly pass runs, or when you recalculate. Press the button after every change
@@ -127,7 +127,7 @@ is assigned to it.
 **Choosing "Fundraising this fiscal year" and being surprised in July.** A fiscal year source empties
 everybody's level on the first day of the new fiscal year, because nobody has given
 anything in it yet. That is correct for an annual society and startling if you did not
-mean it. If you want a ladder that never resets, the source is **Total giving, everything ever given**.
+mean it. If you want a ladder that never resets, the source is **Total giving, all years**.
 
 **Wanting a window we do not offer, such as the last twelve months.** A level can only be
 measured on a total BarnCRM already keeps. If you need a different window, add the

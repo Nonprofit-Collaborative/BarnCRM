@@ -1,6 +1,6 @@
 # BarnCRM Overview
 
-Applies to: BarnCRM main at ada0b080. BarnCRM is in Beta.
+Applies to: BarnCRM main at 675f7989. BarnCRM is in Beta.
 
 ## What BarnCRM Is
 
@@ -44,7 +44,7 @@ Every package installs after Core, in any order. The feature-by-feature list is 
 | **BarnCRM Memberships** | Both | Members (people, households and organizations) with one record per membership term, levels, renewals, lapse handling and a member directory portal template. Not built on Opportunity. |
 | **BarnCRM Projects** | Both | Projects of any kind, with phases, tasks, milestones, time, budgets and health; the professional services parts and requests, each off until turned on. |
 | **BarnCRM Integration Builder** | Both | Connections to other apps' HTTPS REST APIs, with keys saved straight into Salesforce credentials, and recipes that move data between BarnCRM and those apps on a schedule, on a record change or from a webhook. In beta. |
-| **BarnCRM Admin and Data Management** | Both | **Org Optimizer** (Data Quality, Field Usage, Data Dictionary with the AI-Readiness Export, Errors and Access Explorer), **Advanced Reporting** (dashboards inside BarnCRM, in beta), **Address Verification** (United States addresses checked with the organization's own Smarty account; no paid service is bundled), the **Migration Assistant** (moving into BarnCRM from another product in the same org), Backup Sets, Archive Rules, Auto-Merge and Merge Records. |
+| **BarnCRM Admin and Data Management** | Both | **Org Optimizer** (Data Quality, Field Usage, Data Dictionary with the AI-Readiness Export, Errors and Access Explorer), **Advanced Reporting** (dashboards inside BarnCRM, in beta), the **Migration Assistant** (moving into BarnCRM from another product in the same org), Backup Sets, Archive Rules, Auto-Merge and Merge Records. |
 
 ## What an Org Gets Today
 
@@ -55,7 +55,7 @@ Install Core and run Getting Started, and you can:
 - Review duplicates, inspect every readable field of a record with the Record Inspector, keep the history of chosen fields beyond Salesforce's 20-field limit (Field History), see which BarnCRM setup uses a field before you retire it (Where Used), and run Org Checkup, with an Error Log that nothing fails silently into.
 - Load data in bulk safely: when BarnCRM's automation fails on one record of a save, only that record is refused and the rest are saved; and let an integration user's saves skip automation while everyone else's run, all set on the [Automation Control](admin-guide/automation-control.md) tab.
 - See every data job, merge, migration and long run on one Job History tab.
-- Control who sees what with ready-made roles (BarnCRM Admin, Team Member and Read Only) and a short list of extra permissions that each work alone, load realistic sample data to try things out, and erase a person's personal data when you must. Access always comes from these roles and permission sets: Start BarnCRM takes BarnCRM's permissions off every profile except System Administrator, and Org Checkup reports any that come back.
+- Control who sees what with ready-made roles (BarnCRM Admin, Team Member and Read Only) and a short list of extra permissions that each work alone, load realistic sample data to try things out, and erase a person's personal data when you must. Access always comes from these roles and permission sets: Turn On BarnCRM takes BarnCRM's permissions off every profile except System Administrator, and Org Checkup reports any that come back.
 
 Add the Admin and Data Management package to check what needs attention in Org Optimizer, see who can see or change what and why in Access Explorer, keep Backup Sets of saved searches in Files, and move old records with archive rules.
 

@@ -285,6 +285,7 @@ public with sharing class CorePostInstall implements InstallHandler, ModuleSetup
 	 * Like every step here it never throws: an org left in the shipped default is what Org
 	 * Checkup exists to report, and an install the platform rolled back is not.
 	 */
+	@TestVisible
 	private void applyDetectedMembership() {
 		try {
 			CoexistenceService.applyDetectedMembershipIfUnset();
@@ -296,7 +297,7 @@ public with sharing class CorePostInstall implements InstallHandler, ModuleSetup
 	/**
 	 * Stores the record type for organizations when none is stored, or the stored one is no
 	 * longer an active candidate, so the setting is never blank or stale.
-	 * Detection picks one the org already has, or with none Core's own BarnCRM Organization
+	 * Detection picks one the org already has, or with none Core's own Organization (`BarnCRM_Organization`)
 	 * (No record type only where that is deactivated); no record type is created, activated or
 	 * made visible, and a usable stored one is never replaced.
 	 * Never throws.

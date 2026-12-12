@@ -6,5 +6,5 @@
     An organization: a funder, partner, employer or vendor. Offered in BarnCRM Settings, General
     only where the org has no Account record type of its own.
   </description>
-  <label>BarnCRM Organization</label>
+  <label>Organization</label>
 </RecordType>

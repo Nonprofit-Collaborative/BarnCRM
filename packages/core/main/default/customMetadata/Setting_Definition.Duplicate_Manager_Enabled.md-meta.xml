@@ -13,6 +13,10 @@
     >Turn this on to use Duplicate Manager: suggestions of people and households that look like duplicates, for you to review and merge, and the matching logic that pairs them. Its tab comes with the roles and permission sets that open it; while this is off, its page says it is off. Turning it off again keeps every merge and dismissed pair. It is off until you turn it on.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Adds the Duplicate Manager tab to find, review and merge people and households that look like duplicates.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">duplicates.md</value>
   </values>

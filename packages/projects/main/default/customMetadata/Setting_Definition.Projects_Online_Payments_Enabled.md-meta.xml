@@ -15,4 +15,12 @@
     <values><field>Description__c</field><value xsi:type="xsd:string">Pay Online on a sent invoice through Payments (your own Stripe or PayPal); a paid payment marks the invoice Paid. Needs Create invoices, and Payments turned on in BarnCRM Settings. Default: off.</value></values>
     <values><field>Help_Path__c</field><value xsi:type="xsd:string">projects-psa.md</value></values>
     <values><field>Default_Value__c</field><value xsi:type="xsd:string">false</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Sent invoices get a Pay Online link through your Stripe or PayPal; paying marks the invoice Paid. Needs Payments on. Off by default.</value>
+  </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Projects_Billing_Enabled=true</value>
+  </values>
 </CustomMetadata>

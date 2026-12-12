@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <label>Auto-apply gifts to installments</label>
+    <label>Apply gifts to the oldest unpaid payment</label>
     <protected>true</protected>
     <values>
         <field>Setting_Key__c</field>
@@ -20,7 +20,7 @@
     </values>
     <values>
         <field>Box__c</field>
-        <value xsi:type="xsd:string">Commitments and Installments</value>
+        <value xsi:type="xsd:string">Commitments and Scheduled Payments</value>
     </values>
     <values>
         <field>Module__c</field>
@@ -46,4 +46,8 @@
         <field>Default_Value__c</field>
         <value xsi:type="xsd:string">true</value>
     </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">When a gift names a pledge or recurring gift but no payment, it pays the oldest unpaid payment. On by default.</value>
+  </values>
 </CustomMetadata>

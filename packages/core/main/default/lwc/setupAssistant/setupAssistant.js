@@ -61,7 +61,7 @@ const AUTOMATIC_ACCESS_GUIDE =
 const IMPORT_TAB = 'Super_Importer';
 const SAMPLE_DATA_TAB = 'Sample_Data';
 
-/** Step one, finished only by its own Start BarnCRM button. */
+/** Step one, finished only by its own Turn On BarnCRM button. */
 const START_STEP = 'start';
 const HOUSEHOLDS_STEP = 'households';
 
@@ -82,9 +82,9 @@ const SHAPE_SENTENCES = {
  * and a Done, Skipped or To Do badge, one step open in place (any step opens on click), Skip
  * for Now and Next, and it opens on the step Maria stopped at.
  *
- * Step one, Start BarnCRM, first tries one settings save: if Salesforce refuses it, the step
+ * Step one, Turn On BarnCRM, first tries one settings save: if Salesforce refuses it, the step
  * shows the one Setup change that fixes it, with Open in Setup and Check Again. It then asks
- * whether the nonprofit modules show and which switches to turn on, and its Start BarnCRM
+ * whether the nonprofit modules show and which switches to turn on, and its Turn On BarnCRM
  * button saves both. The Households step says what was detected and hosts Core's household
  * naming panel. A step's fields, including the ones a module adds, come from Apex and are
  * shown by one field panel.
@@ -109,7 +109,7 @@ export default class SetupAssistant extends NavigationMixin(LightningElement) {
   accessGranted = false;
   userFilter = { criteria: [{ fieldPath: 'IsActive', operator: 'eq', value: true }] };
 
-  // Start BarnCRM's answers, until it is clicked.
+  // Turn On BarnCRM's answers, until it is clicked.
   showNonprofitChoice;
   unticked = new Set();
   starting = false;
@@ -289,9 +289,14 @@ export default class SetupAssistant extends NavigationMixin(LightningElement) {
     return this.isLastStep ? this.labels.finish : this.labels.next;
   }
 
-  /** Next waits on step one until Start BarnCRM has been clicked; Skip for Now does not. */
+  /** Step one has neither Next nor Skip for Now until Turn On BarnCRM has been clicked. */
   get showForward() {
     return !this.showStartForm;
+  }
+
+  /** Step one has no Skip for Now: nothing runs until Turn On BarnCRM is done. */
+  get showSkip() {
+    return !this.isStartStep;
   }
 
   /** Every step with its ring, badge and whether it is the open one. */
@@ -335,7 +340,7 @@ export default class SetupAssistant extends NavigationMixin(LightningElement) {
     return this.activeKey === START_STEP;
   }
 
-  /** Start BarnCRM's questions show until it has been clicked, to editors only. */
+  /** Turn On BarnCRM's questions show until it has been clicked, to editors only. */
   get showStartForm() {
     return Boolean(
       this.isStartStep && this.canEdit && this.activeStep && !this.activeStep.completed
@@ -432,9 +437,9 @@ export default class SetupAssistant extends NavigationMixin(LightningElement) {
   }
 
   /**
-   * Tries one settings save the first time Start BarnCRM is open and unfinished, so a refusal
+   * Tries one settings save the first time Turn On BarnCRM is open and unfinished, so a refusal
    * shows before Maria answers anything. A save still running when the check stops asking is
-   * not a refusal: Start BarnCRM stays available.
+   * not a refusal: Turn On BarnCRM stays available.
    */
   checkSaveWhenStarting() {
     if (this.saveCheck || !this.showStartForm) {
@@ -526,7 +531,7 @@ export default class SetupAssistant extends NavigationMixin(LightningElement) {
   }
 
   // Nothing moves on until the save has answered, so an error is never reported about a step
-  // Maria has already left. Start BarnCRM is recorded only by its own button.
+  // Maria has already left. Turn On BarnCRM is recorded only by its own button.
   async handleForward() {
     if (
       this.canEdit &&

@@ -54,4 +54,8 @@
         <field>Help_Path__c</field>
         <value xsi:type="xsd:string">acknowledgments.md</value>
     </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Your thank-you rules, what is waiting to go out, the send buttons, and pledge reminders.</value>
+  </values>
 </CustomMetadata>

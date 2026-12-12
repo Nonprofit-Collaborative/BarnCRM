@@ -19,7 +19,7 @@ For every script on this page:
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Rollups**. On the **Rollups** row select **Open Rollup Builder**. | The Rollup Builder opens with one row per total, including **Household total giving**, **Account total giving**, **Contact total giving**, **Fund total raised** and **Appeal total raised**. Each shipped giving row shows mode **Both (recommended)** and is active. |
+| 1 | Open **BarnCRM Settings**, **Rollups**. On the **Rollups** row select **Open Rollup Builder**. | The Rollup Builder opens with one row per total, including **Household total giving**, **Account total giving**, **Contact total giving**, **Fund total raised** and **Appeal total raised**. Each shipped giving row shows mode **Instantly, and checked every night (recommended)** and is active. |
 | 2 | Select **Recalculate All**. | A box reads "About N records, roughly M minutes." with **Cancel**, **Start Now** and **Run Tonight**. |
 | 3 | Select **Start Now**. | "Recalculation started. This page updates as it finishes." When it finishes, **Rollups Last Completed** shows a time a moment ago. |
 | 4 | Open **The Garcia Family**. Read the Giving and Giving Details sections. | **Total Giving** 385.00, **Gift Count** 3, **Largest Gift** 250.00. **First Gift Date** and **Last Gift Date** are filled in. **Totals Last Updated** is recent. |
@@ -171,7 +171,7 @@ For every script on this page:
 ## T-GRD-10: Recurring Donor Health
 
 **Purpose:** Confirm processor events match recurring gifts, update them and put them on the Gifts That Need Attention list, and that monthly recurring revenue counts each frequency. Setup detail: [Recurring donor health](../admin-guide/recurring-donor-health.md).
-**Prerequisites:** admin and staff users. Two donors with email addresses: donor A with an Active Recurring commitment of 25 Monthly and **Processor Subscription Id** `sub_test_1`; donor B with an Active Recurring commitment of 120 Yearly and no subscription id. **Card expiry warning days** at its default, 60.
+**Prerequisites:** admin and staff users. Two donors with email addresses: donor A with an Active Recurring commitment of 25 Monthly and **Processor Subscription Id** `sub_test_1`; donor B with an Active Recurring commitment of 120 Yearly and no subscription id. **Days before card expiry to flag a gift** at its default, 60.
 **Smoke:** no
 
 | Step | Action | Expected result |
@@ -184,7 +184,7 @@ For every script on this page:
 | 6 | New event: **Card Expiring**, Donor Email donor B's email, Card Expires the last day of next month. | Matched to donor B's gift by email; its **Card Expires** is set and the gift is listed with the card reason at 10.00 a month. |
 | 7 | New event: **Cancelled**, Subscription Id `sub_none`. | Match Status **Unmatched**. The page says one processor event matches no recurring gift. |
 | 8 | Edit that event, set **Commitment** to donor A's gift, save. | Matched; donor A's gift shows **Cancelled at Processor** and is listed with the cancelled reason. Its Status is still Active. |
-| 9 | In **BarnCRM Settings**, **Fundraising**, set **Card expiry warning days** to 0 and reopen the page. | Donor B's gift leaves the list. Set it back to 60. |
+| 9 | In **BarnCRM Settings**, **Fundraising**, set **Days before card expiry to flag a gift** to 0 and reopen the page. | Donor B's gift leaves the list. Set it back to 60. |
 | 10 | As staff without access to donor B's gift, open the page. | Donor B's gift is not counted or listed. |
 
 **Cleanup:** Delete the four events, the task and the two commitments.

@@ -32,14 +32,7 @@ private class RollupNightlyBatchTest {
 	}
 
 	private static String filter(String field, String operator, Object value) {
-		return JSON.serialize(
-			new Map<String, Object>{
-				'version' => 1,
-				'conditions' => new List<Object>{
-					new Map<String, Object>{ 'id' => 1, 'field' => field, 'operator' => operator, 'value' => value }
-				}
-			}
-		);
+		return RollupTestSupport.filter(field, operator, value);
 	}
 
 	/** Organizations of `people` people each, with what their saves queued cleared. */

@@ -2,7 +2,7 @@
 
 Scripts for the optional BarnCRM Portal Builder module, part of the BarnCRM Forms and Portals package: signing in by emailed code, the second factor, lockout, template pages scoped to the person, and staff ending sessions. Setup detail: [Portal Builder](../admin-guide/portal-builder.md).
 
-Before you start: an org from [Before you test](before-you-test.md), with Core and BarnCRM Forms and Portals deployed and sample data loaded, the integration user and External Client App set up as the Admin Guide describes, and **Portal sign-in** turned on in BarnCRM Settings, **Portals**. Calls are made with `curl` against `/services/apexrest/barncrm/portal/v1/`, using an access token from the client credentials flow, or through the WordPress plugin. Use a test inbox you can read.
+Before you start: an org from [Before you test](before-you-test.md), with Core and BarnCRM Forms and Portals deployed and sample data loaded, the integration user and External Client App set up as the Admin Guide describes, and **Let people sign in to portals** turned on in BarnCRM Settings, **Portals**. Calls are made with `curl` against `/services/apexrest/barncrm/portal/v1/`, using an access token from the client credentials flow, or through the WordPress plugin. Use a test inbox you can read.
 
 ## T-PB-01: Sign In With the Emailed Code
 
@@ -74,9 +74,9 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 | 2 | POST `login/second-factor` with the authenticator code. | `signedIn`; Second Factor Enrolled is ticked and Second Factor Last Step is filled in. |
 | 3 | Sign in again at once and send the same authenticator code before the app shows a new one. | 400 `code_invalid`: a code is used once. With the next code the app shows, `signedIn`. |
 | 4 | Set Pat's Portal Access Status to Suspended, then GET `me` with that session. | 401 `not_signed_in`. That session now shows Stage Ended. |
-| 5 | Turn **Portal sign-in** off and POST `login/start`. | 503 `portal_unavailable`. |
+| 5 | Turn **Let people sign in to portals** off and POST `login/start`. | 503 `portal_unavailable`. |
 
-**Cleanup:** set Status Active, Second Factor Off, and Portal sign-in back on if needed.
+**Cleanup:** set Status Active, Second Factor Off, and Let people sign in to portals back on if needed.
 
 ## T-PB-06: Volunteer Portal Template
 
@@ -171,13 +171,13 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 | 4 | POST `page/action` `Giving.PayOnline` with the other donor's pledge Id. | 404 `not_found`; no email. |
 | 5 | Clear the Stripe keys on Payments Setup; repeat step 2. | Refused; no email is sent. |
 | 6 | Enter the Stripe test keys again. POST `page/action` `Giving.UpdateCard` on Pat's recurring gift. | Refused: the gift has no Processor Subscription Id. |
-| 7 | Turn on **Automatic recurring payments** (BarnCRM Settings, Payments). POST `Giving.PayOnline` on Pat's recurring gift; open the emailed link. | Stripe's page charges 20 monthly. |
+| 7 | Turn on **Charge recurring payments automatically** (BarnCRM Settings, Payments). POST `Giving.PayOnline` on Pat's recurring gift; open the emailed link. | Stripe's page charges 20 monthly. |
 | 8 | Pay with 4242 4242 4242 4242; wait for the Payments run. | A **Received** gift of 20 on the recurring gift. The gift shows **Processor Subscription Id** (`sub_...`) and **Processor Customer Id** (`cus_...`) and **Failed Charges** 0. No Recurring Gift Event is written for the successful charge: the gift and the payment record it. |
 | 9 | POST `Giving.PayOnline` on the same recurring gift. | Refused; no email. |
 | 10 | POST `Giving.UpdateCard` on it. Open the emailed link, enter 4242 4242 4242 4242 with expiry 12/34; wait for the Payments run. | 200 with "We've emailed you a secure link to update your card"; Stripe's page charges nothing. Then a Recurring Gift Event **Card Updated**, and the gift's **Card Expires** is 31/12/2034 (in your date format). |
 | 11 | POST `Giving.UpdateCard` on Pat's pledge. | Refused; no email. |
 
-**Cleanup:** cancel the subscription in Stripe; turn Automatic recurring payments off; delete the gifts.
+**Cleanup:** cancel the subscription in Stripe; turn Charge recurring payments automatically off; delete the gifts.
 
 ## T-PB-17: Sample Data
 
@@ -231,4 +231,4 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 |---|---|---|
 | 1 | Wait a few minutes after the install, then open your user's permission set assignments. | You hold **Form Builder Admin** and **Portal Builder Admin**. |
 | 2 | Open the second user's permission set assignments. | They hold Portal Builder Admin too. |
-| 3 | Open BarnCRM Settings, **Portals**, and the **Error Log** tab. | **Portal sign-in** is off and no portal exists. The Error Log shows no install error. |
+| 3 | Open BarnCRM Settings, **Portals**, and the **Error Log** tab. | **Let people sign in to portals** is off and no portal exists. The Error Log shows no install error. |

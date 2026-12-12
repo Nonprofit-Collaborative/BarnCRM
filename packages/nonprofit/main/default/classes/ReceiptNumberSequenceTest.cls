@@ -75,6 +75,64 @@ private class ReceiptNumberSequenceTest {
 		}
 	}
 
+	/** A run reconciles only the numbers it consumed: an earlier number with no receipt is left alone. */
+	@IsTest
+	static void reconcilingFromACounterLeavesEarlierNumbersAlone() {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			ReceiptNumberSequence.allocate(ReceiptNumberSequence.TYPE_STATEMENT, YEAR, 1);
+			Integer runStart = ReceiptNumberSequence.nextCounter(ReceiptNumberSequence.TYPE_STATEMENT, YEAR);
+			ReceiptNumberSequence.allocate(ReceiptNumberSequence.TYPE_STATEMENT, YEAR, 2);
+
+			Integer accountedFor = ReceiptNumberSequence.reconcile(
+				ReceiptNumberSequence.TYPE_STATEMENT,
+				YEAR,
+				null,
+				runStart
+			);
+
+			Assert.areEqual(2, accountedFor, 'Only the run\'s two numbers are accounted for, not the earlier one.');
+		}
+	}
+
+	/**
+	 * Receipt is Private and a run's statements belong to whoever started it. A second Fundraising
+	 * Admin's run still sees every number and every Donor Year Key in the series.
+	 */
+	@IsTest
+	static void aSecondUsersRunSeesTheNumbersAndKeysTheFirstUsersRunIssued() {
+		String seriesKey = ReceiptNumberSequence.seriesKeyFor(ReceiptNumberSequence.TYPE_STATEMENT, YEAR);
+		List<String> permissionSets = new List<String>{ 'BarnCRM_Admin', 'Fundraising_Admin' };
+		User first = TestDataFactory.createUserOnTheRunningUsersProfile('FirstRunner', permissionSets);
+		User second = TestDataFactory.createUserOnTheRunningUsersProfile('SecondRunner', permissionSets);
+		String number1;
+		System.runAs(first) {
+			number1 = ReceiptNumberSequence.allocate(ReceiptNumberSequence.TYPE_STATEMENT, YEAR, 1)[0];
+			Contact donor = GivingTestDataFactory.insertHouseholdContact('The Reyes Family', 'Ana', 'Reyes');
+			insert as system new Receipt__c(
+				Receipt_Number__c = number1,
+				Type__c = ReceiptNumberSequence.TYPE_STATEMENT,
+				Status__c = ReceiptService.STATUS_ISSUED,
+				Statement_Year__c = YEAR,
+				Donor_Contact__c = donor.Id,
+				Total_Amount__c = 250,
+				Issue_Date__c = Date.today(),
+				Series_Key__c = seriesKey,
+				Donor_Year_Key__c = 'reyes-' + YEAR
+			);
+		}
+
+		System.runAs(second) {
+			List<Receipt__c> numbers = ReceiptSelector.numbersInSeries(seriesKey, '');
+			Assert.areEqual(1, numbers.size(), 'The first run\'s number is seen by the second user.');
+			Assert.areEqual(number1, numbers[0].Receipt_Number__c);
+			Assert.areEqual(
+				1,
+				ReceiptSelector.issuedKeys(new Set<String>{ 'reyes-' + YEAR }).size(),
+				'And so is its Donor Year Key.'
+			);
+		}
+	}
+
 	/**
 	 * A number that a failed generation consumed is reconciled into a Void receipt and is **not**
 	 * handed out again. An auditor asking about it finds a record saying the document was never

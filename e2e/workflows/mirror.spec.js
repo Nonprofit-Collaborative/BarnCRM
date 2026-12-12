@@ -47,7 +47,7 @@ test('Mirror: Campaign Sync copies a new appeal to a Campaign', async ({
   test.slow();
   skipUnlessInOrg(org, ADMIN_APP, 'Fundraising_Settings');
   const marker = data.marker;
-  await useSetting(sf, data, 'Fundraising', 'Copy appeals to campaigns', true);
+  await useSetting(sf, data, 'Fundraising', 'Keep a Campaign for every appeal', true);
 
   await sf.open(ADMIN_APP, `/n/Fundraising_Settings?c__panel=${CONNECTIONS}`);
   const tool = await connectionTool(sf.main(), 'campaign-sync', 'Campaign Sync');
@@ -78,14 +78,16 @@ test('Mirror: the Opportunity mirror copies a new gift to an Opportunity', async
   test.slow();
   skipUnlessInOrg(org, ADMIN_APP, 'Fundraising_Settings');
   const marker = data.marker;
-  await useSetting(sf, data, 'Fundraising', 'Opportunity Sync direction', {
-    option: 'Gifts to Opportunities'
+  await useSetting(sf, data, 'Fundraising', 'Opportunity sync direction', {
+    option: 'Copy each gift to an Opportunity'
   });
 
   await sf.open(ADMIN_APP, `/n/Fundraising_Settings?c__panel=${CONNECTIONS}`);
   const tool = await connectionTool(sf.main(), 'opportunity-sync', 'Opportunity Sync');
   await skipIfUnavailable(tool);
-  await expect(tool.locator('[data-id="direction"]')).toContainText('Gifts to Opportunities');
+  await expect(tool.locator('[data-id="direction"]')).toContainText(
+    'Copy each gift to an Opportunity'
+  );
 
   data.sweepPeople(marker);
   const donor = api.create('Contact', { FirstName: 'Oli', LastName: marker });

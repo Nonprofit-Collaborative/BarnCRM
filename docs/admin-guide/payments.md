@@ -98,8 +98,8 @@ Open **BarnCRM Settings**, **Payments**:
 | Processor | Stripe | The processor used when a module does not choose one. |
 | Mode | Test | **Test** uses your processor's test keys and takes no real money. Switch to **Live** only after a test payment worked end to end. |
 | Default currency | USD | The three-letter currency used when a module does not name one. |
-| Automatic recurring payments | Off | When on, a donor who pays a recurring gift online sets up automatic payments: the processor saves the card and charges it each period, and the donor can update the card from the donor portal. See [Automatic Recurring Payments](#automatic-recurring-payments). |
-| Days to keep payment events | 365 | How many days a processed payment event is kept before the nightly Record Cleanup deletes it. Anything from 30 to 3650. See [Payment Events Kept](#payment-events-kept). |
+| Charge recurring payments automatically | Off | When on, a donor who pays a recurring gift online sets up automatic payments: the processor saves the card and charges it each period, and the donor can update the card from the donor portal. See [Automatic Recurring Payments](#automatic-recurring-payments). |
+| Days to keep processor messages | 365 | How many days a processed payment event is kept before the nightly Record Cleanup deletes it. Anything from 30 to 3650. See [Payment Events Kept](#payment-events-kept). |
 
 ### Setting Up a Site (Once)
 
@@ -260,14 +260,13 @@ processor's oldest in turn, so a backlog at one never holds up the other; the re
 ### Payment Events Kept
 
 The nightly **Record Cleanup** job (see [Nightly Jobs](nightly-jobs.md)) deletes a payment event
-once it was processed (Applied, Ignored, Rejected or Failed) and is older than **Days to Keep
-Payment Events** (default 365; BarnCRM Settings, **Payments**, **Limits and Retention**). An event still **Received** is never deleted, whatever its age.
+once it was processed (Applied, Ignored, Rejected or Failed) and is older than **Days to keep processor messages** (default 365; BarnCRM Settings, **Payments**, **Limits and Retention**). An event still **Received** is never deleted, whatever its age.
 The payments themselves are never deleted. Saving a shorter number deletes nothing at once: the
 next night's run does.
 
 ## Automatic Recurring Payments
 
-With **Automatic recurring payments** on, a donor who chooses **Pay Online** on
+With **Charge recurring payments automatically** on, a donor who chooses **Pay Online** on
 a recurring gift in the donor portal sets up automatic payments for the gift's amount and how
 often it comes (weekly, every two weeks, monthly, quarterly, twice a year or yearly), on your
 Stripe page. Automatic payments use Stripe: when PayPal is your chosen processor, each payment
@@ -340,7 +339,7 @@ How another module starts a checkout and hears about status changes is in the
 - **Refunding in BarnCRM**: there is no refund button; refund in the processor's dashboard.
   For a Fundraising gift, the refund is then recorded on the gift as a negative gift
   ([Refunds](refunds.md)).
-- **Automatic recurring payments on without the subscription events** in the webhook: the first
+- **Charge recurring payments automatically on without the subscription events** in the webhook: the first
   payment is recorded, but renewals, failed charges and card updates are not.
 
 ## Other Fundraising Tools

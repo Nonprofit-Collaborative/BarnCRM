@@ -61,7 +61,7 @@ Actions**.
 
 **Why it happens.** Salesforce cannot install a packaged page layout that lists these standard
 actions, so BarnCRM's layouts arrive without them and BarnCRM adds them in your org after the
-install. That happens when Start BarnCRM finishes, for the modules installed then. A module
+install. That happens when Turn On BarnCRM finishes, for the modules installed then. A module
 installed later, or a layout where someone removed the actions, does not get them on its own,
 and a BarnCRM upgrade never puts back an action you removed. Adding them also needs **Deploy
 Metadata from Non-Certified Package Versions via Apex** turned on in Setup, Apex Settings, until

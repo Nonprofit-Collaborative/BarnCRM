@@ -328,16 +328,28 @@ async function openRecordTab(sf, name) {
 /**
  * Opens BarnCRM Settings at a section, by the section's link in the left list. A group heading
  * can carry the same words (the Fundraising group holds a Fundraising section), so only the
- * link is matched.
+ * link is matched. Then opens the section's closed boxes (Limits and Retention and its kind), so
+ * every setting the section shows can be read and changed.
  */
 async function openSettings(sf, section) {
   await sf.open(ADMIN_APP, '/n/BarnCRM_Settings');
-  await sf
-    .main()
+  const main = sf.main();
+  await main
     .locator('lightning-vertical-navigation')
     .getByRole('link', { name: section, exact: true })
     .first()
     .click();
+  // A section made only of panels has no boxes: wait a little for one, then go on.
+  await main
+    .locator('[data-box]')
+    .first()
+    .waitFor({ timeout: 30_000 })
+    .catch(() => {});
+  const closed = main.locator('[data-box-toggle][aria-expanded="false"]');
+  for (let count = await closed.count(); count > 0; count = await closed.count()) {
+    await closed.first().click();
+    await expect(closed).toHaveCount(count - 1);
+  }
 }
 
 /**

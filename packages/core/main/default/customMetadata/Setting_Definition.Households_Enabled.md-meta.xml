@@ -13,6 +13,10 @@
     >Turn this on to have BarnCRM create, name and tidy households as people are added, changed and removed. Saving it on gives a household to everyone added while it was off. Turning it off again stops that upkeep and hides its settings; every household stays. Create households with New Household on BarnCRM Home, not the standard New button. It cannot be turned on while NPSP households are in use. It is off until you turn it on.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">BarnCRM creates, names and tidies households as people are added, changed and removed; turning it off keeps every household.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">households.md</value>
   </values>

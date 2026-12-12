@@ -200,32 +200,32 @@ second published form `Zzdelete Empty` with none.
 
 ## T-FORM-12: The Org-Wide Cap on Visitor Emails
 
-**Purpose:** confirm save-for-later links stop at **Visitor emails an hour** across all forms, with the existing busy answer and one Error Log entry an hour, while each form's own caps still apply.
+**Purpose:** confirm save-for-later links stop at **Save-for-later emails per hour** across all forms, with the existing busy answer and one Error Log entry an hour, while each form's own caps still apply.
 **Prerequisites:** T-FORM-07 done; a second public form with **Let People Save and Finish Later** on; an inbox you can read.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open BarnCRM Settings, **Forms**. | **Visitor emails an hour** shows `200` and **Days a personal link works** shows `30`, neither blank. |
-| 2 | Set **Visitor emails an hour** to `2` and save. Sign in as another admin and reopen the section. | The other admin sees `2`: the setting is org-wide. Typing `0` or `6000` is refused. |
+| 1 | Open BarnCRM Settings, **Forms**. | **Save-for-later emails per hour** shows `200` and **Days a personal form link works** shows `30`, neither blank. |
+| 2 | Set **Save-for-later emails per hour** to `2` and save. Sign in as another admin and reopen the section. | The other admin sees `2`: the setting is org-wide. Typing `0` or `6000` is refused. |
 | 3 | In a private window, **Save and Finish Later** on the first form to one address, then on the second form to another address. | Two emails arrive. |
 | 4 | **Save and Finish Later** on either form to a third address. | "This form has had a lot of answers in the last hour. Try again later." No email is sent and no Form Draft is added. |
 | 5 | Try a fourth address. Then open the **Error Log**. | Busy again. One Warning from `FormIntakeService.emailAllowed` says the limit of 2 was reached, not one per refusal. |
 | 6 | Set the setting back to `200`; save for later once more. | The email arrives. |
 
-**Cleanup:** set **Visitor emails an hour** to `200` if it is not.
+**Cleanup:** set **Save-for-later emails per hour** to `200` if it is not.
 
 ## T-FORM-13: Personal Links Expire
 
-**Purpose:** confirm a link to a person's own record works while fresh and, once older than **Days a personal link works**, shows a kind note and opens nothing; a link changed by hand opens nothing.
-**Prerequisites:** Volunteers with a **Self-service profile form** set, or Events with a survey form on an event; Form Builder on a Site; a volunteer with a shift reminder sent, or an attendee with a follow-up sent.
+**Purpose:** confirm a link to a person's own record works while fresh and, once older than **Days a personal form link works**, shows a kind note and opens nothing; a link changed by hand opens nothing.
+**Prerequisites:** Volunteers with a **Volunteer profile form** chosen, or Events with a survey form on an event; Form Builder on a Site; a volunteer with a shift reminder sent, or an attendee with a follow-up sent.
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open the personal page link from the shift reminder (or the survey link from the follow-up). | The personal page (or the survey form) opens. The link's `record=` value reads `<record ID>.<number>.<code>`. |
 | 2 | Change one letter of the code at the end of the link and open it. | The personal page says "This page isn't available right now." (a survey form opens, and sending it says "This form isn't open right now." and stores nothing). No mention of expiry. |
 | 3 | In the original link, lower the number after the record ID by 2,678,400,000 (31 days) and open it. | The same as step 2: the code no longer matches, so a changed time opens nothing. |
-| 4 | Set **Days a personal link works** to `14` and open a link from a reminder or follow-up sent 15 or more days ago (keep one from an earlier run). | "This link has expired. To keep your details private, a personal link works only for a while..." No bookings, hours or questions show. |
+| 4 | Set **Days a personal form link works** to `14` and open a link from a reminder or follow-up sent 15 or more days ago (keep one from an earlier run). | "This link has expired. To keep your details private, a personal link works only for a while..." No bookings, hours or questions show. |
 | 5 | Send the next reminder (or a new follow-up) and open its link. | It opens: every reminder carries a fresh link. |
 | 6 | Through the Form Builder API, `GET .../forms/v1/pages/<sign-up ID>.<expired claim>`; POST answers with that `contextRecordId`. | `{"linkExpired": true}`; the POST answers `LinkExpired` and stores nothing. |
 
-**Cleanup:** set **Days a personal link works** back to `30`.
+**Cleanup:** set **Days a personal form link works** back to `30`.

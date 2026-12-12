@@ -43,7 +43,7 @@ than two households is not shown.
 
 There is nothing to install, but on a new install the **Duplicate Manager** feature is off
 until you turn it on: tick **Turn on Duplicate Manager** in **BarnCRM Settings**, **Duplicate
-Manager**, and save (or leave it ticked in Start BarnCRM); untick it to turn it off again.
+Manager**, and save (or leave it ticked in Turn On BarnCRM); untick it to turn it off again.
 See [BarnCRM Settings](barncrm-settings.md#turn-on-switches). While it is off the **Duplicate
 Manager** page says so, and starting a scan, dismissing a suggestion or merging two households
 is refused with the same words, wherever it is asked from. Salesforce switches on its standard duplicate rules
@@ -146,17 +146,17 @@ explained by its info icon. The scan always checks every person and household wi
 active duplicate rules, your active match sources and, with the optional BarnCRM Admin and
 Data Management package, similar names. The package brings all but the second of these:
 
-- **Fuzzy name match** (default 90, from 80 to 100): see [Similar Names](#similar-names).
-- **Merge rule for other fields** (default **Not blank**): see [Merge Rules](#merge-rules).
-- **Exact match for auto-merge** (default **Name and email**): see [Auto-Merge](#auto-merge).
-- **Turn on merge records** (default off): see [Merge Records](#merge-records).
+- **How alike names must be to pair (%)** (default 90, from 80 to 100): see [Similar Names](#similar-names).
+- **Auto-merge: which value a field keeps** (default **Not blank**): see [Merge Rules](#merge-rules).
+- **What auto-merge requires to match** (default **Name and email**): see [Auto-Merge](#auto-merge).
+- **Turn on merging other BarnCRM records** (default off): see [Merge Records](#merge-records).
 
 ### Similar Names
 
 With the optional BarnCRM Admin and Data Management package installed, in each pass over people,
 the scan scores the names of people who share a last name or an email,
 from 0 to 100 percent alike (case, spacing and punctuation do not count). Two people at or above
-**Fuzzy name match** are listed when they also:
+**How alike names must be to pair (%)** are listed when they also:
 
 - share an email or a phone number (digits only, so "(555) 010-2000" and "555.010.2000" are
   the same), or
@@ -182,10 +182,10 @@ Each rule names one person field and one of five choices:
 | **Most complete** | The longer of the two values (its own on a tie). |
 
 Except under **Keep master**, a blank never replaces a value. Add rules in **BarnCRM Settings**,
-**Custom Metadata**, **Merge Rules**: **Field Name** is the field's API name (for example
+**Lists You Can Add To**, **Merge Rules**: **Field Name** is the field's API name (for example
 `Email` or `Title`), or `MailingAddress` or `OtherAddress` to take a whole address from one
 person, so a street never lands with the other person's city. A field with no rule follows
-**Merge rule for other fields**. The household and the record owner always stay the kept
+**Auto-merge: which value a field keeps**. The household and the record owner always stay the kept
 person's. Saving a rule needs BarnCRM Admin or BarnCRM Metadata Admin.
 
 For [Merge Records](#merge-records), name the object and the field with a dot and no namespace
@@ -201,7 +201,7 @@ review list it works from. It is on the **Advanced Duplicates** tab: on the **Du
 Manager** tab, under **More Duplicate Tools**, select **Auto-Merge**.
 
 1. Click **Preview Exact Matches**. BarnCRM reads the people pairs waiting in the review list
-   and keeps only those that meet **Exact match for auto-merge**: the same first and last name
+   and keeps only those that meet **What auto-merge requires to match**: the same first and last name
    (ignoring case, spacing and punctuation) and the same email, phone (digits) or birthdate,
    filled in on both. Households are never auto-merged.
 2. Read the list. Each row shows the person kept, the person merged away, and the values the
@@ -231,7 +231,7 @@ two people are separate again; the next scan suggests them again.
 
 **Merge Records** merges two records of the same BarnCRM object: two funds, two appeals, two
 programs, two import mappings, and so on. People and households keep their own merge (above).
-It comes with the optional BarnCRM Admin and Data Management package. It is off on a new install, and the area says so: turn on **Turn on merge records** in
+It comes with the optional BarnCRM Admin and Data Management package. It is off on a new install, and the area says so: turn on **Turn on merging other BarnCRM records** in
 **BarnCRM Settings**, **Duplicate Manager**. It needs Manage BarnCRM Settings (BarnCRM Admin).
 
 The objects offered are BarnCRM's own objects that you may edit, delete and restore from the
@@ -274,11 +274,14 @@ tell that two people or two households are the same. The rules themselves are li
 only, in **Review**, with a link to change them in Setup.
 
 Who sees it: anyone with **Manage BarnCRM Settings** (BarnCRM Admin) or the **BarnCRM
-Metadata Admin** permission set. Adding, changing, deactivating and activating a source
+Metadata Admin** permission set. Deactivating or activating a shipped source also needs
+**Manage BarnCRM Settings** (BarnCRM Admin has it), because the list of shipped sources turned
+off is a BarnCRM setting; without it a shipped source shows its status and no switch, with a
+line saying why. Adding, changing, deactivating and activating a source
 needs **BarnCRM Admin** (which includes the permission) or **BarnCRM Metadata Admin**, because
 saving one changes the org's metadata; without either the list is read only, and **Try a Value** still works. If BarnCRM was installed as a
 package, saving also needs **Deploy Metadata from Non-Certified Package Versions via Apex**
-turned on in Setup, **Apex Settings**; see [Custom metadata](custom-metadata.md#how-to-turn-it-on).
+turned on in Setup, **Apex Settings**; see [Lists You Can Add To](custom-metadata.md#how-to-turn-it-on).
 
 The area opens with one line on what match sources are; the help icon beside it says how they
 work with your duplicate rules and how saving works. Each source is a card: its name, a

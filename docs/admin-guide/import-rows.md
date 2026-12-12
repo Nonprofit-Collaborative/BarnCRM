@@ -27,8 +27,8 @@ permission set). The **Import Rows** tab is not in any app's navigation: open it
 import's results, or type **Import Rows** in the App Launcher. It shows for the people who see
 the **Import** tab.
 
-**Delete import rows** in **BarnCRM Settings**, **General**, **Limits and Retention**, says how long rows are kept after
-an import is complete: **Once Complete**, **After 30 Days** (the default), **After 90 Days** or
+**When to delete an import's rows** in **BarnCRM Settings**, **General**, **Limits and Retention**, says how long rows are kept after
+an import is complete: **As soon as the import finishes**, **30 days after it finishes** (the default), **90 days after it finishes** or
 **Never**. A rejected row can be corrected and retried only while its row is kept.
 
 ## 3. A Five-Minute Walkthrough (as Maria)
@@ -60,7 +60,7 @@ Maria imported 200 contacts; 3 were rejected.
   covers what each of them loaded.
 - **A retried row is rejected again.** It keeps your corrections and shows the new reason; fix
   that and retry again.
-- **The row is gone.** With **Once Complete**, rows are deleted the night after the import;
+- **The row is gone.** With **As soon as the import finishes**, rows are deleted the night after the import;
   correct them the same day, or upload a fixed file as a new import.
 - **Retry All Fixed Rows retried nothing.** Only rows with a saved correction are retried;
   select **Save Corrections** first.

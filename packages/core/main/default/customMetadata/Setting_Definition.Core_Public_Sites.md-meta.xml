@@ -35,6 +35,10 @@
     <value xsi:type="xsd:string">The active Salesforce Site that serves every public BarnCRM page: forms, payment notices and webhooks. To create or change one, click Open in Setup (Sites). Org Checkup checks its guest user once for every module that uses it.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">The Salesforce Site that serves BarnCRM's public forms, payment pages and webhooks; change it in Setup.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">public-site.md</value>
   </values>

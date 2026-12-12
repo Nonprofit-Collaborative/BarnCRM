@@ -122,4 +122,71 @@ public class HealthCheckTestHelper {
 			Username = unique + '@example.invalid'
 		);
 	}
+
+	/** A user who has left: inactive, so a job they own has stopped running. */
+	public static Id inactiveUserId() {
+		User gone = new User(
+			FirstName = 'Former',
+			LastName = 'Scheduler',
+			Alias = 'formsch',
+			Email = 'former.scheduler.barncrm@example.com',
+			Username = 'former.scheduler.barncrm.' + Datetime.now().getTime() + '@example.com',
+			ProfileId = TestUsers.standardProfileId(),
+			TimeZoneSidKey = 'America/New_York',
+			LocaleSidKey = 'en_US',
+			EmailEncodingKey = 'UTF-8',
+			LanguageLocaleKey = 'en_US',
+			IsActive = false
+		);
+		System.runAs(TestUsers.setupRunner()) {
+			insert as system gone;
+		}
+		return gone.Id;
+	}
+
+	/** The fix key and button label of `StubFixer`. */
+	public static final String STUB_FIX_KEY = 'restoreStubThings';
+	public static final String STUB_FIX_LABEL = 'Restore stub things';
+
+	/**
+	 * A module's extension with one finding and one fix, standing in for a package Core cannot
+	 * name. Its fix writes a change history row of its own, so a rollback can be seen, and
+	 * counts how often it ran.
+	 */
+	public class StubFixer implements HealthCheckExtension, HealthCheckFixExtension {
+		public List<String> missing = new List<String>{ 'Stub thing' };
+		public Integer timesRun = 0;
+
+		public List<HealthCheckService.Finding> findings() {
+			if (missing.isEmpty()) {
+				return new List<HealthCheckService.Finding>();
+			}
+			return new List<HealthCheckService.Finding>{
+				new HealthCheckService.Finding(
+						'stub_things_missing',
+						'Stub things are missing',
+						String.join(missing, ', '),
+						HealthCheckService.SEVERITY_WARNING,
+						HealthCheckService.CATEGORY_SETTINGS
+					)
+					.withScope(new List<String>(missing))
+					.withFix(STUB_FIX_LABEL, HealthCheckService.FIX_ACTION_PREFIX + STUB_FIX_KEY)
+			};
+		}
+
+		public List<String> fixScope(String fixKey) {
+			return STUB_FIX_KEY.equals(fixKey) ? new List<String>(missing) : null;
+		}
+
+		public String fixLabel(String fixKey) {
+			return STUB_FIX_KEY.equals(fixKey) ? STUB_FIX_LABEL : null;
+		}
+
+		public String runFix(String fixKey, List<String> scope) {
+			timesRun++;
+			SettingsService.logChange('Stub fix ran', '', String.join(scope, ', '));
+			missing.clear();
+			return 'Created ' + String.join(scope, ', ') + '.';
+		}
+	}
 }

@@ -47,4 +47,12 @@
         <value xsi:type="xsd:string">events.md</value>
     </values>
     <values><field>Default_Value__c</field><value xsi:type="xsd:string">2</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">From 1 to 30. Default 2.</value>
+  </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Events_Reminders_Enabled=true</value>
+  </values>
 </CustomMetadata>

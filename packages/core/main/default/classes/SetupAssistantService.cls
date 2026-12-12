@@ -3,7 +3,7 @@
  * steps, says how each one finishes, and remembers where Maria got to, so that closing the
  * browser in the middle of step four opens on step four tomorrow.
  *
- * Core ships five steps: Start BarnCRM (whether the nonprofit modules show, and the switches
+ * Core ships five steps: Turn On BarnCRM (whether the nonprofit modules show, and the switches
  * to turn on; BarnCRM's automation is held until it is done), Households, Access,
  * Organization and Bring In Data. A dependent package adds its own steps, fields and wording
  * through `SetupAssistantExtension`: Giving adds the fund and appeal step, the receipt fields
@@ -40,7 +40,7 @@ public with sharing class SetupAssistantService {
 	public static final String FIELD_ADDRESS = 'Address';
 
 	/**
-	 * The first step, Start BarnCRM. It is finished only by its own Start BarnCRM button
+	 * The first step, Turn On BarnCRM. It is finished only by its own Turn On BarnCRM button
 	 * (`SetupAssistantController.startBarnCRM`), never by Next.
 	 */
 	public static final String STEP_START = 'start';
@@ -328,7 +328,7 @@ public with sharing class SetupAssistantService {
 	}
 
 	/**
-	 * True once Start BarnCRM, the first step, has been done: the switches ticked there are on
+	 * True once Turn On BarnCRM, the first step, has been done: the switches ticked there are on
 	 * and BarnCRM's automation is no longer held by an unfinished setup.
 	 */
 	public static Boolean isStarted() {
@@ -526,7 +526,7 @@ public with sharing class SetupAssistantService {
 			new Step(
 					STEP_START,
 					10,
-					System.Label.Core_SetupAssistant_StartLabel,
+					System.Label.Core_SetupAssistant_StartButton,
 					BarnHelp.text('Core', 'Core_SetupAssistant_StartDescription')
 				)
 				.withTarget(SettingSections.MODULES)
@@ -535,7 +535,7 @@ public with sharing class SetupAssistantService {
 			new Step(
 					'households',
 					20,
-					System.Label.Core_SetupAssistant_HouseholdsLabel,
+					System.Label.Core_SettingsGroup_Households,
 					BarnHelp.text('Core', 'Core_SetupAssistant_HouseholdsDescription')
 				)
 				// The naming box of People and Households, which the console scrolls to.
@@ -545,7 +545,7 @@ public with sharing class SetupAssistantService {
 		Step access = new Step(
 				'access',
 				40,
-				System.Label.Core_SetupAssistant_AccessLabel,
+				System.Label.Core_Access_PageTitle,
 				BarnHelp.text('Core', 'Core_SetupAssistant_AccessDescription')
 			)
 			.withTarget(SettingSections.ACCESS);
@@ -554,7 +554,7 @@ public with sharing class SetupAssistantService {
 		Step identity = new Step(
 				'identity',
 				50,
-				System.Label.Core_SetupAssistant_OrganizationLabel,
+				System.Label.Core_Settings_NavGroup_Organization,
 				BarnHelp.text('Core', 'Core_SetupAssistant_OrganizationDescription')
 			)
 			.withTarget(SettingSections.ORGANIZATION)

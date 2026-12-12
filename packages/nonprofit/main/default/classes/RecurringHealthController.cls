@@ -13,6 +13,11 @@ public with sharing class RecurringHealthController {
 	private static final Integer MAX_ROWS = 200;
 	/** Unmatched events are counted up to this many; the page shows it as "10,000+". */
 	private static final Integer UNMATCHED_CAP = 10000;
+	/** The monthly chart is totalled only when the 12 months hold at most this many received gifts. */
+	@TestVisible
+	private static Integer chartCap = 40000;
+	/** Query rows left for the rest of the page once the chart has been totalled. */
+	private static final Integer ROW_HEADROOM = 2000;
 
 	public class HealthPage {
 		@AuraEnabled
@@ -21,6 +26,9 @@ public with sharing class RecurringHealthController {
 		public List<Row> rows = new List<Row>();
 		@AuraEnabled
 		public List<Month> months = new List<Month>();
+		/** True when the period holds too many gifts to total on this page: the chart is left out. */
+		@AuraEnabled
+		public Boolean monthsTooLarge = false;
 		@AuraEnabled
 		public Integer unmatched;
 		@AuraEnabled
@@ -92,7 +100,12 @@ public with sharing class RecurringHealthController {
 				page.byFrequency.add(row);
 			}
 			page.rows = atRisk(Date.today().addDays(page.expiryDays));
-			page.months = months();
+			Date since = Date.today().toStartOfMonth().addMonths(-11);
+			if (chartFits(since)) {
+				page.months = months(since);
+			} else {
+				page.monthsTooLarge = true;
+			}
 			if (Schema.SObjectType.Recurring_Gift_Event__c.isAccessible()) {
 				page.unmatched = [
 					SELECT COUNT()
@@ -210,9 +223,25 @@ public with sharing class RecurringHealthController {
 		return rows;
 	}
 
+	/**
+	 * Whether the chart's gifts can be totalled inside the query row limit: counted first, to at
+	 * most one more than the cap, and only totalled when they fit with room left for the page.
+	 */
+	private static Boolean chartFits(Date since) {
+		Integer cap = chartCap;
+		Integer readUpTo = cap + 1;
+		Integer inPeriod = [
+			SELECT COUNT()
+			FROM Gift__c
+			WHERE Commitment__r.Type__c = 'Recurring' AND Status__c = 'Received' AND Gift_Date__c >= :since
+			WITH USER_MODE
+			LIMIT :readUpTo
+		];
+		return inPeriod <= cap && Limits.getLimitQueryRows() - Limits.getQueryRows() >= inPeriod + ROW_HEADROOM;
+	}
+
 	/** Received gifts on recurring gifts, by calendar month, this month and the eleven before. */
-	private static List<Month> months() {
-		Date since = Date.today().toStartOfMonth().addMonths(-11);
+	private static List<Month> months(Date since) {
 		List<Month> months = new List<Month>();
 		for (AggregateResult total : [
 			SELECT CALENDAR_YEAR(Gift_Date__c) y, CALENDAR_MONTH(Gift_Date__c) m, SUM(Amount__c) total

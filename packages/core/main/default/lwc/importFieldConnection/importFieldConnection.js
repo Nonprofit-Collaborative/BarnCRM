@@ -12,7 +12,7 @@ import UNEXPECTED from '@salesforce/label/c.Core_UnexpectedError';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
 
 /**
- * The org connection that lets an import create a field, on BarnCRM Settings, Import
+ * The org connection that lets an import create a field, on BarnCRM Settings, Data Manager
  * page: its status and Set Up Connection. Only someone who may create fields can set it up.
  * Salesforce creates the Named Credential with callouts off, so until the admin turns on
  * Enabled for Callouts in Setup the panel shows the steps and Check Again.

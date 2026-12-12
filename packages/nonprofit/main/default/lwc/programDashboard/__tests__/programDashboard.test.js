@@ -269,6 +269,13 @@ describe('c-program-dashboard', () => {
     expect(args.toDate.endsWith('-12-31')).toBe(true);
   });
 
+  it('says so when the period holds too many deliveries to total', async () => {
+    getDashboard.mockResolvedValue({ ...DASHBOARD, deliveriesTooLarge: true });
+    const element = mount();
+    await flush();
+    expect(one(element, 'deliveries-too-large')).not.toBeNull();
+  });
+
   it('says so with no programs, no access, or a failed load', async () => {
     getDashboard.mockResolvedValue({ ...DASHBOARD, programs: [], moreThanShown: true });
     const element = mount();

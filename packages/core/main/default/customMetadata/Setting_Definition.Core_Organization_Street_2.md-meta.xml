@@ -35,6 +35,10 @@
     <value xsi:type="xsd:string">An optional second street line, such as a suite or floor.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Optional, such as a suite or floor.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">getting-started.md</value>
   </values>

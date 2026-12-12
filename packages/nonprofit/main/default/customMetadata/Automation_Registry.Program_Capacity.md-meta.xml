@@ -24,7 +24,7 @@
     </values>
     <values>
         <field>Description__c</field>
-        <value xsi:type="xsd:string">When a program's Capacity is raised or cleared, moves its waitlisted enrollments to Enrolled, oldest first, while places are free. Does nothing while Waitlist when full (Programs section) is off.</value>
+        <value xsi:type="xsd:string">When a program's Capacity is raised or cleared, moves its waitlisted enrollments to Enrolled, oldest first, while places are free. Does nothing while Waitlist people when a program is full (Programs section) is off.</value>
     </values>
     <values>
         <field>Module__c</field>

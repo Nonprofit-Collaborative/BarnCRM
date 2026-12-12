@@ -8,7 +8,7 @@ import { getObjectInfo } from 'lightning/uiObjectInfoApi';
 import LOCALE from '@salesforce/i18n/locale';
 import BarnConfirmModal from 'c/barnConfirmModal';
 import { iconFor } from 'c/barnIcons';
-import { localIsoDate } from 'c/findCsv';
+import { bodyMessage, localIsoDate } from 'c/findCsv';
 import { opensElsewhere, recordHref } from 'c/recordRows';
 import { followLinkInWorkspace } from 'c/workspaceTabs';
 
@@ -283,7 +283,7 @@ function statusActions(address, isFormer) {
 
 /** The message an Apex refusal carries, or the card's own when it carries none. */
 function messageOf(error) {
-  return (error && error.body && error.body.message) || helpText('Core', 'Core_Address_MoveFailed');
+  return bodyMessage(error, helpText('Core', 'Core_Address_MoveFailed'));
 }
 
 /**

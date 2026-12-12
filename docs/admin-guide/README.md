@@ -1,6 +1,6 @@
 # Admin Guide
 
-Applies to: BarnCRM main at ada0b080. Pre-release: Beta package versions only, none released; this tracks the newest code on main. The page list is in the [Index](#index).
+Applies to: BarnCRM main at 675f7989. Pre-release: Beta package versions only, none released; this tracks the newest code on main. The page list is in the [Index](#index).
 
 > **Not for production orgs:** BarnCRM is in Beta. We do not recommend installing Beta versions in a production Salesforce org. Use a sandbox, a free Developer Edition org or a scratch org.
 
@@ -102,11 +102,11 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Installing BarnCRM: supported editions, room needed, install pre-check, production install, upgrades | [installing.md](installing.md) | Every package |
 | Pilot checklist: set up, first weeks, reporting what you find | [pilot-checklist.md](pilot-checklist.md) | Every package |
 | BarnCRM Apps and Navigation | [barncrm-app.md](barncrm-app.md) | Core |
-| Getting Started: the setup checklist, Start BarnCRM, Show Nonprofit Modules | [getting-started.md](getting-started.md) | Core, with steps from Fundraising |
+| Getting Started: the setup checklist, Turn On BarnCRM, Show Nonprofit Modules | [getting-started.md](getting-started.md) | Core, with steps from Fundraising |
 | Module Manager | [module-manager.md](module-manager.md) | Core |
 | Migration Assistant: its tab, kits from another app in the same org, ordered steps, verification, undo, retire checklist, when you are done | [migration-assistant.md](migration-assistant.md) | BarnCRM Admin and Data Management, kits in modules |
 | BarnCRM Settings console | [barncrm-settings.md](barncrm-settings.md) | Core |
-| Custom metadata (CMDT Manager) | [custom-metadata.md](custom-metadata.md) | Core |
+| Lists You Can Add To (custom metadata) | [custom-metadata.md](custom-metadata.md) | Core |
 | Access | [access.md](access.md) | Core (the Fundraising Staff role comes with Fundraising) |
 | Automatic access | [automatic-access.md](automatic-access.md) | Core, with policies for Fundraising |
 | Troubleshooting: what you see, why and how to fix it, starting with a role that cannot reach people or households | [troubleshooting.md](troubleshooting.md) | Every package |
@@ -255,7 +255,6 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Link outcomes to grant deliverables: the Logic Model Outcomes card on a requirement | [funders.md](funders.md#outcomes-a-requirement-reports-on) | BarnCRM Nonprofit |
 | Funder report merge template: Document Templates, Kind Funder report | [funders.md](funders.md#funder-report-templates) | BarnCRM Nonprofit |
 | Board dashboard: the Grants Home tab | [funders.md](funders.md#the-grants-home-tab) | BarnCRM Nonprofit |
-| Address Verification: the org's own Smarty key, checks on save and nightly, corrections, the nightly limit, Org Checkup | [address-verification.md](address-verification.md) | BarnCRM Admin and Data Management |
 
 ### Form Builder
 

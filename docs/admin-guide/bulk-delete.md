@@ -16,7 +16,7 @@ confirmation, the file saved first, then this delete.
 
 Before anything is deleted, BarnCRM counts the records that match and shows the first five by
 name, with the kinds of related records Salesforce deletes with them. You type that number to
-confirm. The delete then runs in the background, in chunks of up to 200 records (the **Records per batch in background jobs**
+confirm. The delete then runs in the background, in chunks of up to 200 records (the **Batch size for bulk edit and delete**
 setting in BarnCRM Settings, General, Limits and Retention), and the page
 shows its progress.
 
@@ -47,7 +47,7 @@ refused is listed with the reason; the rest are still deleted.
    **BarnCRM Record Finder and Export** if they do not have it already. Neither grants access to any
    record. Seeing the list of recent bulk deletes, and undoing one, needs only **Bulk Delete
    Records**, as does deleting by file from the **Super Importer** tab.
-2. Optional: open **BarnCRM Settings**, choose **General**, open **Limits and Retention**, and set **Bulk delete run limit**
+2. Optional: open **BarnCRM Settings**, choose **General**, open **Limits and Retention**, and set **Most records one bulk delete removes**
    (default 10,000). A bulk delete that matches more records than this is refused before it
    starts. It cannot be set higher than 48,000, because one Salesforce request can count just
    under 50,000 records, and the count before you confirm has to be exact.
@@ -100,7 +100,7 @@ Every record of the second copy has the description `Gala sign-up, copy 2`.
   owns its lines), and a few standard ones (deleting an account deletes its contacts). The
   preview lists these kinds of record. The undo brings them back with their parent.
 - **Emptied households are kept.** Deleting people never deletes their household, even with
-  **Delete empty households** on, so the undo can bring them back into it.
+  **Delete households left empty** on, so the undo can bring them back into it.
 - **Objects BarnCRM keeps itself** cannot be bulk deleted: imports and their journal, import
   templates, the error log, settings and setting changes, automation settings, rollup
   definitions, duplicate dismissals, saved queries, household membership rows (use the
@@ -145,5 +145,5 @@ Every record of the second copy has the description `Gala sign-up, copy 2`.
 | Data Job | Row Count | How many records matched when the bulk delete started. |
 | Data Job | Rows Deleted | How many records the bulk delete deleted. |
 | Data Job | Rows Rejected | How many records the platform refused, each with its reason in the journal. |
-| BarnCRM Settings, General, Limits and Retention | Bulk delete run limit | The most records one bulk delete may delete. Default 10,000, at most 48,000. |
-| BarnCRM Settings, General, Limits and Retention | Records per batch in background jobs | Records each chunk of a Bulk Editor run or bulk delete handles. Default and highest 200, lowest 10. |
+| BarnCRM Settings, General, Limits and Retention | Most records one bulk delete removes | The most records one bulk delete may delete. Default 10,000, at most 48,000. |
+| BarnCRM Settings, General, Limits and Retention | Batch size for bulk edit and delete | Records each chunk of a Bulk Editor run or bulk delete handles. Default and highest 200, lowest 10. |

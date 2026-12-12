@@ -77,9 +77,9 @@ takes the apps in a queued job: wait a minute and reload before checking the App
 ## T-APP-05: Home Works From the First Day, on Any Screen
 
 **Purpose:** confirm the Households quick link, Getting Started on a phone, the held automation
-before Start BarnCRM and the Org Optimizer tile icons.
+before Turn On BarnCRM and the Org Optimizer tile icons.
 **Prerequisites:** admin; a staff user who has never opened **Households** (a new user is
-best); for step 5, an org where Start BarnCRM has not been clicked.
+best); for step 5, an org where Turn On BarnCRM has not been clicked.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -88,7 +88,7 @@ best); for step 5, an org where Start BarnCRM has not been clicked.
 | 2 | As admin, in an org where a setup step is still **To Do**, open the home page in the Salesforce mobile app or a browser window about 400 pixels wide. | **Getting Started** is the first card on the page, above the welcome. It shows once. |
 | 3 | Widen the window past 768 pixels. | The checklist moves to the side column. It shows once. |
 | 4 | In an org where setup is finished, repeat step 2. | The **Getting Started Complete** tile is at the bottom of the page, not the top. |
-| 5 | In an org where Start BarnCRM has not been clicked, open the home page as admin, then as staff. | Admin: Getting Started opens on step 1, **Start BarnCRM**, and no window covers the page. Staff: the home page with no window and no Getting Started card. |
+| 5 | In an org where Turn On BarnCRM has not been clicked, open the home page as admin, then as staff. | Admin: Getting Started opens on step 1, **Turn On BarnCRM**, and no window covers the page. Staff: the home page with no window and no Getting Started card. |
 | 6 | Open **Org Optimizer**, **Overview**. | Every tile, **Access Explorer** included, shows an icon, not an empty square. |
 | 7 | Run **Org Checkup** in an org without DLRS. | No finding names DLRS. In an org with DLRS installed, **Another App Does the Work of a BarnCRM Module** names it. |
 
@@ -118,14 +118,14 @@ household and an organization owned by that user.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As admin, open **BarnCRM Settings**, **General**. | An **Account tabs** row shows **Organization and Household Tabs** with its help, and the choices **Organization and Household Tabs**, **Accounts Tab (Standard)** and **Both: Organization, Household and Accounts Tabs**. |
+| 1 | As admin, open **BarnCRM Settings**, **General**. | The **Tab people use for organizations** row shows **Organizations tab** with its help, and the choices **Organizations tab**, **Salesforce Accounts tab instead** and **Both tabs**. |
 | 2 | As staff, open **BarnCRM Console**. | **Households** and **Organizations** show; **Accounts** does not. |
-| 3 | As admin, choose **Accounts Tab (Standard)** and **Save**. Wait a minute. | "Your settings are saved." **Recent changes** shows the change. |
+| 3 | As admin, choose **Salesforce Accounts tab instead** and **Save**. Wait a minute. | "Your settings are saved." **Recent changes** shows the change. |
 | 4 | As staff, reload **BarnCRM Console** and **BarnCRM Fundraising**. | In **BarnCRM Console**, **Accounts** shows after **Contacts**; **Households** and **Organizations** are gone from it and the App Launcher. In **Accounts**, the list view menu holds **Households**, **My Households**, **Organizations** and **My Organizations**. |
 | 5 | As admin, choose **Both** and save; wait a minute; as staff, reload. | **Households**, **Organizations** and **Accounts** all show. |
-| 6 | As admin, choose **Organization and Household Tabs** and save; wait; as staff, reload. | Back to step 2: no **Accounts** tab. |
+| 6 | As admin, choose **Organizations tab** and save; wait; as staff, reload. | Back to step 2: no **Accounts** tab. |
 
-**Cleanup:** leave **Account tabs** on **Organization and Household Tabs**.
+**Cleanup:** leave **Tab people use for organizations** on **Organizations tab**.
 
 ## The Module Apps and Hosted Pages (T-APP-08 to T-APP-15, T-APP-18)
 

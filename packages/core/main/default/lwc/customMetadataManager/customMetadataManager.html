@@ -97,6 +97,11 @@
             </template>
 
             <h4 class="slds-text-title_bold slds-var-m-top_medium">{labels.shippedHeading}</h4>
+            <template lwc:if={section.switchBlocked}>
+                <p class="slds-text-body_small slds-var-m-bottom_x-small" data-id="shipped-needs-settings">
+                    {labels.shippedNeedsSettings}
+                </p>
+            </template>
             <lightning-datatable
                 key-field="developerName"
                 data={section.shippedRows}

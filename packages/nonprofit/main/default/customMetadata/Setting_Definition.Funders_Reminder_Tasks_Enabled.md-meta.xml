@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <label>Create reminder tasks</label>
+    <label>Create tasks for grant deadlines</label>
     <protected>true</protected>
     <values>
         <field>Setting_Key__c</field>
@@ -50,4 +50,8 @@
         <field>Default_Value__c</field>
         <value xsi:type="xsd:string">true</value>
     </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Each morning, a task is made for each grant requirement coming due, for the person assigned or the grant's owner. On by default.</value>
+  </values>
 </CustomMetadata>

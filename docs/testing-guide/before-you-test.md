@@ -70,14 +70,14 @@ Do these in order.
    | BarnCRM Metadata Admin | Only for a test user who is not a BarnCRM Admin and must save custom metadata (BarnCRM Admin already includes it) | When those are done |
    | BarnCRM Bulk Delete | The delete scripts in [Bulk Editor and bulk delete](bulk-update-and-delete.md), on `Bulkdeltest` contacts only | Straight after |
 
-4. **Start BarnCRM and the household catch-up.** BarnCRM's automation is held until someone
-   with **Manage BarnCRM Settings** clicks **Start BarnCRM**, step 1 of Getting Started on the
+4. **Turn On BarnCRM and the household catch-up.** BarnCRM's automation is held until someone
+   with **Manage BarnCRM Settings** clicks **Turn On BarnCRM**, step 1 of Getting Started on the
    home page (T-GS-01). If Core was deployed to this sandbox before, open **Home** first: if
    step 1 shows **Done**, it was started and T-GS-01 is Skipped.
-   **Warning:** turning **Households** on (in Start BarnCRM or with **Turn on households** on
+   **Warning:** turning **Households** on (in Turn On BarnCRM or with **Turn on households** on
    **People and Households**) queues a
    background catch-up that gives a household to existing contacts that have none, on real
-   records. That is a bulk change to real data. Decide before you start BarnCRM or switch it on;
+   records. That is a bulk change to real data. Decide before you turn on BarnCRM or switch it on;
    the household scripts need it on, so run them only in a sandbox you can refresh.
 5. **Create the fixture records first.** Scripts that say Garcia use records that exist only
    in sample data. Create these instead, all with the test prefix **Zztest**, so nothing
@@ -253,7 +253,7 @@ permission and gets the standard access its sets declare from a permission set t
 
 BarnCRM comes as two installs: the **Standard Edition** (Core) and the **Nonprofit Edition** (Core
 plus Fundraising and the other nonprofit modules). Which modules BarnCRM offers is decided by
-one choice, **Show Nonprofit Modules**, asked in Start BarnCRM and changed in the Module Manager;
+one choice, **Show Nonprofit Modules**, asked in Turn On BarnCRM and changed in the Module Manager;
 it never installs or removes anything. See [Module Manager](../admin-guide/module-manager.md).
 
 - Most scripts assume **Show Nonprofit Modules** is ticked, as it is by default (script T-GS-01

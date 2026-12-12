@@ -52,6 +52,7 @@ private class SettingSectionsTest {
 					SettingSections.ERROR_LOG,
 					SettingSections.ACCESS,
 					SettingSections.HEALTH,
+					SettingSections.IMPORTING,
 					SettingSections.LIMITS_AND_RETENTION
 				}
 			) {

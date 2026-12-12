@@ -13,6 +13,12 @@ public with sharing class ProgramDashboardController {
 	/** The table lists at most this many programs. */
 	@TestVisible
 	private static final Integer MAX_PROGRAMS = 200;
+	/**
+	 * Deliveries in a period are totalled only up to this many: the delivery counts and the people
+	 * counts each read every delivery they total, and both must fit the 50,000 query row limit.
+	 */
+	@TestVisible
+	private static Integer deliveryCap = 20000;
 
 	/** The figures for the whole organization and for each program. */
 	public class Dashboard {
@@ -26,6 +32,9 @@ public with sharing class ProgramDashboardController {
 		public List<ProgramFigures> programs = new List<ProgramFigures>();
 		@AuraEnabled
 		public Boolean moreThanShown = false;
+		/** True when the period holds too many deliveries to total: the delivery and people counts are left out. */
+		@AuraEnabled
+		public Boolean deliveriesTooLarge = false;
 		/** True when the person may create programs and none exists yet (Module Home first run). */
 		@AuraEnabled
 		public Boolean firstRun = false;
@@ -80,8 +89,12 @@ public with sharing class ProgramDashboardController {
 			Map<Id, ProgramFigures> byProgram = new Map<Id, ProgramFigures>();
 			countEnrollments(byProgram, fromDate, toDate);
 			if (Schema.SObjectType.Service_Delivery__c.isAccessible()) {
-				countDeliveries(byProgram, fromDate, toDate);
-				result.totals.peopleServed = countPeople(byProgram, fromDate, toDate);
+				if (deliveriesFit(fromDate, toDate)) {
+					countDeliveries(byProgram, fromDate, toDate);
+					result.totals.peopleServed = countPeople(byProgram, fromDate, toDate);
+				} else {
+					result.deliveriesTooLarge = true;
+				}
 			}
 			if (Schema.SObjectType.Service_Count__c.isAccessible()) {
 				countAnonymous(byProgram, fromDate, toDate);
@@ -124,6 +137,20 @@ public with sharing class ProgramDashboardController {
 		}
 	}
 
+	/** Whether the period's deliveries can be totalled twice (counts, then people) inside the row limit. */
+	private static Boolean deliveriesFit(Date fromDate, Date toDate) {
+		Integer cap = deliveryCap;
+		Integer readUpTo = cap + 1;
+		Integer inPeriod = [
+			SELECT COUNT()
+			FROM Service_Delivery__c
+			WHERE Delivery_Date__c >= :fromDate AND Delivery_Date__c <= :toDate
+			WITH USER_MODE
+			LIMIT :readUpTo
+		];
+		return inPeriod <= cap && Limits.getLimitQueryRows() - Limits.getQueryRows() >= 2 * inPeriod + 2000;
+	}
+
 	private static void countDeliveries(Map<Id, ProgramFigures> byProgram, Date fromDate, Date toDate) {
 		for (AggregateResult row : [
 			SELECT Service__r.Program__c program, Attendance__c attendance, COUNT(Id) total
@@ -154,20 +181,15 @@ public with sharing class ProgramDashboardController {
 		}
 	}
 
-	/** Queries kept back for the rest of the page load when counting people per program. */
-	@TestVisible
-	private static Integer queryReserve = 10;
-
 	/**
 	 * Different people with a Present delivery in the period. A delivery names a contact or an
 	 * account, never both, so the two counts add up. Returns the total across programs,
 	 * where one person served by two programs counts once.
 	 *
-	 * Counted with semi-join COUNT() queries on Contact and Account rather than COUNT_DISTINCT
-	 * over the deliveries: an aggregate counts every delivery it reads toward the 50,000 query
-	 * row limit, and a busy year has more deliveries than that, where the people are far fewer.
-	 * Per program the same pair runs once per program with a Present delivery, while the query
-	 * budget allows; any programs past it fall back to one grouped distinct count.
+	 * Per program, one grouped distinct count over all the programs at once: it reads each
+	 * delivery of the period once, which `deliveriesFit` has already capped, so the page uses one
+	 * query rather than two per program. The total across programs is a pair of semi-join
+	 * COUNT() queries on Contact and Account.
 	 */
 	private static Integer countPeople(Map<Id, ProgramFigures> byProgram, Date fromDate, Date toDate) {
 		Set<Id> served = new Set<Id>();
@@ -180,15 +202,7 @@ public with sharing class ProgramDashboardController {
 				}
 			}
 		}
-		Set<Id> remaining = new Set<Id>(served);
-		for (Id programId : served) {
-			if (Limits.getQueries() + 2 > Limits.getLimitQueries() - queryReserve) {
-				break;
-			}
-			byProgram.get(programId).peopleServed = peopleIn(programId, fromDate, toDate);
-			remaining.remove(programId);
-		}
-		if (!remaining.isEmpty()) {
+		if (!served.isEmpty()) {
 			for (AggregateResult row : [
 				SELECT
 					Service__r.Program__c program,
@@ -196,7 +210,7 @@ public with sharing class ProgramDashboardController {
 					COUNT_DISTINCT(Account__c) accounts
 				FROM Service_Delivery__c
 				WHERE
-					Service__r.Program__c IN :remaining
+					Service__r.Program__c IN :served
 					AND Delivery_Date__c >= :fromDate
 					AND Delivery_Date__c <= :toDate
 					AND Attendance__c = :PRESENT
@@ -230,40 +244,6 @@ public with sharing class ProgramDashboardController {
 						SELECT Account__c
 						FROM Service_Delivery__c
 						WHERE Delivery_Date__c >= :fromDate AND Delivery_Date__c <= :toDate AND Attendance__c = :PRESENT
-					)
-				WITH USER_MODE
-			];
-	}
-
-	/** People with a Present delivery in the period in one program. */
-	private static Integer peopleIn(Id programId, Date fromDate, Date toDate) {
-		return [
-				SELECT COUNT()
-				FROM Contact
-				WHERE
-					Id IN (
-						SELECT Contact__c
-						FROM Service_Delivery__c
-						WHERE
-							Service__r.Program__c = :programId
-							AND Delivery_Date__c >= :fromDate
-							AND Delivery_Date__c <= :toDate
-							AND Attendance__c = :PRESENT
-					)
-				WITH USER_MODE
-			] +
-			[
-				SELECT COUNT()
-				FROM Account
-				WHERE
-					Id IN (
-						SELECT Account__c
-						FROM Service_Delivery__c
-						WHERE
-							Service__r.Program__c = :programId
-							AND Delivery_Date__c >= :fromDate
-							AND Delivery_Date__c <= :toDate
-							AND Attendance__c = :PRESENT
 					)
 				WITH USER_MODE
 			];

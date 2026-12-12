@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <label>Bulk Editor run limit</label>
+  <label>Most records one Bulk Editor run changes</label>
   <protected>true</protected>
   <values>
     <field>Setting_Key__c</field>
@@ -33,6 +33,14 @@
   <values>
     <field>Description__c</field>
     <value xsi:type="xsd:string">The most records one Bulk Editor run may change. A run that matches more is refused before it starts. Default and highest value 48,000, because one request can count just under 50,000 records.</value>
+  </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">A Bulk Editor run that matches more records than this is refused before it starts. Default and highest 48,000.</value>
+  </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Data_Manager_Enabled=true</value>
   </values>
   <values>
     <field>Help_Path__c</field>

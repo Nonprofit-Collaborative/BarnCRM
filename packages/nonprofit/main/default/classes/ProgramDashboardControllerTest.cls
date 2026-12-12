@@ -107,15 +107,17 @@ private class ProgramDashboardControllerTest {
 			Assert.areEqual(0, result.programs[2].deliveries, 'Tutoring: nothing yet.');
 			Assert.isFalse(result.moreThanShown, 'Nothing left out.');
 
-			// Past the query budget, per program people fall back to one grouped count.
-			ProgramDashboardController.queryReserve = 1000;
-			ProgramDashboardController.Dashboard fallback = ProgramDashboardController.getDashboard(
+			Assert.isFalse(result.deliveriesTooLarge, 'Within the cap everything is totalled.');
+
+			// A cap below the period's deliveries leaves the delivery and people counts out.
+			ProgramDashboardController.deliveryCap = 3;
+			ProgramDashboardController.Dashboard capped = ProgramDashboardController.getDashboard(
 				monthStart,
 				monthStart.addMonths(1).addDays(-1)
 			);
-			Assert.areEqual(1, fallback.totals.peopleServed, 'The total is the same.');
-			Assert.areEqual(1, fallback.programs[0].peopleServed, 'Old Camp: the same.');
-			Assert.areEqual(1, fallback.programs[1].peopleServed, 'Pantry: the same.');
+			Assert.isTrue(capped.deliveriesTooLarge, 'Four deliveries are over a cap of three.');
+			Assert.areEqual(0, capped.totals.deliveries, 'No delivery count is read.');
+			Assert.areEqual(2, capped.totals.openEnrollments, 'Enrollment counts still show.');
 		}
 	}
 

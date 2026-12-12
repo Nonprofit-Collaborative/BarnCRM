@@ -1016,30 +1016,8 @@ private class SettingsServiceTest {
 		}
 	}
 
-	private static final List<String> ADDRESS_KEYS = new List<String>{
-		'Organization_Street__c',
-		'Organization_Street_2__c',
-		'Organization_City__c',
-		'Organization_State__c',
-		'Organization_Postal_Code__c',
-		'Organization_Country__c'
-	};
-
 	private static void stubAddressDefinitions() {
-		List<Setting_Definition__mdt> rows = new List<Setting_Definition__mdt>();
-		for (String key : ADDRESS_KEYS) {
-			rows.add(
-				new Setting_Definition__mdt(
-					DeveloperName = key.removeEnd('__c'),
-					MasterLabel = key,
-					Setting_Key__c = key,
-					Section__c = SettingSections.ORGANIZATION,
-					Module__c = 'Core',
-					Data_Type__c = 'Text'
-				)
-			);
-		}
-		SettingDefinitionSelector.stubbedRows = rows;
+		TestSettings.stubAddressDefinitions();
 	}
 
 	private static Map<String, Object> completeAddress() {
@@ -1075,7 +1053,7 @@ private class SettingsServiceTest {
 		System.runAs(TestUsers.admin()) {
 			stubAddressDefinitions();
 			Map<String, Object> blanks = new Map<String, Object>();
-			for (String key : ADDRESS_KEYS) {
+			for (String key : TestSettings.ADDRESS_KEYS) {
 				blanks.put(key, '');
 			}
 

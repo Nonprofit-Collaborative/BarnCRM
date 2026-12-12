@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <label>Merge rule for other fields</label>
+  <label>Auto-merge: which value a field keeps</label>
   <protected>true</protected>
   <values>
     <field>Setting_Key__c</field>
@@ -24,11 +24,15 @@
   </values>
   <values>
     <field>Picklist_Values__c</field>
-    <value xsi:type="xsd:string">Not blank:Keep the kept person's value, and fill only its blanks;Keep master:Keep the kept person's value, even a blank;Most recent:Take the value of the person changed last;Oldest record:Take the value of the person created first;Most complete:Take the longer value</value>
+    <value xsi:type="xsd:string">Not blank:Kept person's value, filling its blanks;Keep master:Kept person's value, even if blank;Most recent:Value from whoever changed last;Oldest record:Value from the older record;Most complete:The longer value</value>
   </values>
   <values>
     <field>Description__c</field>
-    <value xsi:type="xsd:string">When auto-merge merges two people, which value each field keeps when it has no merge rule of its own. Per-field rules are on the Custom Metadata page under Merge Rules. Except under Keep master, a blank never replaces a value. The household and the record owner always stay the kept person's.</value>
+    <value xsi:type="xsd:string">When auto-merge merges two people, which value each field keeps when it has no merge rule of its own. Per-field rules are on the Lists You Can Add To page under Merge Rules. Except under Keep master, a blank never replaces a value. The household and the record owner always stay the kept person's.</value>
+  </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">When auto-merge combines two people, fields without their own merge rule keep the value chosen here; household and owner never change.</value>
   </values>
   <values>
     <field>Help_Path__c</field>

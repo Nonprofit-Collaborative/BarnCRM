@@ -22,8 +22,24 @@ export default class BarnSaveBar extends LightningElement {
    * Settings says which section the changes are in). Left blank, the bar counts as before.
    */
   @api message;
+  /** Optional: the save button's words. Left blank, it reads Save. */
+  @api saveLabel;
+  /**
+   * Optional: true shows the bar (with Save, no Discard) even with nothing unsaved, for a caller
+   * whose Save has something to do anyway, such as keeping defaults. Leaves the leave-page
+   * warning off: nothing is lost by leaving.
+   */
+  @api actionable = false;
 
   labels = { save: SAVE, discard: DISCARD };
+
+  get saveText() {
+    return this.saveLabel || this.labels.save;
+  }
+
+  get isShown() {
+    return this.isDirty || this.actionable === true;
+  }
 
   connectedCallback() {
     this.beforeUnload = (event) => {
@@ -44,11 +60,11 @@ export default class BarnSaveBar extends LightningElement {
   }
 
   get barClass() {
-    return this.isDirty ? 'savebar' : 'slds-assistive-text';
+    return this.isShown ? 'savebar' : 'slds-assistive-text';
   }
 
   get countText() {
-    if (!this.isDirty) {
+    if (!this.isShown) {
       return '';
     }
     if (this.message) {

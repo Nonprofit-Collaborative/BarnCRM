@@ -44,8 +44,8 @@ removed and the values it changed are put back (section 5).
 ## 2. How to Turn It On
 
 Import is part of the **Data Manager** feature, which on a new install is off until you turn
-it on: tick **Turn on Data Manager** in **BarnCRM Settings**, **Import**, and save (or leave it
-ticked in Start BarnCRM); see [BarnCRM Settings](barncrm-settings.md#turn-on-switches). Once it
+it on: tick **Turn on Data Manager** in **BarnCRM Settings**, **Data Manager**, and save (or leave it
+ticked in Turn On BarnCRM); see [BarnCRM Settings](barncrm-settings.md#turn-on-switches). Once it
 is on, the **Super Importer** tab is for anyone with the **Manage BarnCRM Settings** permission. Open it from the **Data Manager** tab in the BarnCRM app: choose **Super Importer**
 (see [Data Manager](data-manager.md)). If you do not see the tile, ask whoever set up your org
 to give you the BarnCRM Admin role on the **Access** page.
@@ -56,11 +56,10 @@ and undo deadline. In reports and list views look for **Data Jobs**.
 
 Before your first large file, check four settings in **BarnCRM Settings**, **General**,
 **Limits and Retention** (each one's info icon explains it): **Records per batch in imports**
-(200), **Days an import can be undone** (30), **Rows in a trial import** (25) and **Delete
-import rows** (After 30 Days; see [How long the rows are kept](#how-long-the-rows-are-kept)).
+(200), **Days an import can be undone** (30), **Rows imported first as a trial** (25) and **When to delete an import's rows** (30 days after it finishes; see [How long the rows are kept](#how-long-the-rows-are-kept)).
 A row that BarnCRM's own automation cannot handle is rejected on its own; the other rows of its
 batch still load ([When Automation Fails on One Record](automation-control.md#when-automation-fails-on-one-record)).
-With the Fundraising module installed, the **Import** section also has the two payment
+With the Fundraising module installed, the **Data Manager** section also has the two payment
 matching settings ([Importing gifts](gift-import.md), section 2).
 
 BarnCRM Core ships three ready-made people templates, added at install and on upgrade:
@@ -177,7 +176,7 @@ pipes) or an Excel workbook (.xlsx). A small one is best for the first run: five
    For a large file, try the first rows for real first. The preview writes nothing, so a
    validation rule, a required field or one of your org's own flows is first met when rows are
    saved. Above the footer, the box **Not sure? Try a few rows first.** holds the number (25
-   unless your org changed it in BarnCRM Settings, General, Limits and Retention, **Rows in a trial import**;
+   unless your org changed it in BarnCRM Settings, General, Limits and Retention, **Rows imported first as a trial**;
    you can change it for this file) and a button that names it, **Import the First 25 Rows**. Only those rows are saved; the results screen
    shows what became of them. If they are right, select **Import the Remaining Rows**: the rest
    of the file goes into the same import, under the same columns and matching choices, and one
@@ -340,17 +339,17 @@ Retention**, sets the window for imports you run afterwards.
 Every row of every file is kept as an Import Row so you can see what happened to it, correct
 and retry a rejected row ([Super Importer rows](import-rows.md)), download the rejected rows
 and check what a re-import changed. Rows take storage, so a nightly job deletes the rows of a
-complete import (Complete, Failed or undone) by **Delete import rows** in **BarnCRM
+complete import (Complete, Failed or undone) by **When to delete an import's rows** in **BarnCRM
 Settings**, **General**, **Limits and Retention**:
 
 | Choice | The rows of a complete import are deleted |
 |---|---|
-| **Once Complete** | The first night after it is complete. |
-| **After 30 Days** (the default) | 30 days after it is complete. |
-| **After 90 Days** | 90 days after it is complete. |
+| **As soon as the import finishes** | The first night after it is complete. |
+| **30 days after it finishes** (the default) | 30 days after it is complete. |
+| **90 days after it finishes** | 90 days after it is complete. |
 | **Never** | Never. |
 
-Rejected rows waiting to be corrected follow the same choice, so with **Once Complete** fix
+Rejected rows waiting to be corrected follow the same choice, so with **As soon as the import finishes** fix
 them the day you import. An import you only previewed keeps its rows for at least 30 days
 whatever you choose, and an import still open (a trial waiting for the rest, a retry, a run in
 progress) keeps them. The import itself stays: its counts, run log and file name, and its
@@ -359,7 +358,7 @@ row that was deleted cannot be retried: upload the file again.
 
 The nightly **Record Cleanup** job ([Nightly Jobs](nightly-jobs.md)) applies this choice. It
 also deletes an import you started and abandoned in Draft, Parsing or Preview, with its rows,
-once it is older than **Days to keep import history** (365 days by default).
+once it is older than **Days to keep import and bulk job history** (365 days by default).
 
 ## 6. Files That Arrive Every Month
 
@@ -556,7 +555,7 @@ log says this when the record type chosen in **Record type for organizations** (
 BarnCRM Settings) is not available to the user who loaded the file. Organizations already in
 Salesforce are still matched, but each row whose organization would be new is rejected with
 **"This row's organization is not in Salesforce yet, and you cannot use the ... record type"**,
-rather than loaded without it. BarnCRM's roles give only the **BarnCRM Organization** record
+rather than loaded without it. BarnCRM's roles give only BarnCRM's own **Organization** record
 type, so for a record type of your own give that user the record type in Setup (on their
 profile or a permission set of your own), or choose a record type they have in the setting,
 then load the rejected rows again. With **No record type** chosen this never happens.
@@ -910,7 +909,7 @@ ID**; every other column is ignored, and it loads no related records.
    Manager** tab, where **Undo** brings the records back from the Recycle Bin within the bulk
    delete's undo window (at most 15 days). The import's own **Undo** refuses it.
 
-A file naming more records than the **Bulk delete run limit** (default 10,000) is refused at
+A file naming more records than the **Most records one bulk delete removes** (default 10,000) is refused at
 the confirm step: split the file.
 
 ### Several Kinds of Record in One File

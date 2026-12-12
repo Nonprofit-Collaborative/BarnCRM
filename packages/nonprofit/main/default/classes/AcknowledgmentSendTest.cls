@@ -115,6 +115,45 @@ private class AcknowledgmentSendTest {
 	}
 
 	@IsTest
+	static void anUpdateThatTouchesNoRuleFieldRunsNoQueries() {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			AcknowledgmentTestData.enable();
+			emailRule();
+			Contact donor = AcknowledgmentTestData.insertDonor('Grace', 'Hopper', 'grace@example.org');
+			Gift__c gift = GivingTestDataFactory.buildGift(donor.Id, 500);
+			insert gift;
+
+			Gift__c before = [
+				SELECT
+					Id,
+					Status__c,
+					Amount__c,
+					Type__c,
+					Appeal__c,
+					Donor_Contact__c,
+					Donor_Account__c,
+					Acknowledgment_Status__c
+				FROM Gift__c
+				WHERE Id = :gift.Id
+			];
+			Gift__c unchanged = before.clone(true, true, false, false);
+			Integer queriesBefore = Limits.getQueries();
+			AcknowledgmentService.applyRules(
+				new List<Gift__c>{ unchanged },
+				new Map<Id, Gift__c>{ before.Id => before }
+			);
+			Assert.areEqual(queriesBefore, Limits.getQueries(), 'No rule field changed, so nothing is read.');
+
+			unchanged.Amount__c = 900;
+			AcknowledgmentService.applyRules(
+				new List<Gift__c>{ unchanged },
+				new Map<Id, Gift__c>{ before.Id => before }
+			);
+			Assert.isTrue(Limits.getQueries() > queriesBefore, 'A changed amount reads the rules again.');
+		}
+	}
+
+	@IsTest
 	static void aPersonsDoNotAcknowledgeIsNeverOverwritten() {
 		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AcknowledgmentTestData.enable();

@@ -41,7 +41,7 @@ The **Records to count** option in step 2 is named from your org's object and fi
 | 6 | Under **Conditions**, click **Add Condition**. Choose **Field** = **Household Role**, **Comparison** = **is**, **Value** = **Child**. | The conditions read back as a sentence about contacts whose Household Role is Child. |
 | 7 | Click **Next**. | The heading reads **Check and save**. A sentence of the form "Count of Contact, by Account ID, shown in ..., Test Children Count." is shown, and "This rollup will maintain about N records." where N is the number of accounts in the org. |
 | 8 | In **See it on a record**, pick **The Garcia Family**. | "Calculated: 1. On the record now: (empty)." |
-| 9 | In **Name**, type `Test children per household`. In **What this number means**, type `Children in the household`. Leave **Mode** on its default and **Active** on. | The fields hold what you typed. **Mode** shows the org's default rollup mode (**Both (recommended)** unless it was changed). |
+| 9 | In **Name**, type `Test children per household`. In **What this number means**, type `Children in the household`. Leave **Mode** on its default and **Active** on. | The fields hold what you typed. **Mode** shows the org's default rollup mode (**Instantly, and checked every night (recommended)** unless it was changed). |
 | 10 | Click **Save and Calculate Now**. | The Builder closes. A green notice reads "Rollup saved, and its recalculation has started." |
 | 11 | Find **Test children per household** in the list. | The row is under the **Account** heading and shows **Children in the household** under the name, a **What It Counts** sentence of the form "Number of Contacts by Account, shown in Test Children Count on each Account. Only records that meet its conditions count.", the mode you saved, and **Active** on. |
 | 12 | Wait a minute and refresh the page. | The row's **Last Calculated** shows a time from a moment ago, not **Not calculated yet**. |
@@ -53,7 +53,7 @@ The **Records to count** option in step 2 is named from your org's object and fi
 ## T-RB-03: A Change to a Counted Record Updates the Total
 
 **Purpose:** confirm a saved change on a source record moves the total on the target record without any manual recalculation.
-**Prerequisites:** admin user; T-RB-02 done; **Test children per household** in **Both (recommended)** or **Instantly** mode and active; **When instant totals are calculated** at its default.
+**Prerequisites:** admin user; T-RB-02 done; **Test children per household** in **Instantly, and checked every night (recommended)** or **Instantly** mode and active; **When instant totals are calculated** at its default.
 **Smoke:** yes
 
 | Step | Action | Expected result |
@@ -95,7 +95,7 @@ The **Records to count** option in step 2 is named from your org's object and fi
 | 2 | Click **Next** three times. | Each step shows what you saved: **Contact, by Account ID**, **Count**, **All time**, and condition 1 on **Household Role** **is** **Child**. |
 | 3 | Click **Next**. On **Check and save**, change **What this number means** to `Children in this household` and click **Save**. | The Builder closes. The notice reads "Rollup saved. It is calculated in its next run." The row shows the new description. |
 | 4 | In the row's **Mode** list, choose **Every night**. | No error; the row shows **Every night** after the page refreshes. |
-| 5 | Set **Mode** back to **Both (recommended)**. | The row shows **Both (recommended)**. |
+| 5 | Set **Mode** back to **Instantly, and checked every night (recommended)**. | The row shows **Instantly, and checked every night (recommended)**. |
 | 6 | Click **Copy** on the row. | The Builder opens with every step filled in from the original. **Field that shows the total** lists the field as "Test Children Count (filled by Test children per household)". |
 | 7 | Click **Next** until **Check and save**. | **Name** reads "Copy of Test children per household". |
 | 8 | Click **Save**. | Nothing is saved. A red message reads "Test children per household already fills this field for some of the same records, so the two would overwrite each other. Choose another field, or add conditions under Only for some records so they never pick the same record." |
@@ -118,7 +118,7 @@ The **Records to count** option in step 2 is named from your org's object and fi
 | 6 | Set **Time window** back to **All time**. Click **Next**. Click **Add Condition** and choose only a **Field**. Click **Next**. | Stays on step 4: "Condition 1 needs a field, a comparison and a value. Fill it in or remove it." |
 | 7 | Complete condition 1. In **Combine conditions**, type `1 AND 3`. Click **Next**. | "Combine conditions can use only the numbers 1 to 1, AND, OR, NOT and brackets." |
 | 8 | Clear **Combine conditions**. Click **Next**. Clear **Name** and click **Save**. | "Give the rollup a name, so you can find it in the list." Nothing is saved. |
-| 9 | Click **Cancel**. Click **Edit** on **Test children per household**. On step 3 set **Time window** to **This fiscal year** and **Date that decides the year** to **Birthdate**. Go to **Check and save**, choose **Mode** = **Instantly**, click **Save**. | "This total changes as the date moves on, with no record saved, so only the nightly run keeps it right. Choose Both (recommended) or Every night." Nothing is saved. |
+| 9 | Click **Cancel**. Click **Edit** on **Test children per household**. On step 3 set **Time window** to **This fiscal year** and **Date that decides the year** to **Birthdate**. Go to **Check and save**, choose **Mode** = **Instantly**, click **Save**. | "This total changes as the date moves on, with no record saved, so only the nightly run keeps it right. Choose Instantly, and checked every night (recommended) or Every night." Nothing is saved. |
 | 10 | Click **Cancel**. Click **Edit** again and go to step 3. | **Time window** is still **All time** (the refused edit was not saved). Click **Cancel**. |
 
 **Cleanup:** None.
@@ -158,20 +158,20 @@ The **Records to count** option in step 2 is named from your org's object and fi
 
 **Cleanup:** assign **Rollup Builder Read Only** to the read-only user again.
 
-## T-RB-09: Default Rollup Mode Decides How a New Rollup Starts
+## T-RB-09: How New Rollups Update Decides How a New Rollup Starts
 
 **Purpose:** confirm the Rollups section of BarnCRM Settings shows the shipped defaults on a fresh org and changes the mode a new rollup starts with.
 **Prerequisites:** admin user. For step 1, a fresh org or a source-deployed one where nobody has saved these two settings yet.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings** and choose the **Rollups** section. | **Turn on Rollup Builder** (ticked), **Default rollup mode**, **When instant totals are calculated** and a **Rollups** row with an **Open Rollup Builder** button are shown. **Fiscal year start month** is not here (it is the org's, shown read only in **General**). On a fresh org **Default rollup mode** shows **Both (recommended)** and **When instant totals are calculated** shows **After the save (recommended)** (neither is empty). |
-| 2 | Change **Default rollup mode** to **Every night** and save. | The setting saves and shows **Every night**. |
-| 3 | Reload the page and open the **Rollups** section again. | **Default rollup mode** still shows **Every night**. |
+| 1 | Open **BarnCRM Settings** and choose the **Rollups** section. | **Turn on Rollup Builder** (ticked), **How new rollups update**, **When instant totals are calculated** and a **Rollups** row with an **Open Rollup Builder** button are shown. **Fiscal year start month** is not here (it is the org's, shown read only in **General**). On a fresh org **How new rollups update** shows **Instantly, and checked every night (recommended)** and **When instant totals are calculated** shows **After the save (recommended)** (neither is empty). |
+| 2 | Change **How new rollups update** to **Every night** and save. | The setting saves and shows **Every night**. |
+| 3 | Reload the page and open the **Rollups** section again. | **How new rollups update** still shows **Every night**. |
 | 4 | On the **Rollup Builder** tab, click **New Rollup**, complete steps 1 to 4 (any valid choices) and go to **Check and save**. | **Mode** is preselected as **Every night**. |
 | 5 | Click **Cancel**. | Nothing is saved. |
 
-**Cleanup:** set **Default rollup mode** back to **Both (recommended)**.
+**Cleanup:** set **How new rollups update** back to **Instantly, and checked every night (recommended)**.
 
 ## T-RB-10: Standard Objects Are Offered, Common Ones First
 
@@ -183,7 +183,7 @@ The **Records to count** option in step 2 is named from your org's object and fi
 | 1 | On the **Rollup Builder** tab, click **New Rollup** and open **Record that shows the total**. | The list starts with Account, Contact, BarnCRM's objects and the common standard objects this org has, for example Task, Event and Asset, and in an org with Sales Cloud also Opportunity, Case and Campaign. No sharing or history objects (such as Account Share) are listed. |
 | 2 | In **Find another object**, type `work`. Open **Record that shows the total** again. | Only objects whose name contains "work" are listed (for example Work Order, if the org has it). Clearing the box shows the common list again. |
 | 3 | Clear **Find another object**. Choose **Account** and **Test Task Count**. Click **Next**. | Step 2 lists, among the others, **Task, by Related To ID** (and in an org with Sales Cloud, **Opportunity, by Account ID**). |
-| 4 | Choose **Task, by Related To ID**. Click **Next**. Choose **Calculation** = **Count**. Click **Next**. Add the condition **Status** **is not** **Completed**. Click **Next**. | Step 5 shows the sentence, and the notice "Instant totals are not available yet for Tasks. This total is updated by the nightly run and when you click Recalculate. To make it instant, turn on instant totals for it below, or use the Recalculate rollups Flow template and choose Both (recommended)." Below the mode, the Task line reads **Not set up: these totals update every night and when you click Recalculate.** with **Turn On Instant Totals**. |
+| 4 | Choose **Task, by Related To ID**. Click **Next**. Choose **Calculation** = **Count**. Click **Next**. Add the condition **Status** **is not** **Completed**. Click **Next**. | Step 5 shows the sentence, and the notice "Instant totals are not available yet for Tasks. This total is updated by the nightly run and when you click Recalculate. To make it instant, turn on instant totals for it below, or use the Recalculate rollups Flow template and choose Instantly, and checked every night (recommended)." Below the mode, the Task line reads **Not set up: these totals update every night and when you click Recalculate.** with **Turn On Instant Totals**. |
 | 5 | In **See it on a record**, choose **The Garcia Family**. | The preview shows 2 as the calculated total. |
 | 6 | Name it **Test open tasks**, leave the mode, click **Save and Calculate Now**. | Saved. After the recalculation finishes, **The Garcia Family** shows **Test Task Count** 2. |
 
@@ -196,8 +196,8 @@ The **Records to count** option in step 2 is named from your org's object and fi
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Click **Edit** on **Test open tasks** and go to **Check and save**. | **Mode** offers **Every night** and **Both (recommended)** only; **Instantly** is not offered. The "Instant totals are not available yet for Tasks" notice is shown. |
-| 2 | Click **Cancel**. In the rollup list, change the mode of **Test open tasks** to **Instantly**. | An error message reads "Instant totals are not available yet for Tasks, so this total cannot be Instantly only. Choose Both (recommended) or Every night." The mode stays as it was. |
+| 1 | Click **Edit** on **Test open tasks** and go to **Check and save**. | **Mode** offers **Every night** and **Instantly, and checked every night (recommended)** only; **Instantly** is not offered. The "Instant totals are not available yet for Tasks" notice is shown. |
+| 2 | Click **Cancel**. In the rollup list, change the mode of **Test open tasks** to **Instantly**. | An error message reads "Instant totals are not available yet for Tasks, so this total cannot be Instantly only. Choose Instantly, and checked every night (recommended) or Every night." The mode stays as it was. |
 | 3 | Click **Edit** on **Test children per household** and go to **Check and save**. | **Instantly** is offered and no notice is shown: people (Contact) have instant updates. Click **Cancel**. |
 
 **Cleanup:** delete **Test open tasks** (or set it inactive) if T-RB-10's cleanup has not.
@@ -294,7 +294,7 @@ The **Records to count** option in step 2 is named from your org's object and fi
 ## T-RB-19: Skip a Rollup for People with a Custom Permission
 
 **Purpose:** confirm the bypass custom permission is picked from a list, saves by a holder of it leave the total alone, and Recalculate still corrects it.
-**Prerequisites:** admin user; T-RB-02 done; **Test children per household** in **Both (recommended)** and active; **The Garcia Family** shows **Test Children Count** 1.
+**Prerequisites:** admin user; T-RB-02 done; **Test children per household** in **Instantly, and checked every night (recommended)** and active; **The Garcia Family** shows **Test Children Count** 1.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -319,7 +319,7 @@ The **Records to count** option in step 2 is named from your org's object and fi
 | 4 | Set Diego's **Household Role** back to **Child**. In the flow, set the action's **Rollup (optional)** to `No such rollup`, save, and debug again with the same Id. | The run succeeds. **Test Children Count** still shows 0. The Error Log has a Warning beginning "Recalculate totals on this record: no active rollup ..." naming `No such rollup`. |
 | 5 | Set **Rollup (optional)** to `Test children per household`, save, and debug again. | **Test Children Count** shows 1. |
 
-**Cleanup:** set the rollup's mode back to **Both (recommended)**; delete the **Test recalculate totals** flow.
+**Cleanup:** set the rollup's mode back to **Instantly, and checked every night (recommended)**; delete the **Test recalculate totals** flow.
 
 ## T-RB-21: Recalculate a Record's Totals From Apex
 
@@ -331,7 +331,7 @@ The **Records to count** option in step 2 is named from your org's object and fi
 | 1 | Set **Test children per household** to **Every night**. Change Diego's **Household Role** to **Other** and save. | After a minute **Test Children Count** still shows 1. |
 | 2 | Open the Developer Console, **Debug**, **Open Execute Anonymous Window**, and run `RollupApi.recalculate(new Set<Id>{ 'GARCIA_ID' });` with the household's Id (in an org where BarnCRM is installed from a package, put the package prefix and a dot before `RollupApi`). | The run succeeds. Refreshing **The Garcia Family** shows **Test Children Count** 0. |
 
-**Cleanup:** set Diego's **Household Role** back to **Child**, set the rollup back to **Both (recommended)**, and click **Recalculate** on it; the total returns to 1.
+**Cleanup:** set Diego's **Household Role** back to **Child**, set the rollup back to **Instantly, and checked every night (recommended)**, and click **Recalculate** on it; the total returns to 1.
 
 ## T-RB-22: Change the Time of the Nightly Run
 
@@ -402,7 +402,7 @@ The **Records to count** option in step 2 is named from your org's object and fi
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | On the **Rollup Builder** tab, build a rollup on **Contact**, field **Test shift hours**, counting **Shift, by Volunteer**, **Sum** of **Hours**, mode **Both (recommended)**. Stay on **Check and save**. | The notice "Instant totals are not available yet for Shifts..." is shown and **Mode** offers **Every night** and **Both (recommended)** only. Under **Mode**: **Not set up: these totals update every night and when you click Recalculate.** with **Turn On Instant Totals**. |
+| 1 | On the **Rollup Builder** tab, build a rollup on **Contact**, field **Test shift hours**, counting **Shift, by Volunteer**, **Sum** of **Hours**, mode **Instantly, and checked every night (recommended)**. Stay on **Check and save**. | The notice "Instant totals are not available yet for Shifts..." is shown and **Mode** offers **Every night** and **Instantly, and checked every night (recommended)** only. Under **Mode**: **Not set up: these totals update every night and when you click Recalculate.** with **Turn On Instant Totals**. |
 | 2 | Save. Open **Advanced** below the rollups to reach **Instant Totals**. | **Shift** is listed: **Not set up**, **1 instant rollup counts this object.**, and **Turn On Instant Totals**. |
 | 3 | Click **Turn On Instant Totals**. | **Turn On Instant Totals for Shift** opens with five steps, the **Trigger** (`trigger BarnRollup_Shift_c on Shift__c (...)` with one line, `RollupInstantTrigger.run();`), the **Test Class** (`BarnRollup_Shift_c_Test`), a CLI command naming `--tests BarnRollup_Shift_c_Test`, and **Download Deploy Package**. |
 | 4 | Click **Download Deploy Package**. | `BarnRollup_Shift_c.zip` downloads, holding `package.xml`, `triggers/BarnRollup_Shift_c.trigger` and `classes/BarnRollup_Shift_c_Test.cls` with their `-meta.xml` files. |
@@ -536,7 +536,7 @@ The **Records to count** option in step 2 is named from your org's object and fi
 | 1 | Click **New Rollup**. | Above the steps, a sentence starting "Show (not chosen yet) from (not chosen yet)". Only the part for step 1 can be clicked. |
 | 2 | Choose **Account** and **Test Children Count**, click **Next**, choose **Contact, by Account ID** and click **Next**. | The sentence now names **Contact, by Account ID** and **Account: Test Children Count**. Under **Calculation**: "Not available for Test Children Count: Any, None, Text list, Text list, each value once. To use one of them, choose another field in step 1." |
 | 3 | Choose **Sum**. | **Field to calculate** lists only number, currency and percent fields of Contact, and the line under it reads "Only number, currency and percent fields are listed, because Sum works on numbers." |
-| 4 | Choose **Count**, click **Next** twice. On step 5 read **What Each Choice Means**. | Three lines: "Instantly, after the save: Test Children Count changes within about a minute after one of the Contacts is saved.", "Every night: Test Children Count is recalculated at 2:00 AM each night, so a change made today shows tomorrow." (or the time you set), and "Both (recommended): instantly, and the nightly run at 2:00 AM puts right anything a save missed." |
+| 4 | Choose **Count**, click **Next** twice. On step 5 read **What Each Choice Means**. | Three lines: "Instantly, after the save: Test Children Count changes within about a minute after one of the Contacts is saved.", "Every night: Test Children Count is recalculated at 2:00 AM each night, so a change made today shows tomorrow." (or the time you set), and "Instantly, and checked every night (recommended): instantly, and the nightly run at 2:00 AM puts right anything a save missed." |
 | 5 | Click the **Contact, by Account ID** part of the sentence. | Step 2 opens. Click **Cancel**. |
 | 6 | Click **Edit** on **Test children per household**. | Every part of the sentence can be clicked; the conditions part reads "only those that meet its conditions (1)". Click **Cancel**. |
 
@@ -606,6 +606,7 @@ The **Records to count** option in step 2 is named from your org's object and fi
 | 6 | Log in as the staff user and open **The Garcia Family**. | No card: it shows only to people with Manage BarnCRM Settings until you change its visibility. As admin, edit the page, remove the card's visibility filter and save; as the staff user, reload. | 
 | 6a | Read the card as the staff user. | The same entry without the admin line. |
 | 7 | Open an account no rollup fills (or switch the test rollup off and click **Refresh**). | "No BarnCRM rollup you can see fills a field on this record." |
+| 8 | As admin, open a household or organization with Fundraising's totals (and Volunteers', if installed). | The card loads with no error. Every total is explained, or the ones that fit are explained in full and a note at the end says how many more rollups are not explained. |
 
 **Cleanup:** switch the test rollup back on if you switched it off; put the card's visibility filter back (Manage BarnCRM Settings is true), or remove the component if you added it only for this script.
 
@@ -665,7 +666,7 @@ The **Records to count** option in step 2 is named from your org's object and fi
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Rollups**. | **Hours between large record runs** shows **1** with a **Default** badge. |
+| 1 | Open **BarnCRM Settings**, **Rollups**. | **Hours between big-record recalculations** shows **1** with a **Default** badge. |
 | 2 | Open the **Rollup Builder** tab. | Under the nightly schedule line: "A record with very many records under it ... at most once an hour ...". |
 | 3 | Add a gift allocated to the large fund, wait five minutes, then add a second. | The fund's **Total Raised** includes the first gift within minutes; the second is not in it yet, and **Needs Attention** shows no Failed entry. |
 | 4 | Wait until an hour after the first recalculation. | **Total Raised** includes both gifts. |
@@ -693,7 +694,7 @@ The **Records to count** option in step 2 is named from your org's object and fi
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Rollups**. | **Night of the full recalculation** shows **Sunday** with a **Default** badge; the list offers Sunday to Saturday and **Every night**. |
+| 1 | Open **BarnCRM Settings**, **Rollups**. | **Night to recalculate every total** shows **Sunday** with a **Default** badge; the list offers Sunday to Saturday and **Every night**. |
 | 2 | Open the **Rollup Builder** tab. | Under the nightly schedule line: "The nightly run recalculates every Every night and Both total over every record on Sunday nights ...". |
 | 3 | Set the night to tomorrow's day of the week; after tomorrow's run, open **Apex Jobs** in Setup. | The night's rollup job is **RollupFullRecalcBatch**. |
 | 4 | Set the night to another day and add a gift during the day. After the next night's run, open **Apex Jobs**. | The night's rollup job is **RollupNightlyBatch**; the gift's donor shows the new total; donors whose gifts did not change keep their earlier **Rollups last calculated** time. |
@@ -720,7 +721,7 @@ The **Records to count** option in step 2 is named from your org's object and fi
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Rollups**. | **Turn on Rollup Builder** is ticked, with **Default rollup mode** and the other Rollups settings below it. |
+| 1 | Open **BarnCRM Settings**, **Rollups**. | **Turn on Rollup Builder** is ticked, with **How new rollups update** and the other Rollups settings below it. |
 | 2 | Untick **Turn on Rollup Builder** and save. | The section shows only **Turn on Rollup Builder**. |
 | 3 | Open **The Garcia Family** and add a person with **Household Role** **Child**. | The save works; **Test children per household** stays at its old value. |
 | 4 | On the **Rollup Builder** tab, click **Recalculate** on **Test children per household**. | "Rollup Builder is turned off in BarnCRM Settings. Turn it on there to recalculate." Nothing is recalculated. |

@@ -36,7 +36,7 @@ jest.mock('@salesforce/label/c.Core_Settings_HelpAria', () => ({ default: 'About
 
 jest.mock(
   '@salesforce/label/c.Core_Settings_KeepDefaultAria',
-  () => ({ default: 'Keep {0} as a saved setting' }),
+  () => ({ default: 'Keep This Setting: {0}' }),
   { virtual: true }
 );
 
@@ -61,9 +61,6 @@ jest.mock('@salesforce/apex/SettingsController.getRecentChanges', () => ({ defau
   virtual: true
 });
 jest.mock('@salesforce/apex/SettingsController.getSaveOutcome', () => ({ default: jest.fn() }), {
-  virtual: true
-});
-jest.mock('@salesforce/apex/SettingsController.search', () => ({ default: jest.fn() }), {
   virtual: true
 });
 jest.mock(
@@ -1381,8 +1378,7 @@ describe('c-settings-console', () => {
       await settle();
       getRecentChanges.mockClear();
 
-      const panel = element.shadowRoot.querySelector('h3[data-key="Core_Organization_Address"]')
-        .parentElement.nextElementSibling;
+      const panel = element.shadowRoot.querySelector('[data-panel]');
       panel.dispatchEvent(new CustomEvent('settingssaved'));
       await settle();
 
@@ -1440,7 +1436,7 @@ describe('c-settings-console', () => {
       const button = keepButton(element, 'Coexistence_Mode__c');
       expect(button.label).toBe('c.Core_Settings_KeepDefaultButton');
       expect(button.ariaLabel || button.getAttribute('aria-label')).toBe(
-        'Keep Coexistence_Mode__c as a saved setting'
+        'Keep This Setting: Coexistence_Mode__c'
       );
       expect(keepButton(element, 'Error_Digest_Frequency__c')).toBeNull();
     });
@@ -1632,63 +1628,123 @@ describe('c-settings-console', () => {
     });
 
     const banner = (element) => element.shadowRoot.querySelector('[data-id="defaults-banner"]');
-    const keepAll = (element) => element.shadowRoot.querySelector('[data-id="keep-all"]');
 
-    it('marks each unsaved default with a badge under one section banner (UX PR 6)', async () => {
+    it('marks each unsaved default with a badge and shows no section banner', async () => {
       getConsoleModel.mockResolvedValue(defaultsModel(true));
       const element = build();
       await settle();
 
-      expect(banner(element).textContent).toContain('c.Core_Settings_DefaultsBannerTitle');
+      expect(banner(element)).toBeNull();
+      expect(element.shadowRoot.querySelector('[data-id="keep-all"]')).toBeNull();
       const badge = element.shadowRoot.querySelector(
         '[data-default-note="Coexistence_Mode__c"] lightning-badge'
       );
       expect(badge.label).toBe('c.Core_Settings_DefaultBadge');
-      expect(keepAll(element).label).toBe('c.Core_Settings_KeepAllDefaults');
     });
 
-    it('keeps every keepable default in one save, skipping edits and detected defaults', async () => {
-      const withDetection = defaultsModel(true);
-      withDetection.sections[0].settings.push({
-        ...withDetection.sections[0].settings[0],
-        key: 'Household_Membership_Mode__c',
-        value: 'Contact',
-        detectionMayChange: true
-      });
-      getConsoleModel.mockResolvedValue(withDetection);
-      saveSettings.mockResolvedValue(defaultsModel(true, false));
-      const element = build();
-      await settle();
-
-      element.shadowRoot
-        .querySelector('lightning-input[data-key="Stale_Record_Years__c"]')
-        .dispatchEvent(new CustomEvent('change'));
-      await settle();
-      keepAll(element).click();
-      await settle();
-
-      expect(saveSettings).toHaveBeenCalledTimes(1);
-      expect(saveSettings).toHaveBeenCalledWith({ values: { Coexistence_Mode__c: 'Standalone' } });
-      expect(saveBar(element).dirtyCount).toBe(1);
-    });
-
-    it('shows David the banner without Keep All Defaults', async () => {
+    it('shows no banner for David either', async () => {
       getConsoleModel.mockResolvedValue(defaultsModel(false));
       const element = build();
       await settle();
 
-      expect(banner(element)).not.toBeNull();
-      expect(keepAll(element)).toBeNull();
+      expect(banner(element)).toBeNull();
     });
 
-    it('shows no banner when every default is saved', async () => {
-      const saved = defaultsModel(true, false);
-      saved.sections[0].settings[1].unsavedDefault = false;
-      getConsoleModel.mockResolvedValue(saved);
-      const element = build();
-      await settle();
+    describe('Save All Defaults', () => {
+      it('reads Save All Defaults with nothing changed and sends every keepable default', async () => {
+        getConsoleModel.mockResolvedValue(defaultsModel(true));
+        saveSettings.mockResolvedValue(defaultsModel(true, false));
+        const element = build();
+        await settle();
 
-      expect(banner(element)).toBeNull();
+        expect(saveBar(element).saveLabel).toBe('c.Core_Settings_SaveAllDefaults');
+        expect(saveBar(element).actionable).toBe(true);
+        expect(saveBar(element).dirtyCount).toBe(0);
+        expect(saveBar(element).message).toBe('c.Core_Settings_SaveAllDefaultsMany');
+
+        clickSave(element);
+        await settle();
+
+        expect(saveSettings).toHaveBeenCalledTimes(1);
+        expect(saveSettings).toHaveBeenCalledWith({
+          values: { Coexistence_Mode__c: 'Standalone', Stale_Record_Years__c: '5' }
+        });
+      });
+
+      it('leaves out a default detection may replace or that has its own text', async () => {
+        const withExtras = defaultsModel(true);
+        const base = withExtras.sections[0].settings[0];
+        withExtras.sections[0].settings.push(
+          {
+            ...base,
+            key: 'Household_Membership_Mode__c',
+            value: 'Contact',
+            detectionMayChange: true
+          },
+          { ...base, key: 'Other_Mode__c', defaultText: 'Shown from the org' }
+        );
+        getConsoleModel.mockResolvedValue(withExtras);
+        saveSettings.mockResolvedValue(defaultsModel(true, false));
+        const element = build();
+        await settle();
+
+        clickSave(element);
+        await settle();
+
+        expect(saveSettings).toHaveBeenCalledWith({
+          values: { Coexistence_Mode__c: 'Standalone', Stale_Record_Years__c: '5' }
+        });
+      });
+
+      it('reads Save once something is changed and sends the edit with the defaults in one save', async () => {
+        getConsoleModel.mockResolvedValue(defaultsModel(true));
+        saveSettings.mockResolvedValue(defaultsModel(true, false));
+        const element = build();
+        await settle();
+
+        const input = element.shadowRoot.querySelector(
+          'lightning-input[data-key="Stale_Record_Years__c"]'
+        );
+        input.value = '7';
+        input.dispatchEvent(new CustomEvent('change'));
+        await settle();
+
+        expect(saveBar(element).saveLabel).toBe('c.Core_Kit_Save');
+        expect(saveBar(element).actionable).toBe(false);
+        expect(saveBar(element).dirtyCount).toBe(1);
+        expect(saveBar(element).message).toBe('c.Core_Settings_UnsavedPlusDefaults');
+
+        clickSave(element);
+        await settle();
+
+        expect(saveSettings).toHaveBeenCalledTimes(1);
+        expect(saveSettings).toHaveBeenCalledWith({
+          values: { Coexistence_Mode__c: 'Standalone', Stale_Record_Years__c: '7' }
+        });
+      });
+
+      it('stays out of the way when there is nothing to keep', async () => {
+        const allSaved = defaultsModel(true, false);
+        allSaved.sections[0].settings.forEach((row) => {
+          row.unsavedDefault = false;
+        });
+        getConsoleModel.mockResolvedValue(allSaved);
+        const element = build();
+        await settle();
+
+        expect(saveBar(element).actionable).toBe(false);
+        clickSave(element);
+        await settle();
+        expect(saveSettings).not.toHaveBeenCalled();
+      });
+
+      it('offers David no Save All Defaults', async () => {
+        getConsoleModel.mockResolvedValue(defaultsModel(false));
+        const element = build();
+        await settle();
+
+        expect(saveBar(element)).toBeNull();
+      });
     });
   });
 
@@ -2034,6 +2090,413 @@ describe('c-settings-console', () => {
 
       const note = element.shadowRoot.querySelector(`[data-turned-on="${RISKY}"]`);
       expect(note.textContent).toContain('Turned on by Maria');
+    });
+  });
+
+  describe('Help lines and rows shown only when', () => {
+    const row = (name, dataType, extra = {}) => ({
+      key: `${name}__c`,
+      name,
+      label: name,
+      description: `About ${name}.`,
+      dataType,
+      component: null,
+      helpUrl: null,
+      value: null,
+      checked: false,
+      options: [],
+      ...extra
+    });
+    const checkbox = (name, checked, extra = {}) =>
+      row(name, 'Checkbox', { checked, value: String(checked), ...extra });
+
+    function shownWhenModel() {
+      return {
+        canEdit: true,
+        hiddenControllers: ['Portal_Enabled'],
+        sections: [
+          {
+            name: 'Memberships',
+            settings: [
+              checkbox('Memberships_Reminders_Enabled', false, {
+                helpLine: 'Emails members before their membership ends.'
+              }),
+              row('Memberships_Reminder_Days', 'Number', {
+                value: '30',
+                unsavedDefault: true,
+                shownWhen: 'Memberships_Reminders_Enabled=true'
+              }),
+              row('Memberships_Grace_Days', 'Number', { value: '10', unsavedDefault: true })
+            ]
+          },
+          {
+            name: 'Projects',
+            settings: [
+              checkbox('Projects_Time_Tracking_Enabled', true),
+              checkbox('Projects_PSA_Enabled', true, {
+                shownWhen: 'Projects_Time_Tracking_Enabled=true'
+              }),
+              checkbox('Projects_Billing_Enabled', true, {
+                shownWhen: 'Projects_PSA_Enabled=true'
+              }),
+              row('Projects_Invoice_Due_Days', 'Number', {
+                value: '30',
+                shownWhen: 'Projects_Billing_Enabled=true'
+              })
+            ]
+          },
+          {
+            name: 'Payments',
+            settings: [checkbox('Payments_Enabled', false)]
+          },
+          {
+            name: 'Events',
+            settings: [
+              row('Events_Name_Format', 'Text', { value: 'Name' }),
+              checkbox('Events_Online_Payments', false, { shownWhen: 'Payments_Enabled=true' }),
+              row('Events_Survey_Template', 'Text', {
+                value: 'Survey',
+                shownWhen: 'Surveys_Not_Installed=true'
+              }),
+              row('Events_Portal_Note', 'Text', {
+                value: 'Note',
+                shownWhen: 'Portal_Enabled=true'
+              })
+            ]
+          },
+          {
+            name: 'Portals',
+            settings: [
+              row('Portal_Code_Minutes', 'Number', {
+                value: '15',
+                shownWhen: 'Portal_Enabled=true'
+              })
+            ]
+          }
+        ]
+      };
+    }
+
+    // Every row is known on the page by its DeveloperName, never by its settings field.
+    const input = (element, name) =>
+      element.shadowRoot.querySelector(`lightning-input[data-key="${name}"]`);
+    const navNames = (element) =>
+      Array.from(
+        element.shadowRoot.querySelectorAll('lightning-vertical-navigation-item-icon')
+      ).map((item) => item.name);
+
+    async function tick(element, name, checked) {
+      const box = input(element, name);
+      box.checked = checked;
+      box.dispatchEvent(new CustomEvent('change'));
+      await settle();
+    }
+
+    beforeEach(() => {
+      getConsoleModel.mockResolvedValue(shownWhenModel());
+      saveSettings.mockResolvedValue(shownWhenModel());
+    });
+
+    it('shows the help line under the name and ties it to the control for screen readers', async () => {
+      const element = build();
+      await settle();
+
+      const line = element.shadowRoot.querySelector(
+        '[data-help-line="Memberships_Reminders_Enabled"]'
+      );
+      expect(line.textContent.trim()).toBe('Emails members before their membership ends.');
+      const control = input(element, 'Memberships_Reminders_Enabled');
+      expect(control.getAttribute('aria-describedby')).toBe(line.getAttribute('id'));
+      const group = line.closest('div[role="group"]');
+      expect(group.getAttribute('aria-describedby')).toBeNull();
+      // The description stays behind the (i).
+      expect(group.querySelector('c-barn-help').content).toBe(
+        'About Memberships_Reminders_Enabled.'
+      );
+      // A row with no help line renders as before.
+      const plain = input(element, 'Memberships_Grace_Days');
+      expect(plain.closest('div[role="group"]').querySelector('[data-help-line]')).toBeNull();
+      expect(plain.getAttribute('aria-describedby')).toBeNull();
+      await expectAccessible(element);
+    });
+
+    it('tells a screen reader how many rows a switch showed or hid', async () => {
+      const element = build();
+      await settle();
+      const shell = element.shadowRoot.querySelector('c-barn-page-shell');
+      expect(shell.statusMessage).toBeUndefined();
+
+      // Help text reads as its key in these tests.
+      await tick(element, 'Memberships_Reminders_Enabled', true);
+      expect(shell.statusMessage).toBe('c.Core_Settings_RowsShownOne');
+
+      openSection('Projects');
+      await settle();
+      await tick(element, 'Projects_Time_Tracking_Enabled', false);
+      expect(shell.statusMessage).toBe('c.Core_Settings_RowsHiddenMany');
+    });
+
+    it('names a hidden number that is out of range instead of sending it', async () => {
+      const ranged = shownWhenModel();
+      ranged.sections[0].settings[1].minValue = 1;
+      ranged.sections[0].settings[1].maxValue = 365;
+      ranged.sections[0].settings[0].label = 'Send renewal reminders';
+      ranged.sections[0].settings[1].label = 'Days before renewal';
+      getConsoleModel.mockResolvedValue(ranged);
+      const element = build();
+      await settle();
+      await tick(element, 'Memberships_Reminders_Enabled', true);
+      const days = input(element, 'Memberships_Reminder_Days');
+      days.value = '900';
+      days.dispatchEvent(new CustomEvent('change'));
+      await settle();
+      await tick(element, 'Memberships_Reminders_Enabled', false);
+
+      clickSave(element);
+      await settle();
+
+      expect(saveSettings).not.toHaveBeenCalled();
+      const message = element.shadowRoot.querySelector('p[role="status"][aria-live="polite"]');
+      expect(message.textContent).toBe('c.Core_Settings_HiddenNumberOutOfRange');
+      expect(message.className).toContain('slds-text-color_error');
+    });
+
+    it('reveals a row the moment its checkbox is ticked and hides it when unticked', async () => {
+      const element = build();
+      await settle();
+      expect(input(element, 'Memberships_Reminder_Days')).toBeNull();
+
+      await tick(element, 'Memberships_Reminders_Enabled', true);
+      expect(input(element, 'Memberships_Reminder_Days')).not.toBeNull();
+
+      await tick(element, 'Memberships_Reminders_Enabled', false);
+      expect(input(element, 'Memberships_Reminder_Days')).toBeNull();
+    });
+
+    it('keeps an edit made before a row hid, and saves it', async () => {
+      const element = build();
+      await settle();
+      await tick(element, 'Memberships_Reminders_Enabled', true);
+      const days = input(element, 'Memberships_Reminder_Days');
+      days.value = '45';
+      days.dispatchEvent(new CustomEvent('change'));
+      await settle();
+      await tick(element, 'Memberships_Reminders_Enabled', false);
+      expect(input(element, 'Memberships_Reminder_Days')).toBeNull();
+
+      clickSave(element);
+      await settle();
+
+      expect(saveSettings).toHaveBeenCalledWith({
+        values: {
+          Memberships_Grace_Days: '10',
+          Memberships_Reminders_Enabled: false,
+          Memberships_Reminder_Days: '45'
+        }
+      });
+    });
+
+    it('saves only the defaults of the rows on screen with Save All Defaults', async () => {
+      const element = build();
+      await settle();
+      expect(saveBar(element).saveLabel).toBe('c.Core_Settings_SaveAllDefaults');
+
+      clickSave(element);
+      await settle();
+
+      // Reminder days has an unsaved default too, but its row is hidden.
+      expect(saveSettings).toHaveBeenCalledWith({ values: { Memberships_Grace_Days: '10' } });
+    });
+
+    it('hides a whole chain when the first switch in it is turned off', async () => {
+      const element = build();
+      await settle();
+      openSection('Projects');
+      await settle();
+      expect(input(element, 'Projects_Invoice_Due_Days')).not.toBeNull();
+
+      await tick(element, 'Projects_Time_Tracking_Enabled', false);
+
+      ['Projects_PSA_Enabled', 'Projects_Billing_Enabled', 'Projects_Invoice_Due_Days'].forEach(
+        (name) => expect(input(element, name)).toBeNull()
+      );
+      expect(input(element, 'Projects_Time_Tracking_Enabled')).not.toBeNull();
+    });
+
+    it('follows a switch on another page, ignores one not installed, and hides for one hidden', async () => {
+      const element = build();
+      await settle();
+      openSection('Events');
+      await settle();
+      expect(input(element, 'Events_Online_Payments')).toBeNull();
+      // Not installed: the condition is ignored, so the row shows.
+      expect(input(element, 'Events_Survey_Template')).not.toBeNull();
+      // Installed but not on the page: the row it depends on is hidden, so it is too.
+      expect(input(element, 'Events_Portal_Note')).toBeNull();
+
+      openSection('Payments');
+      await settle();
+      await tick(element, 'Payments_Enabled', true);
+      openSection('Events');
+      await settle();
+
+      expect(input(element, 'Events_Online_Payments')).not.toBeNull();
+    });
+
+    it('leaves out of the section list a page whose every row is hidden', async () => {
+      const element = build();
+      await settle();
+
+      expect(navNames(element)).toEqual(['Memberships', 'Projects', 'Payments', 'Events']);
+    });
+
+    it('hands search its rows, marking the hidden ones with what they wait on', async () => {
+      const element = build();
+      await settle();
+      const search = element.shadowRoot.querySelector('c-settings-search');
+      const hiddenIds = () => search.rows.filter((hit) => hit.hidden).map((hit) => hit.id);
+      expect(hiddenIds()).toEqual(
+        expect.arrayContaining([
+          'Memberships_Reminder_Days',
+          'Events_Online_Payments',
+          'Portal_Code_Minutes'
+        ])
+      );
+      const days = search.rows.find((hit) => hit.id === 'Memberships_Reminder_Days');
+      expect(days).toEqual(
+        expect.objectContaining({
+          section: 'Memberships',
+          key: 'Memberships_Reminder_Days__c',
+          waitsOn: 'c.Core_Settings_ShowsWhen'
+        })
+      );
+
+      await tick(element, 'Memberships_Reminders_Enabled', true);
+      expect(hiddenIds()).not.toContain('Memberships_Reminder_Days');
+    });
+
+    it('keeps rows of two modules that share a settings field apart, end to end', async () => {
+      const shared = (name, section, extra) =>
+        checkbox(name, false, { key: 'Reminders_Enabled__c', section, ...extra });
+      const sharedModel = {
+        canEdit: true,
+        hiddenControllers: [],
+        sections: [
+          {
+            name: 'Events',
+            settings: [
+              shared('Events_Reminders_Enabled', 'Events', {}),
+              row('Events_Reminder_Lead_Days', 'Number', {
+                value: '2',
+                shownWhen: 'Events_Reminders_Enabled=true'
+              })
+            ]
+          },
+          {
+            name: 'Governance Hub',
+            settings: [
+              checkbox('Governance_Hub_Enabled', false),
+              shared('CorporateHub_Reminders_Enabled', 'Governance Hub', {
+                shownWhen: 'Governance_Hub_Enabled=true'
+              })
+            ]
+          }
+        ]
+      };
+      getConsoleModel.mockResolvedValue(sharedModel);
+      saveSettings.mockResolvedValue(sharedModel);
+      const element = build();
+      await settle();
+
+      // Governance Hub is off, so its reminder switch hides; Events' own switch stays.
+      expect(input(element, 'Events_Reminders_Enabled')).not.toBeNull();
+      await tick(element, 'Events_Reminders_Enabled', true);
+      expect(input(element, 'Events_Reminder_Lead_Days')).not.toBeNull();
+
+      clickSave(element);
+      await settle();
+      // Sent by DeveloperName, so the server saves it to Events' group, not the hub's.
+      expect(saveSettings).toHaveBeenCalledWith({ values: { Events_Reminders_Enabled: true } });
+    });
+  });
+
+  describe('Messages and implicit defaults', () => {
+    it('shows Saving in the body colour and only Saved in green', async () => {
+      const realTimeout = global.setTimeout;
+      // The two second wait between questions runs at once here.
+      jest.spyOn(global, 'setTimeout').mockImplementation((fn) => realTimeout(fn, 0));
+      getConsoleModel.mockResolvedValue(model(true));
+      saveSettings.mockResolvedValue({ ...model(true), deploymentId: '0Af000000000001' });
+      getSaveOutcome
+        .mockResolvedValueOnce({ status: 'Pending' })
+        .mockResolvedValueOnce({ status: 'Succeeded' });
+      const element = build();
+      await settle();
+      const text = element.shadowRoot.querySelector('lightning-input[data-kind="Text"]');
+      text.value = 'changed';
+      text.dispatchEvent(new CustomEvent('change'));
+      await settle();
+
+      clickSave(element);
+      await settle();
+      const saving = element.shadowRoot.querySelector('p[aria-live="polite"]');
+      expect(saving.textContent).toBe('c.Core_Settings_SavingMessage');
+      expect(saving.className).not.toContain('slds-text-color_success');
+
+      for (let i = 0; i < 6; i++) {
+        // eslint-disable-next-line no-await-in-loop
+        await settle();
+      }
+      const saved = element.shadowRoot.querySelector('p[aria-live="polite"]');
+      expect(saved.textContent).toBe('c.Core_Settings_SavedMessage');
+      expect(saved.className).toContain('slds-text-color_success');
+      global.setTimeout.mockRestore();
+    });
+
+    it('never keeps in passing a default that detection still decides', async () => {
+      const decided = {
+        canEdit: true,
+        sections: [
+          {
+            name: 'Households',
+            settings: [
+              {
+                key: 'Household_Membership_Mode__c',
+                name: 'Household_Membership_Mode',
+                label: 'How people belong to a household',
+                dataType: 'Picklist',
+                value: 'Contact',
+                options: [{ value: 'Contact', label: 'Simple' }],
+                unsavedDefault: true,
+                detectionMayChange: false,
+                detectionDecides: true
+              },
+              {
+                key: 'Household_Name_Pattern__c',
+                name: 'Household_Name_Pattern',
+                label: 'Household name pattern',
+                dataType: 'Text',
+                value: '{LastName} Household',
+                unsavedDefault: true
+              }
+            ]
+          }
+        ]
+      };
+      getConsoleModel.mockResolvedValue(decided);
+      saveSettings.mockResolvedValue(decided);
+      const element = build();
+      await settle();
+      // The row still offers its own Keep This Setting: keeping it by hand is a real choice.
+      expect(
+        element.shadowRoot.querySelector('[data-keep="Household_Membership_Mode"]')
+      ).not.toBeNull();
+
+      clickSave(element);
+      await settle();
+      expect(saveSettings).toHaveBeenCalledWith({
+        values: { Household_Name_Pattern: '{LastName} Household' }
+      });
     });
   });
 });

@@ -40,9 +40,9 @@ Core, for any organization. The **Nonprofit Edition** is Core with the nonprofit
 modules this list offers is decided by one choice, **Show Nonprofit Modules**, asked in the first
 step of [Getting Started](getting-started.md) and changed here at any time.
 
-The list starts with Core and the 10 modules every organization can use: BarnCRM Events,
-BarnCRM Form Builder, BarnCRM Portal Builder, BarnCRM Integration Builder, BarnCRM Address
-Verification, BarnCRM Memberships, BarnCRM Projects, BarnCRM Advanced Reporting, BarnCRM
+The list starts with Core and the 9 modules every organization can use: BarnCRM Events,
+BarnCRM Form Builder, BarnCRM Portal Builder, BarnCRM Integration Builder, BarnCRM
+Memberships, BarnCRM Projects, BarnCRM Advanced Reporting, BarnCRM
 Migration Assistant and BarnCRM Org Optimizer. BarnCRM Form Builder and BarnCRM Portal Builder
 are the two areas of one package, **BarnCRM Forms and Portals**.
 

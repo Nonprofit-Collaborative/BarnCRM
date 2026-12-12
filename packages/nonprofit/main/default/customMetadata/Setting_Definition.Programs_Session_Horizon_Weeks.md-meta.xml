@@ -47,4 +47,8 @@
         <value xsi:type="xsd:string">programs.md</value>
     </values>
     <values><field>Default_Value__c</field><value xsi:type="xsd:string">8</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Repeating session schedules keep this many weeks of future sessions created, 1 to 26. Default 8.</value>
+  </values>
 </CustomMetadata>

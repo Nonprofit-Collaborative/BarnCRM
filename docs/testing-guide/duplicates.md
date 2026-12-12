@@ -207,7 +207,7 @@ Before you start: an org from [Before you test](before-you-test.md) on the Perso
 ## T-DUP-14: Similar Names, Household Aware
 
 **Purpose:** Confirm the scan pairs similar names only with something else in common, and treats one household as family.
-**Prerequisites:** admin. In **BarnCRM Settings**, **Duplicate Manager**, **Fuzzy name match** reads **90**.
+**Prerequisites:** admin. In **BarnCRM Settings**, **Duplicate Manager**, **How alike names must be to pair (%)** reads **90**.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -220,13 +220,13 @@ Before you start: an org from [Before you test](before-you-test.md) on the Perso
 
 ## T-DUP-15: Merge Rules and the Setting for Other Fields
 
-**Purpose:** Confirm merge rules are listed on the Custom Metadata page, a bad one is refused, and the setting for other fields shows its default.
+**Purpose:** Confirm merge rules are listed on the Lists You Can Add To page, a bad one is refused, and the setting for other fields shows its default.
 **Prerequisites:** admin with **BarnCRM Admin**. In an org where BarnCRM is installed as a package, **Deploy Metadata from Non-Certified Package Versions via Apex** is on in Setup, **Apex Settings** (if it is off, a save fails with a message naming it).
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | In **BarnCRM Settings**, open **Duplicate Manager**. | **Fuzzy name match** reads **90** and **Merge rule for other fields** reads **Not blank**, each with a description. Change **Merge rule for other fields** to **Most recent** and save: **Saved.** Change it back to **Not blank** and save. |
-| 2 | Open **Custom Metadata**. | Two lists: **Relationship types** and **Merge Rules**, the second empty with a line explaining it. |
+| 1 | In **BarnCRM Settings**, open **Duplicate Manager**. | **How alike names must be to pair (%)** reads **90** and **Auto-merge: which value a field keeps** reads **Not blank**, each with a description. Change **Auto-merge: which value a field keeps** to **Most recent** and save: **Saved.** Change it back to **Not blank** and save. |
+| 2 | Open **Lists You Can Add To**. | Two lists: **Relationship types** and **Merge Rules**, the second empty with a line explaining it. |
 | 3 | Under **Merge Rules**, add a row: **Field Name** `AccountId`, **Rule** **Most recent**, and save. | Refused: **AccountId is not a person field a merge can change.** and the rest of the sentence. |
 | 4 | Change **Field Name** to `Email` and save. | **Saved** once Salesforce applies it. The row lists **Email**, **Most recent**. |
 | 5 | Add another row: **Field Name** `Email`, **Rule** **Oldest record**, and save. | Refused: an active row already names **Email**. |
@@ -240,7 +240,7 @@ Before you start: an org from [Before you test](before-you-test.md) on the Perso
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | In **BarnCRM Settings**, open **Duplicate Manager**. | **Exact match for auto-merge** reads **Name and email**, with a description. |
+| 1 | In **BarnCRM Settings**, open **Duplicate Manager**. | **What auto-merge requires to match** reads **Name and email**, with a description. |
 | 2 | Open the **Duplicate Manager** tab and, under **More Duplicate Tools**, select **Auto-Merge**. | The **Advanced Duplicates** tab opens on **Auto-Merge**: the intro, **Exact match: Name and email.**, **Preview Exact Matches**, and **Recent Runs** reading **No auto-merge in the last 15 days.** |
 | 3 | Click **Preview Exact Matches**. | **Pairs To Merge (1)**: the Ann pair only, with **Keep:**, **Merge away:** and the values that will change (for example **Phone: (blank) becomes ...**), or **No values change.** The Ben pair is not listed. |
 | 4 | Click **Merge 1 Pairs**, then **Cancel**. | Nothing is merged; the preview stays. |
@@ -301,7 +301,7 @@ Before you start: an org from [Before you test](before-you-test.md) on the Perso
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open the **Duplicate Manager** tab and, under **More Duplicate Tools**, select **Merge Records**. | The **Advanced Duplicates** tab opens on **Merge Records**. The area says Merge Records is off, with nothing to choose. |
-| 2 | In **BarnCRM Settings**, **Duplicate Manager**, turn on **Turn on merge records** and save. Reopen **Advanced Duplicates**, then **Merge Records**. | The intro, **Object**, a disabled **Compare** and **Recent Merges** reading that nothing was merged in the last 15 days. |
+| 2 | In **BarnCRM Settings**, **Duplicate Manager**, turn on **Turn on merging other BarnCRM records** and save. Reopen **Advanced Duplicates**, then **Merge Records**. | The intro, **Object**, a disabled **Compare** and **Recent Merges** reading that nothing was merged in the last 15 days. |
 | 3 | Choose **Object** Fund, pick `Zztest Fund A` as **First Record** and `Zztest Fund B` as **Second Record**, click **Compare**. | The two funds side by side, `Zztest Fund A` chosen as **Record to Keep**. **Description** shows the value `Merge test` selected (merge rule Not blank). No owner, record type or unique field rows. |
 | 4 | Tick **Only Differences**. | Only rows whose values differ remain. |
 | 5 | Click **Merge** and confirm. | A message: merged, 2 related records moved (the gift and the file link), 1 value changed. The comparison closes. **Recent Merges** lists `Fund: Zztest Fund B` with **Undo**. |

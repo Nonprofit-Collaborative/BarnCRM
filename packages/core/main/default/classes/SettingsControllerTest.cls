@@ -112,32 +112,103 @@ private class SettingsControllerTest {
 		}
 	}
 
+	/**
+	 * A row of a feature that is off arrives with the condition the console hides it by; a switch
+	 * that is not shown at all is left out, and named as hidden so the rows that name it hide too.
+	 */
 	@IsTest
-	static void hidesTheRowsOfAFeatureThatIsOff() {
+	static void theRowsOfAFeatureThatIsOffHideByTheirSwitch() {
 		System.runAs(TestUsers.admin()) {
 			stubDefinitions();
+			SettingDefinitionSelector.stubbedRows[0].Shown_When__c = 'Payments_Enabled=true';
+			SettingDefinitionSelector.stubbedRows[1].Shown_When__c = 'Households_Enabled=true';
+			SettingDefinitionSelector.stubbedRows.add(
+				new Setting_Definition__mdt(
+					DeveloperName = 'Payments_Enabled',
+					MasterLabel = 'Turn on Payments',
+					Setting_Key__c = 'Payments_Enabled__c',
+					Section__c = 'Payments',
+					Module__c = 'Core',
+					Data_Type__c = 'Checkbox',
+					Sort_Order__c = 1
+				)
+			);
+			// Payments serves only modules that charge, and none is installed here.
+			FeatureSwitchService.onlyWithIsMetInTests = false;
+			for (String moduleName : new List<String>{ 'Giving', 'Events', 'Memberships', 'Projects' }) {
+				ModuleDetectionService.installedOverride.put(moduleName, false);
+			}
 			TestSettings.newInstall();
 
 			Test.startTest();
 			SettingsController.ConsoleModel model = SettingsController.getConsoleModel();
 			Test.stopTest();
 
-			Set<String> keys = new Set<String>();
+			Map<String, SettingsController.SettingModel> byKey = new Map<String, SettingsController.SettingModel>();
 			for (SettingsController.SectionModel section : model.sections) {
 				for (SettingsController.SettingModel setting : section.settings) {
-					keys.add(setting.key);
+					byKey.put(setting.key, setting);
 				}
 			}
-			Assert.isFalse(
-				keys.contains(CHECKBOX_KEY),
-				'Household upkeep is off on a new install, so its row is hidden'
+			Assert.areEqual(
+				'Households_Enabled=true',
+				byKey.get(CHECKBOX_KEY).shownWhen,
+				'Household upkeep is off on a new install; its row arrives with the switch it waits for'
 			);
-			Assert.isFalse(
-				keys.contains(TEXT_KEY),
-				'The naming pattern rows belong to Household upkeep, so they are hidden too'
+			Assert.isFalse(byKey.containsKey('Payments_Enabled__c'), 'A switch that is not shown is left out');
+			Assert.isTrue(
+				model.hiddenControllers.contains('Payments_Enabled'),
+				'And named, so the rows that depend on it hide with it: ' + model.hiddenControllers
 			);
-			Assert.isTrue(keys.contains('Test_Fit_Choice__c'), 'A row of no feature still shows');
+			Assert.isTrue(byKey.containsKey('Test_Fit_Choice__c'), 'A row of no feature still shows');
 		}
+	}
+
+	/**
+	 * Each row brings its help line and its Shown When for the console to evaluate, and the model
+	 * names the rows a condition names that are installed but not on the page.
+	 */
+	@IsTest
+	static void aRowCarriesItsHelpLineAndWhenItShows() {
+		System.runAs(TestUsers.admin()) {
+			stubDefinitions();
+			SettingDefinitionSelector.stubbedRows[0].Help_Line__c = '  How household names are built.  ';
+			SettingDefinitionSelector.stubbedRows[0].Shown_When__c = 'Auto_Create_Households=true';
+			SettingDefinitionSelector.stubbedRows[2].Shown_When__c = 'Written_By_The_Module=Yes|Not_Shipped=true';
+
+			Test.startTest();
+			SettingsController.ConsoleModel model = SettingsController.getConsoleModel();
+			Test.stopTest();
+
+			Map<String, SettingsController.SettingModel> byKey = new Map<String, SettingsController.SettingModel>();
+			for (SettingsController.SectionModel section : model.sections) {
+				for (SettingsController.SettingModel setting : section.settings) {
+					byKey.put(setting.key, setting);
+				}
+			}
+			SettingsController.SettingModel pattern = byKey.get(TEXT_KEY);
+			Assert.areEqual('Household_Name_Pattern', pattern.name, 'The row names itself for other rows');
+			Assert.areEqual('How household names are built.', pattern.helpLine, 'Its help line, trimmed');
+			Assert.areEqual('Auto_Create_Households=true', pattern.shownWhen, 'And when it shows');
+			Assert.isNull(byKey.get(CHECKBOX_KEY).helpLine, 'A row with no help line has none');
+			Assert.isNull(byKey.get(CHECKBOX_KEY).shownWhen, 'A row with no Shown When always shows');
+			Assert.areEqual(
+				new List<String>{ 'Written_By_The_Module' },
+				model.hiddenControllers,
+				'A Hidden row is installed but never on the page; a row nobody ships is not listed'
+			);
+		}
+	}
+
+	@IsTest
+	static void aShownWhenNamesTheRowsBeforeEachEquals() {
+		// runs-as: deploying user (parses text only, reads no data and needs no permission)
+		Assert.areEqual(
+			new List<String>{ 'Tasks_Enabled', 'Emails_Enabled' },
+			SettingsController.controllersOf(' Tasks_Enabled=true | Emails_Enabled=true '),
+			'Each condition names one row'
+		);
+		Assert.isTrue(SettingsController.controllersOf(null).isEmpty(), 'Blank names none');
 	}
 
 	private static User buildDavid() {
@@ -294,39 +365,13 @@ private class SettingsControllerTest {
 	}
 
 	@IsTest
-	static void findsSettingsByWordsMariaWouldUse() {
+	static void theModelLeavesOutAHiddenRowSoSearchNeverOffersIt() {
+		// Settings search runs in the page over these rows (c/settingsSearch), so a row the
+		// model leaves out is never a result.
 		System.runAs(TestUsers.admin()) {
 			stubDefinitions();
 
 			Test.startTest();
-			List<SettingsController.SearchHit> byDescription = SettingsController.search('greetings');
-			List<SettingsController.SearchHit> bySection = SettingsController.search('households');
-			List<SettingsController.SearchHit> nothing = SettingsController.search('   ');
-			Test.stopTest();
-
-			Assert.areEqual(1, byDescription.size(), 'Searching the description finds the naming setting');
-			Assert.areEqual(
-				SettingSections.PEOPLE_AND_HOUSEHOLDS,
-				byDescription[0].section,
-				'The result says which section to open'
-			);
-			Assert.areEqual(2, bySection.size(), 'Searching a section name finds everything in it');
-			Assert.areEqual(
-				2,
-				SettingsController.search('people and').size(),
-				'Searching the page name finds a row that still names the old Households page'
-			);
-			Assert.areEqual(0, nothing.size(), 'An empty search asks for nothing');
-		}
-	}
-
-	@IsTest
-	static void searchNeverListsARowThePageHides() {
-		System.runAs(TestUsers.admin()) {
-			stubDefinitions();
-
-			Test.startTest();
-			List<SettingsController.SearchHit> hits = SettingsController.search('grant program');
 			SettingsController.ConsoleModel model = SettingsController.getConsoleModel();
 			Test.stopTest();
 
@@ -335,7 +380,244 @@ private class SettingsControllerTest {
 					Assert.areNotEqual('Default_Grant_Program__c', setting.key, 'The page hides a Hidden row');
 				}
 			}
-			Assert.isTrue(hits.isEmpty(), 'So search does not offer it either: ' + hits);
+		}
+	}
+
+	/** Two modules' rows on the same settings field, each in its own settings group. */
+	private static void stubSharedFieldRows() {
+		SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>();
+		for (String module : new List<String>{ 'Alpha', 'Beta' }) {
+			SettingDefinitionSelector.stubbedRows.add(
+				new Setting_Definition__mdt(
+					DeveloperName = module + '_Reminder_Note',
+					MasterLabel = module + ' reminder note',
+					Settings_Object__c = module + '_Settings__c',
+					Setting_Key__c = 'Reminder_Note__c',
+					Section__c = module,
+					Module__c = module,
+					Data_Type__c = 'Text',
+					Sort_Order__c = 1
+				)
+			);
+		}
+	}
+
+	@IsTest
+	static void twoModulesOnTheSameFieldEachSaveToTheirOwnGroup() {
+		System.runAs(TestUsers.admin()) {
+			stubSharedFieldRows();
+
+			Test.startTest();
+			SettingsController.saveSettings(
+				new Map<String, Object>{ 'Alpha_Reminder_Note' => 'For Alpha', 'Beta_Reminder_Note' => 'For Beta' }
+			);
+			Test.stopTest();
+
+			Assert.areEqual('For Alpha', ModuleSettings.stored('Alpha_Reminder_Note'), 'Alpha keeps its own value');
+			Assert.areEqual('For Beta', ModuleSettings.stored('Beta_Reminder_Note'), 'and Beta its own');
+			Set<String> rows = new Set<String>();
+			for (SettingsController.SectionModel section : SettingsController.getConsoleModel().sections) {
+				for (SettingsController.SettingModel setting : section.settings) {
+					rows.add(setting.name);
+				}
+			}
+			Assert.isTrue(rows.containsAll(new Set<String>{ 'Alpha_Reminder_Note', 'Beta_Reminder_Note' }), '' + rows);
+		}
+	}
+
+	@IsTest
+	static void aSharedFieldSentWithoutItsRowIsRefusedNotGuessed() {
+		System.runAs(TestUsers.admin()) {
+			stubSharedFieldRows();
+
+			Test.startTest();
+			Boolean refused = false;
+			try {
+				SettingsController.saveSettings(new Map<String, Object>{ 'Reminder_Note__c' => 'Which one?' });
+			} catch (AuraHandledException e) {
+				refused = true;
+			}
+			Test.stopTest();
+
+			Assert.isTrue(refused, 'A field two groups share names no one setting, so nothing is saved');
+			Assert.isNull(ModuleSettings.stored('Alpha_Reminder_Note'), 'Alpha is untouched');
+			Assert.isNull(ModuleSettings.stored('Beta_Reminder_Note'), 'Beta is untouched');
+		}
+	}
+
+	@IsTest
+	static void theConsoleSaveRefusesRunState() {
+		System.runAs(TestUsers.admin()) {
+			stubDefinitions();
+
+			Test.startTest();
+			Boolean refused = false;
+			try {
+				SettingsController.saveSettings(new Map<String, Object>{ 'Setup_Steps_Completed__c' => 'start' });
+			} catch (AuraHandledException e) {
+				refused = true;
+			}
+			Test.stopTest();
+
+			Assert.isTrue(refused, 'Turn On BarnCRM cannot be marked done through a settings save');
+			Assert.isNull(SettingsState.text('Setup_Steps_Completed__c'), 'Nothing is written');
+			Assert.areEqual(0, [SELECT COUNT() FROM Setting_Change__c], 'and nothing is audited as a change');
+		}
+	}
+
+	@IsTest
+	static void recordTypeChoicesThatShareALabelShowTheirDeveloperNames() {
+		// runs-as: deploying user (a pure function over options; no records, settings or permissions read)
+		List<SettingsController.Option> options = new List<SettingsController.Option>();
+		for (
+			List<String> pair : new List<List<String>>{
+				new List<String>{ 'Organization', 'Organization' },
+				new List<String>{ 'BarnCRM_Organization', 'Organization' },
+				new List<String>{ 'Business', 'Business' }
+			}
+		) {
+			SettingsController.Option option = new SettingsController.Option();
+			option.value = pair[0];
+			option.label = pair[1];
+			options.add(option);
+		}
+
+		Test.startTest();
+		SettingsController.nameSameLabels(options);
+		Test.stopTest();
+
+		Assert.areEqual('Organization (Organization)', options[0].label, 'The org own type names itself');
+		Assert.areEqual('Organization (BarnCRM_Organization)', options[1].label, 'and so does BarnCRM own');
+		Assert.areEqual('Business', options[2].label, 'A label used once stays as it is');
+	}
+
+	@IsTest
+	static void theHouseholdChoiceIsMarkedAsDecidedByDetection() {
+		System.runAs(TestUsers.admin()) {
+			stubMembershipRows();
+
+			Test.startTest();
+			SettingsController.ConsoleModel model = SettingsController.getConsoleModel();
+			Test.stopTest();
+
+			Map<String, SettingsController.SettingModel> byName = new Map<String, SettingsController.SettingModel>();
+			for (SettingsController.SectionModel section : model.sections) {
+				for (SettingsController.SettingModel setting : section.settings) {
+					byName.put(setting.name, setting);
+				}
+			}
+			Assert.isTrue(
+				byName.get('Household_Membership_Mode').detectionDecides,
+				'Detection still decides the membership mode, so Save never keeps it in passing'
+			);
+			Assert.isFalse(byName.get('Household_Name_Pattern').detectionDecides, 'No other row');
+		}
+	}
+
+	private static SettingsController.SettingModel templateRow(String objectName) {
+		SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>{
+			new Setting_Definition__mdt(
+				DeveloperName = 'Test_Template',
+				MasterLabel = 'Reminder email template name',
+				Setting_Key__c = 'Test_Template__c',
+				Section__c = 'Events',
+				Module__c = 'Core',
+				Data_Type__c = SettingsService.RECORD_NAME,
+				Record_Object__c = objectName,
+				Sort_Order__c = 1
+			)
+		};
+		return SettingsController.getConsoleModel().sections[0].settings[0];
+	}
+
+	private static void insertTemplates() {
+		insert as system new List<EmailTemplate>{
+			new EmailTemplate(
+				DeveloperName = 'Barn_Test_Active_Template',
+				Name = 'Barn Test Active Template',
+				TemplateType = 'text',
+				FolderId = UserInfo.getUserId(),
+				IsActive = true,
+				Subject = 'Hello',
+				Body = 'Hello'
+			),
+			new EmailTemplate(
+				DeveloperName = 'Barn_Test_Retired_Template',
+				Name = 'Barn Test Retired Template',
+				TemplateType = 'text',
+				FolderId = UserInfo.getUserId(),
+				IsActive = false,
+				Subject = 'Hello',
+				Body = 'Hello'
+			)
+		};
+	}
+
+	@IsTest
+	static void aTemplateRowOffersActiveTemplatesAndKeepsAStoredOne() {
+		System.runAs(TestUsers.admin()) {
+			insertTemplates();
+
+			Test.startTest();
+			SettingsController.SettingModel row = templateRow('EmailTemplate');
+			Test.stopTest();
+
+			Assert.areEqual(SettingsService.RECORD_NAME, row.dataType, 'A dropdown, not a name typed by hand');
+			Set<String> offered = new Set<String>();
+			for (SettingsController.Option option : row.options) {
+				offered.add(option.value);
+			}
+			Assert.isTrue(offered.contains('Barn_Test_Active_Template'), 'An active template is offered');
+			Assert.isFalse(offered.contains('Barn_Test_Retired_Template'), 'An inactive one is not');
+
+			// The row is a stand-in, so its value goes straight into the store by its name.
+			SettingStore.setForTest('Test_Template', 'Barn_Test_Retired_Template');
+			SettingsService.clearCaches();
+			row = templateRow('EmailTemplate');
+			Assert.areEqual('Barn_Test_Retired_Template', row.value, 'The stored template is shown');
+			offered.clear();
+			for (SettingsController.Option option : row.options) {
+				offered.add(option.value);
+			}
+			Assert.isTrue(offered.contains('Barn_Test_Retired_Template'), 'and kept as a choice');
+		}
+	}
+
+	@IsTest
+	static void aTemplateRowSavesOnlyATemplateItOffers() {
+		System.runAs(TestUsers.admin()) {
+			insertTemplates();
+			templateRow('EmailTemplate');
+
+			Test.startTest();
+			Boolean refused = false;
+			try {
+				SettingsController.saveSettings(new Map<String, Object>{ 'Test_Template' => 'No_Such_Template' });
+			} catch (AuraHandledException e) {
+				refused = true;
+			}
+			SettingsController.saveSettings(new Map<String, Object>{ 'Test_Template' => 'Barn_Test_Active_Template' });
+			Test.stopTest();
+
+			Assert.isTrue(refused, 'A name that is no active template is refused');
+			Assert.areEqual('Barn_Test_Active_Template', SettingsService.getValue('Test_Template__c'));
+		}
+	}
+
+	@IsTest
+	static void aTemplateRowIsATextBoxWhenTheListCannotBeOffered() {
+		System.runAs(TestUsers.admin()) {
+			insertTemplates();
+
+			Test.startTest();
+			SettingsController.SettingModel missing = templateRow('Not_An_Object__c');
+			SettingsService.recordNameLimit = 0;
+			SettingsController.SettingModel tooMany = templateRow('EmailTemplate');
+			Test.stopTest();
+
+			Assert.areEqual('Text', missing.dataType, 'A text box while the object is absent');
+			Assert.areEqual('Text', tooMany.dataType, 'and when there are too many to list');
+			Assert.isTrue(tooMany.options.isEmpty(), 'No choices');
 		}
 	}
 
@@ -370,7 +652,6 @@ private class SettingsControllerTest {
 
 			Test.startTest();
 			SettingsController.ConsoleModel model = SettingsController.getConsoleModel();
-			List<SettingsController.SearchHit> hits = SettingsController.search('programs page');
 			Test.stopTest();
 
 			Set<String> shown = new Set<String>();
@@ -380,8 +661,8 @@ private class SettingsControllerTest {
 				}
 			}
 			Assert.isFalse(shown.contains('Module_Page'), 'Not shown without the permission.');
+			// Search runs over these same rows in the page, so it never finds Module_Page either.
 			Assert.isTrue(shown.contains('Held_Page'), 'Shown to one who holds it, named unprefixed.');
-			Assert.isTrue(hits.isEmpty(), 'Nor found by search.');
 		}
 	}
 
@@ -520,30 +801,8 @@ private class SettingsControllerTest {
 		}
 	}
 
-	private static final List<String> ADDRESS_KEYS = new List<String>{
-		'Organization_Street__c',
-		'Organization_Street_2__c',
-		'Organization_City__c',
-		'Organization_State__c',
-		'Organization_Postal_Code__c',
-		'Organization_Country__c'
-	};
-
 	private static void stubAddressDefinitions() {
-		List<Setting_Definition__mdt> rows = new List<Setting_Definition__mdt>();
-		for (String key : ADDRESS_KEYS) {
-			rows.add(
-				new Setting_Definition__mdt(
-					DeveloperName = key.removeEnd('__c'),
-					MasterLabel = key,
-					Setting_Key__c = key,
-					Section__c = SettingSections.ORGANIZATION,
-					Module__c = 'Core',
-					Data_Type__c = 'Text'
-				)
-			);
-		}
-		SettingDefinitionSelector.stubbedRows = rows;
+		TestSettings.stubAddressDefinitions();
 	}
 
 	@IsTest

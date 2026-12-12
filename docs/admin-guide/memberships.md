@@ -198,8 +198,8 @@ Changes](barncrm-settings.md#saving-your-changes)). Each setting's description t
 | Setting | Default |
 |---|---|
 | Send renewal reminders | Off |
-| Days before a term ends to remind | 30 |
-| Renewal reminder template | BarnCRM_Membership_Renewal (shipped for you to edit) |
+| Days before a membership ends to remind | 30 |
+| Renewal reminder template name | BarnCRM_Membership_Renewal (shipped for you to edit) |
 | Renew memberships from gifts | On |
 
 A reminder goes to the membership's contact when they have an email address and have not opted
@@ -266,7 +266,7 @@ and memberships stay.
 
 **`Payments is not ready: turn it on in BarnCRM Settings and enter the processor keys on Payments Setup.`** Online dues need Payments turned on and connected. Finish Payments Setup first.
 
-**`Renewal reminders are on but the reminder email template was not found or is not active.`** Check **Reminder template** in BarnCRM Settings, **Memberships**, and make sure the template exists and is active.
+**`Renewal reminders are on but the reminder email template was not found or is not active.`** Check **Renewal reminder template name** in BarnCRM Settings, **Memberships**: choose an active template from its list, or make the chosen one active again.
 
 ## Erasing a Person
 

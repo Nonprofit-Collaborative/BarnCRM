@@ -9,7 +9,7 @@ These scripts cover what a person has to judge. Missing labels, button icons wit
 ## T-A11Y-01: Keyboard Only in BarnCRM Settings
 
 **Purpose:** Confirm an admin can search, move between sections and change a setting without a mouse, and that **Discard** in the save bar undoes it.
-**Prerequisites:** admin user (see [Test users](before-you-test.md#test-users)); Start BarnCRM already clicked.
+**Prerequisites:** admin user (see [Test users](before-you-test.md#test-users)); Turn On BarnCRM already clicked.
 **Smoke:** yes
 
 | Step | Action | Expected result |

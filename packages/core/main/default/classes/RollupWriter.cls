@@ -80,6 +80,8 @@ public without sharing class RollupWriter {
 		List<SObject> toSave = new List<SObject>();
 		Map<Schema.SObjectField, Map<String, String>> picklists = new Map<Schema.SObjectField, Map<String, String>>();
 		Map<String, Id> refused = new Map<String, Id>();
+		// Described once per attribute, not once per record and attribute.
+		Map<Schema.SObjectField, Schema.DescribeFieldResult> describes = new Map<Schema.SObjectField, Schema.DescribeFieldResult>();
 		for (Id targetId : targetIds) {
 			SObject current = stored.get(targetId);
 			if (current == null) {
@@ -89,7 +91,11 @@ public without sharing class RollupWriter {
 			Boolean anyChange = false;
 			Map<Schema.SObjectField, Object> values = computed.get(targetId);
 			for (Schema.SObjectField field : values.keySet()) {
-				Schema.DescribeFieldResult describe = field.getDescribe();
+				Schema.DescribeFieldResult describe = describes.get(field);
+				if (describe == null) {
+					describe = field.getDescribe();
+					describes.put(field, describe);
+				}
 				Object value = coerce(describe, values.get(field));
 				if (value != null && describe.getType() == Schema.DisplayType.PICKLIST) {
 					String text = (String) value;

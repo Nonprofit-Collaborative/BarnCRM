@@ -20,7 +20,7 @@
     </values>
     <values>
         <field>Box__c</field>
-        <value xsi:type="xsd:string">Commitments and Installments</value>
+        <value xsi:type="xsd:string">Commitments and Scheduled Payments</value>
     </values>
     <values>
         <field>Module__c</field>
@@ -54,4 +54,8 @@
         <field>Help_Path__c</field>
         <value xsi:type="xsd:string">pledge-reminders.md</value>
     </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Set reminder steps and templates, preview what goes out next, send it, and see what was sent.</value>
+  </values>
 </CustomMetadata>

@@ -1,6 +1,6 @@
 import { LightningElement } from 'lwc';
 import getLastRun from '@salesforce/apex/HealthCheckController.getLastRun';
-import TITLE from '@salesforce/label/c.Core_HealthCheck_OrgCheckupTitle';
+import TITLE from '@salesforce/label/c.Core_HealthCheck_Title';
 import RUN_HEALTH_CHECK from '@salesforce/label/c.Core_OrgOptimizer_RunHealthCheck';
 import HEALTH_CHECK_NOT_RUN from '@salesforce/label/c.Core_OrgOptimizer_HealthCheckNotRunHeading';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';

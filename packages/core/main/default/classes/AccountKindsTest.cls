@@ -4,7 +4,7 @@
  *
  * The detection order is tested on injected candidates, so it does not depend on which
  * record types the test org has. The rest reads the org's own record types and holds in any
- * shape: with none of its own, the answer is Core's own BarnCRM Organization. No record type
+ * shape: with none of its own, the answer is Core's own Organization. No record type
  * (Master) works only where that is deactivated too, a shape the tests inject
  * (AccountKindsTestData.useNoRecordType).
  */
@@ -86,6 +86,27 @@ private class AccountKindsTest {
 	}
 
 	@IsTest
+	static void aCorporationRecordTypeIsPreferredOverAnUnusedOtherType() {
+		System.runAs(TestUsers.admin()) {
+			String chosen = AccountKinds.rank(
+				new List<AccountKinds.Candidate>{
+					candidate('Alpha', 'Alpha', false),
+					candidate('Corporation', 'Corporation', false)
+				}
+			);
+			Assert.areEqual('Corporation', chosen, 'Corporation beats an unused type with no preferred name.');
+
+			chosen = AccountKinds.rank(
+				new List<AccountKinds.Candidate>{
+					candidate('Default', 'Default', false),
+					candidate('Corporation', 'Corporation', false)
+				}
+			);
+			Assert.areEqual('Corporation', chosen, 'Corporation comes before Default.');
+		}
+	}
+
+	@IsTest
 	static void withoutAPreferredNameTheFirstByLabelIsPicked() {
 		System.runAs(TestUsers.admin()) {
 			String chosen = AccountKinds.rank(
@@ -117,14 +138,14 @@ private class AccountKindsTest {
 	}
 
 	/**
-	 * Core's own BarnCRM Organization is never a candidate: detection picks it, and the setting
+	 * Core's own Organization is never a candidate: detection picks it, and the setting
 	 * offers it, only without a candidate, and it stays in force once chosen.
 	 */
 	@IsTest
 	static void theShippedRecordTypeIsOfferedOnlyWhereTheOrgHasNoneAndStaysOnceChosen() {
 		System.runAs(TestUsers.admin()) {
 			String shipped = AccountKinds.SHIPPED_RECORD_TYPE;
-			Assert.isFalse(AccountKinds.isOffered(shipped, 'BarnCRM Organization', false));
+			Assert.isFalse(AccountKinds.isOffered(shipped, 'Organization', false));
 			Assert.isFalse(AccountKinds.isCandidate(shipped), 'Never a candidate');
 			Set<String> offered = new Set<String>();
 			for (Schema.RecordTypeInfo info : AccountKinds.organizationChoices()) {

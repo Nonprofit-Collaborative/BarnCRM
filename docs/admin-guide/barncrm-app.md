@@ -9,7 +9,7 @@ Five serve every organization, nonprofit or for-profit; four are for nonprofits.
 |---|---|---|---|
 | **BarnCRM Console** | Universal | Everyone with a BarnCRM role | Home, Contacts, Households, Organizations, Accounts, Addresses, Relationships, Affiliations, Household Members, Payments, Data Manager, then the everyday pages of modules with no app of their own (Forms, Form Submissions, Logic Model Builder, Advanced Reporting) and of Grantmaking (Scholarships and Awards) |
 | **BarnCRM Admin Console** | Universal | The BarnCRM Admin role only | BarnCRM Settings, Data Manager, Duplicate Manager, Automation Control, Org Checkup, Job History, Messages, Sample Data, Rollup Builder, Payments Setup, Payment Events, every installed module's admin pages (among them Form Builder Home and Forms, Portal Builder Home, Portals and Portal Accesses, and Integration Builder), Error Log |
-| **BarnCRM Members and Partners** | Universal | Governance Hub and Memberships role holders | Governance Hub Home (with tiles for Library Documents, Compliance Obligations, Agreements and, with Data protection (GDPR) on, the data protection lists), Boards and Committees, Board Meetings, Memberships Home, Memberships, Membership Levels, Reports, Dashboards |
+| **BarnCRM Members and Partners** | Universal | Governance Hub and Memberships role holders | Governance Hub Home (with tiles for Library Documents, Compliance Obligations, Agreements and, with Track data protection (GDPR) records on, the data protection lists), Boards and Committees, Board Meetings, Memberships Home, Memberships, Membership Levels, Reports, Dashboards |
 | **BarnCRM Events** | Universal | Events role holders | Events Home, Event Calendar, Events, Event Speakers, Venues, Reports |
 | **BarnCRM Projects** | Universal | Projects role holders | Projects Home, Timesheet, Approvals, Requests, Projects, Time Entries, Project Expenses, Project Resources, Staffing, Project Rates, Project Invoices, Reports |
 | **BarnCRM Fundraising** | Nonprofit | Fundraising role holders | Fundraising Home, Quick Gift Entry, Contacts, Households, Organizations, Gifts, Commitments, Ask Pipeline, Gift Batches, Receipts, Stewardship Plans, Thank-Yous and Reminders, Job History, Reports, Fundraising Settings, with its utility bar |
@@ -118,7 +118,7 @@ BarnCRM Grants like this:
 | Portal Builder | | **BarnCRM Admin Console**: Portal Builder Home, Portals, Portal Accesses |
 | BarnCRM Integration Builder | | **BarnCRM Admin Console**: Integration Builder |
 | Memberships | **BarnCRM Members and Partners**: Memberships Home, Memberships | **BarnCRM Members and Partners** and **BarnCRM Admin Console**: Membership Levels |
-| Governance Hub (Core) | **BarnCRM Members and Partners**: Governance Hub Home, Boards and Committees, Board Meetings | Library Documents, Compliance Obligations and Agreements open from Governance Hub Home tiles; Processing Activities, Data Subject Requests and Data Breaches too, with Data protection (GDPR) on |
+| Governance Hub (Core) | **BarnCRM Members and Partners**: Governance Hub Home, Boards and Committees, Board Meetings | Library Documents, Compliance Obligations and Agreements open from Governance Hub Home tiles; Processing Activities, Data Subject Requests and Data Breaches too, with Track data protection (GDPR) records on |
 | Projects | (its own app) | **BarnCRM Admin Console**: Project Rates, Project Invoices |
 | Grantmaking (Scholarships and Awards) | **BarnCRM Grants** and **BarnCRM Console**: Scholarships Home, Award Programs, Award Applications, Awards | |
 | Logic Model Builder, Advanced Reporting | **BarnCRM Console** | **BarnCRM Admin Console**: their setup pages |
@@ -244,13 +244,14 @@ Admin role.
    **Skipped** or **To Do** badge, opens the first step you have not finished, and counts how
    far you have got, for example "3 of 6 steps done" (five steps with Core alone, six with
    Fundraising). The steps are guided: each one is done here, on the home page.
-3. The first step, **Start BarnCRM**, checks that Salesforce accepts BarnCRM's settings saves,
+3. The first step, **Turn On BarnCRM**, checks that Salesforce accepts BarnCRM's settings saves,
    asks whether to show the nonprofit modules, and turns on the features you leave ticked.
-   Until you click **Start BarnCRM**, BarnCRM's automation is held.
+   Until you click **Turn On BarnCRM**, BarnCRM's automation is held.
 4. The next step, **Households**, says in one sentence what BarnCRM found in your org. On a
    fresh org it says "This looks like a fresh org with no other household model and no Person
    Accounts, so BarnCRM runs on its own." Choose your household names there and save.
-5. Use **Next** and **Skip for Now**, or click any step's name, to move around. Skipping
+5. Use **Next** and **Skip for Now**, or click any step's name, to move around (step one has
+   no **Skip for Now**, because nothing runs until it is done). Skipping
    does not mark a step done: it moves the step out of the way and offers it to you again
    next time. The full walkthrough of every step is in [getting-started.md](getting-started.md).
 6. Use **Quick Links**, icon tiles, to open People, Households, Organizations, Record Finder, Import a
@@ -287,8 +288,8 @@ subtabs), BarnCRM pages use those tabs instead of replacing the page you are on:
   covers the household link on a person, a record an Org Checkup finding names, a record
   in a duplicate suggestion, and an entry in the Error Log tile. Hold Ctrl (Cmd on a Mac)
   while clicking to open the record in a new browser tab instead.
-- **BarnCRM Settings**, **Import**, **Record Finder** and **Rollup Builder** name their tab for what
-  is on screen, for example "BarnCRM Settings: People and Households", "Import: donors.csv",
+- **BarnCRM Settings**, **Super Importer**, **Record Finder** and **Rollup Builder** name their tab for what
+  is on screen, for example "BarnCRM Settings: People and Households", "Super Importer: donors.csv",
   "Record Finder: Contact" or "Rollup Builder: Household total giving", with the page's own icon.
 - After **Merge** or **Split** in Household Merge and Split, the household's tab refreshes
   in place, and a split opens the other household as a subtab beside it.

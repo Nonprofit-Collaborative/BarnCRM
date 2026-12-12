@@ -452,15 +452,15 @@ Note: Core's sample set has more than 12 people, so every count above holds; wit
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As the admin, open **BarnCRM Settings**, **Programs**. | **Waitlist when full** is off. |
+| 1 | As the admin, open **BarnCRM Settings**, **Programs**. | **Waitlist people when a program is full** is off. |
 | 2 | As staff, enroll persons 1, 2 and 3 as Enrolled. | All three are Enrolled: Capacity only shows. Withdraw person 3. |
-| 3 | Turn **Waitlist when full** on. Enroll person 4, then enroll person 3 again. | Both are saved as **Waitlisted**, with no Start Date. |
+| 3 | Turn **Waitlist people when a program is full** on. Enroll person 4, then enroll person 3 again. | Both are saved as **Waitlisted**, with no Start Date. |
 | 4 | Try to enroll person 4 again. | Refused: one open enrollment per program (Waitlisted is open). |
 | 5 | Move person 1 to **Completed**. | Person 4 (waitlisted first) becomes **Enrolled** with today's Start Date; person 3 stays Waitlisted. |
 | 6 | Raise Capacity to 3. | Person 3 becomes **Enrolled**. |
 | 7 | Add an Applied enrollment for a fifth person. | Saved as Applied; nothing is moved. |
 
-**Cleanup:** turn **Waitlist when full** off; delete the test enrollments.
+**Cleanup:** turn **Waitlist people when a program is full** off; delete the test enrollments.
 
 ## T-PRG-27: Moving From PMM With the Migration Assistant
 

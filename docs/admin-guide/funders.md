@@ -278,7 +278,7 @@ its current due date:
 
 - **A task** for the person in **Assigned To**, or the grant's owner when nobody is assigned or
   the person assigned is inactive. The task is on the grant, due on the requirement's due date.
-- **An email**, once you turn **Email reminders** on, to the same person, with a link to the grant. It goes to their Salesforce user, so
+- **An email**, once you turn **Email staff about grant deadlines** on, to the same person, with a link to the grant. It goes to their Salesforce user, so
   it does not count against your org's daily limit for outside addresses.
 
 Each due date is reminded once. If the funder moves the date and you change **Due Date**, the new
@@ -418,7 +418,7 @@ Grants Admin and Staff add and change lines; Read Only sees them.
 
 Tick **Renewable** on an award the funder may renew. Once the grant is **Awarded** and has a
 **Grant End Date**, BarnCRM adds one **Renewal** requirement due 90 days before the end date (the
-**Days before an award ends to renew** setting; never before today), so it is reminded
+**Renewal due days before an award ends** setting; never before today), so it is reminded
 like any requirement; moving the end date moves it. The automation is **Grant: add the renewal
 requirement** on the Automation page.
 
@@ -432,15 +432,15 @@ grant in the chain, earlier and later, with its award period and amounts.
 ## Settings
 
 Open **BarnCRM Settings**, **Grants**. Each setting's own description there explains it, and it
-saves as you change it (see [Saving Your Changes](barncrm-settings.md#saving-your-changes)).
+you choose **Save** to keep your changes (see [Saving Your Changes](barncrm-settings.md#saving-your-changes)).
 
 | Setting | Default | More |
 |---|---|---|
-| Create reminder tasks | On | [Reminders](#reminders) |
-| Email reminders | Off | [Reminders](#reminders) |
+| Create tasks for grant deadlines | On | [Reminders](#reminders) |
+| Email staff about grant deadlines | Off | [Reminders](#reminders) |
 | Days before a deadline to remind | 14 | [Reminders](#reminders) |
 | Turn on Grant Finder | On | [The Grant Finder Tab](#the-grant-finder-tab) |
-| Days before an award ends to renew | 90 | [Renewals](#renewals) |
+| Renewal due days before an award ends | 90 | [Renewals](#renewals) |
 
 Tasks ship on, because a missed funder report can cost the next award and a task goes only to the
 person doing the work. Emails ship off, like shift and pledge reminders: BarnCRM sends no email
@@ -573,7 +573,7 @@ Do this as Maria, who holds the Admin role, with a second user, Dana, who has no
 8. On the grant's **Requirements** list click **New**: "Year 1 report", due in 5 days, **Assigned
    To** Dana. On **Grant Pipeline** it shows under **Upcoming Deadlines** with **Mark Submitted**.
 9. The next morning Dana has a task "Year 1 report due for 2027 Literacy Grant" (and an
-   email, if you turned **Email reminders** on).
+   email, if you turned **Email staff about grant deadlines** on).
    Click **Mark Submitted**: the row leaves the list and the requirement's **Submitted Date** is
    today. Click **Undo**: it is back, not submitted; mark it again.
 10. Open the grant. On the **Payment Schedule** card choose **Annual**: two payments of 12,500, a

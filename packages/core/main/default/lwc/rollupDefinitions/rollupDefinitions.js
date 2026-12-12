@@ -261,7 +261,7 @@ export default class RollupDefinitions extends NavigationMixin(LightningElement)
     return this.isReadOnly || this.busy;
   }
 
-  /** The modes by the names an administrator reads (Instantly, Every night, Both (recommended)). */
+  /** The modes by the names an administrator reads (Instantly, Every night, Instantly, and checked every night (recommended)). */
   get modeOptions() {
     if (this.page && this.page.modeOptions) {
       return this.page.modeOptions.map((option) => ({ label: option.label, value: option.value }));

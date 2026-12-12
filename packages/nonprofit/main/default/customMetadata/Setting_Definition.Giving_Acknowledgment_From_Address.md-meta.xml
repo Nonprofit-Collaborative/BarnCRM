@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <label>Thank-you from address</label>
+    <label>Send thank-yous from this address</label>
     <protected>true</protected>
     <values>
         <field>Setting_Key__c</field>
@@ -46,4 +46,8 @@
         <field>Blank_Means__c</field>
         <value xsi:type="xsd:string">Blank means each thank you is sent from the email address of the person who sends it.</value>
     </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Must be an organization-wide address your org has verified. Empty sends from whoever runs the send.</value>
+  </values>
 </CustomMetadata>

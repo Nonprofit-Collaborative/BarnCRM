@@ -15,6 +15,10 @@
     <value xsi:type="xsd:string">Every problem BarnCRM recorded, with what to do about each, is on the Error Log tab. This section holds the digest; how long entries are kept is under General, Limits and Retention.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Every problem BarnCRM recorded, with what to do about each.</value>
+  </values>
+  <values>
     <field>Navigation_Target__c</field>
     <value xsi:type="xsd:string">Error_Log__c</value>
   </values>

@@ -41,8 +41,7 @@ Campaigns, and the Campaign sync page says so.
 
 1. Give yourself the **Salesforce Records Sync** permission set on the Access page, under Extra
    Permissions: the roles there do not include it.
-2. Open **BarnCRM Settings**, choose **Fundraising**, and switch on **Copy appeals to
-   Campaigns**.
+2. Open **BarnCRM Settings**, choose **Fundraising**, and switch on **Keep a Campaign for every appeal**.
 3. Still in **Fundraising**, open **Campaign Sync**. It shows how many appeals have a Campaign.
    It counts up to 10,000 appeals; past that a number reads `10000+`. Click **Sync All Appeals** once, so the appeals you already had get their Campaigns.
 
@@ -60,12 +59,12 @@ appeals**. Choose one:
 Clicking **Sync All Appeals** needs the Manage BarnCRM Settings permission (the BarnCRM
 Admin permission set has it) as well as Campaign access.
 
-**Two switches, one of them in charge.** **Copy appeals to campaigns** in BarnCRM Settings
+**Two switches, one of them in charge.** **Keep a Campaign for every appeal** in BarnCRM Settings
 is the switch that decides whether Campaign sync is on. The **Campaign sync** row on the
 Automation page is the pause every BarnCRM automation has. It stops only the copy made
-when an appeal is saved, and it does nothing while **Copy appeals to campaigns** is off. Leave
-it on, and use **Copy appeals to campaigns** to turn the feature on or off. **Sync all
-appeals** follows **Copy appeals to campaigns** alone.
+when an appeal is saved, and it does nothing while **Keep a Campaign for every appeal** is off. Leave
+it on, and use **Keep a Campaign for every appeal** to turn the feature on or off. **Sync all
+appeals** follows **Keep a Campaign for every appeal** alone.
 
 **Very large saves.** When one save holds so many appeals that copying them would push it
 past Salesforce's limits, for example a tool that sends thousands of appeals in one save, the

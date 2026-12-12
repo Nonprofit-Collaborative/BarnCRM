@@ -26,7 +26,10 @@
  *
  * Saving a switch from the console or Getting Started runs `apply` inside the save
  * (`SettingsService`), as the administrator. While a switch is off its rows in BarnCRM Settings
- * are hidden (`hiddenSettingRows`), all but the switch itself.
+ * are hidden, all but the switch itself: each such row names the switch in its Shown When
+ * (`Shown_When__c`, `Households_Enabled=true`), which the console reads with every other
+ * row's. A switch that is not shown is left out of the page (`hiddenSwitchRows`), so the rows
+ * that name it hide with it.
  */
 public with sharing class FeatureSwitchService {
 	public static final String DATA_MANAGER = 'DataManager';
@@ -55,8 +58,6 @@ public with sharing class FeatureSwitchService {
 		public String settingKey;
 		/** The Automation Registry names a feature group runs. */
 		public List<String> automations = new List<String>();
-		/** The Setting Definition DeveloperNames hidden while the switch is off. */
-		public List<String> settingRows = new List<String>();
 		/** The module catalog row that counts only while the switch is on, or null. */
 		public String catalogRow;
 		/**
@@ -80,11 +81,6 @@ public with sharing class FeatureSwitchService {
 			return this;
 		}
 
-		Item rows(List<String> names) {
-			this.settingRows = names;
-			return this;
-		}
-
 		Item catalog(String rowName) {
 			this.catalogRow = rowName;
 			return this;
@@ -99,57 +95,15 @@ public with sharing class FeatureSwitchService {
 	/** The five tools, in the order Getting Started lists them. */
 	public static List<Item> tools() {
 		return new List<Item>{
-			new Item(DATA_MANAGER, 'Data_Manager_Enabled__c')
-				.rows(
-					new List<String>{
-						'Import_Wizard',
-						'Import_Chunk_Size',
-						'Import_Trial_Rows',
-						'Import_Row_Deletion',
-						'Import_Undo_Retention_Days',
-						'Import_History_Retention_Days',
-						'Bulk_Chunk_Size',
-						'Bulk_Update_Run_Limit',
-						'Bulk_Delete_Run_Limit',
-						'Find_Export_Row_Limit'
-					}
-				),
-			new Item(DUPLICATE_REVIEW, 'Duplicate_Manager_Enabled__c').rows(new List<String>{ 'Duplicate_Review' }),
+			new Item(DATA_MANAGER, 'Data_Manager_Enabled__c'),
+			new Item(DUPLICATE_REVIEW, 'Duplicate_Manager_Enabled__c'),
 			new Item(GOVERNANCE_HUB, 'Governance_Hub_Enabled__c')
 				.catalog('CorporateHub')
-				.runs(new List<String>{ 'Data_Breach_Bell', 'Data_Subject_Request_Due' })
-				.rows(
-					new List<String>{
-						'CorporateHub_Reminders_Enabled',
-						'CorporateHub_Reminder_Days',
-						'CorporateHub_Acknowledgment_Days'
-					}
-				),
-			new Item(ROLLUP_BUILDER, 'Rollup_Builder_Enabled__c')
-				.catalog('Rollups')
-				.rows(
-					new List<String>{
-						'Rollup_Definitions',
-						'Rollup_Mode_Default',
-						'Rollup_Processing',
-						'Rollup_Nightly_Run_Hour',
-						'Rollup_Full_Recalc_Day',
-						'Rollup_Large_Parent_Hours'
-					}
-				),
+				.runs(new List<String>{ 'Data_Breach_Bell', 'Data_Subject_Request_Due' }),
+			new Item(ROLLUP_BUILDER, 'Rollup_Builder_Enabled__c').catalog('Rollups'),
 			new Item(PAYMENTS, 'Payments_Enabled__c')
 				.catalog('Payments')
 				.onlyWith(new List<String>{ 'Giving', 'Events', 'Memberships', 'Projects' })
-				.rows(
-					new List<String>{
-						'Payments_Processor',
-						'Payments_Mode',
-						'Payments_Currency',
-						'Payments_Recurring',
-						'Payments_Event_Retention_Days',
-						'Payments_Setup_Page'
-					}
-				)
 		};
 	}
 
@@ -163,18 +117,6 @@ public with sharing class FeatureSwitchService {
 						'ContactTriggerHandler',
 						'HouseholdMemberTriggerHandler'
 					}
-				)
-				.rows(
-					new List<String>{
-						'Auto_Create_Households',
-						'Delete_Empty_Households',
-						'Include_Deceased_In_Name',
-						'Keep_Households_Of_Deleted_People',
-						'Household_Naming_Preview',
-						'Household_Name_Pattern',
-						'Formal_Greeting_Pattern',
-						'Informal_Greeting_Pattern'
-					}
 				),
 			new Item(ADDRESSES, 'Addresses_Enabled__c')
 				.runs(
@@ -185,18 +127,8 @@ public with sharing class FeatureSwitchService {
 						'Contact_Address_Capture',
 						'Contact_Address_Delete'
 					}
-				)
-				.rows(
-					new List<String>{
-						'Contact_Address_Change_Behavior',
-						'Address_Delete_Behavior',
-						'Seasonal_Addresses',
-						'Seasonal_Address_Job'
-					}
 				),
-			new Item(RELATIONSHIPS, 'Relationships_Enabled__c')
-				.runs(new List<String>{ 'Relationship_Reciprocal' })
-				.rows(new List<String>{ 'Relationship_Auto_Reciprocal' }),
+			new Item(RELATIONSHIPS, 'Relationships_Enabled__c').runs(new List<String>{ 'Relationship_Reciprocal' }),
 			new Item(AFFILIATIONS, 'Affiliations_Enabled__c').runs(new List<String>{ 'Affiliation_Primary' }),
 			new Item(PREFERRED_EMAIL, 'Preferred_Email_Enabled__c')
 				.runs(
@@ -327,7 +259,7 @@ public with sharing class FeatureSwitchService {
 
 	/**
 	 * Turns switches on: saves each checkbox on, which runs `apply` inside the save. One
-	 * already on changes nothing. Used by Start BarnCRM in Getting Started.
+	 * already on changes nothing. Used by Turn On BarnCRM in Getting Started.
 	 */
 	public static void turnOn(Set<String> keys) {
 		Map<String, Object> values = new Map<String, Object>();
@@ -463,17 +395,15 @@ public with sharing class FeatureSwitchService {
 	}
 
 	/**
-	 * The Setting Definition DeveloperNames hidden because their switch is off, and the switch
-	 * itself too when it is not shown (`isShown`).
+	 * The Setting Definition DeveloperNames of the switches that are not shown (`isShown`), left
+	 * out of BarnCRM Settings. The rows that name a switch in their Shown When hide with it: the
+	 * console hides a row whose condition names a row installed but not on the page.
 	 */
-	public static Set<String> hiddenSettingRows() {
+	public static Set<String> hiddenSwitchRows() {
 		Set<String> hidden = new Set<String>();
 		for (Item feature : all()) {
 			if (!isShown(feature)) {
 				hidden.add(feature.rowName());
-				hidden.addAll(feature.settingRows);
-			} else if (!isOn(feature.key)) {
-				hidden.addAll(feature.settingRows);
 			}
 		}
 		return hidden;

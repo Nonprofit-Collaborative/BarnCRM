@@ -164,6 +164,39 @@ public with sharing class RollupPreviewRows {
 	 * @param targetId a record of its target entity
 	 */
 	public static Detail of(Rollup_Definition__c definition, Id targetId) {
+		return of(definition, targetId, new Reads(null));
+	}
+
+	/**
+	 * The queries of one or more `of` calls for one record. Each query is read once and its
+	 * answer shared by every rollup that asks it: the totals on one record mostly read the same
+	 * source rows (Explain These Totals). With a reserve, no query is started once the
+	 * transaction has fewer than that many left: `OutOfQueriesException` is thrown instead.
+	 */
+	public class Reads {
+		private Integer reserve;
+		private Map<String, Object> answers = new Map<String, Object>();
+
+		/**
+		 * @param reserve the queries to leave the transaction, or null to start every query
+		 */
+		public Reads(Integer reserve) {
+			this.reserve = reserve;
+		}
+	}
+
+	/** Thrown instead of a query that would leave the transaction less than its reserve. */
+	public class OutOfQueriesException extends Exception {
+	}
+
+	/**
+	 * As above, sharing the answers of `reads` with the other rollups explained on the record.
+	 *
+	 * @param definition the rollup, which need not be saved; its checks have passed
+	 * @param targetId a record of its target entity
+	 * @param reads the queries already answered for this record
+	 */
+	public static Detail of(Rollup_Definition__c definition, Id targetId, Reads reads) {
 		Schema.SObjectType targetType = SettingsService.typeByName(definition.Target_Object__c);
 		RollupPlanner.Plan plan = RollupPlanner.plan(targetType, new List<Rollup_Definition__c>{ definition });
 		Detail detail = new Detail();
@@ -175,7 +208,7 @@ public with sharing class RollupPreviewRows {
 				detail.note = BarnHelp.text('Rollups', 'Core_RollupEase_RowsHousehold');
 				continue;
 			}
-			readRows(definition, query, targetId, detail);
+			readRows(definition, query, targetId, detail, reads);
 		}
 		if (detail.total == 0 && detail.note == null) {
 			detail.note = BarnHelp.text('Rollups', 'Core_RollupEase_RowsNone');
@@ -193,7 +226,8 @@ public with sharing class RollupPreviewRows {
 		Rollup_Definition__c definition,
 		RollupPlanner.SourceQuery query,
 		Id targetId,
-		Detail detail
+		Detail detail,
+		Reads reads
 	) {
 		Schema.SObjectType sourceType = SettingsService.typeByName(query.sourceObject);
 		String linked = ' WHERE ' + query.keyExpression + ' = :target';
@@ -202,11 +236,7 @@ public with sharing class RollupPreviewRows {
 		}
 		String allRows = query.includeDeleted ? ' ALL ROWS' : '';
 		Map<String, Object> binds = new Map<String, Object>{ 'target' => targetId };
-		detail.total += Database.countQueryWithBinds(
-			'SELECT COUNT() FROM ' + query.sourceObject + linked + allRows,
-			binds,
-			AccessLevel.USER_MODE
-		);
+		detail.total += count(reads, 'SELECT COUNT() FROM ' + query.sourceObject + linked + allRows, binds);
 		String counting = linked;
 		if (String.isNotBlank(query.whereClause)) {
 			counting += ' AND (' + query.whereClause + ')';
@@ -214,11 +244,7 @@ public with sharing class RollupPreviewRows {
 		if (query.kind == RollupPlanner.KIND_ORDERED) {
 			counting += ' AND ' + query.orderBy + ' != null';
 		}
-		Integer countedHere = Database.countQueryWithBinds(
-			'SELECT COUNT() FROM ' + query.sourceObject + counting + allRows,
-			binds,
-			AccessLevel.USER_MODE
-		);
+		Integer countedHere = count(reads, 'SELECT COUNT() FROM ' + query.sourceObject + counting + allRows, binds);
 		Integer rowLimit = query.measures[0].rowLimit;
 		detail.counted += rowLimit == null ? countedHere : Math.min(countedHere, rowLimit);
 		Integer room = MAX_SHOWN - detail.rows.size();
@@ -231,7 +257,8 @@ public with sharing class RollupPreviewRows {
 			fields.add(query.orderBy);
 		}
 		binds.put('room', room);
-		List<SObject> rows = Database.queryWithBinds(
+		List<SObject> rows = rowsOf(
+			reads,
 			'SELECT ' +
 				String.join(new List<String>(fields), ', ') +
 				' FROM ' +
@@ -241,15 +268,14 @@ public with sharing class RollupPreviewRows {
 				orderOf(query) +
 				' LIMIT :room' +
 				allRows,
-			binds,
-			AccessLevel.USER_MODE
+			binds
 		);
 		if (rows.isEmpty()) {
 			return;
 		}
 		Set<Id> ids = new Map<Id, SObject>(rows).keySet();
-		Set<Id> counted = passing(query, ids, query.whereClause, true);
-		Map<Id, List<String>> failed = failedConditions(definition, query, sourceType, ids, counted);
+		Set<Id> counted = passing(query, ids, query.whereClause, true, reads);
+		Map<Id, List<String>> failed = failedConditions(definition, query, sourceType, ids, counted, reads);
 		Integer limitLeft = query.measures[0].rowLimit;
 		for (SObject source : rows) {
 			Row row = new Row();
@@ -281,7 +307,13 @@ public with sharing class RollupPreviewRows {
 	}
 
 	/** Which of these rows meet a clause, and have a value to order by when that is asked. */
-	private static Set<Id> passing(RollupPlanner.SourceQuery query, Set<Id> ids, String clause, Boolean ordered) {
+	private static Set<Id> passing(
+		RollupPlanner.SourceQuery query,
+		Set<Id> ids,
+		String clause,
+		Boolean ordered,
+		Reads reads
+	) {
 		List<String> conditions = new List<String>{ 'Id IN :ids' };
 		if (String.isNotBlank(clause)) {
 			conditions.add('(' + clause + ')');
@@ -290,17 +322,47 @@ public with sharing class RollupPreviewRows {
 			conditions.add(query.orderBy + ' != null');
 		}
 		return new Map<Id, SObject>(
-				Database.queryWithBinds(
+				rowsOf(
+					reads,
 					'SELECT Id FROM ' +
 						query.sourceObject +
 						' WHERE ' +
 						String.join(conditions, ' AND ') +
 						(query.includeDeleted ? ' ALL ROWS' : ''),
-					new Map<String, Object>{ 'ids' => ids },
-					AccessLevel.USER_MODE
+					new Map<String, Object>{ 'ids' => ids }
 				)
 			)
 			.keySet();
+	}
+
+	/** A count in user mode, read once per explanation. */
+	private static Integer count(Reads reads, String soql, Map<String, Object> binds) {
+		String key = 'count ' + soql + ' ' + JSON.serialize(binds);
+		if (!reads.answers.containsKey(key)) {
+			startQuery(reads);
+			// The entity and the fields come from the plan, which reads them from describe and the
+			// checked path; the clauses from RollupFilterParser, which escapes every value.
+			reads.answers.put(key, Database.countQueryWithBinds(soql, binds, AccessLevel.USER_MODE));
+		}
+		return (Integer) reads.answers.get(key);
+	}
+
+	/** Records in user mode, read once per explanation. */
+	private static List<SObject> rowsOf(Reads reads, String soql, Map<String, Object> binds) {
+		String key = 'rows ' + soql + ' ' + JSON.serialize(binds);
+		if (!reads.answers.containsKey(key)) {
+			startQuery(reads);
+			// As in `count`.
+			reads.answers.put(key, Database.queryWithBinds(soql, binds, AccessLevel.USER_MODE));
+		}
+		return (List<SObject>) reads.answers.get(key);
+	}
+
+	/** Refuses a query that would leave the transaction fewer than the reserve's queries. */
+	private static void startQuery(Reads reads) {
+		if (reads.reserve != null && Limits.getQueries() >= Limits.getLimitQueries() - reads.reserve) {
+			throw new OutOfQueriesException();
+		}
 	}
 
 	/**
@@ -312,7 +374,8 @@ public with sharing class RollupPreviewRows {
 		RollupPlanner.SourceQuery query,
 		Schema.SObjectType sourceType,
 		Set<Id> ids,
-		Set<Id> counted
+		Set<Id> counted,
+		Reads reads
 	) {
 		Map<Id, List<String>> failed = new Map<Id, List<String>>();
 		if (counted.containsAll(ids) || String.isBlank(definition.Filter_JSON__c)) {
@@ -340,7 +403,7 @@ public with sharing class RollupPreviewRows {
 				),
 				sourceType
 			);
-			Set<Id> meeting = passing(query, ids, clause, false);
+			Set<Id> meeting = passing(query, ids, clause, false, reads);
 			for (Id rowId : ids) {
 				if (!meeting.contains(rowId) && !counted.contains(rowId)) {
 					if (!failed.containsKey(rowId)) {

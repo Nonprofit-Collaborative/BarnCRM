@@ -128,6 +128,8 @@ admins only):
    **Counted** or with why it is left out, for example "Left out: does not meet condition 1"
    (a gift whose status is not one that counts). Click one to open it.
 5. Click **Refresh** after a change to read the totals again.
+6. On a record with a great many totals, a note at the end may say that some more are not
+   explained here; your admin can preview those in the Rollup Builder.
 
 The counts and the list include only the records you can open; the total includes them all.
 You need the **Rollup Builder Read Only** permission set to see the card; ask your admin. If a

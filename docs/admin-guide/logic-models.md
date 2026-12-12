@@ -45,7 +45,7 @@ Logic Model Builder has no app of its own. A logic model opens on its builder pa
 record page.
 
 Logic Model Builder has no org-wide settings: each logic model is set up on its own record.
-BarnCRM Settings has a **Logic Model Builder** section with one row, **Open Logic Model Builder**, which opens
+BarnCRM Settings has a **Logic Models** section with one row, **Open Logic Model Builder**, which opens
 the Logic Models tab.
 
 ### Roles and Permission Sets

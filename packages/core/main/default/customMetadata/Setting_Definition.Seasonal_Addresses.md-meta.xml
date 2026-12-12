@@ -11,6 +11,14 @@
     <value xsi:type="xsd:string">Turn this on to let a seasonal address take over on the day its season starts and give way to the previous address when the season ends. Saving it on schedules the nightly job for you, and saving it off stops the job. It is off until you turn it on.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">A seasonal address takes over when its season starts and the previous address returns when it ends, checked nightly.</value>
+  </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Addresses_Enabled=true</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">addresses.md</value>
   </values>

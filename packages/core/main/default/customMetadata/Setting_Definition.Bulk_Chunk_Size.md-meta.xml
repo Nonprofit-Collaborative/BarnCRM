@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <label>Records per batch in background jobs</label>
+  <label>Batch size for bulk edit and delete</label>
   <protected>true</protected>
   <values>
     <field>Setting_Key__c</field>
@@ -33,6 +33,14 @@
   <values>
     <field>Description__c</field>
     <value xsi:type="xsd:string">How many records each batch of a Bulk Editor run or bulk delete handles in the background. Leave it at 200 (the highest; the lowest is 10). Lower it, for example to 50, only when a job stops with a limit error, which happens in orgs with a lot of their own automation. A job keeps the size it started with.</value>
+  </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Leave at 200; lower it, for example to 50, only if a Bulk Editor run or bulk delete stops with a limit error.</value>
+  </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Data_Manager_Enabled=true</value>
   </values>
   <values>
     <field>Help_Path__c</field>

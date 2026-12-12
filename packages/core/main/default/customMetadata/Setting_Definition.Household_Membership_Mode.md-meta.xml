@@ -11,6 +11,10 @@
     <value xsi:type="xsd:string">Choose the simple way, where each person belongs to one household, or the flexible way, where a person can belong to more than one household and you keep the history of who belonged when. Orgs that store people as accounts need the flexible way, and Org Checkup will tell you so.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Choose whether each person belongs to exactly one household or can belong to several with dates; orgs using person accounts need several.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">households.md</value>
   </values>

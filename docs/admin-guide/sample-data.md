@@ -78,7 +78,7 @@ there:
 
 The hours get their statuses the way a coordinator gives them, so loading needs the **Manage
 Volunteers** permission (Volunteers Admin includes it). Without it the hours keep the status
-they were saved with: Submitted, or Approved when **Require hours approval** is off.
+they were saved with: Submitted, or Approved when **Hold hours until a coordinator approves** is off.
 
 The set does not generate a letter, because a letter is a file. To see one, open any sample
 volunteer with Approved hours and use the **Volunteer Letter** action with the shipped Hours

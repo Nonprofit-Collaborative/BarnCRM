@@ -49,7 +49,7 @@ private class FeatureControllerTest {
 				'DataManager' => System.Label.Core_DataManager_Title,
 				'DuplicateReview' => System.Label.Core_DuplicateMatching_Title,
 				'GovernanceHub' => System.Label.Core_Feature_GovernanceHub_Name,
-				'RollupBuilder' => System.Label.Core_Feature_RollupBuilder_Name,
+				'RollupBuilder' => System.Label.Core_SettingsGroup_RollupBuilder,
 				'Payments' => System.Label.Core_Feature_Payments_Name,
 				'HouseholdUpkeep' => System.Label.Core_SettingsGroup_Households,
 				'Addresses' => System.Label.Core_Feature_Addresses_Name,

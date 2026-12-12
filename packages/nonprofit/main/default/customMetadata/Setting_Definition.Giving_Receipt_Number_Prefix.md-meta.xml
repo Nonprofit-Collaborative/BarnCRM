@@ -47,6 +47,10 @@
     <value xsi:type="xsd:string">The letters printed before the year and the counter in a receipt number, usually your initials. A number reads as prefix, year, counter: HFH-2026-000001. Set it before you issue anything: a series that has started keeps the prefix it started with.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Letters before the year and counter, as in HFH-2026-000001. Set it before issuing receipts; a started year keeps its prefix.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">receipts.md</value>
   </values>

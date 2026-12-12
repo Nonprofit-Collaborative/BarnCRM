@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <label>Days a personal link works</label>
+    <label>Days a personal form link works</label>
     <protected>true</protected>
     <values>
         <field>Setting_Key__c</field>
@@ -47,4 +47,8 @@
         <value xsi:type="xsd:string">forms.md</value>
     </values>
     <values><field>Default_Value__c</field><value xsi:type="xsd:string">30</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">How long links to a person's own record work, such as survey links and volunteer pages. Reminders always send a fresh link.</value>
+  </values>
 </CustomMetadata>

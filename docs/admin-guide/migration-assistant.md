@@ -178,7 +178,7 @@ When every migration is done, work through each kit's retire checklist. The reco
 moved are ordinary BarnCRM records. Keep the package installed while you might still undo a
 step or an adoption: uninstalling **BarnCRM Admin and Data Management** takes the Migration
 Assistant tab, the kits' runs and every undo with it, along
-with the package's other tools (Org Optimizer, Advanced Reporting and Address Verification).
+with the package's other tools (Org Optimizer and Advanced Reporting).
 
 ## Common Mistakes
 

@@ -22,11 +22,11 @@ The person's record is kept but made anonymous, so every total stays right:
   remaining members; type a new custom name afterwards if you want one. A household Nonprofit
   Cloud names keeps its wording: the preview tells you to check it and change it by hand. The
   preview lists each household with exactly the fields that changed.
-  If the person was the only member, the household follows your **Delete empty households**
+  If the person was the only member, the household follows your **Delete households left empty**
   setting; a household that is kept (the setting is off, or gifts or other records credited
   to the household, such as volunteer hours, keep it) is made anonymous too: it is renamed
   "Erased household" and its greetings and address are emptied. The preview lists it as
-  **Household**, with a note saying why it was kept: "Kept because Delete Empty Households is
+  **Household**, with a note saying why it was kept: "Kept because Delete households left empty is
   off (BarnCRM Settings, People and Households)." when the setting is off, or "Kept because records are
   credited to it." when the setting is on and records keep it.
 - **Salesforce's privacy record**: where your org uses the Individual record (Setup, Data

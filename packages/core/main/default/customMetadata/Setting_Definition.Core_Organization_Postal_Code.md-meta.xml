@@ -35,6 +35,10 @@
     <value xsi:type="xsd:string">The Zip or postal code of the organization's mailing address.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">The ZIP or postal code of your mailing address.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">getting-started.md</value>
   </values>

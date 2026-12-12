@@ -23,7 +23,7 @@ is checked by your rules as usual.
 
 ## How to Turn It On
 
-Households belong to the **Households** feature. Turn it on in Start BarnCRM, the first step of Getting Started, or later
+Households belong to the **Households** feature. Turn it on in Turn On BarnCRM, the first step of Getting Started, or later
 by ticking **Turn on households** on **People and Households** in BarnCRM Settings and saving.
 Untick it to stop household upkeep again. Everything you can change is on the BarnCRM
 Settings page, so nobody needs to open Salesforce Setup.
@@ -46,7 +46,7 @@ The **Households** tab comes with every BarnCRM role (Admin, Staff or Read Only)
 households with **New Household** on BarnCRM Home, not the standard **New** button.
 
 Organizations are the accounts of the record type chosen in **Record type for organizations**
-on **General**: one of your own, or **BarnCRM Organization** where your org has none (see
+on **General**: one of your own, or BarnCRM's own **Organization** where your org has none (see
 [BarnCRM Settings](barncrm-settings.md#record-type-for-organizations)), so your own business
 record type keeps working.
 
@@ -60,7 +60,7 @@ record type keeps working.
 |---|---|
 | How people belong to a household (the simple way, one household per person, or the flexible way, more than one household with the history of who belonged when) | The simple way. Until somebody chooses, the console shows **One household per person (simple)** as selected, and saving other settings leaves it that way |
 | Create households automatically | On |
-| Delete empty households | Off |
+| Delete households left empty | Off |
 | Keep households of deleted people | Off, so the nightly tidy-up runs ("I deleted the last person" under Common Mistakes) |
 
 4. Click **Save**. The change applies to the next record anyone saves.
@@ -74,7 +74,7 @@ it would affect. BarnCRM does not move people from one way to the other.
 
 ### People Added While Households Was Off
 
-Each time **Turn on households** is ticked (in Start BarnCRM or on **People and Households**),
+Each time **Turn on households** is ticked (in Turn On BarnCRM or on **People and Households**),
 BarnCRM gives a household to every person added while it was off, in the background, usually
 within a few minutes, exactly as it would have when they were saved. In the flexible way that
 includes people stored as accounts. A person who already belongs to a household is left in it,
@@ -99,7 +99,7 @@ Maria does this from the sample data.
    no longer mention Wei.
 8. Back on the Members panel, use **Move to Another Household** on Maria and move her to
    any other household. Return to the first household: it is still there, with nobody in
-   it and a member count of 0, because **Delete empty households** ships off. It keeps the
+   it and a member count of 0, because **Delete households left empty** ships off. It keeps the
    name and greetings it had last, so a report still shows which family it was. Switch that
    setting on in BarnCRM Settings if you would rather it were removed, and the next household
    left empty is.
@@ -157,8 +157,8 @@ The Households and Organizations tabs open the standard Account list page with t
 **My Households** and **My Organizations**. Build more lists in Salesforce as usual.
 
 **"We would rather use the standard Accounts tab."**
-Set **Account tabs** on **General** in BarnCRM Settings: see
-[Account Tabs](barncrm-settings.md#account-tabs). The Households tab stays with every
+Set **Tab people use for organizations** on **General** in BarnCRM Settings: see
+[Tab People Use for Organizations](barncrm-settings.md#tab-people-use-for-organizations). The Households tab stays with every
 BarnCRM role.
 
 **"There is no Households tab."**
@@ -189,7 +189,7 @@ Org Checkup reports household members it cannot see, switch back to the way of b
 records were made in.
 
 **"A household with nobody in it was not deleted."**
-**Delete empty households** removes a household when the last person moves out, with two
+**Delete households left empty** removes a household when the last person moves out or is erased, with two
 exceptions, both on purpose:
 
 - A household that still has gifts or other records credited to it (with Fundraising, its

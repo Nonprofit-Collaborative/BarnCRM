@@ -11,6 +11,10 @@
     <value xsi:type="xsd:string">Turn this on to keep both sides of a relationship between two people in step, with the Relationships card on person pages. Turning it off again stops that automation and hides the card and its setting; every relationship record stays. It is off until you turn it on.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Shows the Relationships card on person pages and runs the automation that manages relationships between people; turning it off keeps every record.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">relationships.md</value>
   </values>

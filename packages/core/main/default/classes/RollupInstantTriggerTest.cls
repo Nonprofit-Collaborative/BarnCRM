@@ -19,13 +19,7 @@ private class RollupInstantTriggerTest {
 	}
 
 	private static Account organization(String name, Id parentId) {
-		return TestDataFactory.organization(
-			new Account(
-				Name = name,
-				ParentId = parentId,
-				RecordTypeId = AccountKindsTestData.organizationRecordTypeId()
-			)
-		);
+		return RollupTestSupport.organization(name, parentId);
 	}
 
 	/** A child organization saved under a parent counted by a new Instantly rollup. */

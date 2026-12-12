@@ -101,7 +101,7 @@ const MODEL = {
     label: value
   })),
   delimiters: [],
-  modes: [{ value: 'Both', label: 'Both (recommended)' }]
+  modes: [{ value: 'Both', label: 'Instantly, and checked every night (recommended)' }]
 };
 
 const DRAFT = {
@@ -234,7 +234,7 @@ describe('c-rollup-wizard', () => {
         modes: [
           { value: 'Real-time', label: 'Instantly' },
           { value: 'Scheduled', label: 'Every night' },
-          { value: 'Both', label: 'Both (recommended)' }
+          { value: 'Both', label: 'Instantly, and checked every night (recommended)' }
         ]
       },
       false
@@ -541,7 +541,7 @@ describe('c-rollup-wizard', () => {
         { label: 'Gift, by Household', step: '2', disabled: false },
         { label: 'every record', step: '4', disabled: false },
         { label: 'Account: Total Giving', step: '1', disabled: false },
-        { label: 'Both (recommended)', step: '5', disabled: false }
+        { label: 'Instantly, and checked every night (recommended)', step: '5', disabled: false }
       ]);
       element.shadowRoot.querySelector('[data-step="3"]').click();
       await flush();

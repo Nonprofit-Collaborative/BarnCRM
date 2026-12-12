@@ -1,6 +1,6 @@
 # BarnCRM Testing Guide
 
-Applies to: BarnCRM main at ada0b080. Pre-release: Beta package versions only, none released; this tracks the newest code on main.
+Applies to: BarnCRM main at 675f7989. Pre-release: Beta package versions only, none released; this tracks the newest code on main.
 
 Manual, step-by-step test scripts for checking a build in a scratch org or sandbox, feature by
 feature. Written for a tester: the project owner or a pilot org admin. Start with
@@ -43,11 +43,11 @@ page, even if that puts it out of reading order.
 | [Browser workflow tests](browser-workflow-tests.md) | | | The automated journeys in `e2e/workflows/`: how to run them, what each covers, what is skipped and why, and what a failed cleanup leaves behind |
 | [Installing](installing.md) | INST | 5 | The install pre-check (edition, Apex, labels, objects, name collisions, test fit), the production test list, the release destructive manifest, the package upgrade test plan, and checks by hand after a real package upgrade |
 | [People and households](people-and-households.md) | HH | 22 | Households, members, naming and greetings, merge and split, preferred phone, interactions, record pages, record types, adopting NPSP households, date rules |
-| [Addresses](addresses.md) | ADDR | 21 | Address records, primary address, the Address Updates setting, Move the Household Here and Give This Address to Members, seasonal addresses and the nightly swap, address history (status, dates, former addresses, undeliverable), Address Card Fields and the addresses of deleted records |
+| [Addresses](addresses.md) | ADDR | 21 | Address records, primary address, the When one person's address changes setting, Move the Household Here and Give This Address to Members, seasonal addresses and the nightly swap, address history (status, dates, former addresses, undeliverable), Address Card Fields and the addresses of deleted records |
 | [Relationships and affiliations](relationships-and-affiliations.md) | REL | 13 | Two-sided relationships, affiliations, primary affiliation, turning shipped types off, hiding while off |
 | [Apps and Navigation](apps-and-navigation.md) | APP | 18 | The nine BarnCRM console apps, who sees each, their tabs, module pages in them, full list views behind the Households and Organizations tabs, the Account Tabs setting, every module app opening on its home |
-| [Settings and Module Manager](settings-and-module-manager.md) | SET | 36 | BarnCRM Settings console, Access, Module Manager and Show Nonprofit Modules, automation control, the Automation Control tab, home page, organization address, values from Setup, the overlapping apps note, People and Households and boxes, the Limits and Retention box, keeping a shown default, blank text settings, Finish Setup, save cues, Health, Error Log and Automation links, narrow screens, name pattern parts |
-| [Getting Started](getting-started.md) | GS | 12 | Start BarnCRM and the automation hold, the settings save check, Show Nonprofit Modules, the Getting Started steps, sample data load and remove, in-app tips |
+| [Settings and Module Manager](settings-and-module-manager.md) | SET | 37 | BarnCRM Settings console, help lines and settings shown only when they apply, Access, Module Manager and Show Nonprofit Modules, automation control, the Automation Control tab, home page, organization address, values from Setup, the overlapping apps note, People and Households and boxes, the Limits and Retention box, keeping a shown default, blank text settings, Finish Setup, save cues, Health, Error Log and Automation links, narrow screens, name pattern parts |
+| [Getting Started](getting-started.md) | GS | 12 | Turn On BarnCRM and the automation hold, the settings save check, Show Nonprofit Modules, the Getting Started steps, sample data load and remove, in-app tips |
 | [Imports](imports.md) | IMP | 27 | Import wizard, templates, row rules, matching (including match sources), several sheets, two-part headings, best guesses for near spellings, several objects in one file, new fields from a column, undo, row retention, correcting and retrying rows, the field picker, Import Files from a zip, saved maps on Check Columns |
 | [Migration Assistant](migration-assistant.md) | MIG | 12 | The Migration Assistant tab of the optional Admin and Data Management package and Core without it, detected apps, the Org Checkup overlap note and Start on each kit, a kit's steps in order, tool steps, verification, retire checklist, administrators only, NPSP detection, the NPSP People and Addresses kit, the NPSP Gifts and Soft Credits kit, the Nonprofit Cloud Gifts and Soft Credits kit, the Nonprofit Cloud Relationships and Affiliations kit, the Nonprofit Cloud Households kit |
 | [Record Finder](find.md) | FIND | 10 | Query builder, typed queries, export, saved queries, summaries, Show More |
@@ -60,14 +60,13 @@ page, even if that puts it out of reading order.
 | [Erase a person](erase-a-person.md) | ERASE | 8 | Person erasure, preview, permission |
 | [Fundraising: gifts, funds and batches](giving-gifts-funds-batches.md) | GIFT | 26 | Funds, gifts, Quick Gift Entry, in-kind, appeals, gift batches, closed periods, gift import (with the gift templates for other CRMs), splitting a gift across funds, gift and commitment page tabs, Giving at a Glance, stock, planned and donor-advised fund gift details, the Quick Gift Entry donor panel, NPSP funds, levels, recurring donations and engagement plans kit with its parity report, online donation pages |
 | [Fundraising: commitments](giving-commitments.md) | COM | 11 | Pledges, recurring gifts, payments, nightly jobs, pledge reminders |
-| [Fundraising: asks](giving-asks.md) | ASK | 10 | Ask stages, the Ask Pipeline board, moving and closing asks, gifts and pledges from won asks, reopening (board and ask page), history, read only access, the donor's Next Ask Date from open asks, a person account as one donor |
+| [Fundraising: asks](giving-asks.md) | ASK | 10 | Ask Pipeline stages, in order, the Ask Pipeline board, moving and closing asks, gifts and pledges from won asks, reopening (board and ask page), history, read only access, the donor's Next Ask Date from open asks, a person account as one donor |
 | [Fundraising: soft credits, tributes and matching](giving-soft-credits-tributes-matching.md) | CRED | 11 | Soft credits, tributes, matching gifts |
 | [Fundraising: receipts and thank-yous](giving-receipts-and-acknowledgments.md) | RCPT | 16 | Receipts, year-end statements, void and reissue, receipt lock, thank-yous, one-step gift and plan actions, runs in Job History |
 | [Fundraising: ask cadence](giving-ask-cadence.md) | ASK | 2 | Next Ask Date, nightly reminder task, Who Is Due list |
 | [Fundraising: donor scoring](giving-donor-scoring.md) | RFM | 4 | Scores and segment on the donor, cutoffs, segment templates, wealth screening fields and import |
 | [Fundraising: refunds and write-offs](giving-refunds.md) | REF | 7 | Refunds and their effect on totals |
 | [Fundraising: rollups and dashboards](giving-rollups-and-dashboards.md) | GRD | 10 | Giving totals, recalculation, dashboards and reports, donor segments, Fundraising Home and report charts, recurring donor health |
-| [Address Verification](address-verification.md) | AV | 6 | Settings, write-only keys and Org Checkup, checks on save, corrections, other countries, the nightly check and its limit, switching it off |
 | [BarnCRM Integration Builder](connector.md) | CN | 35 | Install, app and access, creating Connections of each sign-in kind, the Setup step and Check Again, refusals, Replace Key and Job History, Disconnect and Delete, Org Checkup, recipes, Run History and Retry, Run As, the Flow actions, Where Used, the recipe clock, Schedule and Record Change triggers, retries and pausing, the integration user, the nightly cleanup, scheduled imports inside limits, webhooks in, their refusals, fetch back and Send to Webhook, For Each, Wait and Change Data, versions and Roll Back, Export and Import Recipe, templates, App Poll and its retries, erasing a person's runs, the backup destination |
 | [Gift Syncs](mirror.md) | MIR | 17 | Fundraising gift syncs: Campaign sync, Opportunity Sync (with extra fields through a map), accounting export, Inbound Gift API, Gift Transaction Sync, installed with BarnCRM Nonprofit |
 | [Volunteers](volunteers.md) | VOL | 34 | Jobs, shifts, sign-ups, hours and approval, skills, shift reminders and unfilled shift nudges, suggested volunteers, person accounts, moving from V4S, Volunteering at a Glance and the Log Hours tab, New Volunteer Job on Volunteers Home |
@@ -104,7 +103,7 @@ never a real person. For item 3, give and remove the role on the other tester, n
 step 2 needs a staff user, so run steps 3 to 8 only.
 | # | Script | Checks |
 |---|---|---|
-| 1 | [T-GS-01](getting-started.md#t-gs-01-start-barncrm-every-feature-on), steps 3 to 8 | Start BarnCRM with the nonprofit modules shown. Run it on the test org the first time you open it, instead of a separate org. |
+| 1 | [T-GS-01](getting-started.md#t-gs-01-turn-on-barncrm-every-feature-on), steps 3 to 8 | Turn On BarnCRM with the nonprofit modules shown. Run it on the test org the first time you open it, instead of a separate org. |
 | 2 | [T-SET-01](settings-and-module-manager.md) | Settings console opens |
 | 3 | [T-SET-04](settings-and-module-manager.md) | Give and remove a role on the Access page |
 | 4 | [T-HH-01](people-and-households.md) | A new person gets a household |

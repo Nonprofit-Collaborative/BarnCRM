@@ -56,8 +56,34 @@ class FollowedRisks(unittest.TestCase):
     def test_stops_at_a_guarded_method(self):
         body = "if (!FeatureManagement.checkPermission('Manage_X')) { throw new X(); }\n update as system rows;"
         self.assertEqual(reached(service(body)), {})
-        helper = "\n private static void requireManager() { }\n"
+        helper = (
+            "\n private static void requireManager() {\n"
+            "  if (!FeatureManagement.checkPermission('Manage_X')) { throw new X(); }\n }\n"
+        )
         self.assertEqual(reached(service("requireManager(); delete as system rows;", helper)), {})
+
+    def test_a_require_helper_that_checks_only_data_is_not_a_guard(self):
+        helper = "\n private static void requireComplete(List<SObject> rows) {\n  if (rows.isEmpty()) { throw new X(); }\n }\n"
+        found = reached(service("requireComplete(rows); delete as system rows;", helper))
+        self.assertEqual(found, {"bulk delete": "Svc.run", "system-mode write": "Svc.run"})
+
+    def test_a_require_helper_is_followed_into_another_class(self):
+        perms = (
+            "public class Perms {\n public static void requireWriter() {\n  requireManager();\n }\n"
+            " private static void requireManager() {\n  if (!BarnCRMPermissions.canManage()) { throw new X(); }\n }\n}"
+        )
+        self.assertEqual(reached(service("Perms.requireWriter(); delete as system rows;"), perms), {})
+        empty = "public class Perms {\n public static void requireWriter() { }\n}"
+        self.assertNotEqual(reached(service("Perms.requireWriter(); delete as system rows;"), empty), {})
+
+    def test_an_aura_method_guarded_only_by_a_data_check_is_flagged(self):
+        controller = (
+            "public with sharing class Ctl {\n @AuraEnabled\n public static void go(List<SObject> rows) {\n"
+            "  requireComplete(rows);\n  Database.delete(rows, AccessLevel.USER_MODE);\n }\n"
+            " private static void requireComplete(List<SObject> rows) { }\n}"
+        )
+        index = index_of(controller)
+        self.assertFalse(cag.guarded(index["Ctl"]["go"][0], index, "Ctl", "go"))
 
     def test_user_mode_writes_and_system_mode_reads_are_not_followed(self):
         for body in (

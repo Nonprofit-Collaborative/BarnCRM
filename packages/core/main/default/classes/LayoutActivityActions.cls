@@ -220,7 +220,7 @@ public with sharing class LayoutActivityActions {
 		return jobId;
 	}
 
-	/** The same, for a step that must not fail over it (Start BarnCRM): a refusal is logged. */
+	/** The same, for a step that must not fail over it (Turn On BarnCRM): a refusal is logged. */
 	public static void startQuietly() {
 		try {
 			start();
