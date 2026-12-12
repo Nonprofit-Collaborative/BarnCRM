@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <label>Delete households left empty by a move</label>
+  <label>Delete households left empty</label>
   <protected>true</protected>
   <values>
     <field>Data_Type__c</field>
@@ -8,11 +8,13 @@
   </values>
   <values>
     <field>Description__c</field>
-    <value xsi:type="xsd:string">Decides what happens to a household that has no one left in it after a person moves out. On: BarnCRM deletes the empty household to keep your list clean. Off: the empty household stays for you to keep or delete by hand. Either way, a household that something outside BarnCRM still points at is left alone and listed in the Error Log, and so is one that other BarnCRM records are still credited to, so no data or history is lost.</value>
+    <value
+      xsi:type="xsd:string"
+    >Decides what happens to a household that has no one left in it after a person moves out or is erased. On: BarnCRM deletes the empty household to keep your list clean. Off: the empty household stays for you to keep or delete by hand. Either way, a household that something outside BarnCRM still points at is left alone and listed in the Error Log, and so is one that other BarnCRM records are still credited to, so no data or history is lost.</value>
   </values>
   <values>
     <field>Help_Line__c</field>
-    <value xsi:type="xsd:string">When the last person moves out, the household goes to the Recycle Bin unless other records still use it. Off by default.</value>
+    <value xsi:type="xsd:string">When the last person leaves, the household goes to the Recycle Bin unless other records still use it. Off by default.</value>
   </values>
   <values>
     <field>Shown_When__c</field>

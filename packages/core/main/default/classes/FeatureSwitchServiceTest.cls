@@ -50,13 +50,13 @@ private class FeatureSwitchServiceTest {
 			Test.startTest();
 			Boolean shownAlone = FeatureSwitchService.isShown(FeatureSwitchService.PAYMENTS);
 			Boolean onAlone = FeatureSwitchService.isOn(FeatureSwitchService.PAYMENTS);
-			Set<String> hiddenAlone = FeatureSwitchService.hiddenSettingRows();
+			Set<String> hiddenAlone = FeatureSwitchService.hiddenSwitchRows();
 			Set<String> rowsOffAlone = FeatureSwitchService.catalogRowsOff();
 			Set<String> listedAlone = keysOf(FeatureController.rows());
 			ModuleDetectionService.installedOverride.put('Events', true);
 			Boolean shownWithEvents = FeatureSwitchService.isShown(FeatureSwitchService.PAYMENTS);
 			Boolean onWithEvents = FeatureSwitchService.isOn(FeatureSwitchService.PAYMENTS);
-			Set<String> hiddenWithEvents = FeatureSwitchService.hiddenSettingRows();
+			Set<String> hiddenWithEvents = FeatureSwitchService.hiddenSwitchRows();
 			Test.stopTest();
 
 			Assert.isFalse(shownAlone, 'With no module that charges, Payments is not shown');
@@ -96,7 +96,7 @@ private class FeatureSwitchServiceTest {
 			Test.startTest();
 			Boolean contactTotals = AutomationControl.isEnabled('Core_Rollups_Contact');
 			Boolean paymentQueueKey = AutomationControl.isEnabled('Payment_Event_Queue_Key');
-			Set<String> hidden = FeatureSwitchService.hiddenSettingRows();
+			Set<String> hidden = FeatureSwitchService.hiddenSwitchRows();
 			Test.stopTest();
 
 			Assert.isTrue(RollupService.isTurnedOff(), 'The engine is off');
@@ -134,7 +134,7 @@ private class FeatureSwitchServiceTest {
 
 			Test.startTest();
 			Boolean dataManagerOn = FeatureSwitchService.isOn(FeatureSwitchService.DATA_MANAGER);
-			Set<String> hidden = FeatureSwitchService.hiddenSettingRows();
+			Set<String> hidden = FeatureSwitchService.hiddenSwitchRows();
 			Boolean relationshipsRun = AutomationControl.isEnabled('Relationship_Reciprocal');
 			Test.stopTest();
 
@@ -262,7 +262,7 @@ private class FeatureSwitchServiceTest {
 			Assert.isFalse(FeatureSwitchService.isOn(FeatureSwitchService.RELATIONSHIPS), 'Relationships is off again');
 			Assert.isFalse(AutomationControl.isEnabled('Relationship_Reciprocal'), 'Its automation is switched off');
 			Assert.isFalse(
-				FeatureSwitchService.hiddenSettingRows().contains('Relationships_Enabled'),
+				FeatureSwitchService.hiddenSwitchRows().contains('Relationships_Enabled'),
 				'Its switch still shows, so it can be turned on again'
 			);
 		}

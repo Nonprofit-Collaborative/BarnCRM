@@ -61,9 +61,48 @@ CONSOLE = "packages/core/main/default/lwc/settingsConsole/settingsConsole.js"
 SETUP_VALUE_SELECTOR = "packages/core/main/default/classes/SetupValueSelector.cls"
 CONSOLE_CASE = re.compile(r"case '([A-Za-z0-9_]+)':")
 NAVIGATION_GROUPS = ("Organization", "People", "Data", "Fundraising", "Programs", "System")
-# The boxes shown last and closed until opened; kept in step with CLOSED_BOXES in
-# packages/core/main/default/lwc/settingsConsole/settingsGroups.js.
-CLOSED_BOXES = {"Limits and Retention", "Thresholds and Retention", "Request Due Dates", "Limits"}
+# The boxes shown last and closed until opened: read from CLOSED_BOXES in settingsGroups.js, so
+# the list is written in one place.
+SETTINGS_GROUPS = "packages/core/main/default/lwc/settingsConsole/settingsGroups.js"
+# The console modules that keep rows by id (rowId, the DeveloperName): none may look a row up by
+# its settings field, which two modules may share (Reminders_Enabled__c), so that rows of
+# different modules never collide in edits, hiding, search or saving.
+ROW_ID_FILES = (
+    "packages/core/main/default/lwc/settingsConsole/settingsConsole.js",
+    "packages/core/main/default/lwc/settingsConsole/settingsShownWhen.js",
+    "packages/core/main/default/lwc/settingsConsole/settingsGroups.js",
+    "packages/core/main/default/lwc/settingsSearch/settingsSearch.js",
+)
+# A DOM node's data-key (dataset.key) holds the row id already, so it is not a settings field.
+KEY_AS_ID = re.compile(
+    r"\[\s*\w+(?<!dataset)\.key\s*\]"
+    r"|\.(?:add|has|delete|get|set)\(\s*\w+\.key\b"
+    r"|(?<!dataset)\.key\s*===?"
+    r"|===?\s*\w+(?<!dataset)\.key\b"
+)
+
+
+def closed_boxes(path=SETTINGS_GROUPS):
+    """The CLOSED_BOXES list of settingsGroups.js, its string constants resolved."""
+    source = open(path, encoding="utf-8").read()
+    constants = dict(re.findall(r"export const (\w+) = '([^']*)';", source))
+    found = re.search(r"export const CLOSED_BOXES = \[([^\]]*)\]", source)
+    if not found:
+        raise SystemExit(f"{path}: has no CLOSED_BOXES list for check-custom-metadata.py to read")
+    boxes = set()
+    for item in (part.strip() for part in found.group(1).split(",")):
+        if not item:
+            continue
+        if len(item) > 1 and item[0] == item[-1] == "'":
+            boxes.add(item[1:-1])
+        elif item in constants:
+            boxes.add(constants[item])
+        else:
+            raise SystemExit(f"{path}: CLOSED_BOXES names {item}, which is not a string constant")
+    return boxes
+
+
+CLOSED_BOXES = closed_boxes()
 SETTING_DEFINITIONS = "packages/*/main/default/customMetadata/Setting_Definition.*.md-meta.xml"
 CORE_SETTINGS_OBJECT = "BarnCRM_Settings__c"
 IMPORT_TEMPLATES = "packages/*/main/default/customMetadata/Import_Template_Default.*.md-meta.xml"
@@ -279,6 +318,82 @@ def check_shown_when(problems):
                     problems.append(
                         f"{record}: {wanted} is not one of {controller}'s values ({', '.join(choices)})"
                     )
+    problems.extend(shown_when_loops(rows))
+
+
+def shown_when_loops(rows):
+    """Rows whose Shown When chain comes back to a row already in it (A shown when B, B when A).
+
+    The console shows such rows rather than hide them for good, but which ones show would then
+    depend on the rows' order, so a loop is refused here. `rows` is DeveloperName to
+    (record path, text); one problem per loop, named by its rows in order.
+    """
+    controllers = {}
+    for name, (_, text) in rows.items():
+        shown_when = value_of(text, "Shown_When__c") or ""
+        controllers[name] = [
+            part.partition("=")[0].strip()
+            for part in shown_when.split("|")
+            if part.partition("=")[0].strip() in rows
+        ]
+    problems = []
+    seen_loops = set()
+    for start in sorted(rows):
+        path = [start]
+        stack = [(start, iter(controllers[start]))]
+        while stack:
+            name, following = stack[-1]
+            target = next(following, None)
+            if target is None:
+                stack.pop()
+                path.pop()
+                continue
+            if target in path:
+                loop = path[path.index(target):]
+                key = frozenset(loop)
+                if key not in seen_loops and len(loop) > 1:
+                    seen_loops.add(key)
+                    problems.append(
+                        f"{rows[loop[0]][0]}: Shown_When__c makes a loop "
+                        f"({' -> '.join(loop + [target])}); a row cannot wait on itself"
+                    )
+                continue
+            path.append(target)
+            stack.append((target, iter(controllers[target])))
+    return problems
+
+
+def check_row_ids(problems):
+    """The console knows each row by its DeveloperName and saves it by that name.
+
+    A save may also name a row by its settings field (a panel does), so no DeveloperName may
+    read like another row's Setting_Key__c, and the console modules never look a row up by its
+    field (KEY_AS_ID in ROW_ID_FILES): two modules may each have a Reminders_Enabled__c, and a
+    lookup by field once hid one module's switch with another's and saved it to the wrong one.
+    """
+    names = {}
+    keys = {}
+    for record in sorted(glob.glob(SETTING_DEFINITIONS)):
+        name = os.path.basename(record)[len("Setting_Definition."):-len(".md-meta.xml")]
+        names[name.lower()] = record
+        key = value_of(open(record, encoding="utf-8").read(), "Setting_Key__c")
+        if key:
+            keys.setdefault(key.lower(), []).append(record)
+    for name in sorted(set(names) & set(keys)):
+        # A panel row may give its own name as its key: that reaches only itself.
+        for other in keys[name]:
+            if other != names[name]:
+                problems.append(
+                    f"{names[name]}: its DeveloperName is also the Setting_Key__c of {other}, so a "
+                    "save naming it could reach either row"
+                )
+    for path in ROW_ID_FILES:
+        for number, line in enumerate(open(path, encoding="utf-8"), 1):
+            if KEY_AS_ID.search(line):
+                problems.append(
+                    f"{path}:{number}: looks a row up by its settings field (.key); use rowId(row), "
+                    "the DeveloperName, since two modules may share a field name"
+                )
 
 
 def check_migration_samples(problems):
@@ -340,6 +455,7 @@ def main():
     check_setting_rows(problems)
     check_placement(problems)
     check_shown_when(problems)
+    check_row_ids(problems)
     check_migration_samples(problems)
 
     for problem in problems:

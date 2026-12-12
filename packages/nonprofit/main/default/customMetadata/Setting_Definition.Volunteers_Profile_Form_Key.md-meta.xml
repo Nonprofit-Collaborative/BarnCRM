@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <label>Volunteer profile form ID</label>
+    <label>Volunteer profile form</label>
     <protected>true</protected>
     <values>
         <field>Setting_Key__c</field>
@@ -28,7 +28,11 @@
     </values>
     <values>
         <field>Data_Type__c</field>
-        <value xsi:type="xsd:string">Text</value>
+        <value xsi:type="xsd:string">Record</value>
+    </values>
+    <values>
+        <field>Record_Object__c</field>
+        <value xsi:type="xsd:string">Form__c</value>
     </values>
     <values>
         <field>Sort_Order__c</field>
@@ -36,18 +40,14 @@
     </values>
     <values>
         <field>Description__c</field>
-        <value xsi:type="xsd:string">The record ID of a published public form volunteers use to update their availability and emergency contact. With it set and Form Builder on a Site, each shift reminder links to the volunteer's personal page. Empty (the default): no personal page.</value>
+        <value xsi:type="xsd:string">A published public form volunteers use to update their availability and emergency contact, picked from your forms. With it set and Form Builder on a Site, each shift reminder links to the volunteer's personal page. Empty (the default): no personal page.</value>
     </values>
     <values>
         <field>Help_Path__c</field>
         <value xsi:type="xsd:string">volunteers.md</value>
     </values>
-    <values>
-        <field>Blank_Means__c</field>
-        <value xsi:type="xsd:string">Blank means volunteers get no personal page: shift reminders carry no link to one, and the public page offers no profile form.</value>
-    </values>
   <values>
     <field>Help_Line__c</field>
-    <value xsi:type="xsd:string">The record ID of a published form volunteers use to update availability and emergency contact. Empty: no personal page.</value>
+    <value xsi:type="xsd:string">A published form volunteers use to update availability and emergency contact. Empty: no personal page.</value>
   </values>
 </CustomMetadata>

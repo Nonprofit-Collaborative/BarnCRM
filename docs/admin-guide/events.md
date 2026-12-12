@@ -258,8 +258,8 @@ change it with **Edit** if you need to.
 **Notices.** Accepting or declining emails the applicant. BarnCRM ships two text email templates
 in the folder **BarnCRM Events**, **BarnCRM: speaker proposal accepted** (`BarnCRM_Speaker_Accepted`)
 and **BarnCRM: speaker proposal declined** (`BarnCRM_Speaker_Declined`), and they are the defaults.
-Edit them in Setup, or write your own and open **BarnCRM Settings**, **Events**, and enter its
-unique name. The applicant is the recipient and the application is the record the template
+Edit them in Setup, or write your own and open **BarnCRM Settings**, **Events**, and choose it
+from the list of active templates. The applicant is the recipient and the application is the record the template
 merges, so `{!Contact.FirstName}` and `{!Speaker_Application__c.Name}` work. A blank setting
 reads as the shipped template. To send no email for an outcome, make its template inactive.
 If a notice cannot go out, because the template is missing or inactive, the applicant has no email
@@ -653,10 +653,10 @@ checkout did not start at registration is picked up by the next morning.
 
 **Templates.** Two text templates ship in the **BarnCRM Events** email folder:
 `BarnCRM_Event_Reminder` and `BarnCRM_Event_Follow_Up`. Copy one in Setup, Classic Email
-Templates, change the copy and type its unique name in the setting. The person is the template's
-recipient (`{!Contact.FirstName}`) and the attendee its related record
-(`{!Event_Attendee__c.Event_Name__c}`). A template name that matches no template sends nothing
-and writes a Warning in the **Error Log**.
+Templates, change the copy and choose it in the setting, from the list of active templates. The
+person is the template's recipient (`{!Contact.FirstName}`) and the attendee its related record
+(`{!Event_Attendee__c.Event_Name__c}`). A chosen template that is later deleted or made inactive
+sends nothing and writes a Warning in the **Error Log**.
 
 **One email each.** Each attendee is stamped (**Reminder Sent On** or **Follow-Up Sent On**)
 before it is emailed and never emailed again for that step; a failed send clears the stamp so

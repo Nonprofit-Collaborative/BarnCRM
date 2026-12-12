@@ -274,7 +274,10 @@ tell that two people or two households are the same. The rules themselves are li
 only, in **Review**, with a link to change them in Setup.
 
 Who sees it: anyone with **Manage BarnCRM Settings** (BarnCRM Admin) or the **BarnCRM
-Metadata Admin** permission set. Adding, changing, deactivating and activating a source
+Metadata Admin** permission set. Deactivating or activating a shipped source also needs
+**Manage BarnCRM Settings** (BarnCRM Admin has it), because the list of shipped sources turned
+off is a BarnCRM setting; without it a shipped source shows its status and no switch, with a
+line saying why. Adding, changing, deactivating and activating a source
 needs **BarnCRM Admin** (which includes the permission) or **BarnCRM Metadata Admin**, because
 saving one changes the org's metadata; without either the list is read only, and **Try a Value** still works. If BarnCRM was installed as a
 package, saving also needs **Deploy Metadata from Non-Certified Package Versions via Apex**

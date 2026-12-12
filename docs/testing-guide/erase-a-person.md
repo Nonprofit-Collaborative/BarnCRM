@@ -45,11 +45,11 @@ The admin user holds **BarnCRM Erase People** from the create script. It is in n
 ## T-ERASE-03: Erase the Only Member of a Household
 
 **Purpose:** Confirm a household left empty is kept and made anonymous when empty households are not deleted.
-**Prerequisites:** admin. **Delete households left empty by a move** off in **BarnCRM Settings**, **People and Households** (the default). Create a contact `Erin Erasetest` with an email, phone and mailing address; a household of its own is created for it.
+**Prerequisites:** admin. **Delete households left empty** off in **BarnCRM Settings**, **People and Households** (the default). Create a contact `Erin Erasetest` with an email, phone and mailing address; a household of its own is created for it.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open `Erin Erasetest`, click **Erase Person**, then **Preview**. | Among the rows: **Household**, **Changed**, with the note **Kept because Delete Empty Households is off (BarnCRM Settings, People and Households). Renamed, and its greetings and addresses emptied.** The household's addresses are **Deleted**. |
+| 1 | Open `Erin Erasetest`, click **Erase Person**, then **Preview**. | Among the rows: **Household**, **Changed**, with the note **Kept because Delete households left empty is off (BarnCRM Settings, People and Households). Renamed, and its greetings and addresses emptied.** The household's addresses are **Deleted**. |
 | 2 | Type `TEST-002` and `Erin Erasetest`, click **Erase**. | **Erased. The list above is what changed, and the Erasure record keeps it.** |
 | 3 | Open the household that held Erin. | Name **Erased household**. Greetings and address are empty. It is not deleted. |
 | 4 | Open **Org Optimizer**, **Data Quality**, and click **Recount**. | **People with No Household** does not count the erased person. |

@@ -266,7 +266,7 @@ and memberships stay.
 
 **`Payments is not ready: turn it on in BarnCRM Settings and enter the processor keys on Payments Setup.`** Online dues need Payments turned on and connected. Finish Payments Setup first.
 
-**`Renewal reminders are on but the reminder email template was not found or is not active.`** Check **Reminder template** in BarnCRM Settings, **Memberships**, and make sure the template exists and is active.
+**`Renewal reminders are on but the reminder email template was not found or is not active.`** Check **Renewal reminder template name** in BarnCRM Settings, **Memberships**: choose an active template from its list, or make the chosen one active again.
 
 ## Erasing a Person
 

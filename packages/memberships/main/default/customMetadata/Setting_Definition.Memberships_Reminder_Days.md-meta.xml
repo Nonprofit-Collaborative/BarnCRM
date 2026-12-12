@@ -19,7 +19,7 @@
     <values><field>Default_Value__c</field><value xsi:type="xsd:string">30</value></values>
   <values>
     <field>Help_Line__c</field>
-    <value xsi:type="xsd:string">How many days before a membership ends its renewal reminder goes out, 1 to 365. Default 30.</value>
+    <value xsi:type="xsd:string">From 1 to 365. Default 30.</value>
   </values>
   <values>
     <field>Shown_When__c</field>

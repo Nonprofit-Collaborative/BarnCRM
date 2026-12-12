@@ -37,7 +37,7 @@ import { EnclosingTabId } from 'lightning/platformWorkspaceApi';
 import { labelTab } from 'c/workspaceTabs';
 import { groupRows, findBox, boxOf, isClosedBox } from './settingsGroups';
 import { navigationGroups, openPageReference } from './settingsNavigation';
-import { hiddenKeys } from './settingsShownWhen';
+import { hiddenKeys, rowId, dependsOn } from './settingsShownWhen';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
 import BarnConfirmModal from 'c/barnConfirmModal';
 import HouseholdNamingSettings from 'c/householdNamingSettings';
@@ -111,13 +111,42 @@ function panelRowFor(section, key) {
 function isHiddenPanelSetting(section, setting) {
   return Boolean(panelRowFor(section, setting.key));
 }
+
+/** The row with this id (rowId) in one section, or undefined. */
+function rowIn(section, id) {
+  return section ? (section.settings || []).find((setting) => rowId(setting) === id) : undefined;
+}
+
 const TAB_ICON = 'standard:settings';
 
 /**
  * The rows hidden by their Shown When, worked out once per model and set of unsaved edits:
- * several getters ask during one render.
+ * several getters ask during one render. The rows search looks through, likewise.
  */
 const HIDDEN_BY_MODEL = new WeakMap();
+const SEARCH_ROWS_BY_MODEL = new WeakMap();
+
+/** One condition of a row's Shown When in words: "Send reminders is on", "Frequency is Weekly". */
+function conditionText(condition) {
+  if (condition.isCheckbox) {
+    return String(condition.valueLabel).toLowerCase() === 'false'
+      ? helpText('Core', 'Core_Settings_ConditionOff', condition.label)
+      : helpText('Core', 'Core_Settings_ConditionOn', condition.label);
+  }
+  return helpText('Core', 'Core_Settings_ConditionValue', condition.label, condition.valueLabel);
+}
+
+/** What a row hidden by its Shown When waits on, in words: "Shows when Send reminders is on". */
+function waitsOnText(setting, sections) {
+  const conditions = dependsOn(setting, sections).map(conditionText);
+  if (conditions.length === 0) {
+    return '';
+  }
+  const joined = conditions.reduce((text, next) =>
+    helpText('Core', 'Core_Settings_ConditionOr', text, next)
+  );
+  return helpText('Core', 'Core_Settings_ShowsWhen', joined);
+}
 
 /** A Record Type List value, stored as developer names separated by commas, as a list. */
 function splitList(text) {
@@ -246,6 +275,10 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
   pending = {};
   message;
   messageIsError = false;
+  /** Set only for "Saved": saving and still-saving are not a success yet. */
+  messageIsSuccess = false;
+  /** Read out by the shell's status region: how many rows an edit showed or hid. */
+  statusMessage;
   loading = true;
   saving = false;
   requestedSection;
@@ -303,9 +336,9 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
   }
 
   /**
-   * The keys of the rows hidden now by their Shown When, read from the values on the page,
-   * unsaved edits included. Hiding changes no value: a pending edit on a hidden row is kept
-   * and saved.
+   * The ids (rowId) of the rows hidden now by their Shown When, read from the values on the
+   * page, unsaved edits included. Hiding changes no value: a pending edit on a hidden row is
+   * kept and saved.
    */
   get hiddenRowKeys() {
     const cached = HIDDEN_BY_MODEL.get(this.sections);
@@ -317,14 +350,41 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
     return keys;
   }
 
-  /** The same keys as a list, for search, which leaves those rows out of its results. */
-  get hiddenKeyList() {
-    return Array.from(this.hiddenRowKeys);
+  /**
+   * Every row search may find, from the model the page already holds: what it matches on, where
+   * it is, and, for a row its Shown When hides now, what it waits on.
+   */
+  get searchRows() {
+    const cached = SEARCH_ROWS_BY_MODEL.get(this.sections);
+    if (cached && cached.pending === this.pending) {
+      return cached.rows;
+    }
+    const hidden = this.hiddenRowKeys;
+    const rows = [];
+    this.sections.forEach((section) => {
+      (section.settings || []).forEach((setting) => {
+        const id = rowId(setting);
+        const isHidden = hidden.has(id);
+        rows.push({
+          id,
+          key: setting.key,
+          label: setting.label,
+          helpLine: setting.helpLine,
+          description: setting.description,
+          section: section.name,
+          box: setting.box,
+          hidden: isHidden,
+          waitsOn: isHidden ? waitsOnText(setting, this.sections) : undefined
+        });
+      });
+    });
+    SEARCH_ROWS_BY_MODEL.set(this.sections, { pending: this.pending, rows });
+    return rows;
   }
 
   /** True for a row its Shown When hides now. */
   isHiddenRow(setting) {
-    return this.hiddenRowKeys.has(setting.key);
+    return this.hiddenRowKeys.has(rowId(setting));
   }
 
   /**
@@ -432,9 +492,11 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
 
   /**
    * The defaults the section on screen shows that nobody saved and that may be kept as shown,
-   * keyed to the value shown: the rows Keep This Setting would offer, less any with an unsaved
-   * edit (that edit is sent instead) and any its Shown When hides. Empty for someone who cannot
-   * edit.
+   * keyed by row id to the value shown: the rows Keep This Setting would offer, less any with an
+   * unsaved edit (that edit is sent instead), any its Shown When hides, and any whose value
+   * BarnCRM's own detection still decides (`detectionDecides`, the household membership mode),
+   * even when detection agrees today: keeping it in passing would stop detection for good.
+   * Empty for someone who cannot edit.
    */
   get keepableDefaults() {
     const section = this.currentSection;
@@ -449,11 +511,12 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
         (setting) =>
           setting.unsavedDefault &&
           !setting.detectionMayChange &&
+          !setting.detectionDecides &&
           !setting.defaultText &&
-          !(setting.key in this.pending)
+          !(rowId(setting) in this.pending)
       )
       .forEach((setting) => {
-        values[setting.key] = setting.value;
+        values[rowId(setting)] = setting.value;
       });
     return values;
   }
@@ -496,7 +559,7 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
    */
   get changesText() {
     const section = this.currentSection;
-    const keys = section ? section.settings.map((setting) => setting.key) : [];
+    const keys = section ? section.settings.map(rowId) : [];
     const pendingKeys = Object.keys(this.pending);
     const here = pendingKeys.filter((key) => keys.includes(key)).length;
     const elsewhere = pendingKeys.length - here;
@@ -508,14 +571,26 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
       : helpText('Core', 'Core_Settings_UnsavedInSection', here);
   }
 
+  /** Error red, success green only for "Saved", and the body colour for anything in between. */
   get messageClass() {
-    return this.messageIsError
-      ? 'slds-text-color_error slds-p-vertical_x-small'
-      : 'slds-text-color_success slds-p-vertical_x-small';
+    if (this.messageIsError) {
+      return 'slds-text-color_error slds-p-vertical_x-small';
+    }
+    return this.messageIsSuccess
+      ? 'slds-text-color_success slds-p-vertical_x-small'
+      : 'slds-p-vertical_x-small';
+  }
+
+  /** Shows a message: `error`, `success` (only "Saved"), or neither for a state in progress. */
+  showMessage(text, tone) {
+    this.messageIsError = tone === 'error';
+    this.messageIsSuccess = tone === 'success';
+    this.message = text;
   }
 
   toRow(setting) {
-    const pendingValue = this.pending[setting.key];
+    const id = rowId(setting);
+    const pendingValue = this.pending[id];
     const hasPending = pendingValue !== undefined;
     const isCheckbox = setting.dataType === 'Checkbox';
     // A default nobody saved, still on screen: the admin can keep it as a saved choice (RM1).
@@ -523,16 +598,19 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
     const ctor = coreComponent(setting.component);
     return {
       ...setting,
+      id,
       isCheckbox,
       isText: setting.dataType === 'Text',
       isNumber: setting.dataType === 'Number',
       // A Record Type row is one choice from a list, so it is the same dropdown.
       // A Picklist From Field row is the same dropdown, of a field's active values; while the
-      // org lacks the field the server sends it as Text.
+      // org lacks the field the server sends it as Text. A Record Name row (an email template,
+      // by unique name) is the same dropdown of the object's active records, or Text likewise.
       isPicklist:
         setting.dataType === 'Picklist' ||
         setting.dataType === 'RecordType' ||
-        setting.dataType === 'PicklistFromField',
+        setting.dataType === 'PicklistFromField' ||
+        setting.dataType === 'RecordName',
       isDateTime: setting.dataType === 'DateTime',
       // A blank date and time is never an empty box with nothing said: it reads "Not set", and
       // the row's description says what that means for it.
@@ -552,7 +630,11 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
       // One short sentence under the name, which a screen reader reads with the row; the line
       // below it keeps the Default badge and the (i).
       helpLine: setting.helpLine || undefined,
-      helpLineId: setting.helpLine ? `help-line-${setting.key}` : undefined,
+      // Null, not undefined, so a row with no help line carries no aria-describedby at all.
+      helpLineId: setting.helpLine ? `help-line-${id}` : null,
+      // A control is described by its help line; a panel, which has no one control, by its group.
+      groupHelpLineId:
+        setting.helpLine && setting.dataType === 'Component' ? `help-line-${id}` : null,
       showsHelpLine: Boolean(setting.description || setting.helpUrl || showsUnsavedDefault),
       // What a blank Text row means, shown in its empty box (never a value to keep).
       placeholder: setting.defaultText || undefined,
@@ -595,8 +677,7 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
       this.applyModel(model);
       this.message = undefined;
     } catch {
-      this.messageIsError = true;
-      this.message = this.labels.loadError;
+      this.showMessage(this.labels.loadError, 'error');
     }
     this.loading = false;
     await changesLoaded;
@@ -611,15 +692,13 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
     if (!deploymentId) {
       return 'Succeeded';
     }
-    this.messageIsError = false;
-    this.message = this.labels.savingNow;
+    this.showMessage(this.labels.savingNow);
     const outcome = await waitForSave(deploymentId);
     if (outcome.status === 'Failed') {
-      this.messageIsError = true;
-      this.message = outcome.message || this.labels.saveError;
+      this.showMessage(outcome.message || this.labels.saveError, 'error');
       await this.reloadModel();
     } else if (outcome.status === 'Pending') {
-      this.message = this.labels.stillSaving;
+      this.showMessage(this.labels.stillSaving);
     }
     return outcome.status;
   }
@@ -764,10 +843,11 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
   }
 
   /** A setting hidden behind a panel is found on that panel, so a search for it lands there. */
-  visibleKeyFor(sectionName, key) {
+  visibleKeyFor(sectionName, id) {
     const section = this.sections.find((candidate) => candidate.name === sectionName);
-    const panel = section && panelRowFor(section, key);
-    return panel ? panel.key : key;
+    const setting = rowIn(section, id);
+    const panel = setting && panelRowFor(section, setting.key);
+    return panel ? rowId(panel) : id;
   }
 
   // The admin guide says a search result takes you to the setting, not just its section, so
@@ -813,15 +893,38 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
     }
   }
 
-  /** The setting row with this key, in any section. */
-  settingFor(key) {
+  /** The setting row with this id (rowId), in any section. */
+  settingFor(id) {
     for (const section of this.sections) {
-      const found = (section.settings || []).find((setting) => setting.key === key);
+      const found = rowIn(section, id);
       if (found) {
         return found;
       }
     }
     return undefined;
+  }
+
+  /**
+   * Records an edit, and tells a screen reader how many rows it showed or hid elsewhere on the
+   * page (a switch whose Shown When rows appear below it).
+   */
+  setPending(id, value) {
+    const before = this.hiddenRowKeys;
+    this.pending = { ...this.pending, [id]: value };
+    const after = this.hiddenRowKeys;
+    const shown = [...before].filter((hidden) => !after.has(hidden)).length;
+    const hidden = [...after].filter((nowHidden) => !before.has(nowHidden)).length;
+    if (shown > 0) {
+      this.statusMessage =
+        shown === 1
+          ? helpText('Core', 'Core_Settings_RowsShownOne')
+          : helpText('Core', 'Core_Settings_RowsShownMany', shown);
+    } else if (hidden > 0) {
+      this.statusMessage =
+        hidden === 1
+          ? helpText('Core', 'Core_Settings_RowsHiddenOne')
+          : helpText('Core', 'Core_Settings_RowsHiddenMany', hidden);
+    }
   }
 
   async handleChange(event) {
@@ -846,13 +949,49 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
     } else {
       value = event.target.value;
     }
-    this.pending = { ...this.pending, [key]: value };
+    this.setPending(key, value);
     this.message = undefined;
   }
 
   handleDiscard() {
     this.pending = {};
     this.message = undefined;
+  }
+
+  /**
+   * A pending number on a row its Shown When hides now, outside its range: the page cannot mark
+   * it, so the message names the row and the setting that shows it. Undefined when there is none.
+   */
+  hiddenOutOfRange() {
+    const hidden = this.hiddenRowKeys;
+    for (const id of Object.keys(this.pending)) {
+      const setting = hidden.has(id) ? this.settingFor(id) : undefined;
+      if (!setting || setting.dataType !== 'Number') {
+        continue;
+      }
+      const raw = this.pending[id];
+      const value = raw === '' || raw === null || raw === undefined ? NaN : Number(raw);
+      if (Number.isNaN(value)) {
+        continue;
+      }
+      const low = setting.minValue;
+      const high = setting.maxValue;
+      const outside =
+        (low !== null && low !== undefined && value < low) ||
+        (high !== null && high !== undefined && value > high);
+      if (outside) {
+        const waitsOn = waitsOnText(setting, this.sections);
+        return helpText(
+          'Core',
+          'Core_Settings_HiddenNumberOutOfRange',
+          setting.label,
+          low === null || low === undefined ? '' : low,
+          high === null || high === undefined ? '' : high,
+          waitsOn
+        );
+      }
+    }
+    return undefined;
   }
 
   async handleSave() {
@@ -867,8 +1006,13 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
     );
     const invalid = numbers.filter((input) => input.reportValidity() === false);
     if (invalid.length > 0) {
-      this.messageIsError = true;
-      this.message = this.labels.outOfRange;
+      this.showMessage(this.labels.outOfRange, 'error');
+      return;
+    }
+    // A number edited and then hidden by its Shown When has no box to mark, so it is named.
+    const hiddenProblem = this.hiddenOutOfRange();
+    if (hiddenProblem) {
+      this.showMessage(hiddenProblem, 'error');
       return;
     }
     // One send: the pending edits and the section's keepable defaults, as Keep This Setting
@@ -883,8 +1027,7 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
    */
   async handleKeepDefault(event) {
     const key = event.currentTarget.dataset.keep;
-    const section = this.currentSection;
-    const setting = section && section.settings.find((candidate) => candidate.key === key);
+    const setting = rowIn(this.currentSection, key);
     if (
       !this.canEdit ||
       !setting ||
@@ -903,12 +1046,11 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
    */
   handleUseSuggestion(event) {
     const key = event.currentTarget.dataset.suggest;
-    const section = this.currentSection;
-    const setting = section && section.settings.find((candidate) => candidate.key === key);
+    const setting = rowIn(this.currentSection, key);
     if (!this.canEdit || !setting || !setting.suggestedValue) {
       return;
     }
-    this.pending = { ...this.pending, [key]: setting.suggestedValue };
+    this.setPending(key, setting.suggestedValue);
     this.message = undefined;
   }
 
@@ -924,13 +1066,11 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
       this.refreshPanels();
       const outcome = await this.followSave(model && model.deploymentId);
       if (outcome === 'Succeeded') {
-        this.messageIsError = false;
-        this.message = this.labels.saved;
+        this.showMessage(this.labels.saved, 'success');
         await this.loadChanges();
       }
     } catch (error) {
-      this.messageIsError = true;
-      this.message = this.readError(error) || this.labels.saveError;
+      this.showMessage(this.readError(error) || this.labels.saveError, 'error');
     } finally {
       this.saving = false;
     }

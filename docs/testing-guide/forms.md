@@ -217,7 +217,7 @@ second published form `Zzdelete Empty` with none.
 ## T-FORM-13: Personal Links Expire
 
 **Purpose:** confirm a link to a person's own record works while fresh and, once older than **Days a personal form link works**, shows a kind note and opens nothing; a link changed by hand opens nothing.
-**Prerequisites:** Volunteers with a **Volunteer profile form ID** set, or Events with a survey form on an event; Form Builder on a Site; a volunteer with a shift reminder sent, or an attendee with a follow-up sent.
+**Prerequisites:** Volunteers with a **Volunteer profile form** chosen, or Events with a survey form on an event; Form Builder on a Site; a volunteer with a shift reminder sent, or an attendee with a follow-up sent.
 
 | Step | Action | Expected result |
 |---|---|---|

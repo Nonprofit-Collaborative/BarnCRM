@@ -236,7 +236,7 @@ Core's seven are always listed:
 | BarnCRM Bulk Delete | Delete many records at once from a Record Finder query, with undo from the Recycle Bin. Includes Record Finder and Export, so nothing else is needed. Marked with a warning. |
 | BarnCRM Erase People | Erase a person on their request (the right to be forgotten), which cannot be undone. Marked with a warning. |
 | BarnCRM Duplicate Manager | Review suggested duplicate people and households, including reading the **Review** list on the Duplicate Manager tab (scanning, dismissing and merging there stay with BarnCRM Admin). Works only for people with a Sales Cloud or Service Cloud license. |
-| BarnCRM Metadata Admin | Save changes on the Custom metadata page of BarnCRM Settings and in matching logic, which change the org's configuration. BarnCRM Admin already includes this, so it is only for someone who is not a BarnCRM Admin. |
+| BarnCRM Metadata Admin | Save changes on the Lists You Can Add To page of BarnCRM Settings and in matching logic, which change the org's configuration. BarnCRM Admin already includes this, so it is only for someone who is not a BarnCRM Admin. |
 | Sample Data | Open the **Sample Data** tab and see what sample data is loaded. Loading and removing it also need **Manage BarnCRM Settings**. BarnCRM Admin already includes it, so it is only for someone who is not a BarnCRM Admin. |
 
 A module's sets are listed after them, only where that module is installed:

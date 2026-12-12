@@ -169,7 +169,6 @@ serviceDeliveryLog
 servicePlan
 sessionScheduleSessions
 sessionScheduler
-settingsSearch
 settingsSetupNotes
 setupAssistant
 setupStepFields

@@ -1,196 +1,138 @@
 import { createElement } from 'lwc';
 import SettingsSearch from 'c/settingsSearch';
-import search from '@salesforce/apex/SettingsController.search';
+import { matchSettings } from '../settingsMatch';
+import { expectAccessible } from 'barn/a11y';
 
-jest.mock('@salesforce/apex/SettingsController.search', () => ({ default: jest.fn() }), {
-  virtual: true
-});
-
-const HITS = [
-  { key: 'Formal_Greeting_Pattern__c', label: 'Formal greeting pattern', section: 'Households' },
-  { key: 'Informal_Greeting_Pattern__c', label: 'Informal greeting', section: 'Households' }
+const ROWS = [
+  {
+    id: 'Formal_Greeting_Pattern',
+    key: 'Formal_Greeting_Pattern__c',
+    label: 'Formal greeting pattern',
+    section: 'Households',
+    hidden: false
+  },
+  {
+    id: 'Informal_Greeting_Pattern',
+    key: 'Informal_Greeting_Pattern__c',
+    label: 'Informal greeting',
+    section: 'Households',
+    hidden: false
+  },
+  {
+    id: 'Events_Reminder_Lead_Days',
+    key: 'Reminder_Lead_Days__c',
+    label: 'Days before an event to remind',
+    helpLine: 'Attendees get the reminder this many days before.',
+    section: 'Events',
+    box: 'Reminders',
+    hidden: true,
+    waitsOn: 'Shows when Send event reminders is on'
+  }
 ];
 
-function build() {
+function build(rows = ROWS) {
   const element = createElement('c-settings-search', { is: SettingsSearch });
+  element.rows = rows;
   document.body.appendChild(element);
   return element;
 }
 
-async function settle() {
-  await Promise.resolve();
+async function type(element, term) {
+  const input = element.shadowRoot.querySelector('lightning-input');
+  input.value = term;
+  input.dispatchEvent(new CustomEvent('change'));
   await Promise.resolve();
 }
 
-describe('c-settings-search', () => {
-  beforeEach(() => {
-    jest.useFakeTimers();
-    search.mockResolvedValue(HITS);
-  });
+const links = (element) =>
+  Array.from(element.shadowRoot.querySelectorAll('button')).map((button) => button.dataset.key);
 
+describe('settingsMatch', () => {
+  it('matches the name, help line, description, page, box and field, in any case', () => {
+    expect(matchSettings(ROWS, 'GREETING').map((row) => row.id)).toEqual([
+      'Formal_Greeting_Pattern',
+      'Informal_Greeting_Pattern'
+    ]);
+    expect(matchSettings(ROWS, 'many days').map((row) => row.id)).toEqual([
+      'Events_Reminder_Lead_Days'
+    ]);
+    expect(matchSettings(ROWS, 'households')).toHaveLength(2);
+    expect(matchSettings(ROWS, 'reminders')).toHaveLength(1);
+    expect(matchSettings(ROWS, 'lead_days__c')).toHaveLength(1);
+    expect(matchSettings(ROWS, '   ')).toEqual([]);
+    expect(matchSettings(undefined, 'x')).toEqual([]);
+  });
+});
+
+describe('c-settings-search', () => {
   afterEach(() => {
-    jest.useRealTimers();
-    jest.clearAllMocks();
     while (document.body.firstChild) {
       document.body.removeChild(document.body.firstChild);
     }
   });
 
-  it('waits for Maria to stop typing before searching', async () => {
+  it('searches the rows the console holds as Maria types, with no server call', async () => {
     const element = build();
-    const input = element.shadowRoot.querySelector('lightning-input');
-
-    input.value = 'greeting';
-    input.dispatchEvent(new CustomEvent('change'));
-    expect(search).not.toHaveBeenCalled();
-
-    jest.runAllTimers();
-    await settle();
-
-    expect(search).toHaveBeenCalledTimes(1);
-    expect(search).toHaveBeenCalledWith({ term: 'greeting' });
-    expect(element.shadowRoot.querySelectorAll('li')).toHaveLength(2);
+    await type(element, 'greeting');
+    expect(links(element)).toEqual(['Formal_Greeting_Pattern', 'Informal_Greeting_Pattern']);
   });
 
-  it('tells the console which section to open', async () => {
+  it('tells the console which section to open and which row, by its id', async () => {
     const element = build();
     const handler = jest.fn();
     element.addEventListener('settingselect', handler);
-
-    const input = element.shadowRoot.querySelector('lightning-input');
-    input.value = 'greeting';
-    input.dispatchEvent(new CustomEvent('change'));
-    jest.runAllTimers();
-    await settle();
+    await type(element, 'greeting');
 
     element.shadowRoot.querySelector('button').click();
 
     expect(handler).toHaveBeenCalled();
-    expect(handler.mock.calls[0][0].detail.section).toBe('Households');
+    expect(handler.mock.calls[0][0].detail).toEqual({
+      section: 'Households',
+      key: 'Formal_Greeting_Pattern'
+    });
   });
 
   it('leaves out a row the console hides now, and lists it again once it shows', async () => {
-    const element = build();
-    element.hiddenKeys = ['Informal_Greeting_Pattern__c'];
+    const element = build([ROWS[0], { ...ROWS[1], hidden: true }]);
+    await type(element, 'greeting');
+    expect(links(element)).toEqual(['Formal_Greeting_Pattern']);
 
-    const input = element.shadowRoot.querySelector('lightning-input');
-    input.value = 'greeting';
-    input.dispatchEvent(new CustomEvent('change'));
-    jest.runAllTimers();
-    await settle();
-
-    const keys = () =>
-      Array.from(element.shadowRoot.querySelectorAll('button')).map((button) => button.dataset.key);
-    expect(keys()).toEqual(['Formal_Greeting_Pattern__c']);
-
-    element.hiddenKeys = [];
-    await settle();
-    expect(keys()).toEqual(['Formal_Greeting_Pattern__c', 'Informal_Greeting_Pattern__c']);
+    element.rows = ROWS.slice(0, 2);
+    await Promise.resolve();
+    expect(links(element)).toEqual(['Formal_Greeting_Pattern', 'Informal_Greeting_Pattern']);
   });
 
-  it('says nothing matches when every hit is a hidden row', async () => {
+  it('says a hidden setting matches and names what it waits on, rather than "no settings match"', async () => {
     const element = build();
-    element.hiddenKeys = HITS.map((hit) => hit.key);
+    await type(element, 'remind');
 
-    const input = element.shadowRoot.querySelector('lightning-input');
-    input.value = 'greeting';
-    input.dispatchEvent(new CustomEvent('change'));
-    jest.runAllTimers();
-    await settle();
-
-    expect(element.shadowRoot.querySelectorAll('li')).toHaveLength(0);
-    expect(element.shadowRoot.querySelector('p[role="status"]')).not.toBeNull();
+    expect(links(element)).toEqual([]);
+    expect(element.shadowRoot.querySelector('[data-id="only-hidden"]')).not.toBeNull();
+    const waitsOn = element.shadowRoot.querySelector('[data-waits-on="Events_Reminder_Lead_Days"]');
+    expect(waitsOn.textContent).toBe('Shows when Send event reminders is on');
+    expect(element.shadowRoot.querySelector('p.slds-text-color_weak[role="status"]')).toBeNull();
   });
 
   it('says so plainly when nothing matches', async () => {
-    search.mockResolvedValue([]);
     const element = build();
-
-    const input = element.shadowRoot.querySelector('lightning-input');
-    input.value = 'zzz';
-    input.dispatchEvent(new CustomEvent('change'));
-    jest.runAllTimers();
-    await settle();
-
+    await type(element, 'zzz');
     expect(element.shadowRoot.querySelector('p[role="status"]')).not.toBeNull();
+    expect(element.shadowRoot.querySelector('[data-id="only-hidden"]')).toBeNull();
   });
 
-  it('shows an error, not "no results", when the search fails', async () => {
-    search.mockRejectedValue(new Error('down'));
+  it('clears the results when the box is emptied, and lists nothing for blanks', async () => {
     const element = build();
-
-    const input = element.shadowRoot.querySelector('lightning-input');
-    input.value = 'zzz';
-    input.dispatchEvent(new CustomEvent('change'));
-    jest.runAllTimers();
-    await settle();
-
-    expect(element.shadowRoot.querySelector('[data-id="error"]')).not.toBeNull();
+    await type(element, 'greeting');
+    await type(element, '   ');
+    expect(element.shadowRoot.querySelectorAll('li')).toHaveLength(0);
     expect(element.shadowRoot.querySelector('p[role="status"]')).toBeNull();
   });
 
-  it('ignores a slow answer to an earlier term', async () => {
-    let answerSlow;
-    search.mockImplementationOnce(
-      () =>
-        new Promise((resolve) => {
-          answerSlow = resolve;
-        })
-    );
-    search.mockResolvedValueOnce([HITS[1]]);
+  it('is accessible, with results and with only hidden ones', async () => {
     const element = build();
-    const input = element.shadowRoot.querySelector('lightning-input');
-
-    input.value = 'gre';
-    input.dispatchEvent(new CustomEvent('change'));
-    jest.runAllTimers();
-    await settle();
-    input.value = 'greeting';
-    input.dispatchEvent(new CustomEvent('change'));
-    jest.runAllTimers();
-    await settle();
-    answerSlow(HITS);
-    await settle();
-
-    const rows = element.shadowRoot.querySelectorAll('li');
-    expect(rows).toHaveLength(1);
-    expect(rows[0].textContent).toContain('Informal greeting');
-  });
-
-  it('does not bring results back after the box was cleared', async () => {
-    let answerSlow;
-    search.mockImplementationOnce(
-      () =>
-        new Promise((resolve) => {
-          answerSlow = resolve;
-        })
-    );
-    const element = build();
-    const input = element.shadowRoot.querySelector('lightning-input');
-
-    input.value = 'greeting';
-    input.dispatchEvent(new CustomEvent('change'));
-    jest.runAllTimers();
-    await settle();
-    input.value = '';
-    input.dispatchEvent(new CustomEvent('change'));
-    jest.runAllTimers();
-    await settle();
-    answerSlow(HITS);
-    await settle();
-
-    expect(element.shadowRoot.querySelectorAll('li')).toHaveLength(0);
-  });
-
-  it('does not search for an empty box', async () => {
-    const element = build();
-
-    const input = element.shadowRoot.querySelector('lightning-input');
-    input.value = '   ';
-    input.dispatchEvent(new CustomEvent('change'));
-    jest.runAllTimers();
-    await settle();
-
-    expect(search).not.toHaveBeenCalled();
+    await type(element, 'greeting');
+    await expectAccessible(element);
+    await type(element, 'remind');
+    await expectAccessible(element);
   });
 });

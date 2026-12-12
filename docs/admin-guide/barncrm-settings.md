@@ -102,7 +102,8 @@ Some settings matter only while another one is on or set a certain way, so they 
 then: the reminder days and template under **Send renewal reminders** show while it is ticked,
 the error digest's admin summary shows while the digest is weekly, and every row a **Turn on**
 switch covers shows while that switch is on. The page follows what you do before you save:
-tick the setting and its rows appear at once, untick it and they go.
+tick the setting and its rows appear at once, untick it and they go. A screen reader also hears how
+many rows appeared or were hidden.
 
 - A chain hides together: on **Projects**, unticking time tracking also hides the
   professional services settings, billing, online payments and the invoice return page that
@@ -111,8 +112,12 @@ tick the setting and its rows appear at once, untick it and they go.
   for taking payment online shows while **Turn on Payments** is ticked on **Payments**.
 - If a row depends on a module that is not installed, it shows.
 - Hiding never changes or clears a value. A change you made before a row was hidden is still
-  saved with the others, and the row shows its value again when it reappears.
-- Search does not list a hidden row, and **Save All Defaults** keeps only the defaults of the
+  saved with the others, and the row shows its value again when it reappears. If that change
+  is a number outside its range, Save stops and names the setting and what hides it, so you can
+  show it again to correct it or discard the change.
+- Search lists the rows on screen first. When every match is hidden, it lists them anyway,
+  each with what it waits on (for example "Shows when Send renewal reminders is on"), instead of
+  saying nothing matches. **Save All Defaults** keeps only the defaults of the
   rows on screen. A section whose every row is hidden leaves the section list.
 
 **Which tabs people see.** Each tab comes with the role or extra permission that opens it (see
@@ -164,10 +169,9 @@ Start with the sample data loaded. Steps 1 to 6 are Maria. Step 7 is David.
    the ones that have something in them, and a module that is not installed adds no sections: Fundraising and
    Receipts come with the Fundraising module, Grants with the Grants module, and Fundraising also adds the receipt details to the
    Organization section, so BarnCRM Core on its own shows fewer.
-3. Click in the **Search settings** box and type `greeting`. Results appear as you type. If
-   the search cannot run, the box says so and asks you to try again, instead of saying nothing
-   matches.
-   Every setting whose name, description, or section mentions greeting is listed, which
+3. Click in the **Search settings** box and type `greeting`. Results appear as you type,
+   straight from the page, without waiting on the server.
+   Every setting whose name, help line, description, box or section mentions greeting is listed, which
    includes the household formal and informal greeting settings.
 4. Click the result **Formal greeting pattern**. The console jumps to the People and
    Households section and to the **Preview and Recompute** panel, in the **Household Names
@@ -294,7 +298,7 @@ are not here: they have their own **Duplicate Manager** section, right after thi
 | Box | Settings |
 |---|---|
 | People | How people belong to a household; Create households automatically |
-| Households | Delete households left empty by a move; Keep households of deleted people |
+| Households | Delete households left empty; Keep households of deleted people |
 | Household Names and Greetings | The **Preview and Recompute** naming panel (the three patterns); Include people who have died in names |
 | Relationships | Record each relationship for both people |
 
@@ -386,6 +390,13 @@ at something, you choose it:
   Ticking none means every record type.
 - **One record type**, such as **Record type for organizations**, is a dropdown of your active
   record types by the name you see in Setup, with **No record type** only where it can work.
+  When two record types share a name, each choice also shows its developer name, so you can
+  tell them apart.
+- **An email template**, such as the Memberships **Renewal reminder template name** or the
+  Events reminder and follow-up templates, is a dropdown of your org's active email templates by
+  name. The setting keeps the template you chose; if that template is made inactive, the dropdown
+  still shows it until you choose another. In an org with more templates than the dropdown can
+  list, the setting is a text box for the template's unique name.
 - **A choice from a fixed list**, such as **How new rollups update**, is a dropdown.
 - **A choice from another field's values**, such as **Status given to copied Gift Transactions**, is
   a dropdown of the active values of that field in your org (here, Status on Gift Transaction),
@@ -412,7 +423,9 @@ setting already saved shows no badge, and people without Manage
 BarnCRM Settings see the badge but no buttons. **How people belong to a household** has no button when
 BarnCRM would choose differently for your org (with Person Accounts or Nonprofit Cloud it
 moves a household choice nobody made to the flexible way): the badge stays, and you choose the
-way you want from the list and save.
+way you want from the list and save. Because BarnCRM may still decide that choice for you
+later (for example when Person Accounts are turned on), **Save** and **Save All Defaults** never
+keep it in passing; only **Keep This Setting** or a choice you make yourself saves it.
 
 A text setting that is blank says what the blank means, in grey in its empty box, with the
 **Default** badge and no button, since there is nothing to keep:
@@ -426,7 +439,7 @@ A text setting that is blank says what the blank means, in grey in its empty box
 - A module's text setting with no sensible default says what BarnCRM does while it is blank, in
   a sentence starting "Blank means": Fundraising's **Send thank-yous from this address**,
   **Receipt signer name**, **Receipt signer title**, **Receipt place of issue** and
-  **Organization EIN**, and Volunteers' **Volunteer profile form ID**. Two of them matter: with
+  **Organization EIN**. Two of them matter: with
   the EIN blank receipts print no tax identification number, and with the place of issue blank
   a receipt has no "Issued at" line, which a Canadian receipt needs: an organization in Canada
   (Company Information) cannot issue receipts until it is filled in.
@@ -535,8 +548,9 @@ no note. Accounting Export has no Setup note.
   printing the logo on receipts) stays on until someone switches it off, even when a job was
   the first thing ever to save your settings.
 - **Looking for a setting in Setup because it is not in the section you expected.** Use the
-  search box before you go hunting. It searches the setting name, the description, and the
-  section name, so `greeting`, `household`, or `pause` all find something.
+  search box before you go hunting. It searches the setting name, its help line and description, and the
+  box and section names, so `greeting`, `household`, or `pause` all find something. A setting
+  hidden until another is on is still found, with what it waits on.
 - **Typing a value in the wrong format.** A date and time setting expects a date and time,
   and a number setting expects a number. If a value cannot be read, nothing on the page is
   saved and a message says which value to fix. Correct it and save again.

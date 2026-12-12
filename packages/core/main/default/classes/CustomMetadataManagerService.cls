@@ -79,6 +79,12 @@ public with sharing class CustomMetadataManagerService {
 		/** True when a shipped row is turned off and on at once, with no deployment. */
 		@AuraEnabled
 		public Boolean shippedSwitch;
+		/**
+		 * False when a shipped row is switched by a setting and this person lacks Manage BarnCRM
+		 * Settings, which that setting change needs as well (the page then offers no Turn Off).
+		 */
+		@AuraEnabled
+		public Boolean canSwitchShipped;
 		@AuraEnabled
 		public List<FieldView> fields;
 		@AuraEnabled
@@ -238,6 +244,7 @@ public with sharing class CustomMetadataManagerService {
 		view.help = editable.help;
 		view.shippedArchivable = editable.shippedArchivable;
 		view.shippedSwitch = editable.shippedOffSetting != null;
+		view.canSwitchShipped = !view.shippedSwitch || maySwitchShipped();
 		view.fields = new List<FieldView>();
 		for (Schema.SObjectField token : editable.fields) {
 			Schema.DescribeFieldResult field = token.getDescribe();
@@ -309,6 +316,14 @@ public with sharing class CustomMetadataManagerService {
 		if (editable.shippedArchivable) {
 			CustomMetadataManagerSelector.StoredRow found = rowNamed(rows, developerName);
 			if (isShipped(found) && editable.shippedOffSetting != null) {
+				// The list of turned-off rows is an org-wide BarnCRM setting, so turning a shipped
+				// row off or on takes Manage BarnCRM Settings as well as Manage BarnCRM Metadata, as
+				// every settings change does. Checked before anything is deployed or saved.
+				if (!maySwitchShipped()) {
+					throw new CustomMetadataManagerException(
+						BarnHelp.text('Core', 'Core_CmdtManager_ShippedNeedsSettings')
+					);
+				}
 				// A shipped row archived the old way is deployed active once more.
 				Id deployment = null;
 				String archiveName = editable.archiveField.getDescribe().getLocalName();
@@ -390,6 +405,13 @@ public with sharing class CustomMetadataManagerService {
 			throw new CustomMetadataManagerException(BarnHelp.text('Core', 'Core_CmdtManager_SaveError'));
 		}
 		SettingsService.saveSystemValue(key, joined);
+	}
+
+	private static final String SETTINGS_PERMISSION = 'Manage_BarnCRM_Settings';
+
+	/** Whether this person may turn a shipped row off or on: Manage BarnCRM Settings. */
+	private static Boolean maySwitchShipped() {
+		return FeatureManagement.checkPermission(SETTINGS_PERMISSION);
 	}
 
 	/** The names in a comma separated setting, trimmed and lower case. */

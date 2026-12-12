@@ -557,7 +557,7 @@
     "Mirror_CampaignSync_NoCampaignAccess": "You cannot create and edit Campaigns, so appeals you save get no Campaign. That needs Campaign access and the Marketing User box on your user record, both in Setup.",
     "Mirror_CampaignSync_NoManagePermission": "Only someone with the Manage BarnCRM Settings permission can sync all appeals.",
     "Mirror_CampaignSync_Running": "Sync All Appeals is running in the background. Reload this page in a minute to see new counts. Anything that could not be copied is in the Error Log.",
-    "Mirror_CampaignSync_SwitchedOff": "Campaign sync is off. Switch on Copy appeals to Campaigns in the Fundraising section of BarnCRM Settings, then come back to sync your appeals.",
+    "Mirror_CampaignSync_SwitchedOff": "Campaign sync is off. Switch on Keep a Campaign for every appeal in the Fundraising section of BarnCRM Settings, then come back to sync your appeals.",
     "Mirror_CampaignSync_SwitchedOn": "Campaign sync is on. Saving an appeal creates or updates its Campaign.",
     "Mirror_CampaignSync_Unavailable": "This org has no Campaigns (Salesforce Platform licenses do not include them), so Campaign sync cannot run here.",
     "Mirror_GiftTransactionMirror_DeletedKept": "Its Gift Transaction is left in place. Delete it in Nonprofit Cloud yourself if it should go.",

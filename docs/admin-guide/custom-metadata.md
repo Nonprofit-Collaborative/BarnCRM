@@ -40,6 +40,10 @@ entry changes the org's metadata.
    BarnCRM Admin needs the **BarnCRM Metadata Admin** permission set (BarnCRM Settings,
    Access, Extra Permissions); it is in no role on purpose. Without either you do not see
    the page at all.
+   Turning a shipped entry off or on also needs **Manage BarnCRM Settings**, because the list
+   of entries turned off is a BarnCRM setting. BarnCRM Admin has both. With **BarnCRM Metadata
+   Admin** alone you add, edit and archive your organization's own entries; the shipped table
+   has no menu, and a line above it says the other permission is needed.
 2. If BarnCRM was installed as a package, Salesforce asks once whether the app may change
    metadata. In Setup, open **Apex Settings** and turn on **Deploy Metadata from
    Non-Certified Package Versions via Apex**. This setting is in Setup only, and BarnCRM
@@ -133,7 +137,7 @@ What turning off does:
   relationship of that type, or a change to that type, is refused wherever it is saved
   (Salesforce's own edit page, an import, the API) with "Grandparent is turned off for new
   relationships in this organization. Choose another type, or ask your BarnCRM admin to turn
-  it back on in BarnCRM Settings, Custom Metadata." Loading sample data skips it.
+  it back on in BarnCRM Settings, Lists You Can Add To." Loading sample data skips it.
 - Relationships that already have the type keep it, still show it, and both sides stay in
   step.
 - BarnCRM still writes the other side of a pair whose other side is turned off. If you turn
@@ -149,7 +153,9 @@ What turning off does:
 Match sources are not on this page. They are listed, added, deactivated and tried out
 in the **Matching Logic** area of the **Duplicate Manager** tab; see
 [Duplicates](duplicates.md#matching-logic). The permission to save
-(BarnCRM Admin, or **BarnCRM Metadata Admin**) and the Setup step above apply there too.
+(BarnCRM Admin, or **BarnCRM Metadata Admin**) and the Setup step above apply there too, and
+so does the rule that switching a shipped source off or on also needs **Manage BarnCRM
+Settings**: without it, a shipped source shows its status and no switch.
 
 ## Which Lists Can Be Extended
 

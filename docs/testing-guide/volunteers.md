@@ -466,7 +466,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 | 3 | Open a shift. | The job's description, the shift's day, time and place, places left and the form. No names of people booked. |
 | 4 | Fill the form with C's name and email and send. | The confirmation shows. As the admin, C has a Signed up sign-up on that shift and no duplicate contact. |
 | 5 | Fill the shift up, then reload its page with **Waitlist when full** off. | Sign-up is closed. Turn the waitlist on: the form shows and a new sign-up is Waitlisted. |
-| 6 | Set **Volunteer profile form ID** to the profile form; run `VolunteerReminderBatch.startMorning();` with C's shift inside the reminder window. | C's reminder ends with a personal link. |
+| 6 | Pick the profile form in **Volunteer profile form**; run `VolunteerReminderBatch.startMorning();` with C's shift inside the reminder window. | C's reminder ends with a personal link. |
 | 7 | Open the link. | C's first name, upcoming shift, hours this year and total with their value, and the profile form. |
 | 8 | Change one character of the link's signature and open it. | The page says it is not available. |
 | 9 | On the real link, pick availability days and an emergency contact name and send. | C's Availability Days and Emergency Contact Name now hold those values. |

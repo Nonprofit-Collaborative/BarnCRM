@@ -63,9 +63,6 @@ jest.mock('@salesforce/apex/SettingsController.getRecentChanges', () => ({ defau
 jest.mock('@salesforce/apex/SettingsController.getSaveOutcome', () => ({ default: jest.fn() }), {
   virtual: true
 });
-jest.mock('@salesforce/apex/SettingsController.search', () => ({ default: jest.fn() }), {
-  virtual: true
-});
 jest.mock(
   '@salesforce/apex/SettingsController.getSetupChecks',
   () => ({ default: jest.fn().mockResolvedValue({}) }),
@@ -2180,8 +2177,9 @@ describe('c-settings-console', () => {
       };
     }
 
+    // Every row is known on the page by its DeveloperName, never by its settings field.
     const input = (element, name) =>
-      element.shadowRoot.querySelector(`lightning-input[data-key="${name}__c"]`);
+      element.shadowRoot.querySelector(`lightning-input[data-key="${name}"]`);
     const navNames = (element) =>
       Array.from(
         element.shadowRoot.querySelectorAll('lightning-vertical-navigation-item-icon')
@@ -2199,25 +2197,68 @@ describe('c-settings-console', () => {
       saveSettings.mockResolvedValue(shownWhenModel());
     });
 
-    it('shows the help line under the name and ties it to the row for screen readers', async () => {
+    it('shows the help line under the name and ties it to the control for screen readers', async () => {
       const element = build();
       await settle();
 
       const line = element.shadowRoot.querySelector(
-        '[data-help-line="Memberships_Reminders_Enabled__c"]'
+        '[data-help-line="Memberships_Reminders_Enabled"]'
       );
       expect(line.textContent.trim()).toBe('Emails members before their membership ends.');
+      const control = input(element, 'Memberships_Reminders_Enabled');
+      expect(control.getAttribute('aria-describedby')).toBe(line.getAttribute('id'));
       const group = line.closest('div[role="group"]');
-      expect(group.getAttribute('aria-describedby')).toBe(line.getAttribute('id'));
+      expect(group.getAttribute('aria-describedby')).toBeNull();
       // The description stays behind the (i).
       expect(group.querySelector('c-barn-help').content).toBe(
         'About Memberships_Reminders_Enabled.'
       );
       // A row with no help line renders as before.
-      const plain = input(element, 'Memberships_Grace_Days').closest('div[role="group"]');
-      expect(plain.querySelector('[data-help-line]')).toBeNull();
+      const plain = input(element, 'Memberships_Grace_Days');
+      expect(plain.closest('div[role="group"]').querySelector('[data-help-line]')).toBeNull();
       expect(plain.getAttribute('aria-describedby')).toBeNull();
       await expectAccessible(element);
+    });
+
+    it('tells a screen reader how many rows a switch showed or hid', async () => {
+      const element = build();
+      await settle();
+      const shell = element.shadowRoot.querySelector('c-barn-page-shell');
+      expect(shell.statusMessage).toBeUndefined();
+
+      // Help text reads as its key in these tests.
+      await tick(element, 'Memberships_Reminders_Enabled', true);
+      expect(shell.statusMessage).toBe('c.Core_Settings_RowsShownOne');
+
+      openSection('Projects');
+      await settle();
+      await tick(element, 'Projects_Time_Tracking_Enabled', false);
+      expect(shell.statusMessage).toBe('c.Core_Settings_RowsHiddenMany');
+    });
+
+    it('names a hidden number that is out of range instead of sending it', async () => {
+      const ranged = shownWhenModel();
+      ranged.sections[0].settings[1].minValue = 1;
+      ranged.sections[0].settings[1].maxValue = 365;
+      ranged.sections[0].settings[0].label = 'Send renewal reminders';
+      ranged.sections[0].settings[1].label = 'Days before renewal';
+      getConsoleModel.mockResolvedValue(ranged);
+      const element = build();
+      await settle();
+      await tick(element, 'Memberships_Reminders_Enabled', true);
+      const days = input(element, 'Memberships_Reminder_Days');
+      days.value = '900';
+      days.dispatchEvent(new CustomEvent('change'));
+      await settle();
+      await tick(element, 'Memberships_Reminders_Enabled', false);
+
+      clickSave(element);
+      await settle();
+
+      expect(saveSettings).not.toHaveBeenCalled();
+      const message = element.shadowRoot.querySelector('p[role="status"][aria-live="polite"]');
+      expect(message.textContent).toBe('c.Core_Settings_HiddenNumberOutOfRange');
+      expect(message.className).toContain('slds-text-color_error');
     });
 
     it('reveals a row the moment its checkbox is ticked and hides it when unticked', async () => {
@@ -2248,9 +2289,9 @@ describe('c-settings-console', () => {
 
       expect(saveSettings).toHaveBeenCalledWith({
         values: {
-          Memberships_Grace_Days__c: '10',
-          Memberships_Reminders_Enabled__c: false,
-          Memberships_Reminder_Days__c: '45'
+          Memberships_Grace_Days: '10',
+          Memberships_Reminders_Enabled: false,
+          Memberships_Reminder_Days: '45'
         }
       });
     });
@@ -2264,7 +2305,7 @@ describe('c-settings-console', () => {
       await settle();
 
       // Reminder days has an unsaved default too, but its row is hidden.
-      expect(saveSettings).toHaveBeenCalledWith({ values: { Memberships_Grace_Days__c: '10' } });
+      expect(saveSettings).toHaveBeenCalledWith({ values: { Memberships_Grace_Days: '10' } });
     });
 
     it('hides a whole chain when the first switch in it is turned off', async () => {
@@ -2309,20 +2350,153 @@ describe('c-settings-console', () => {
       expect(navNames(element)).toEqual(['Memberships', 'Projects', 'Payments', 'Events']);
     });
 
-    it('tells search which rows are hidden, so a result never lands on one', async () => {
+    it('hands search its rows, marking the hidden ones with what they wait on', async () => {
       const element = build();
       await settle();
       const search = element.shadowRoot.querySelector('c-settings-search');
-      expect(search.hiddenKeys).toEqual(
+      const hiddenIds = () => search.rows.filter((hit) => hit.hidden).map((hit) => hit.id);
+      expect(hiddenIds()).toEqual(
         expect.arrayContaining([
-          'Memberships_Reminder_Days__c',
-          'Events_Online_Payments__c',
-          'Portal_Code_Minutes__c'
+          'Memberships_Reminder_Days',
+          'Events_Online_Payments',
+          'Portal_Code_Minutes'
         ])
+      );
+      const days = search.rows.find((hit) => hit.id === 'Memberships_Reminder_Days');
+      expect(days).toEqual(
+        expect.objectContaining({
+          section: 'Memberships',
+          key: 'Memberships_Reminder_Days__c',
+          waitsOn: 'c.Core_Settings_ShowsWhen'
+        })
       );
 
       await tick(element, 'Memberships_Reminders_Enabled', true);
-      expect(search.hiddenKeys).not.toContain('Memberships_Reminder_Days__c');
+      expect(hiddenIds()).not.toContain('Memberships_Reminder_Days');
+    });
+
+    it('keeps rows of two modules that share a settings field apart, end to end', async () => {
+      const shared = (name, section, extra) =>
+        checkbox(name, false, { key: 'Reminders_Enabled__c', section, ...extra });
+      const sharedModel = {
+        canEdit: true,
+        hiddenControllers: [],
+        sections: [
+          {
+            name: 'Events',
+            settings: [
+              shared('Events_Reminders_Enabled', 'Events', {}),
+              row('Events_Reminder_Lead_Days', 'Number', {
+                value: '2',
+                shownWhen: 'Events_Reminders_Enabled=true'
+              })
+            ]
+          },
+          {
+            name: 'Governance Hub',
+            settings: [
+              checkbox('Governance_Hub_Enabled', false),
+              shared('CorporateHub_Reminders_Enabled', 'Governance Hub', {
+                shownWhen: 'Governance_Hub_Enabled=true'
+              })
+            ]
+          }
+        ]
+      };
+      getConsoleModel.mockResolvedValue(sharedModel);
+      saveSettings.mockResolvedValue(sharedModel);
+      const element = build();
+      await settle();
+
+      // Governance Hub is off, so its reminder switch hides; Events' own switch stays.
+      expect(input(element, 'Events_Reminders_Enabled')).not.toBeNull();
+      await tick(element, 'Events_Reminders_Enabled', true);
+      expect(input(element, 'Events_Reminder_Lead_Days')).not.toBeNull();
+
+      clickSave(element);
+      await settle();
+      // Sent by DeveloperName, so the server saves it to Events' group, not the hub's.
+      expect(saveSettings).toHaveBeenCalledWith({ values: { Events_Reminders_Enabled: true } });
+    });
+  });
+
+  describe('Messages and implicit defaults', () => {
+    it('shows Saving in the body colour and only Saved in green', async () => {
+      const realTimeout = global.setTimeout;
+      // The two second wait between questions runs at once here.
+      jest.spyOn(global, 'setTimeout').mockImplementation((fn) => realTimeout(fn, 0));
+      getConsoleModel.mockResolvedValue(model(true));
+      saveSettings.mockResolvedValue({ ...model(true), deploymentId: '0Af000000000001' });
+      getSaveOutcome
+        .mockResolvedValueOnce({ status: 'Pending' })
+        .mockResolvedValueOnce({ status: 'Succeeded' });
+      const element = build();
+      await settle();
+      const text = element.shadowRoot.querySelector('lightning-input[data-kind="Text"]');
+      text.value = 'changed';
+      text.dispatchEvent(new CustomEvent('change'));
+      await settle();
+
+      clickSave(element);
+      await settle();
+      const saving = element.shadowRoot.querySelector('p[aria-live="polite"]');
+      expect(saving.textContent).toBe('c.Core_Settings_SavingMessage');
+      expect(saving.className).not.toContain('slds-text-color_success');
+
+      for (let i = 0; i < 6; i++) {
+        // eslint-disable-next-line no-await-in-loop
+        await settle();
+      }
+      const saved = element.shadowRoot.querySelector('p[aria-live="polite"]');
+      expect(saved.textContent).toBe('c.Core_Settings_SavedMessage');
+      expect(saved.className).toContain('slds-text-color_success');
+      global.setTimeout.mockRestore();
+    });
+
+    it('never keeps in passing a default that detection still decides', async () => {
+      const decided = {
+        canEdit: true,
+        sections: [
+          {
+            name: 'Households',
+            settings: [
+              {
+                key: 'Household_Membership_Mode__c',
+                name: 'Household_Membership_Mode',
+                label: 'How people belong to a household',
+                dataType: 'Picklist',
+                value: 'Contact',
+                options: [{ value: 'Contact', label: 'Simple' }],
+                unsavedDefault: true,
+                detectionMayChange: false,
+                detectionDecides: true
+              },
+              {
+                key: 'Household_Name_Pattern__c',
+                name: 'Household_Name_Pattern',
+                label: 'Household name pattern',
+                dataType: 'Text',
+                value: '{LastName} Household',
+                unsavedDefault: true
+              }
+            ]
+          }
+        ]
+      };
+      getConsoleModel.mockResolvedValue(decided);
+      saveSettings.mockResolvedValue(decided);
+      const element = build();
+      await settle();
+      // The row still offers its own Keep This Setting: keeping it by hand is a real choice.
+      expect(
+        element.shadowRoot.querySelector('[data-keep="Household_Membership_Mode"]')
+      ).not.toBeNull();
+
+      clickSave(element);
+      await settle();
+      expect(saveSettings).toHaveBeenCalledWith({
+        values: { Household_Name_Pattern: '{LastName} Household' }
+      });
     });
   });
 });
