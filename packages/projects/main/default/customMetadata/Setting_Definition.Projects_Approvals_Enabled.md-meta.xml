@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <label>Approve time and expenses</label>
+    <label>Approve timesheets before time counts</label>
     <protected>true</protected>
     <values><field>Setting_Key__c</field><value xsi:type="xsd:string">Approvals_Enabled__c</value></values>
     <values><field>Settings_Object__c</field><value xsi:type="xsd:string">Projects_Settings__c</value></values>
@@ -15,4 +15,8 @@
     <values><field>Description__c</field><value xsi:type="xsd:string">Weekly timesheets that people submit and project owners approve or reject; only approved time and expenses count, bill and export. Off: time counts when saved. Needs Enable PSA and Track time and budgets. Default: off.</value></values>
     <values><field>Help_Path__c</field><value xsi:type="xsd:string">projects-psa.md</value></values>
     <values><field>Default_Value__c</field><value xsi:type="xsd:string">false</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">People submit weekly timesheets that project owners approve; only approved time and expenses count and bill. Off: time counts when saved.</value>
+  </values>
 </CustomMetadata>

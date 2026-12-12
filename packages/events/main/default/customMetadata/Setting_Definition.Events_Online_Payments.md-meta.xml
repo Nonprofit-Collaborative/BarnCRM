@@ -41,4 +41,8 @@
         <value xsi:type="xsd:string">events.md</value>
     </values>
     <values><field>Default_Value__c</field><value xsi:type="xsd:string">false</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Registrations that owe money wait for payment through an emailed Stripe or PayPal link. Off: confirmed at once, paid outside BarnCRM.</value>
+  </values>
 </CustomMetadata>

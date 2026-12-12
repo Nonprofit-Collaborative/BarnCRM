@@ -13,6 +13,10 @@
     >Turn this on to keep every change to the fields you choose on BarnCRM records (gifts, shifts, programs and more), beyond Salesforce's 20 tracked fields, with who changed it and when. Choose the fields on the Custom Metadata page under History Fields, as Object.Field (for example Address__c.City__c). The history shows on the Field History card and in the Record Inspector, and an admin can put an earlier value back. It is off until you turn it on.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Keeps every change to the fields you choose on BarnCRM records, with who and when, and lets an admin restore earlier values.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">field-history.md</value>
   </values>

@@ -43,4 +43,8 @@
         <value xsi:type="xsd:string">volunteers.md</value>
     </values>
     <values><field>Default_Value__c</field><value xsi:type="xsd:string">true</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Marking a sign-up Attended records the volunteer's hours for that shift. On by default.</value>
+  </values>
 </CustomMetadata>

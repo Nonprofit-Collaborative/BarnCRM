@@ -13,6 +13,10 @@
     >Turn this on to use Data Manager and its tools: Super Importer, Record Finder, Bulk Editor and Bulk Delete. Their tabs come with the roles and permission sets that open each tool; while this is off, each tool's page says it is off and its settings are hidden. Turning it off again keeps every template, saved query and data job. It is off until you turn it on.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Adds Super Importer, Record Finder, Bulk Editor and Bulk Delete; turning it off keeps every template, saved query and job.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">data-manager.md</value>
   </values>

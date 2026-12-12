@@ -17,4 +17,8 @@
     <values><field>Max_Value__c</field><value xsi:type="xsd:double">365</value></values>
     <values><field>Help_Path__c</field><value xsi:type="xsd:string">governance-hub.md</value></values>
     <values><field>Default_Value__c</field><value xsi:type="xsd:string">30</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">How far ahead owners are reminded when a record sets no Reminder Days of its own. Default 30.</value>
+  </values>
 </CustomMetadata>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <label>Send pledge reminders</label>
+    <label>Allow pledge reminders to be sent</label>
     <protected>true</protected>
     <values>
         <field>Setting_Key__c</field>
@@ -46,4 +46,8 @@
         <field>Default_Value__c</field>
         <value xsi:type="xsd:string">false</value>
     </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">While off, no pledge reminder goes out, even from Send or the nightly run. Set up your reminder steps first. Off by default.</value>
+  </values>
 </CustomMetadata>

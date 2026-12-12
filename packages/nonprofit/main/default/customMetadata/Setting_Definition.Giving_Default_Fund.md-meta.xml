@@ -54,4 +54,8 @@
         <field>Help_Path__c</field>
         <value xsi:type="xsd:string">funds.md</value>
     </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">The fund a gift goes to when nobody picks one.</value>
+  </values>
 </CustomMetadata>

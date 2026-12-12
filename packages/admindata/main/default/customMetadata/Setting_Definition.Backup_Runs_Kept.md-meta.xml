@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <label>Backup runs kept</label>
+  <label>Backup runs to keep in Files</label>
   <protected>true</protected>
   <values>
     <field>Setting_Key__c</field>
@@ -41,6 +41,10 @@
   <values>
     <field>Description__c</field>
     <value xsi:type="xsd:string">How many runs of each scheduled Backup Set keep their files in Files. When a run finishes, the files of that set's older runs are deleted. A set run only with Run Now keeps every file. Default 7; from 1 to 365.</value>
+  </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">For each scheduled Backup Set, older runs' files are deleted once this many newer runs exist; sets only run by hand keep all. Default 7.</value>
   </values>
   <values>
     <field>Help_Path__c</field>

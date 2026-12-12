@@ -25,4 +25,8 @@
     <values><field>Description__c</field><value xsi:type="xsd:string">Each logic model is set up on its own record: its parts, links, indicators and reporting periods. Open Logic Model Builder to build or change one.</value></values>
     <values><field>Sort_Order__c</field><value xsi:type="xsd:double">10</value></values>
     <values><field>Help_Path__c</field><value xsi:type="xsd:string">logic-models.md</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Each logic model is built on its own record. Open Logic Model Builder to build or change one.</value>
+  </values>
 </CustomMetadata>

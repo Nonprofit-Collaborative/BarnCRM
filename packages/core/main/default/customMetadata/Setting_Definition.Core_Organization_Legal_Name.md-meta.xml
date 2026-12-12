@@ -35,6 +35,10 @@
     <value xsi:type="xsd:string">The legal name of your organization, as it is registered. This is the name printed on letters and documents.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Your registered legal name, printed on letters and documents.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">getting-started.md</value>
   </values>

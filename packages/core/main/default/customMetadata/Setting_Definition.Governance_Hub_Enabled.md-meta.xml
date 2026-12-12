@@ -13,6 +13,10 @@
     >Turn this on to use Governance Hub: boards and their meetings, votes and minutes, a policy library with acknowledgments, compliance obligations, agreements and a data protection log. Saving it on adds its templates and gives its permission sets to BarnCRM's roles. Turning it off again stops its reminders and automations and hides its settings; every record stays. It is off until you turn it on.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Adds boards, meetings, policies, compliance deadlines and agreements, with reminders; turning it off keeps every record.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">governance-hub.md</value>
   </values>

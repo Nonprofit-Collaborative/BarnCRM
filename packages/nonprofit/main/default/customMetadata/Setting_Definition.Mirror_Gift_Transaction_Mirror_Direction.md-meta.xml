@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <label>Gift Transaction Sync direction</label>
+    <label>Gift Transaction sync</label>
     <protected>true</protected>
     <values>
         <field>Setting_Key__c</field>
@@ -32,7 +32,7 @@
     </values>
     <values>
         <field>Picklist_Values__c</field>
-        <value xsi:type="xsd:string">Off:Off;GiftsToGiftTransactions:Gifts to Gift Transactions</value>
+        <value xsi:type="xsd:string">Off:Off: no copying;GiftsToGiftTransactions:Copy received gifts to Gift Transactions</value>
     </values>
     <values>
         <field>Sort_Order__c</field>
@@ -50,4 +50,8 @@
         <field>Default_Value__c</field>
         <value xsi:type="xsd:string">"Off"</value>
     </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Copies received gifts each night into Nonprofit Cloud Gift Transactions, so its summaries and Agentforce see them. Needs Nonprofit Cloud fundraising.</value>
+  </values>
 </CustomMetadata>

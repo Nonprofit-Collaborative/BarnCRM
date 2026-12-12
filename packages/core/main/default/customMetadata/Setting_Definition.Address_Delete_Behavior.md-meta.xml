@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <label>Addresses of deleted records</label>
+  <label>When a record with addresses is deleted</label>
   <protected>true</protected>
   <values>
     <field>Data_Type__c</field>
@@ -13,6 +13,10 @@
     >Choose what happens to the addresses of a household, organization or person when it is deleted. Delete their addresses: they go to the Recycle Bin with it, and come back when it is restored. Each address belongs to one household, organization or person, so no one else's address is touched, and a merge keeps them on the record that stays. Keep their addresses: they stay on file, belonging to nobody.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Choose whether a deleted household, organization or person's addresses go to the Recycle Bin with it or stay on file unattached.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">addresses.md</value>
   </values>
@@ -22,7 +26,7 @@
   </values>
   <values>
     <field>Picklist_Values__c</field>
-    <value xsi:type="xsd:string">Delete:Delete their addresses;Keep:Keep their addresses</value>
+    <value xsi:type="xsd:string">Delete:Delete them too (restored with the record);Keep:Keep them, attached to no one</value>
   </values>
   <values>
     <field>Section__c</field>

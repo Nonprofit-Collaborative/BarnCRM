@@ -47,6 +47,10 @@
     <value xsi:type="xsd:string">What BarnCRM found in your org, whether the settings match it, who can get into the app, and anything currently in the way. Open Org Checkup opens it on the Org Checkup tab, with its last run. Run it after you install, after you add people, and any time something feels wrong.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">What BarnCRM found in your org and anything in the way; run it after installing, adding people, or when something seems wrong.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">health-check.md</value>
   </values>

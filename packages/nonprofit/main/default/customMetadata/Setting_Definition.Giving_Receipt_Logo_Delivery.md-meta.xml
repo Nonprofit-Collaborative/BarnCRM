@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <label>Logo delivery route</label>
+  <label>How the logo gets into the PDF</label>
   <protected>true</protected>
   <values>
     <field>Setting_Key__c</field>
@@ -32,7 +32,7 @@
   </values>
   <values>
     <field>Picklist_Values__c</field>
-    <value xsi:type="xsd:string">File download:File download, the usual route;Embedded image:Embedded image;Document server:Document server</value>
+    <value xsi:type="xsd:string">File download:File download (recommended);Embedded image:Embedded image (try if the logo is missing);Document server:Document server (try if the logo is missing)</value>
   </values>
   <values>
     <field>Sort_Order__c</field>
@@ -41,6 +41,10 @@
   <values>
     <field>Description__c</field>
     <value xsi:type="xsd:string">How the logo image reaches the PDF. Leave it on File download, the route the product ships with, unless your logo does not print or BarnCRM support asks you to change it.</value>
+  </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Keep File download. If your logo does not print, try Embedded image, then Document server.</value>
   </values>
   <values>
     <field>Help_Path__c</field>

@@ -21,4 +21,8 @@
     <values><field>Description__c</field><value xsi:type="xsd:string">Every total BarnCRM maintains, what it counts, when it was last calculated, and the nightly schedule, in the Rollup Builder.</value></values>
     <values><field>Sort_Order__c</field><value xsi:type="xsd:double">20</value></values>
     <values><field>Help_Path__c</field><value xsi:type="xsd:string">rollups.md</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Every total BarnCRM keeps, what it counts and when it was last calculated.</value>
+  </values>
 </CustomMetadata>

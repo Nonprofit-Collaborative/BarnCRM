@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <label>Remove Files copy after sending</label>
+  <label>Delete backup files once sent elsewhere</label>
   <protected>true</protected>
   <values>
     <field>Setting_Key__c</field>
@@ -29,6 +29,10 @@
   <values>
     <field>Description__c</field>
     <value xsi:type="xsd:string">For Backup Sets sent off platform: once every part of a run reached your backup destination, delete the run's files from Files, so storage is not doubled. Off by default: the Files copy is kept. A run whose parts were not all sent keeps its files until they are.</value>
+  </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">For Backup Sets sent off Salesforce, delete a run's files from Salesforce Files once every part has arrived, so storage is not doubled.</value>
   </values>
   <values>
     <field>Help_Path__c</field>

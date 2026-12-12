@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <label>Accepted speaker notice template</label>
+    <label>Speaker accepted email template name</label>
     <protected>true</protected>
     <values>
         <field>Setting_Key__c</field>
@@ -39,4 +39,8 @@
         <value xsi:type="xsd:string">events.md</value>
     </values>
     <values><field>Default_Value__c</field><value xsi:type="xsd:string">"BarnCRM_Speaker_Accepted"</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Emailed to an applicant when their speaker application is accepted. Make the template inactive to send nothing.</value>
+  </values>
 </CustomMetadata>

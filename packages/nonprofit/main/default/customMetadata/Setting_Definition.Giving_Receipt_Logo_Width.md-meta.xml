@@ -39,6 +39,10 @@
     <value xsi:type="xsd:string">How wide the logo prints, in millimetres. Forty is about a third of the width of the page, which suits a wide wordmark; a tall square logo usually wants twenty five.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">40 is about a third of the page, good for a wide logo; a square logo usually suits 25.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">receipts.md</value>
   </values>

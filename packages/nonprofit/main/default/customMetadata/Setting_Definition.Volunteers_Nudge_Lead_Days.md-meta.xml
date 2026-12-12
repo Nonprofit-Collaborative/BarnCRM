@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <label>Days before a shift to nudge</label>
+    <label>Days before an open shift to email</label>
     <protected>true</protected>
     <values>
         <field>Setting_Key__c</field>
@@ -51,4 +51,8 @@
         <value xsi:type="xsd:string">volunteers.md</value>
     </values>
     <values><field>Default_Value__c</field><value xsi:type="xsd:string">3</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">How many days before a shift that still needs people its email goes out, 1 to 14. Default 3.</value>
+  </values>
 </CustomMetadata>

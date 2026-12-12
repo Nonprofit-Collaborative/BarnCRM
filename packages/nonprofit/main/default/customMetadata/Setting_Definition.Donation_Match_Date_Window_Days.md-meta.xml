@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <label>Days either side of a payment's due date</label>
+    <label>Due date leeway for imports (days)</label>
     <protected>true</protected>
     <values>
         <field>Setting_Key__c</field>
@@ -54,4 +54,8 @@
         <field>Default_Value__c</field>
         <value xsi:type="xsd:string">7</value>
     </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">An imported gift can pay a scheduled payment if dated within this many days of its due date, unless the mapping says otherwise. Default 7.</value>
+  </values>
 </CustomMetadata>

@@ -51,6 +51,10 @@
     <value xsi:type="xsd:string">Load a spreadsheet of people, households and organizations. BarnCRM suggests what each column means, shows you exactly what would happen before anything is written, and then tells you what did happen, row by row.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Load a spreadsheet of people, households and organizations, see what will happen first, then a row-by-row result.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">importing.md</value>
   </values>

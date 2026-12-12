@@ -39,6 +39,10 @@
     <value xsi:type="xsd:string">The city and region your receipts are issued from, printed on the document. Optional in the United States and required on a Canadian receipt.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">The city and region printed on receipts. Optional in the United States, required on Canadian receipts.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">receipts.md</value>
   </values>

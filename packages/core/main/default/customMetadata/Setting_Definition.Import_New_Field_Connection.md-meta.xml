@@ -43,6 +43,10 @@
     <value xsi:type="xsd:string">Lets an import create a new field for a column, with access for BarnCRM's permission sets. Set up the connection once; without it, the import shows the field's details to create in Setup.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Set up once so an import can create a new field for a column; without it, you create the field in Setup.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">import-new-fields.md</value>
   </values>

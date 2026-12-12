@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <label>Ask stages</label>
+    <label>Ask Pipeline stages, in order</label>
     <protected>true</protected>
     <values>
         <field>Setting_Key__c</field>
@@ -46,4 +46,8 @@
         <field>Default_Value__c</field>
         <value xsi:type="xsd:string">"Identified;Qualified;Cultivating;Ask Planned;Asked"</value>
     </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Stage names separated by semicolons. Leave out Won, Declined and Withdrawn; renaming a stage does not change asks already in it.</value>
+  </values>
 </CustomMetadata>

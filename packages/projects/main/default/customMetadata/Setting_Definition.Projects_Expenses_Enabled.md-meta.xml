@@ -15,4 +15,8 @@
     <values><field>Description__c</field><value xsi:type="xsd:string">Project expenses with a category, amount, billable flag and receipt in Files. Needs Enable PSA and Track time and budgets. Default: off.</value></values>
     <values><field>Help_Path__c</field><value xsi:type="xsd:string">projects-psa.md</value></values>
     <values><field>Default_Value__c</field><value xsi:type="xsd:string">false</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Adds project expenses with a category, amount, billable flag and receipt file. Off by default.</value>
+  </values>
 </CustomMetadata>

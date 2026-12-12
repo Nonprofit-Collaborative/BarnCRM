@@ -21,4 +21,8 @@
     <values><field>Max_Value__c</field><value xsi:type="xsd:double">5000</value></values>
     <values><field>Help_Path__c</field><value xsi:type="xsd:string">portal-builder.md</value></values>
     <values><field>Default_Value__c</field><value xsi:type="xsd:string">200</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Caps sign-in code emails from one portal in an hour, so a flood cannot use up your daily email limit. Default 200.</value>
+  </values>
 </CustomMetadata>

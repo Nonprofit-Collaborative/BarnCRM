@@ -35,6 +35,10 @@
     <value xsi:type="xsd:string">How many days each saved Field Usage count is kept. The nightly run deletes older ones. The default is 730 (two years), and anything from 90 to 3650 is accepted; a value outside that range is read as the nearest end.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Saved Field Usage counts older than this are deleted nightly. Default 730 (two years).</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">nightly-jobs.md</value>
   </values>

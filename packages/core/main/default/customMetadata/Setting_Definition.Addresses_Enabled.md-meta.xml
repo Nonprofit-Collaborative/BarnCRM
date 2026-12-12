@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <label>Turn on addresses</label>
+  <label>Turn on multiple addresses</label>
   <protected>true</protected>
   <values>
     <field>Data_Type__c</field>
@@ -9,6 +9,10 @@
   <values>
     <field>Description__c</field>
     <value xsi:type="xsd:string">Turn this on to record address changes and keep each household's primary address in step, with the Addresses card on person and household pages. Turning it off again stops those automations and hides the card and the settings below; every address record stays. It is off until you turn it on.</value>
+  </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Records address history, keeps each household's primary address current and shows the Addresses card; turning it off keeps every address.</value>
   </values>
   <values>
     <field>Help_Path__c</field>

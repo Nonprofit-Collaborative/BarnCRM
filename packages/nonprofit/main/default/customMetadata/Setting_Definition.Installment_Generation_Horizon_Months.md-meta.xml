@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <label>Installment generation horizon (months)</label>
+    <label>Months of future payments to create</label>
     <protected>true</protected>
     <values>
         <field>Setting_Key__c</field>
@@ -54,4 +54,8 @@
         <field>Default_Value__c</field>
         <value xsi:type="xsd:string">12</value>
     </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">How many months ahead scheduled payments are created for a pledge or recurring gift with no end date. Default 12.</value>
+  </values>
 </CustomMetadata>

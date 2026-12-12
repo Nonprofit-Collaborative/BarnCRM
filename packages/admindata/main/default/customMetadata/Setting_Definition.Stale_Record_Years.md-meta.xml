@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <label>Years before a person is not changed</label>
+  <label>Years unchanged before flagging a person</label>
   <protected>true</protected>
   <values>
     <field>Setting_Key__c</field>
@@ -33,6 +33,10 @@
   <values>
     <field>Description__c</field>
     <value xsi:type="xsd:string">How many years without a change before Org Optimizer's Data Quality section lists a person under People Not Changed. The default is 5, and anything from 1 to 20 is accepted; a value outside that range is read as the nearest end.</value>
+  </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Data Quality lists a person under People Not Changed after this many years without an edit. Default 5.</value>
   </values>
   <values>
     <field>Help_Path__c</field>

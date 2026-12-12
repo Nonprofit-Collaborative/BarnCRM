@@ -39,6 +39,10 @@
     <value xsi:type="xsd:string">Give a colleague access by picking their name and a role, and see who holds each role today.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Give a colleague access by picking their name and a role, and see who holds each role.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">access.md</value>
   </values>

@@ -11,6 +11,10 @@
     <value xsi:type="xsd:string">How the greeting on letters and documents is written, for example {Salutation} {FirstName} {LastName}.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">How the greeting on letters and documents is written, for example {Salutation} {FirstName} {LastName}.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">household-naming.md</value>
   </values>

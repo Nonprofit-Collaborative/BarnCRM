@@ -20,4 +20,8 @@
     <values><field>Sort_Order__c</field><value xsi:type="xsd:double">20</value></values>
     <values><field>Help_Path__c</field><value xsi:type="xsd:string">rollups.md</value></values>
     <values><field>Default_Value__c</field><value xsi:type="xsd:string">2</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">When the nightly run recalculates totals, in the scheduler's time zone; later nightly steps rely on fresh totals.</value>
+  </values>
 </CustomMetadata>

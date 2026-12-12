@@ -54,4 +54,8 @@
     <field>Group__c</field>
     <value xsi:type="xsd:string">Fundraising</value>
   </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Receipt letters, donor levels, stewardship plans, accounting periods and connections, one tab each.</value>
+  </values>
 </CustomMetadata>

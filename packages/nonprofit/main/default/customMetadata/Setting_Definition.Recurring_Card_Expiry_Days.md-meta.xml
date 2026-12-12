@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <label>Card expiry warning days</label>
+    <label>Days before card expiry to flag a gift</label>
     <protected>true</protected>
     <values>
         <field>Setting_Key__c</field>
@@ -54,4 +54,8 @@
         <field>Default_Value__c</field>
         <value xsi:type="xsd:string">60</value>
     </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">A recurring gift whose card expires within this many days shows in Gifts That Need Attention on Recurring Donor Health. Default 60.</value>
+  </values>
 </CustomMetadata>

@@ -20,4 +20,8 @@
     <values><field>Sort_Order__c</field><value xsi:type="xsd:double">15</value></values>
     <values><field>Help_Path__c</field><value xsi:type="xsd:string">rollups.md</value></values>
     <values><field>Default_Value__c</field><value xsi:type="xsd:string">"Background"</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">For rollups that update instantly: after the save keeps saves fast with totals a minute behind; during the save is slower and can fail.</value>
+  </values>
 </CustomMetadata>

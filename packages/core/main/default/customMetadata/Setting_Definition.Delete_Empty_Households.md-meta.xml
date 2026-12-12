@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <label>Delete empty households</label>
+  <label>Delete households left empty by a move</label>
   <protected>true</protected>
   <values>
     <field>Data_Type__c</field>
@@ -9,6 +9,10 @@
   <values>
     <field>Description__c</field>
     <value xsi:type="xsd:string">Keeps your list of households clean. A household that something outside BarnCRM still points at is left alone and listed in the Error Log, so nothing else loses its data. A household that other BarnCRM records are still credited to is kept too, so that history keeps its household. Turn this off if you would rather keep every empty household and its history.</value>
+  </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">When the last person moves out, the household goes to the Recycle Bin unless other records still use it. Off by default.</value>
   </values>
   <values>
     <field>Help_Path__c</field>

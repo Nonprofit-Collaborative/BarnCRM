@@ -51,4 +51,8 @@
         <value xsi:type="xsd:string">volunteers.md</value>
     </values>
     <values><field>Default_Value__c</field><value xsi:type="xsd:string">34.79</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Shown on Volunteers Home, personal pages and letters; 0 hides it. Default 34.79, the 2024 Independent Sector figure.</value>
+  </values>
 </CustomMetadata>

@@ -11,6 +11,10 @@
     <value xsi:type="xsd:string">When you delete the last person in a household, the household stays so you can still restore them. Once none of them is left in the Recycle Bin, a nightly tidy-up moves the household to the Recycle Bin too, unless anything else is still linked to it. Turn this on to keep those households instead.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Stops the nightly tidy-up that deletes a household once everyone deleted from it has left the Recycle Bin.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">households.md</value>
   </values>
