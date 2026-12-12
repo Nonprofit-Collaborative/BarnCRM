@@ -40,7 +40,9 @@
     </values>
     <values>
         <field>Description__c</field>
-        <value xsi:type="xsd:string">Copy each gift to an Opportunity gives every gift a matching Salesforce Opportunity, so NPSP rollups and apps that read Opportunities keep working; an NPSP org usually wants this. Make a gift from each won Opportunity makes a gift from every won Opportunity, for an online giving tool that writes Opportunities. Only one can be on. Needs an org with Opportunities.</value>
+        <value
+      xsi:type="xsd:string"
+    >Copy each gift to an Opportunity gives every gift a matching Salesforce Opportunity, so NPSP rollups and apps that read Opportunities keep working; an NPSP org usually wants this. Make a gift from each won Opportunity makes a gift from every won Opportunity, for an online giving tool that writes Opportunities. Only one can be on. Needs an org with Opportunities.</value>
     </values>
     <values>
         <field>Help_Path__c</field>
