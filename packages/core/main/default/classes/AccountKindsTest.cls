@@ -86,6 +86,27 @@ private class AccountKindsTest {
 	}
 
 	@IsTest
+	static void aCorporationRecordTypeIsPreferredOverAnUnusedOtherType() {
+		System.runAs(TestUsers.admin()) {
+			String chosen = AccountKinds.rank(
+				new List<AccountKinds.Candidate>{
+					candidate('Alpha', 'Alpha', false),
+					candidate('Corporation', 'Corporation', false)
+				}
+			);
+			Assert.areEqual('Corporation', chosen, 'Corporation beats an unused type with no preferred name.');
+
+			chosen = AccountKinds.rank(
+				new List<AccountKinds.Candidate>{
+					candidate('Default', 'Default', false),
+					candidate('Corporation', 'Corporation', false)
+				}
+			);
+			Assert.areEqual('Corporation', chosen, 'Corporation comes before Default.');
+		}
+	}
+
+	@IsTest
 	static void withoutAPreferredNameTheFirstByLabelIsPicked() {
 		System.runAs(TestUsers.admin()) {
 			String chosen = AccountKinds.rank(
