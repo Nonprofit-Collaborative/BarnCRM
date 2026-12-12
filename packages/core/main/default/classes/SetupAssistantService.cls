@@ -526,7 +526,7 @@ public with sharing class SetupAssistantService {
 			new Step(
 					STEP_START,
 					10,
-					System.Label.Core_SetupAssistant_StartLabel,
+					System.Label.Core_SetupAssistant_StartButton,
 					BarnHelp.text('Core', 'Core_SetupAssistant_StartDescription')
 				)
 				.withTarget(SettingSections.MODULES)
@@ -535,7 +535,7 @@ public with sharing class SetupAssistantService {
 			new Step(
 					'households',
 					20,
-					System.Label.Core_SetupAssistant_HouseholdsLabel,
+					System.Label.Core_SettingsGroup_Households,
 					BarnHelp.text('Core', 'Core_SetupAssistant_HouseholdsDescription')
 				)
 				// The naming box of People and Households, which the console scrolls to.
@@ -545,7 +545,7 @@ public with sharing class SetupAssistantService {
 		Step access = new Step(
 				'access',
 				40,
-				System.Label.Core_SetupAssistant_AccessLabel,
+				System.Label.Core_Access_PageTitle,
 				BarnHelp.text('Core', 'Core_SetupAssistant_AccessDescription')
 			)
 			.withTarget(SettingSections.ACCESS);
@@ -554,7 +554,7 @@ public with sharing class SetupAssistantService {
 		Step identity = new Step(
 				'identity',
 				50,
-				System.Label.Core_SetupAssistant_OrganizationLabel,
+				System.Label.Core_Settings_NavGroup_Organization,
 				BarnHelp.text('Core', 'Core_SetupAssistant_OrganizationDescription')
 			)
 			.withTarget(SettingSections.ORGANIZATION)
