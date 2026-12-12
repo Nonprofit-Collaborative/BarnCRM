@@ -285,6 +285,7 @@ public with sharing class CorePostInstall implements InstallHandler, ModuleSetup
 	 * Like every step here it never throws: an org left in the shipped default is what Org
 	 * Checkup exists to report, and an install the platform rolled back is not.
 	 */
+	@TestVisible
 	private void applyDetectedMembership() {
 		try {
 			CoexistenceService.applyDetectedMembershipIfUnset();
