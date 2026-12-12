@@ -378,6 +378,30 @@ private class DataHygieneServiceTest {
 	}
 
 	@IsTest
+	static void runAllListsFailedVerificationOnceAnAddressHoldsAStatus() {
+		System.runAs(TestUsers.admin()) {
+			mode(HouseholdTestDataFactory.MODE_CONTACT);
+			Account home = HouseholdTestDataFactory.newHousehold('Verified Family');
+			Database.insert(home, AccessLevel.SYSTEM_MODE);
+			insert new Address__c(
+				Account__c = home.Id,
+				Type__c = 'Home',
+				Is_Default__c = true,
+				City__c = 'Springfield',
+				Verification_Status__c = 'Verified'
+			);
+			User maria = maria();
+
+			List<DataHygieneService.CheckResult> results;
+			System.runAs(maria) {
+				results = DataHygieneService.runAll();
+			}
+
+			Assert.areEqual(DataHygieneService.CHECK_KEYS.size(), results.size(), 'Every check is listed.');
+		}
+	}
+
+	@IsTest
 	static void runAllListsEveryCheckInOrderAndShowsZeroWhenClean() {
 		System.runAs(TestUsers.admin()) {
 			mode(HouseholdTestDataFactory.MODE_CONTACT);
@@ -388,9 +412,11 @@ private class DataHygieneServiceTest {
 				results = DataHygieneService.runAll();
 			}
 
-			Assert.areEqual(DataHygieneService.CHECK_KEYS.size(), results.size(), 'Every check.');
+			List<String> expected = new List<String>(DataHygieneService.CHECK_KEYS);
+			expected.remove(expected.indexOf(DataHygieneService.DEFAULT_ADDRESSES_FAILED));
+			Assert.areEqual(expected.size(), results.size(), 'Every check but Failed Verification, which waits for an app.');
 			for (Integer index = 0; index < results.size(); index++) {
-				Assert.areEqual(DataHygieneService.CHECK_KEYS[index], results[index].key, 'In order.');
+				Assert.areEqual(expected[index], results[index].key, 'In order.');
 				Assert.isNull(results[index].errorMessage, results[index].key + ' runs.');
 				Assert.areEqual(0, results[index].count, results[index].key + ' finds nothing.');
 				Assert.isFalse(String.isBlank(results[index].title), 'Each has a title.');

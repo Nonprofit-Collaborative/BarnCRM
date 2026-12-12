@@ -77,10 +77,32 @@ public with sharing class DataHygieneService {
 	/** Every check, each counted on its own, so one that cannot run never stops the rest. */
 	public static List<CheckResult> runAll() {
 		List<CheckResult> results = new List<CheckResult>();
+		Boolean showFailed = anyAddressChecked();
 		for (String key : CHECK_KEYS) {
+			if (key == DEFAULT_ADDRESSES_FAILED && !showFailed) {
+				continue;
+			}
 			results.add(run(key));
 		}
 		return results;
+	}
+
+	/**
+	 * Whether any address holds a Verification Status other than Unverified. BarnCRM never sets the
+	 * field; an address verification app does, so the Failed Verification check is listed only once
+	 * one has written to it.
+	 */
+	private static Boolean anyAddressChecked() {
+		try {
+			return !Database.query(
+					'SELECT Id FROM Address__c WHERE Verification_Status__c != null ' +
+					'AND Verification_Status__c != \'Unverified\' LIMIT 1',
+					AccessLevel.USER_MODE
+				)
+				.isEmpty();
+		} catch (Exception unreadable) {
+			return false;
+		}
 	}
 
 	/** One check, counted as the running user. A refusal is shown on the check, not thrown. */

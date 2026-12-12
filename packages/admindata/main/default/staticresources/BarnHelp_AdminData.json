@@ -258,7 +258,7 @@
     "Core_DataHygiene_CheckFailed": "This check could not run. The details are in the Error Log.",
     "Core_DataHygiene_DeceasedDetail": "People marked Deceased who have an email address and are not opted out of email. Tick Email Opt Out so no message goes to them.",
     "Core_DataHygiene_ErrorNoPermission": "Data Quality needs the Record Finder and Export Records permission. Ask your BarnCRM admin to assign you the BarnCRM Record Finder and Export permission set.",
-    "Core_DataHygiene_FailedDetail": "Primary addresses an address verification app marked Failed. Without such an app this is always 0.",
+    "Core_DataHygiene_FailedDetail": "Primary addresses an address verification app marked Failed. This check is listed only once an address holds a status other than Unverified.",
     "Core_DataHygiene_HealthCheckNote": "Open a check in Record Finder to read, export or change its records. Org Checkup says whether BarnCRM is set up right; this section is about the records themselves.",
     "Core_DataHygiene_HouseholdsDetail": "Households whose Member Count is zero or empty. Add a member, merge the household into another, or delete it.",
     "Core_DataHygiene_IncompleteDetail": "The address each household, organization or person is mailed at, with no street, city or postal code. Mail sent there will not arrive.",
