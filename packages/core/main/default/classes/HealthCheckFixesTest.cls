@@ -17,52 +17,11 @@ private class HealthCheckFixesTest {
 		TestUsers.admin();
 	}
 
-	private static final String STUB_FIX_KEY = 'restoreStubThings';
-	private static final String STUB_FIX_LABEL = 'Restore stub things';
+	private static final String STUB_FIX_KEY = HealthCheckTestHelper.STUB_FIX_KEY;
+	private static final String STUB_FIX_LABEL = HealthCheckTestHelper.STUB_FIX_LABEL;
 
-	/**
-	 * A module's extension with one finding and one fix, standing in for a package Core cannot
-	 * name. Its fix writes a change history row of its own, so a rollback can be seen.
-	 */
-	private class StubFixer implements HealthCheckExtension, HealthCheckFixExtension {
-		public List<String> missing = new List<String>{ 'Stub thing' };
-		public Integer timesRun = 0;
-
-		public List<HealthCheckService.Finding> findings() {
-			if (missing.isEmpty()) {
-				return new List<HealthCheckService.Finding>();
-			}
-			return new List<HealthCheckService.Finding>{
-				new HealthCheckService.Finding(
-						'stub_things_missing',
-						'Stub things are missing',
-						String.join(missing, ', '),
-						HealthCheckService.SEVERITY_WARNING,
-						HealthCheckService.CATEGORY_SETTINGS
-					)
-					.withScope(new List<String>(missing))
-					.withFix(STUB_FIX_LABEL, HealthCheckService.FIX_ACTION_PREFIX + STUB_FIX_KEY)
-			};
-		}
-
-		public List<String> fixScope(String fixKey) {
-			return STUB_FIX_KEY.equals(fixKey) ? new List<String>(missing) : null;
-		}
-
-		public String fixLabel(String fixKey) {
-			return STUB_FIX_KEY.equals(fixKey) ? STUB_FIX_LABEL : null;
-		}
-
-		public String runFix(String fixKey, List<String> scope) {
-			timesRun++;
-			SettingsService.logChange('Stub fix ran', '', String.join(scope, ', '));
-			missing.clear();
-			return 'Created ' + String.join(scope, ', ') + '.';
-		}
-	}
-
-	private static StubFixer installStubFixer() {
-		StubFixer fixer = new StubFixer();
+	private static HealthCheckTestHelper.StubFixer installStubFixer() {
+		HealthCheckTestHelper.StubFixer fixer = new HealthCheckTestHelper.StubFixer();
 		ModuleExtensions.stubForTest(HealthCheckExtension.class, 'Rollups', fixer, true);
 		return fixer;
 	}
@@ -119,7 +78,7 @@ private class HealthCheckFixesTest {
 	static void aModulesFixIsRunByCoreUnderTheSameRules() {
 		System.runAs(TestUsers.admin()) {
 			User maria = HealthCheckTestHelper.mariaWithManageSettings();
-			StubFixer fixer = installStubFixer();
+			HealthCheckTestHelper.StubFixer fixer = installStubFixer();
 
 			System.runAs(maria) {
 				HealthCheckService.Finding finding = find('stub_things_missing');
@@ -177,7 +136,7 @@ private class HealthCheckFixesTest {
 	static void aModulesFixNeedsThePermission() {
 		System.runAs(TestUsers.admin()) {
 			User priya = HealthCheckTestHelper.priyaWithoutManageSettings();
-			StubFixer fixer = installStubFixer();
+			HealthCheckTestHelper.StubFixer fixer = installStubFixer();
 
 			System.runAs(priya) {
 				try {
@@ -268,23 +227,7 @@ private class HealthCheckFixesTest {
 
 	/** A user who has left: inactive, so a job they own has stopped running. */
 	private static Id inactiveUserId() {
-		User gone = new User(
-			FirstName = 'Former',
-			LastName = 'Scheduler',
-			Alias = 'formsch',
-			Email = 'former.scheduler.barncrm@example.com',
-			Username = 'former.scheduler.barncrm.' + Datetime.now().getTime() + '@example.com',
-			ProfileId = TestUsers.standardProfileId(),
-			TimeZoneSidKey = 'America/New_York',
-			LocaleSidKey = 'en_US',
-			EmailEncodingKey = 'UTF-8',
-			LanguageLocaleKey = 'en_US',
-			IsActive = false
-		);
-		System.runAs(TestUsers.setupRunner()) {
-			insert as system gone;
-		}
-		return gone.Id;
+		return HealthCheckTestHelper.inactiveUserId();
 	}
 
 	/**

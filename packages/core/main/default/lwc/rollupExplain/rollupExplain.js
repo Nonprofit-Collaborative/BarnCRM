@@ -28,6 +28,8 @@ export default class RollupExplain extends LightningElement {
   };
 
   explanations;
+  /** How many more rollups were not explained, when the page load ran short of reads. */
+  more;
   error;
   loading = false;
 
@@ -45,7 +47,8 @@ export default class RollupExplain extends LightningElement {
     this.error = undefined;
     return explain({ recordId: this.recordId })
       .then((result) => {
-        this.explanations = (result || []).map((item) => ({
+        this.more = result && result.note;
+        this.explanations = ((result && result.totals) || []).map((item) => ({
           ...item,
           heading: `${item.fieldLabel}: ${item.value}`,
           adminLine: item.calculatedNow
@@ -60,6 +63,7 @@ export default class RollupExplain extends LightningElement {
       })
       .catch((error) => {
         this.explanations = undefined;
+        this.more = undefined;
         this.error =
           error && error.body && error.body.message
             ? error.body.message
@@ -75,7 +79,7 @@ export default class RollupExplain extends LightningElement {
   }
 
   get isEmpty() {
-    return Array.isArray(this.explanations) && this.explanations.length === 0;
+    return Array.isArray(this.explanations) && this.explanations.length === 0 && !this.more;
   }
 
   get hasExplanations() {

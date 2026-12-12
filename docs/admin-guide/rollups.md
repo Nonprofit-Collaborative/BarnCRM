@@ -702,6 +702,11 @@ It reads as the person looking: the counts and the list include only records the
 and they need the **Rollup Builder Read Only** (or **Rollup Builder Admin**) permission set to read
 the rollups.
 
+Rollups that read the same records share those reads, so a household with dozens of totals
+loads in one go. If a record has more rollups than one page load can read, the card explains
+as many as fit and a note at the end says how many more are not explained; open one of those
+in the Rollup Builder and preview it on the record instead.
+
 ## Instant Totals on Other Objects
 
 BarnCRM can only ship automation for its own records. A rollup that counts records from any

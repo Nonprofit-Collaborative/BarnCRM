@@ -725,10 +725,9 @@ private class CorePostInstallTest {
 	@IsTest
 	static void installAddsTheShippedImportTemplates() {
 		System.runAs(TestUsers.admin()) {
-			Id installer = newInstaller();
-
+			// The install's own step, without the rest of the install.
 			Test.startTest();
-			install(new CorePostInstall(), installer);
+			ImportTemplateService.materializeDefaultsDuringInstall('CorePostInstall.ensureImportTemplates');
 			Test.stopTest();
 
 			Map<String, Import_Template__c> byKey = templatesByKey();
@@ -802,7 +801,6 @@ private class CorePostInstallTest {
 	@IsTest
 	static void installCreatesTheAutomationSwitchesSoThePageIsNotEmpty() {
 		System.runAs(TestUsers.admin()) {
-			Id installer = newInstaller();
 			// The defect this covers: nothing created the switch rows, so the Automation page was
 			// empty on every org until somebody pressed an Org Checkup fix.
 			Automation_Registry__mdt lock = TestDataFactory.registryEntry('Test_Receipt_Lock', true);
@@ -811,10 +809,10 @@ private class CorePostInstallTest {
 				TestDataFactory.registryEntry('Test_Household_Naming', true),
 				lock
 			};
-			CorePostInstall handler = new CorePostInstall();
 
+			// The install's own step, without the rest of the install.
 			Test.startTest();
-			install(handler, installer);
+			AutomationControl.ensureDefaultsDuringInstall(SWITCH_CONTEXT);
 			Test.stopTest();
 
 			Map<String, Automation_Setting__c> byName = switchesByName();
@@ -900,16 +898,15 @@ private class CorePostInstallTest {
 	@IsTest
 	static void installPutsTheDetectedMembershipInForceSoHouseholdsCanForm() {
 		System.runAs(TestUsers.admin()) {
-			Id installer = newInstaller();
 			// A Person Accounts org left in contact membership, which cannot hold a person stored
 			// as an account, would never form households.
 			OrgShapeDetector.OrgShape shape = new OrgShapeDetector.OrgShape();
 			shape.hasPersonAccounts = true;
 			OrgShapeDetector.overrideShape = shape;
-			CorePostInstall handler = new CorePostInstall();
 
+			// The install's own step, without the rest of the install.
 			Test.startTest();
-			install(handler, installer);
+			new CorePostInstall().applyDetectedMembership();
 			Test.stopTest();
 
 			Assert.areEqual(

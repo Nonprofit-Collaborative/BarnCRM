@@ -90,8 +90,10 @@ public with sharing class HealthCheckRunner {
 
 	/**
 	 * The same, running only the checks whose keys are given (null for all of them): how
-	 * Run Remaining Checks runs just the checks an earlier run left (N-07).
+	 * Run Remaining Checks runs just the checks an earlier run left (N-07), and how a test of one
+	 * finding runs only its own check.
 	 */
+	@TestVisible
 	private static List<HealthCheckService.Finding> run(Set<String> only) {
 		List<HealthCheckService.Finding> findings = new List<HealthCheckService.Finding>();
 		List<String> skipped = new List<String>();

@@ -99,13 +99,7 @@ private class ImportObjectDuplicateRuleTest {
 	}
 
 	private static String rowErrors() {
-		List<String> errors = new List<String>();
-		for (Import_Row__c row : rows()) {
-			if (row.Error_Message__c != null) {
-				errors.add(row.Row_Number__c + ': ' + row.Error_Message__c);
-			}
-		}
-		return String.join(errors, '; ');
+		return ImportTestDataFactory.rowErrors(rows());
 	}
 
 	private static Map<String, String> row(String key, String reason) {

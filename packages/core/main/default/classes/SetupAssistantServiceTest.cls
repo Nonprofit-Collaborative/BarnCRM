@@ -296,7 +296,7 @@ private class SetupAssistantServiceTest {
 				'The module words the step for what it now asks'
 			);
 			Assert.areEqual(
-				System.Label.Core_SetupAssistant_OrganizationLabel,
+				System.Label.Core_Settings_NavGroup_Organization,
 				identity.label,
 				'A contribution with no label keeps the Core one'
 			);

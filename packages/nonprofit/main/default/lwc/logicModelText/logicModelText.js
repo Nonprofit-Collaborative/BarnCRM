@@ -101,6 +101,7 @@ import STARTER_SERVICES_DELIVERED from '@salesforce/label/c.LogicModels_Starter_
 import STARTER_VOLUNTEER_HOURS from '@salesforce/label/c.LogicModels_Starter_VolunteerHours';
 import STARTER_GRANTS_AWARDED from '@salesforce/label/c.LogicModels_Starter_GrantsAwarded';
 import { helpText } from 'c/barnHelpText';
+import { bodyMessage } from 'c/findCsv';
 
 export const LABELS = Object.freeze({
   title: TITLE,
@@ -376,8 +377,5 @@ export function arrowDragMessages() {
 
 /** The message of a refused or failed call. */
 export function messageFrom(error) {
-  if (error && error.body && error.body.message) {
-    return error.body.message;
-  }
-  return LABELS.actionFailed;
+  return bodyMessage(error, LABELS.actionFailed);
 }

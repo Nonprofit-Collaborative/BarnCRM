@@ -293,7 +293,7 @@ public with sharing class HealthCheckOrgShapeChecks {
 			return null;
 		}
 
-		List<Object> count = new List<Object>{ String.valueOf(unseen) };
+		List<Object> count = new List<Object>{ CoexistenceService.shownCount(unseen) };
 		String detail = junction
 			? HealthCheckService.forCount(
 					unseen,

@@ -27,13 +27,7 @@ private class RollupSchedulerTest {
 	}
 
 	private static Account organization(String name, Id parentId) {
-		return TestDataFactory.organization(
-			new Account(
-				Name = name,
-				ParentId = parentId,
-				RecordTypeId = AccountKindsTestData.organizationRecordTypeId()
-			)
-		);
+		return RollupTestSupport.organization(name, parentId);
 	}
 
 	@IsTest

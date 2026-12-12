@@ -229,6 +229,37 @@ public class TestUsers {
 	}
 
 	/**
+	 * A user on the least privileged standard profile with this first and last name and no
+	 * permission set, inserted by an administrator: for a test that finds or lists people by
+	 * name. The email and username start with the first name.
+	 *
+	 * @param firstName the user's first name
+	 * @param lastName the user's last name
+	 * @return the inserted user
+	 */
+	public static User standardUser(String firstName, String lastName) {
+		String suffix = String.valueOf(Math.abs(Crypto.getRandomLong()));
+		User person = new User(
+			FirstName = firstName,
+			LastName = lastName,
+			Alias = 'oi' + suffix.right(6),
+			Email = firstName.toLowerCase() + '.' + suffix + '@example.invalid',
+			Username = firstName.toLowerCase() + '.' + suffix + '@barncrm.test.invalid',
+			ProfileId = standardProfileId(),
+			TimeZoneSidKey = 'America/Los_Angeles',
+			LocaleSidKey = 'en_US',
+			EmailEncodingKey = 'UTF-8',
+			LanguageLocaleKey = 'en_US',
+			IsActive = true
+		);
+		// Users are made as an administrator: the test user cannot.
+		System.runAs(setupRunner()) {
+			insert as system person;
+		}
+		return person;
+	}
+
+	/**
 	 * The user a class's `@TestSetup` built under this last name with one of the builders here
 	 * (or `TestDataFactory.createUser`), found again: for a class whose tests would otherwise
 	 * build the same person, permission sets and field access in every method. The earliest

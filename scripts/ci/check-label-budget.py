@@ -8,9 +8,8 @@ sandboxes that receive BarnCRM as source count it beside each org's own labels. 
 reached 4,996 and a deploy failed with "custom label limit exceeded".
 
 BUDGET is the total across every package directory: the count after help prose and then Core's
-messages moved to the help catalogs (3, 163 on 2026-11-04)
-plus a small margin, so every label added is a choice. TARGET is where the total should settle;
-above it the check passes and says by how much.
+messages moved to the help catalogs (3,163 on 2026-11-04)
+plus a small margin, so every label added is a choice.
 
 Help prose: help and guidance sentences live in the package's help catalog
 (BarnHelp_<Package>.json, docs/contributor-guide/ux-kit.md, Help Text), never in a label. A
@@ -41,7 +40,6 @@ import sys
 # tab title cannot read the help catalog, and a catalog row's Access Add-Ons entry names its
 # sentence as a label, which AccessService reads by name.
 BUDGET = 2347
-TARGET = 2400
 LABEL_FILES = "packages/*/main/default/labels/*.labels-meta.xml"
 
 HELP_WORDS = {
@@ -136,8 +134,7 @@ def main():
     if problems:
         print(f"check-label-budget.py: FAILED, {len(problems)} problem(s) above", file=sys.stderr)
         return 1
-    note = f", {total - TARGET} over the target of {TARGET}" if total > TARGET else ""
-    print(f"check-label-budget.py: OK, {total} labels, budget {BUDGET}{note}, none unused")
+    print(f"check-label-budget.py: OK, {total} labels, budget {BUDGET}, none unused")
     return 0
 
 
