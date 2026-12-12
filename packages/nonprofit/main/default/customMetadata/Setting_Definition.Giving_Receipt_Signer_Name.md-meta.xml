@@ -35,6 +35,10 @@
     <value xsi:type="xsd:string">The name of the person who signs your receipt letters, for example Ana Ruiz.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Printed under the signature on receipt letters.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">getting-started.md</value>
   </values>

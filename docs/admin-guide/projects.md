@@ -22,7 +22,7 @@ program launch, internal work or client work.
   a Projects at Risk card for any home page; and four reports.
 - **PSA**: rate cards, timesheets and approvals, expenses,
   resource management, invoices (with Pay Online through Payments when it is on),
-  financials and recognized revenue, and change requests, shown only while **Enable PSA** is on
+  financials and recognized revenue, and change requests, shown only while **Allow professional services tools** is on
   (off by default), each behind its own setting and off until you turn it on. Requests stay
   available either way. See [Projects PSA](projects-psa.md).
 
@@ -82,9 +82,9 @@ BarnCRM Settings, **Projects**:
 | Setting | Default | What it does |
 |---|---|---|
 | Track time and budgets | On | Shows Log Time and the budget lines on the project page, and Utilization and Export Billable Time on Projects Home. Turn it off to use projects for planning only. |
-| Days late before at risk | 7 | How many days past due an open task must be before its project is At Risk (1 to 365). |
-| Budget warning percent | 90 | The share of Budget Hours that, once used, makes a project At Risk (1 to 100). |
-| Weekly capacity hours | 40 | One person's working hours in a week, for utilization (1 to 168). |
+| Days a task is late before At Risk | 7 | How many days past due an open task must be before its project is At Risk (1 to 365). |
+| Budget hours used before At Risk (%) | 90 | The share of Budget Hours that, once used, makes a project At Risk (1 to 100). |
+| Standard weekly hours per person | 40 | One person's working hours in a week, for utilization (1 to 168). |
 
 Each setting's description in BarnCRM Settings explains it. The health check is a step of
 [BarnCRM Nightly Jobs](nightly-jobs.md) (6:40 AM), switched off on the **Nightly Jobs** panel.
@@ -146,8 +146,8 @@ Active and At Risk lists. Dates move by calendar days, so check weekend dates af
 An Active project that is not a template is:
 
 - **Off Track** when its Target Date has passed, or its Actual Hours are over its Budget Hours;
-- **At Risk** when a milestone is past due, a task is past due by the Days late before at risk
-  or more, or the hours used reach the Budget warning percent of Budget Hours;
+- **At Risk** when a milestone is past due, a task is past due by the Days a task is late before At Risk
+  or more, or the hours used reach the Budget hours used before At Risk (%) of Budget Hours;
 - **On Track** otherwise.
 
 The nightly check covers up to 2,000 projects (Active ones first by target date, plus any with a

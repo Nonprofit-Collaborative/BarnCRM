@@ -42,4 +42,8 @@
         <field>Default_Value__c</field>
         <value xsi:type="xsd:string">true</value>
     </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">The Grant Finder tab searches open federal grants on Grants.gov, free with no account. Only your search words leave Salesforce.</value>
+  </values>
 </CustomMetadata>

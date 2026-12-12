@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <label>Statement year</label>
+  <label>Year-end statement tax year</label>
   <protected>true</protected>
   <values>
     <field>Setting_Key__c</field>
@@ -37,6 +37,10 @@
   <values>
     <field>Description__c</field>
     <value xsi:type="xsd:string">The tax year the year end statement run covers. 0, the default, means the year that just ended; enter a year (2000 to 2100) to run another.</value>
+  </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">The tax year year-end statements cover. Leave 0 for the year that just ended.</value>
   </values>
   <values>
     <field>Help_Path__c</field>

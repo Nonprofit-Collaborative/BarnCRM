@@ -22,6 +22,8 @@ public with sharing class ReceiptStatementBatch implements Database.Batchable<SO
 
 	private final Integer statementYear;
 	private final Id runId;
+	/** The counter the series stood at when this run began: reconciliation reads from here on. */
+	private Integer firstCounter;
 	/** The second pass: donor accounts that are no gift's household (`ReceiptSelector.donorLocator`). */
 	@TestVisible
 	private Boolean donorAccountsOnly = false;
@@ -44,6 +46,9 @@ public with sharing class ReceiptStatementBatch implements Database.Batchable<SO
 	 * is worse than one an administrator cannot personally open (`ReceiptWriter`).
 	 */
 	public Database.QueryLocator start(Database.BatchableContext context) {
+		if (firstCounter == null) {
+			firstCounter = ReceiptNumberSequence.nextCounter(ReceiptNumberSequence.TYPE_STATEMENT, statementYear);
+		}
 		return ReceiptSelector.donorLocator(statementYear, donorAccountsOnly);
 	}
 
@@ -82,7 +87,7 @@ public with sharing class ReceiptStatementBatch implements Database.Batchable<SO
 			ErrorLogger.log(chainFailure, 'ReceiptStatementBatch.donorAccounts', runId);
 		}
 		try {
-			ReceiptNumberSequence.reconcile(ReceiptNumberSequence.TYPE_STATEMENT, statementYear, runId);
+			ReceiptNumberSequence.reconcile(ReceiptNumberSequence.TYPE_STATEMENT, statementYear, runId, firstCounter);
 		} catch (Exception reconcileFailure) {
 			chunkErrors++;
 			ErrorLogger.log(reconcileFailure, 'ReceiptStatementBatch.reconcile', runId);

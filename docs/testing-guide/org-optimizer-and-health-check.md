@@ -144,24 +144,24 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | 1 | Open **Org Checkup** and click **Run Again**. | Under **Your Org**, an **Information** finding for each check that found something, among **Active Users Who Have Not Logged In for 90 Days**, **Permission Sets Nobody Is Assigned**, **Reports Not Run for 365 Days**, **Email Templates Never Used**, **Scheduled Jobs Owned by Inactive Users**, **Objects Near Their Custom Field Limit** and **Record Types No Record Uses, or Inactive**. A check that found nothing shows nothing. |
 | 2 | Read one of them. | "{n} found, for example (up to five names). Nothing is changed for you: open them in Setup and decide whether to remove each one." and **Open in Setup**. A count past 1,000 says more than 1,000. If any check could not run, one finding **Some Unused Setup Checks Could Not Run** names it. |
 | 3 | Click **Open in Setup** on one finding. | The matching Setup page opens. Nothing was removed. |
-| 4 | In **BarnCRM Settings**, **Org Optimizer**, set **Days before a user is unused** to `10` and click **Save**. | Nothing is saved; the value is marked as outside its range (30 to 365). |
+| 4 | In **BarnCRM Settings**, **Org Optimizer**, set **Days without login to flag a user** to `10` and click **Save**. | Nothing is saved; the value is marked as outside its range (30 to 365). |
 | 5 | Set it to `60`, **Save**, then **Run Again** on **Org Checkup**. | **Your settings are saved.** Where any user qualifies, the finding reads **Active Users Who Have Not Logged In for 60 Days**. |
 
-**Cleanup:** Set **Days before a user is unused** back to `90`.
+**Cleanup:** Set **Days without login to flag a user** back to `90`.
 
-## T-HC-10: Technical Debt Findings Follow the Old API Version Setting
+## T-HC-10: Technical Debt Findings Follow the API Version Below Which Code Is Old Setting
 
 **Purpose:** Confirm the technical debt checks list Apex and flows on old API versions as Org Checkup findings and follow a bounded setting.
 **Prerequisites:** admin; BarnCRM Admin and Data Management deployed.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | In **BarnCRM Settings**, **Org Optimizer**, set **Old API version** to `10` and click **Save**. | Nothing is saved; the value is marked as outside its range (21 to 80). |
+| 1 | In **BarnCRM Settings**, **Org Optimizer**, set **API version below which code is old** to `10` and click **Save**. | Nothing is saved; the value is marked as outside its range (21 to 80). |
 | 2 | Set it to `80` and **Save**. | **Your settings are saved.** |
 | 3 | Open **Org Checkup** and click **Run Again**. | Under **Settings**, **Information** findings among **Active Apex Classes Below API Version 80**, **Active Apex Triggers Below API Version 80**, **Flows Below API Version 80**, **Active Flows With No Description** and **Inactive Flows**, each with a count, up to five names and **Open in Setup**. **Active Apex Classes Below API Version 80** is there. |
 | 4 | Click **Open in Setup** on **Active Apex Classes Below API Version 80**. | The Apex Classes page opens. Nothing was changed. |
 
-**Cleanup:** Set **Old API version** back to `50`.
+**Cleanup:** Set **API version below which code is old** back to `50`.
 
 ## T-HC-11: Data Dictionary Lists Fields, Fill Rates and a CSV
 
@@ -247,14 +247,14 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Error Log**. Set **Digest frequency** to **Once a week**. | **Send weekly admin summary** is shown ticked with a **Default** badge. |
+| 1 | Open **BarnCRM Settings**, **Error Log**. Set **Digest frequency** to **Once a week**. | **Add admin summary to weekly digest** is shown ticked with a **Default** badge. |
 | 2 | In **Error Digest**, click **Send Now** in an org with no new entries, no failed jobs, no duplicates waiting, and no limit at 80 percent. | The panel says there was nothing new and no email goes out. |
 | 3 | Make a Contact Import fail (load a file, then break the job) and, if the org has an active duplicate rule, save a duplicate Contact past the alert. Click **Send Now**. | An email arrives titled **BarnCRM: Weekly Admin Summary**. Under **Admin Summary** it lists **Failed BarnCRM jobs** with a link to each and **Duplicates waiting for review**. No record content is in it. |
 | 4 | Add a New Error Log entry (for example by running a failing action), then **Send Now**. | The email is titled **BarnCRM: 1 new Error Log entries** and carries the error counts first, then the **Admin Summary**. |
-| 5 | Untick **Send weekly admin summary**, save, and **Send Now** again after step 3's problems are still present. | No summary section is sent; with no new entries, no email. |
+| 5 | Untick **Add admin summary to weekly digest**, save, and **Send Now** again after step 3's problems are still present. | No summary section is sent; with no new entries, no email. |
 | 6 | Set **Digest frequency** back to **Every day** and **Send Now** with a New entry. | The email has the error counts only, with no **Admin Summary**. |
 
-**Cleanup:** Restore **Digest frequency** and **Send weekly admin summary** to their earlier values.
+**Cleanup:** Restore **Digest frequency** and **Add admin summary to weekly digest** to their earlier values.
 
 ## T-HC-17: AI-Readiness Export Downloads a Pack With Sensitive Fields Handled
 
@@ -385,14 +385,14 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 ## T-HC-27: Standard Activity Actions Are Added to BarnCRM Layouts
 
-**Purpose:** Confirm a managed install succeeds with no standard activity action on its layouts, that Start BarnCRM and Org Checkup add **Log a Call**, **New Task** and **New Event** after install, and that nothing re-adds an action an admin removed.
+**Purpose:** Confirm a managed install succeeds with no standard activity action on its layouts, that Turn On BarnCRM and Org Checkup add **Log a Call**, **New Task** and **New Event** after install, and that nothing re-adds an action an admin removed.
 **Prerequisites:** a scratch org with no namespace; BarnCRM Core and Fundraising installed from the managed packages; **Deploy Metadata from Non-Certified Package Versions via Apex** on in Setup (Apex Settings); admin with BarnCRM Admin; Org Optimizer installed for steps 4 to 7.
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Install Core and Fundraising. | Both install with no "no QuickAction named LogACall found" error. |
 | 2 | Open a household. | The action bar has no **Log a Call**, **New Task** or **New Event** yet. |
-| 3 | Click **Start BarnCRM** in Getting Started, wait two minutes, then open a household and a gift. | Both show **Log a Call**, **New Task** and **New Event** after their other actions. The Error Log has no **Activity actions** entry. |
+| 3 | Click **Turn On BarnCRM** in Getting Started, wait two minutes, then open a household and a gift. | Both show **Log a Call**, **New Task** and **New Event** after their other actions. The Error Log has no **Activity actions** entry. |
 | 4 | Install Programs, then run Org Checkup. | **7 BarnCRM Layouts Are Missing Activity Actions**, information only, names the Programs layouts (for example Program Layout, Enrollment Layout). |
 | 5 | Click **Add Activity Actions** and confirm. | The outcome says it is adding the actions to those layouts; the finding is not in the report right after. Wait two minutes, **Run Again**: the finding is gone and a program shows the three actions. |
 | 6 | In Setup, remove **New Task** from the Gift layout's Lightning actions, then run Org Checkup. | **1 BarnCRM Layout Is Missing Activity Actions** names Gift Layout. Nothing adds it back unless you click **Add Activity Actions**. |

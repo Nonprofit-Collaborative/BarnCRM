@@ -123,14 +123,14 @@ permission set from the role. Have one organization, `Lakeside Foundation`, with
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | **BarnCRM Settings**, **Grants** (under Fundraising). | **Create reminder tasks** on, **Email reminders** off, **Days before a deadline to remind** 14. Turn **Email reminders** on and save: **Saving**, then **Saved**; reload and it is still on. |
+| 1 | **BarnCRM Settings**, **Grants** (under Fundraising). | **Create tasks for grant deadlines** on, **Email staff about grant deadlines** off, **Days before a deadline to remind** 14. Turn **Email staff about grant deadlines** on and save: **Saving**, then **Saved**; reload and it is still on. |
 | 2 | BarnCRM Settings, General, Nightly Jobs panel. | **Grant Requirement Reminders** is listed as a step of the scheduled nightly run. |
 | 3 | In the Developer Console run `GrantReminderBatch.startMorning();`, or wait until the next morning. | The staff user has a task `Year 1 report due for Youth Grant` on the grant, due on the due date, and an email with a link to the grant. **Reminder Sent For** on the requirement shows the due date. |
 | 4 | Run it again. | No second task or email. |
 | 5 | Change the requirement's **Due Date** to 7 days from today and run it again. | A new task and email for the new date. |
 | 6 | Clear **Assigned To** and change the due date again; run it. | The task goes to the grant's owner. |
 | 7 | Set **Days before a deadline to remind** to `120`. | Refused: from 1 to 90. |
-| 8 | Turn both reminder settings off and run it after changing the due date. | Nothing is made. Turn **Create reminder tasks** back on and leave **Email reminders** off (the shipped values). |
+| 8 | Turn both reminder settings off and run it after changing the due date. | Nothing is made. Turn **Create tasks for grant deadlines** back on and leave **Email staff about grant deadlines** off (the shipped values). |
 
 **Cleanup:** Delete the test tasks.
 
@@ -376,7 +376,7 @@ permission set from the role. Have one organization, `Lakeside Foundation`, with
 | 3 | On the **Renewals** card click **Start Renewal**. | `Renewal started.`; the new grant opens at Prospect, Amount Requested 25,000, Renewal Of `Budget Grant`, Renewable ticked, with copies of `Staff` and `Supplies` asking their awarded amounts. The old Renewal requirement is Done. |
 | 3a | On the original grant, start a renewal again (the card button, or a second tab opened before step 3). | Refused: "A renewal of this grant already exists." No second grant is made. |
 | 4 | Read the **Renewals** card on either grant. | Both grants, oldest first, with stage, award period and amounts; the grant you are on is marked. |
-| 5 | As the admin, set **Days before an award ends to renew** to 0 in Settings. | Refused: from 1 to 365. |
+| 5 | As the admin, set **Renewal due days before an award ends** to 0 in Settings. | Refused: from 1 to 365. |
 
 **Cleanup:** delete the renewal grant.
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <label>Amount difference allowed</label>
+    <label>Amount leeway for imports</label>
     <protected>true</protected>
     <values>
         <field>Setting_Key__c</field>
@@ -12,7 +12,7 @@
     </values>
     <values>
         <field>Section__c</field>
-        <value xsi:type="xsd:string">Import</value>
+        <value xsi:type="xsd:string">Data Manager</value>
     </values>
     <values>
         <field>Group__c</field>
@@ -54,4 +54,8 @@
         <field>Default_Value__c</field>
         <value xsi:type="xsd:string">0</value>
     </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">How much an imported gift's amount can differ from a scheduled payment and still pay it. 0 means it must match.</value>
+  </values>
 </CustomMetadata>

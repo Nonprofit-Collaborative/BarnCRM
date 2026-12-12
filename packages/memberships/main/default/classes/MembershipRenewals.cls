@@ -241,7 +241,7 @@ public with sharing class MembershipRenewals implements Schedulable {
 			'SELECT {ns}Amount__c, {ns}Fund__c, {ns}Gift__c, {ns}Gift__r.{ns}Donor_Contact__c,' +
 			' {ns}Gift__r.{ns}Donor_Account__c, {ns}Gift__r.{ns}Gift_Date__c, {ns}Gift__r.{ns}Commitment__c' +
 			' FROM {ns}Gift_Allocation__c WHERE {ns}Fund__c IN :funds AND {ns}Gift__r.{ns}Status__c = \'Received\'' +
-			' AND {ns}Gift__r.{ns}Gift_Date__c >= :since ORDER BY {ns}Gift__r.{ns}Gift_Date__c LIMIT ' +
+			' AND {ns}Gift__r.{ns}Gift_Date__c >= :since ORDER BY {ns}Gift__r.{ns}Gift_Date__c DESC LIMIT ' +
 			ROWS;
 		for (
 			SObject allocation : Database.queryWithBinds(
@@ -264,7 +264,13 @@ public with sharing class MembershipRenewals implements Schedulable {
 			row.commitmentId = (Id) gift.get(ns + 'Commitment__c');
 			found.add(row);
 		}
-		return found;
+		// Read newest first, so a busy month's cap drops the oldest gifts (most likely already
+		// turned into terms), then handed back oldest first, the order the renewal loop works in.
+		List<GiftRow> oldestFirst = new List<GiftRow>();
+		for (Integer index = found.size() - 1; index >= 0; index--) {
+			oldestFirst.add(found[index]);
+		}
+		return oldestFirst;
 	}
 
 	/** The yearly amount of each Recurring commitment the gifts belong to. */

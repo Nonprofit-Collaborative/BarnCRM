@@ -35,6 +35,10 @@
     <value xsi:type="xsd:string">The job title of the person who signs your receipt letters, for example Executive Director.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">The signer's job title printed on receipt letters, for example Executive Director.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">getting-started.md</value>
   </values>

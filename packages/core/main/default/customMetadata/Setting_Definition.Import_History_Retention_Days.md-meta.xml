@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <label>Days to keep import history</label>
+  <label>Days to keep import and bulk job history</label>
   <protected>true</protected>
   <values>
     <field>Setting_Key__c</field>
@@ -35,6 +35,14 @@
     <value
       xsi:type="xsd:string"
     >How many days a finished import, Bulk Editor run or bulk delete is kept on the Imports list, with its rows and journal, once it can no longer be undone. An import left in Draft, Parsing or Preview and never committed goes after the same number of days. The nightly run deletes older ones. The default is 365, and anything from 30 to 3650 is accepted; a value outside that range is read as the nearest end.</value>
+  </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Finished imports, Bulk Editor runs and bulk deletes leave the Imports list this many days after they can no longer be undone. Default 365.</value>
+  </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Data_Manager_Enabled=true</value>
   </values>
   <values>
     <field>Help_Path__c</field>

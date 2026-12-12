@@ -70,6 +70,32 @@ describe('c-barn-save-bar', () => {
     expect(one(element, 'save')).not.toBeNull();
   });
 
+  it('reads Save unless the caller names the button', () => {
+    expect(one(render({ dirtyCount: 1 }), 'save').label).toBe('c.Core_Kit_Save');
+    expect(one(render({ dirtyCount: 1, saveLabel: 'Save All Defaults' }), 'save').label).toBe(
+      'Save All Defaults'
+    );
+  });
+
+  it('story: actionable shows Save with nothing unsaved, no Discard and no leave warning', () => {
+    const element = render({
+      dirtyCount: 0,
+      actionable: true,
+      saveLabel: 'Save All Defaults',
+      message: '2 defaults were never saved'
+    });
+    const saved = jest.fn();
+    element.addEventListener('save', saved);
+
+    expect(one(element, 'bar').className).toBe('savebar');
+    expect(one(element, 'count').textContent).toBe('2 defaults were never saved');
+    expect(one(element, 'discard')).toBeNull();
+    one(element, 'save').click();
+    expect(one(element, 'save').label).toBe('Save All Defaults');
+    expect(saved).toHaveBeenCalledTimes(1);
+    expect(unload()).toBe(false);
+  });
+
   it('stops asking on leave once removed', () => {
     const element = render({ dirtyCount: 2 });
     document.body.removeChild(element);

@@ -45,6 +45,8 @@ public with sharing class SettingDefinitionSelector {
 				Navigation_Target__c,
 				Navigation_Label__c,
 				Description__c,
+				Help_Line__c,
+				Shown_When__c,
 				Help_Path__c,
 				Blank_Means__c,
 				Required_Permission__c,

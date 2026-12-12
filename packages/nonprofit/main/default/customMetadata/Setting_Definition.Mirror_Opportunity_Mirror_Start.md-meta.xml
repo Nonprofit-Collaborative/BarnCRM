@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <label>Opportunity Sync start date</label>
+    <label>Earliest close date to turn into gifts</label>
     <protected>true</protected>
     <values>
         <field>Setting_Key__c</field>
@@ -20,7 +20,7 @@
     </values>
     <values>
         <field>Box__c</field>
-        <value xsi:type="xsd:string">Gift Syncs and Exports</value>
+        <value xsi:type="xsd:string">Sync with Salesforce Records</value>
     </values>
     <values>
         <field>Module__c</field>
@@ -36,10 +36,18 @@
     </values>
     <values>
         <field>Description__c</field>
-        <value xsi:type="xsd:string">Opportunities to Gifts only: won Opportunities closed on this date or later, in your organization's time zone, become gifts; the time is ignored. Until you set it, none do, so an org with years of Opportunities does not get a gift, and a thank you, for every one.</value>
+        <value xsi:type="xsd:string">Make a gift from each won Opportunity only: won Opportunities closed on this date or later, in your organization's time zone, become gifts; the time is ignored. Until you set it, none do, so an org with years of Opportunities does not get a gift, and a thank you, for every one.</value>
     </values>
     <values>
         <field>Help_Path__c</field>
         <value xsi:type="xsd:string">opportunity-mirror.md</value>
     </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Won Opportunities closed on or after this date become gifts. Empty means none do, so old Opportunities are not thanked again.</value>
+  </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Mirror_Opportunity_Mirror_Direction=OpportunitiesToGifts</value>
+  </values>
 </CustomMetadata>

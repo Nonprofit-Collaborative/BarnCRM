@@ -46,6 +46,7 @@ private class EventPaymentsTest {
 
 	private static FakePayments online(Boolean turnedOn) {
 		ModuleSettings.setForTest('Events_Online_Payments', turnedOn);
+		SettingsService.setForTest('Payments_Enabled__c', true);
 		SettingsService.clearCaches();
 		FakePayments fake = new FakePayments();
 		EventPayments.apiForTest = fake;
@@ -236,6 +237,20 @@ private class EventPaymentsTest {
 			// A second run that read the registration before the first committed checks it again.
 			Assert.isFalse(EventCheckoutJob.claim(waiting), 'A registration with a link is not taken again');
 			Assert.areEqual(1, fake.started.size(), 'One checkout');
+		}
+	}
+
+	@IsTest
+	static void onlinePaymentsReadAsOffWhileCorePaymentsIsOff() {
+		System.runAs(staff()) {
+			online(true);
+			Assert.isTrue(EventsSettings.onlinePayments(), 'On with Payments on');
+			SettingsService.setForTest('Payments_Enabled__c', false);
+			SettingsService.clearCaches();
+			Assert.isFalse(EventsSettings.onlinePayments(), 'Off while Payments is off');
+			Assert.isFalse(EventPayments.takesOnline(), 'No online payment is taken');
+			new EventEmailScheduler().execute(null);
+			Assert.isFalse(EventPayments.checkoutsQueued, 'No checkout sweep while Payments is off');
 		}
 	}
 

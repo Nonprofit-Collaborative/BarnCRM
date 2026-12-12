@@ -19,7 +19,7 @@ which family it was.
 
 Naming belongs to the **Households** feature, which on a new install is off until you
 turn it on: tick **Turn on households** in **BarnCRM Settings**, **People and Households**,
-and save (or leave it ticked in Start BarnCRM); see
+and save (or leave it ticked in Turn On BarnCRM); see
 [BarnCRM Settings](barncrm-settings.md#turn-on-switches). Once it is on, the patterns work out of the box.
 To change them:
 

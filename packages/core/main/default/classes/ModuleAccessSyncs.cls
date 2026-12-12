@@ -27,6 +27,80 @@ public with sharing class ModuleAccessSyncs {
 
 	private static final String WALK_CONTEXT = 'ModuleAccessSyncs.walk';
 
+	/** The name of the one-time job that carries a walk on past the chain depth limit. */
+	private static final String RESTART_JOB_NAME = 'BarnCRM Module Access Sync';
+
+	/**
+	 * The chain depth a walk stops queuing at when the chain has no depth of its own: the lowest
+	 * the platform sets on any org (five, in Developer Edition, trial and scratch orgs).
+	 */
+	private static final Integer LOWEST_CHAIN_DEPTH = 5;
+
+	/** Set by a test: the depth of the running job in its chain. */
+	@TestVisible
+	private static Integer stackDepthForTest;
+
+	/**
+	 * Whether this job is as deep in its chain as the platform lets a chain go, so a job it
+	 * queued would be refused with "Maximum stack depth has been reached".
+	 */
+	@TestVisible
+	private static Boolean atChainDepthLimit() {
+		// The platform throws when asked about the depth outside a queued job.
+		Boolean queued = System.isQueueable();
+		Integer depth = stackDepthForTest != null
+			? stackDepthForTest
+			: (queued ? AsyncInfo.getCurrentQueueableStackDepth() : null);
+		if (depth == null) {
+			return false;
+		}
+		Integer limitDepth = queued && AsyncInfo.hasMaxStackDepth()
+			? AsyncInfo.getMaximumQueueableStackDepth()
+			: LOWEST_CHAIN_DEPTH;
+		return depth >= limitDepth;
+	}
+
+	/**
+	 * Carries the rest of a walk on a minute from now in a one-time scheduled job, which starts a
+	 * new chain. Returns the job's trigger Id.
+	 */
+	@TestVisible
+	private static Id scheduleRestart(AllJob next) {
+		Datetime runAt = System.now().addMinutes(1);
+		return ScheduledJobSelector.schedule(
+			RESTART_JOB_NAME + ' ' + runAt.getTime(),
+			runAt.format('s m H d M \'?\' yyyy'),
+			new WalkRestart(next)
+		);
+	}
+
+	/**
+	 * The one-time job that queues the rest of a walk in a new chain, then removes its own
+	 * trigger so a spent job does not hold one of the org's 100 scheduled jobs.
+	 */
+	public with sharing class WalkRestart implements Schedulable {
+		private final AllJob next;
+
+		public WalkRestart(AllJob next) {
+			this.next = next;
+		}
+
+		public void execute(SchedulableContext context) {
+			try {
+				AsyncStarter.queue(next, WALK_CONTEXT);
+			} catch (Exception e) {
+				ErrorLogger.log(e, WALK_CONTEXT);
+			}
+			if (context != null) {
+				try {
+					ScheduledJobSelector.abort(context.getTriggerId());
+				} catch (Exception e) {
+					ErrorLogger.log(e, WALK_CONTEXT);
+				}
+			}
+		}
+	}
+
 	/** The module keys asked for this transaction, for tests. */
 	@TestVisible
 	private static List<String> requested = new List<String>();
@@ -265,9 +339,14 @@ public with sharing class ModuleAccessSyncs {
 		public void execute(QueueableContext jobContext) {
 			try {
 				following = step();
-				// A test cannot chain one queued job from another.
+				// A test cannot chain one queued job from another. Past the chain depth limit the
+				// rest starts a new chain from a scheduled job instead.
 				if (following != null && !Test.isRunningTest()) {
-					System.enqueueJob(following);
+					if (atChainDepthLimit()) {
+						scheduleRestart(following);
+					} else {
+						System.enqueueJob(following);
+					}
 				}
 			} catch (Exception e) {
 				ErrorLogger.log(e, WALK_CONTEXT);

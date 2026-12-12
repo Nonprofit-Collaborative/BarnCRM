@@ -40,10 +40,10 @@ test('Org Optimizer: count Field Usage for Contacts and save the counts', async 
   await sf.expectHealthy(testInfo);
 });
 
-test('Org Optimizer: run Org Checkup and read its findings', async ({ sf, org }, testInfo) => {
+test('Org Checkup: run it and read its findings', async ({ sf, org }, testInfo) => {
   test.slow();
-  skipUnlessInOrg(org, ADMIN_APP, 'Org_Optimizer');
-  await sf.open(ADMIN_APP, '/n/Org_Optimizer?c__section=healthCheck');
+  skipUnlessInOrg(org, ADMIN_APP, 'Org_Checkup');
+  await sf.open(ADMIN_APP, '/n/Org_Checkup');
   const main = sf.main();
   const panel = main.locator(sf.names.tag('c-health-check-panel'));
   const runFirst = main.locator('[data-id="run-health-check"]');
@@ -66,7 +66,7 @@ test('Org Optimizer: run Org Checkup and read its findings', async ({ sf, org },
   // The report replaces the last-run summary while it is on screen; opened again, the page
   // shows the summary with a run time. (A run in the same minute as the one before shows the
   // same time, so the time is not compared.)
-  await sf.open(ADMIN_APP, '/n/Org_Optimizer?c__section=healthCheck');
+  await sf.open(ADMIN_APP, '/n/Org_Checkup');
   const reopened = sf.main().locator(sf.names.tag('c-health-check-panel'));
   await expect(reopened.locator('[data-id="last-run-at"]')).toBeVisible({ timeout: 60_000 });
   await sf.expectHealthy(testInfo);

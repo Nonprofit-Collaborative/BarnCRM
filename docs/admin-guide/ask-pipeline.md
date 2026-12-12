@@ -24,7 +24,7 @@ It is part of Fundraising, so there is no separate switch. Give people one of th
 Then set your stages, or leave the defaults.
 
 1. Open **BarnCRM Settings** and choose the **Fundraising** section.
-2. Find **Ask stages**. Type the stage names in order, separated by semicolons.
+2. Find **Ask Pipeline stages, in order**. Type the stage names in order, separated by semicolons.
 3. Save.
 
 The default is `Identified;Qualified;Cultivating;Ask Planned;Asked`. Leaving it empty uses the default. This is one setting for the whole organization.
@@ -55,7 +55,7 @@ The **Asks** tab has the list views **Open Asks**, **My Open Asks** and **All As
 
 ## A Five-Minute Walkthrough
 
-1. Open **BarnCRM Settings**, **Fundraising**. Leave **Ask stages** empty to use the defaults.
+1. Open **BarnCRM Settings**, **Fundraising**. Leave **Ask Pipeline stages, in order** empty to use the defaults.
 2. Open the **BarnCRM Fundraising** app and the **Ask Pipeline** tab. The board shows five empty columns.
 3. Choose **New Ask**. Pick a **Donor Contact**, type an **Ask Amount** of 1,000 and a **Target Date**, and save. The card is in **Identified**.
 4. Drag the card to **Cultivating**. The column counts and totals change.

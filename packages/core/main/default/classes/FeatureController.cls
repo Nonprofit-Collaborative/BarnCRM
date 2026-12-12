@@ -78,7 +78,7 @@ public with sharing class FeatureController {
 				return System.Label.Core_Feature_GovernanceHub_Name;
 			}
 			when 'RollupBuilder' {
-				return System.Label.Core_Feature_RollupBuilder_Name;
+				return System.Label.Core_SettingsGroup_RollupBuilder;
 			}
 			when 'Payments' {
 				return System.Label.Core_Feature_Payments_Name;

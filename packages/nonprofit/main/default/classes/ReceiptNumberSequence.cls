@@ -145,20 +145,46 @@ public without sharing class ReceiptNumberSequence {
 	 * the transactional invariant `allocateOne` states.
 	 */
 	public static Integer reconcile(String receiptType, Integer statementYear, Id runId) {
+		return reconcile(receiptType, statementYear, runId, null);
+	}
+
+	/**
+	 * The counter the next number will carry, or null when the series does not exist yet. A run
+	 * notes it before it allocates, so its reconciliation reads only the numbers the run consumed.
+	 */
+	public static Integer nextCounter(String receiptType, Integer statementYear) {
+		Receipt_Number_Sequence__c series = readSeries(seriesKeyFor(receiptType, statementYear));
+		return series == null ? null : series.Next_Counter__c.intValue();
+	}
+
+	/**
+	 * As `reconcile`, for the numbers from `fromCounter` on (null: the whole series). A run's
+	 * earlier numbers were accounted for when their own run closed, so a later run reads only its
+	 * own range and a year with many statements stays inside the query row limit.
+	 */
+	public static Integer reconcile(String receiptType, Integer statementYear, Id runId, Integer fromCounter) {
 		String key = seriesKeyFor(receiptType, statementYear);
 		Receipt_Number_Sequence__c series = readSeries(key);
 		if (series == null || series.Next_Counter__c <= series.First_Counter__c) {
 			return 0;
 		}
+		Integer first = series.First_Counter__c.intValue();
+		if (fromCounter != null && fromCounter > first) {
+			first = fromCounter;
+		}
+		Integer beyond = series.Next_Counter__c.intValue();
+		if (first >= beyond) {
+			return 0;
+		}
 
 		Set<String> issued = new Set<String>();
-		for (Receipt__c receipt : ReceiptSelector.numbersInSeries(key)) {
+		for (
+			Receipt__c receipt : ReceiptSelector.numbersInSeries(key, format(series.Prefix__c, statementYear, first))
+		) {
 			issued.add(receipt.Receipt_Number__c);
 		}
 
 		List<Receipt__c> missing = new List<Receipt__c>();
-		Integer first = series.First_Counter__c.intValue();
-		Integer beyond = series.Next_Counter__c.intValue();
 		for (Integer counter = first; counter < beyond; counter++) {
 			String candidate = format(series.Prefix__c, statementYear, counter);
 			if (issued.contains(candidate)) {

@@ -20,11 +20,11 @@ and Relationships, Set History Tracking).
 It is off on a new install.
 
 1. In **BarnCRM Settings**, open **Field History** and turn on **Turn on field history**. Save.
-2. In **BarnCRM Settings**, **Custom Metadata**, open **History Fields** and add one entry per
+2. In **BarnCRM Settings**, **Lists You Can Add To**, open **History Fields** and add one entry per
    field, named as the object and the field with a dot: `Address__c.City__c`,
    `Fund__c.Description__c`. Leave out any namespace. Saving needs BarnCRM Admin (or
    BarnCRM Metadata Admin), as every Custom Metadata entry does; see
-   [Custom Metadata](custom-metadata.md).
+   [Lists You Can Add To](custom-metadata.md).
 3. Add the **Field History** card to the record pages of those objects in Lightning App
    Builder, or open the record's **Record Inspector**, which shows it below the fields.
 
@@ -38,7 +38,7 @@ Do this as Maria, with the sample data loaded.
 
 1. In **BarnCRM Settings**, open **Field History**, turn on **Turn on field history**, and
    save.
-2. In **BarnCRM Settings**, **Custom Metadata**, open **History Fields** and add an entry named
+2. In **BarnCRM Settings**, **Lists You Can Add To**, open **History Fields** and add an entry named
    `Address__c.City__c`. Save it.
 3. Open an address record and find its **Field History** card (or click **Inspect This
    Record** and look below the fields). The card says that no change has been kept for this

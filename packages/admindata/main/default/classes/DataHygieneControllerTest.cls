@@ -61,7 +61,11 @@ private class DataHygieneControllerTest {
 				results = DataHygieneController.getChecks();
 			}
 
-			Assert.areEqual(DataHygieneService.CHECK_KEYS.size(), results.size(), 'Every check.');
+			Assert.areEqual(
+				DataHygieneService.CHECK_KEYS.size() - 1,
+				results.size(),
+				'Every check but Failed Verification, which waits for an address verification app.'
+			);
 		}
 	}
 

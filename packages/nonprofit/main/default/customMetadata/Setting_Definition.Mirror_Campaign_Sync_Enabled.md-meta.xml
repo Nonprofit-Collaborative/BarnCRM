@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <label>Copy appeals to campaigns</label>
+    <label>Keep a Campaign for every appeal</label>
     <protected>true</protected>
     <values>
         <field>Setting_Key__c</field>
@@ -20,7 +20,7 @@
     </values>
     <values>
         <field>Box__c</field>
-        <value xsi:type="xsd:string">Gift Syncs and Exports</value>
+        <value xsi:type="xsd:string">Sync with Salesforce Records</value>
     </values>
     <values>
         <field>Module__c</field>
@@ -46,4 +46,8 @@
         <field>Default_Value__c</field>
         <value xsi:type="xsd:string">false</value>
     </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Each appeal gets a matching Salesforce Campaign that stays up to date. Needs Campaigns; afterwards run Sync All Appeals.</value>
+  </values>
 </CustomMetadata>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <label>Send thank-yous</label>
+    <label>Queue new gifts for thank-yous</label>
     <protected>true</protected>
     <values>
         <field>Setting_Key__c</field>
@@ -46,4 +46,8 @@
         <field>Default_Value__c</field>
         <value xsi:type="xsd:string">false</value>
     </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Saved gifts wait in the thank-you queue until someone presses Send or the nightly send runs. Write your rules first. Off by default.</value>
+  </values>
 </CustomMetadata>

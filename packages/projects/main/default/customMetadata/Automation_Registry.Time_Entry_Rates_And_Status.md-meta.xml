@@ -26,7 +26,7 @@
         <field>Description__c</field>
         <value
       xsi:type="xsd:string"
-    >With Approve time and expenses on, saves a new time entry as Open. With Use rate cards on, keeps the bill and cost rate an entry was logged at and re-works them when its date, person, project or task changes before it is approved. Does nothing while both settings are off. Always runs: the approval status and the rate on a time entry cannot be left to a switch.</value>
+    >With Approve timesheets before time counts on, saves a new time entry as Open. With Bill and cost time by person and role on, keeps the bill and cost rate an entry was logged at and re-works them when its date, person, project or task changes before it is approved. Does nothing while both settings are off. Always runs: the approval status and the rate on a time entry cannot be left to a switch.</value>
     </values>
     <values>
         <field>Module__c</field>

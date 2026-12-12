@@ -93,6 +93,39 @@ private class ProjectBillingTest {
 	}
 
 	@IsTest
+	static void anExpenseWithoutACategoryNeverReadsNull() {
+		System.runAs(ProjectsTestData.admin()) {
+			billing(true);
+			Project__c project = project('Time and Materials');
+			Date today = Date.today();
+			insert new List<Project_Expense__c>{
+				new Project_Expense__c(Project__c = project.Id, Date__c = today, Amount__c = 10, Billable__c = true),
+				new Project_Expense__c(
+					Project__c = project.Id,
+					Date__c = today,
+					Amount__c = 20,
+					Description__c = 'Taxi',
+					Billable__c = true
+				)
+			};
+
+			Id invoiceId = ProjectBillingController.buildInvoice(project.Id, today.addDays(-7), today);
+
+			Set<String> descriptions = new Set<String>();
+			for (Project_Invoice_Line__c line : [
+				SELECT Description__c
+				FROM Project_Invoice_Line__c
+				WHERE Invoice__c = :invoiceId
+			]) {
+				Assert.isFalse(line.Description__c.contains('null'), 'No line says null: ' + line.Description__c);
+				descriptions.add(line.Description__c);
+			}
+			Assert.isTrue(descriptions.contains('Taxi'), 'A description alone stands.');
+			Assert.isTrue(descriptions.contains('Expense'), 'No category or description reads Expense.');
+		}
+	}
+
+	@IsTest
 	static void sendMarkPaidAndVoidFollowTheStatusRules() {
 		System.runAs(ProjectsTestData.admin()) {
 			billing(true);

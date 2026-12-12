@@ -1,14 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>Core_SetupAssistant_AccessLabel</fullName>
-        <categories>Core</categories>
-        <language>en_US</language>
-        <protected>true</protected>
-        <shortDescription>Getting Started: the name of the Access step</shortDescription>
-        <value>Access</value>
-    </labels>
-    <labels>
         <fullName>Core_SetupAssistant_CompleteHeading</fullName>
         <categories>Core</categories>
         <language>en_US</language>
@@ -53,7 +45,7 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Getting Started: question above the switches Start BarnCRM turns on</shortDescription>
+        <shortDescription>Getting Started: question above the switches Turn On BarnCRM turns on</shortDescription>
         <value>What should BarnCRM turn on?</value>
     </labels>
     <labels>
@@ -71,14 +63,6 @@
         <protected>true</protected>
         <shortDescription>Getting Started: the checklist heading</shortDescription>
         <value>Getting Started</value>
-    </labels>
-    <labels>
-        <fullName>Core_SetupAssistant_HouseholdsLabel</fullName>
-        <categories>Core</categories>
-        <language>en_US</language>
-        <protected>true</protected>
-        <shortDescription>Getting Started: the name of the Households step</shortDescription>
-        <value>Households</value>
     </labels>
     <labels>
         <fullName>Core_SetupAssistant_LegalNameLabel</fullName>
@@ -111,14 +95,6 @@
         <protected>true</protected>
         <shortDescription>Getting Started: link to where a step's answers live in Settings</shortDescription>
         <value>Where This Lives in Settings</value>
-    </labels>
-    <labels>
-        <fullName>Core_SetupAssistant_OrganizationLabel</fullName>
-        <categories>Core</categories>
-        <language>en_US</language>
-        <protected>true</protected>
-        <shortDescription>Getting Started: the name of the Organization step</shortDescription>
-        <value>Organization</value>
     </labels>
     <labels>
         <fullName>Core_SetupAssistant_ProgressFormat</fullName>
@@ -174,15 +150,7 @@
         <language>en_US</language>
         <protected>true</protected>
         <shortDescription>Getting Started: button that saves step one and starts BarnCRM's automation</shortDescription>
-        <value>Start BarnCRM</value>
-    </labels>
-    <labels>
-        <fullName>Core_SetupAssistant_StartLabel</fullName>
-        <categories>Core</categories>
-        <language>en_US</language>
-        <protected>true</protected>
-        <shortDescription>Getting Started: the name of step one</shortDescription>
-        <value>Start BarnCRM</value>
+        <value>Turn On BarnCRM</value>
     </labels>
     <labels>
         <fullName>Core_SetupAssistant_ToDoBadge</fullName>

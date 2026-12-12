@@ -384,7 +384,7 @@ Dot,Zzshirt,dot.zzshirt@example.org,M,2026-10-04
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As the admin, open BarnCRM Settings, **Import** page, **Create Fields From an Import**. | Status reads **Not set up**, with **Set Up Connection**. |
+| 1 | As the admin, open BarnCRM Settings, **Data Manager** page, **Create Fields From an Import**. | Status reads **Not set up**, with **Set Up Connection**. |
 | 2 | Choose **People and Organizations**, upload `import-test-shirts.csv` and open the field picker for **T-Shirt Size**. | The last choice is **Create New Field**. |
 | 3 | Choose it. | The dialog shows the details to copy (Object Contact, Field Label T-Shirt Size, API Name T_Shirt_Size__c, Field Type Picklist, values S and M), the Setup steps and **Refresh Fields**; there is no **Create Field**. Close it: the column is still **Do not load**. |
 | 4 | Back on the settings page, select **Set Up Connection**. | Status reads **Set up, one step left**, with the steps to turn on **Enabled for Callouts** and **Check Again**; **Set Up Connection** is gone. Setup, Named Credentials lists **BarnCRM: this org** (`Barn_Org_Connection`) with callouts off. Choosing **Create New Field** now still shows the Setup fallback. |
@@ -392,7 +392,7 @@ Dot,Zzshirt,dot.zzshirt@example.org,M,2026-10-04
 | 5 | Choose **Create New Field** for **T-Shirt Size** again, keep the suggestions and select **Create Field**. | "Creating the field" shows; within a minute the dialog closes and the column is mapped to **T-Shirt Size**. In Setup, the Contact field `T_Shirt_Size__c` is a picklist with S and M; BarnCRM Admin and BarnCRM Staff have read and edit, BarnCRM Read Only has read. |
 | 6 | Choose **Create New Field** for **Joined On**. | The suggested type is **Date** and the API name `Joined_On`. Change the API name to `T_Shirt_Size` and select **Create Field**: "This API name is already used on this object" shows and the dialog stays open. Cancel. |
 | 7 | Preview and import. | 4 people are created, each with the T-Shirt Size from the file. |
-| 8 | As the second user, open the same file's column step. | The field picker has no **Create New Field**, and the Import page of BarnCRM Settings has no **Create Fields From an Import**. |
+| 8 | As the second user, open the same file's column step. | The field picker has no **Create New Field**, and the Data Manager page of BarnCRM Settings has no **Create Fields From an Import**. |
 | 9 | As the admin, in Setup, Named Credentials, edit **BarnCRM: this org** and change its URL to `https://example.com`. Choose **Create New Field** for **Joined On** and select **Create Field**. Then set the URL back to the org's My Domain address. | The field is not created; the Error Log has a row saying the org connection points to example.com, not this org, and that nothing was sent. After the URL is set back, **Create Field** works again. |
 
 **Cleanup:** undo the import (see T-IMP-03), delete the Contact field `T_Shirt_Size__c` in Setup, and delete the Named Credential `Barn_Org_Connection` unless the org keeps it.
@@ -404,20 +404,20 @@ Dot,Zzshirt,dot.zzshirt@example.org,M,2026-10-04
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **General**, and open **Limits and Retention**. | **Delete import rows** shows **After 30 Days**, never a blank box, with the choices **Once Complete**, **After 30 Days**, **After 90 Days** and **Never**. |
-| 2 | Choose **Once Complete** and save. | Saved for the whole org. |
+| 1 | Open **BarnCRM Settings**, **General**, and open **Limits and Retention**. | **When to delete an import's rows** shows **30 days after it finishes**, never a blank box, with the choices **As soon as the import finishes**, **30 days after it finishes**, **90 days after it finishes** and **Never**. |
+| 2 | Choose **As soon as the import finishes** and save. | Saved for the whole org. |
 | 3 | Import `import-test-1.csv` with **Generic contact list** as in T-IMP-01, steps 1 to 8. Open the import's **Data Job** record (from the **Data Jobs** list view). | **Created** 3, **Rejected** 1. Its **Import Rows** related list shows 4 rows. |
 | 4 | The next morning, open the same Data Job record. | **Import Rows** is empty; the counts and **Run Log** are unchanged. |
 | 5 | Open the Super Importer tab and open the row menu beside the import and select **Undo**, then **Undo This Import**. Refresh until it reads **Undone**. | **Undone**. Testa Rivera, Ben Okoro and Cara Lind are gone: undo never needed the rows. |
-| 6 | Set **Delete import rows** back to **After 30 Days** and save. | Saved. |
-| 7 | Only in an org that has an import left in **Draft**, **Parsing** or **Dry run** (a wizard abandoned) that was started more than **Days to keep import history** ago (365 by default; the lowest setting is 30): check it in the **Data Jobs** list view the morning after Record Cleanup has run. | That import and its rows are gone. An abandoned import started more recently, and a finished import that can still be undone, are still there. |
+| 6 | Set **When to delete an import's rows** back to **30 days after it finishes** and save. | Saved. |
+| 7 | Only in an org that has an import left in **Draft**, **Parsing** or **Dry run** (a wizard abandoned) that was started more than **Days to keep import and bulk job history** ago (365 by default; the lowest setting is 30): check it in the **Data Jobs** list view the morning after Record Cleanup has run. | That import and its rows are gone. An abandoned import started more recently, and a finished import that can still be undone, are still there. |
 
 **Cleanup:** none.
 
 ## T-IMP-20: Browse Import Rows, Correct a Rejected Row and Retry It
 
 **Purpose:** confirm a rejected row can be found, corrected on screen beside its file values, and retried into the same import by anyone who runs imports, not only the person who committed it, and that one undo still covers it.
-**Prerequisites:** admin; a second user with BarnCRM Admin (the import permission); a third user with BarnCRM Staff only; **Delete import rows** is not **Once Complete**; `import-test-1.csv`.
+**Prerequisites:** admin; a second user with BarnCRM Admin (the import permission); a third user with BarnCRM Staff only; **When to delete an import's rows** is not **As soon as the import finishes**; `import-test-1.csv`.
 
 | Step | Action | Expected result |
 |---|---|---|

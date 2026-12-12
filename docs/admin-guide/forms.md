@@ -60,8 +60,8 @@ Each form is set up on its own record. BarnCRM Settings has a **Forms** section 
 
 | Setting | Default | What it does |
 |---|---|---|
-| Visitor emails an hour | 200 | The most save-for-later links your public forms email in an hour, all forms together (1 to 5,000). See [Files and Save for Later](#files-and-save-for-later). |
-| Days a personal link works | 30 | How long a link that opens a person's own record works (14 to 365). See [Personal Links Expire](#personal-links-expire). |
+| Save-for-later emails per hour | 200 | The most save-for-later links your public forms email in an hour, all forms together (1 to 5,000). See [Files and Save for Later](#files-and-save-for-later). |
+| Days a personal form link works | 30 | How long a link that opens a person's own record works (14 to 365). See [Personal Links Expire](#personal-links-expire). |
 
 Form Builder has no nightly job. Public forms add their own checks to **Org Checkup** and a
 processing job you schedule from there (see [Public Forms](#public-forms)).
@@ -233,7 +233,7 @@ Closing the form (Status **Closed**) stops its public link at once.
 Some links open a person's own record: the post-event survey link in a follow-up email, a
 volunteer's personal page in their shift reminder, and an applicant's or award recipient's form
 link in Scholarships. Each such link carries a signed code with the time it was made, so the
-record's ID alone never opens it, and it works for **Days a personal link works** (default 30).
+record's ID alone never opens it, and it works for **Days a personal form link works** (default 30).
 After that, the page shows a kind note that the link has expired and asks the person to use the
 link in your most recent email or to ask you for a new one; nothing is shown or saved. A link
 that is changed by hand opens nothing.
@@ -265,11 +265,11 @@ count toward **Sends Per Hour**, and public form processing deletes expired ones
 cannot be used to flood an inbox or use up your org's daily email allowance, it sends at most
 3 links an hour to one email address and at most 100 links an hour in all (or the form's
 **Sends Per Hour**, if lower); past either, the person is told to try again later and no
-email goes out. Across all your forms together, at most **Visitor emails an hour** links go out
+email goes out. Across all your forms together, at most **Save-for-later emails per hour** links go out
 (default 200), and none once your org's daily email limit is used up, so receipts, reminders
 and portal sign-in codes keep their share. Past either, the person is told the form is busy and
 to try again later, and the Error Log notes it at most once an hour. If your forms are often
-that busy, raise the setting in BarnCRM Settings, **Forms**, **Limits and Retention**. Save and
+that busy, raise the setting in BarnCRM Settings, **Forms**, **Limits**. Save and
 Finish Later is not offered on a form opened from a record (such as an event's registration).
 
 ### Integrations and Portals

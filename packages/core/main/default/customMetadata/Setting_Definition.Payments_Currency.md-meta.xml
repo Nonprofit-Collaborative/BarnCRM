@@ -15,4 +15,12 @@
     <values><field>Description__c</field><value xsi:type="xsd:string">The three-letter currency a payment is taken in when the module taking it does not name one, such as USD, CAD or EUR. Your processor account must accept it. Default USD.</value></values>
     <values><field>Help_Path__c</field><value xsi:type="xsd:string">payments.md</value></values>
     <values><field>Default_Value__c</field><value xsi:type="xsd:string">"USD"</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">The three-letter currency, such as USD, used when the module taking a payment does not name one.</value>
+  </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Payments_Enabled=true</value>
+  </values>
 </CustomMetadata>

@@ -39,7 +39,7 @@ someone with Manage BarnCRM Settings can reorder rules.
 Everything is in the app, with one exception noted at step 3.
 
 1. Open **BarnCRM Settings**, then **Fundraising**, then **Thank-Yous and Reminders**.
-2. Turn on **Send thank-yous**. Nothing is queued until you do, because a thank you sent
+2. Turn on **Queue new gifts for thank-yous**. Nothing is queued until you do, because a thank you sent
    with the wrong wording cannot be recalled.
 3. Decide what your emailed thank you says. The wording lives in a standard Salesforce email
    template, which means you get the normal editor, the preview, and the test send.
@@ -60,7 +60,7 @@ Everything is in the app, with one exception noted at step 3.
    - a **gift type** and an **appeal**, if this rule is only for one of them. Leave them
      empty for any;
    - **first gift only**, for a welcome letter that goes to a donor's very first gift.
-5. Set **Thank-you from address** if your thank yous should come from
+5. Set **Send thank-yous from this address** if your thank yous should come from
    `giving@yourorg.org` rather than from whoever pressed Send (left blank, each thank you
    comes from the email address of the person who sends it). The address has to be one
    your org has already verified as an organization wide address.
@@ -75,7 +75,7 @@ Everything is in the app, with one exception noted at step 3.
 Start with the sample data loaded (see [sample-data.md](sample-data.md)).
 
 1. Open **BarnCRM Settings**, then **Fundraising**, then **Thank-Yous and Reminders**. Turn on
-   **Send thank-yous**.
+   **Queue new gifts for thank-yous**.
 2. Choose **New Rule**. Name it `Everything else`, order `100`, channel `Email`, and choose
    **BarnCRM: thank you for your gift** as the email template. Save.
 3. Choose **New Rule** again. Name it `Major gifts`, order `10`, channel `Letter`, minimum

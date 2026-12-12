@@ -30,7 +30,7 @@
         <language>en_US</language>
         <protected>true</protected>
         <shortDescription>Button that schedules the nightly run.</shortDescription>
-        <value>Schedule Nightly Jobs</value>
+        <value>Start Scheduled Jobs</value>
     </labels>
     <labels>
         <fullName>Core_NightlyJobs_Title</fullName>

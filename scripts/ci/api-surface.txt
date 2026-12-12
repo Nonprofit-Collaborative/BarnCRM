@@ -1,13 +1,5 @@
 # Global and @NamespaceAccessible Apex signatures (scripts/ci/check-api-surface.py).
 # Never remove or change a line: deprecate for one release instead. Add with --update.
-admindata/AddressVerificationHandler.cls | public AddressVerificationHandler()
-admindata/AddressVerificationHandler.cls | public class AddressVerificationHandler
-admindata/AddressVerificationHealthCheckExtension.cls | public AddressVerificationHealthCheckExtension()
-admindata/AddressVerificationHealthCheckExtension.cls | public class AddressVerificationHealthCheckExtension
-admindata/AddressVerificationNightlyJobProvider.cls | public AddressVerificationNightlyJobProvider()
-admindata/AddressVerificationNightlyJobProvider.cls | public class AddressVerificationNightlyJobProvider
-admindata/AddressVerificationPostInstall.cls | public AddressVerificationPostInstall()
-admindata/AddressVerificationPostInstall.cls | public class AddressVerificationPostInstall
 admindata/AdminDataNightlyJobProvider.cls | public AdminDataNightlyJobProvider()
 admindata/AdminDataNightlyJobProvider.cls | public class AdminDataNightlyJobProvider
 admindata/AdminDataToolLinks.cls | public AdminDataToolLinks()

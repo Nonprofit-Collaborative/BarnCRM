@@ -120,7 +120,7 @@ public with sharing class CoexistenceService {
 				? null
 				: String.format(
 						BarnHelp.text('Core', 'Core_Coexistence_SwitchToContactRefused'),
-						new List<Object>{ String.valueOf(hidden) }
+						new List<Object>{ shownCount(hidden) }
 				  );
 		}
 		Integer stranded = countPeopleLinkedWithoutMembershipRecords();
@@ -128,8 +128,29 @@ public with sharing class CoexistenceService {
 			? null
 			: String.format(
 					BarnHelp.text('Core', 'Core_Coexistence_SwitchToJunctionRefused'),
-					new List<Object>{ String.valueOf(stranded) }
+					new List<Object>{ shownCount(stranded) }
 			  );
+	}
+
+	/**
+	 * The two membership counts stop one above this. Every row a COUNT() matches counts toward
+	 * the 50,000 query row limit, which cannot be caught, so an uncapped count would fail the
+	 * setting's save and Org Checkup in a large org instead of refusing or reporting.
+	 */
+	public static final Integer COUNT_CAP = 10000;
+	private static final Integer COUNT_LIMIT = COUNT_CAP + 1;
+
+	/**
+	 * A membership count as the person reads it: the number, or "More than 10,000" past the cap.
+	 *
+	 * @param count a count from `countPeopleWithMembershipRecords` or
+	 *        `countPeopleLinkedWithoutMembershipRecords`
+	 */
+	public static String shownCount(Integer count) {
+		if (count != null && count > COUNT_CAP) {
+			return String.format(System.Label.Core_HealthCheck_OrphansMoreThan, new List<Object>{ COUNT_CAP.format() });
+		}
+		return String.valueOf(count);
 	}
 
 	/**
@@ -142,7 +163,7 @@ public with sharing class CoexistenceService {
 	 * nothing typed by anybody enters the query.
 	 */
 
-	/** People who belong to a household today through a membership record. */
+	/** People who belong to a household today through a membership record, up to one past `COUNT_CAP`. */
 	public static Integer countPeopleWithMembershipRecords() {
 		Date today = OrgDate.today();
 		return [
@@ -150,13 +171,14 @@ public with sharing class CoexistenceService {
 			FROM Household_Member__c
 			WHERE End_Date__c = NULL OR End_Date__c > :today
 			WITH SYSTEM_MODE
+			LIMIT :COUNT_LIMIT
 		];
 	}
 
 	/**
 	 * People linked straight to a household account, the simple way, with no membership
-	 * record joining them to any household. Nobody to count when the org has no household
-	 * record type at all.
+	 * record joining them to any household, up to one past `COUNT_CAP`. Nobody to count when the
+	 * org has no household record type at all.
 	 */
 	public static Integer countPeopleLinkedWithoutMembershipRecords() {
 		Id householdRecordTypeId = HouseholdService.householdRecordTypeId();
@@ -170,6 +192,7 @@ public with sharing class CoexistenceService {
 				Account.RecordTypeId = :householdRecordTypeId
 				AND Id NOT IN (SELECT Contact__c FROM Household_Member__c WHERE Contact__c != NULL)
 			WITH SYSTEM_MODE
+			LIMIT :COUNT_LIMIT
 		];
 	}
 

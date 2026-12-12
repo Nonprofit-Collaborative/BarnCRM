@@ -15,7 +15,6 @@ import getFilesJobs from '@salesforce/apex/FilesImportController.getJobs';
 import undoFiles from '@salesforce/apex/FilesImportController.undo';
 import { startPolling } from 'c/jobPoller';
 
-import UNEXPECTED_ERROR from '@salesforce/label/c.Core_UnexpectedError';
 import HEADING from '@salesforce/label/c.Core_DataJobs_Heading';
 import EMPTY from '@salesforce/label/c.Core_DataJobs_Empty';
 import SHOW from '@salesforce/label/c.Core_DataJobs_Show';
@@ -47,7 +46,7 @@ import EVERYONE from '@salesforce/label/c.Core_BulkUpdate_EveryonesJobs';
 import OPEN_FIND from '@salesforce/label/c.Core_BulkUpdate_OpenFind';
 import { NavigationMixin } from 'lightning/navigation';
 import findToolStateKey from '@salesforce/apex/DataManagerController.findToolStateKey';
-import { format } from 'c/findCsv';
+import { format, messageFrom as errorText } from 'c/findCsv';
 import { tabPageReference } from 'c/barnTabs';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
 
@@ -61,13 +60,6 @@ const FILES = 'Files';
 const RUN = 'Run';
 const ALL_KINDS = [IMPORT, UPDATE, DELETE, BACKUP, FILES, RUN];
 const IMPORTS_SHOWN = 10;
-
-function errorText(error) {
-  if (error && error.body && error.body.message) {
-    return error.body.message;
-  }
-  return (error && error.message) || UNEXPECTED_ERROR;
-}
 
 // ImportBatchService.STATUS_UNDOING
 const IMPORT_UNDOING = 'Undoing';

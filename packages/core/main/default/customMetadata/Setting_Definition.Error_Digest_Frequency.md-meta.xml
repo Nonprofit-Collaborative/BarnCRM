@@ -11,6 +11,10 @@
     <value xsi:type="xsd:string">Every day, or once a week. The digest checks every morning at 7:00 and sends only when there is something new.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Checked every morning at 7:00; an email goes out only when there is something new.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">error-log.md</value>
   </values>

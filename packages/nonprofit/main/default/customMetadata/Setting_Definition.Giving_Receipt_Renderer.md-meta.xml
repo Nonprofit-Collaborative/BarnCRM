@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <label>Receipt renderer</label>
+  <label>PDF engine for receipts</label>
   <protected>true</protected>
   <values>
     <field>Setting_Key__c</field>
@@ -32,7 +32,7 @@
   </values>
   <values>
     <field>Picklist_Values__c</field>
-    <value xsi:type="xsd:string">Blob PDF:The engine BarnCRM ships;Visualforce:The fallback engine, only if support asks</value>
+    <value xsi:type="xsd:string">Blob PDF:Standard (recommended);Visualforce:Visualforce, a fallback if PDFs fail</value>
   </values>
   <values>
     <field>Sort_Order__c</field>
@@ -40,7 +40,11 @@
   </values>
   <values>
     <field>Description__c</field>
-    <value xsi:type="xsd:string">Which engine turns a receipt into a PDF. Leave it empty unless BarnCRM support asks you to change it: empty means the one the product ships with.</value>
+    <value xsi:type="xsd:string">Which engine turns a receipt into a PDF. Standard, the default, is the engine BarnCRM ships and the one to use. Choose Visualforce only as a fallback if receipt PDFs fail. See the Receipts page of the admin guide.</value>
+  </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">How receipts are turned into PDFs. Keep Standard unless receipts fail to build.</value>
   </values>
   <values>
     <field>Help_Path__c</field>

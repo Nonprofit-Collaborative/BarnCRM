@@ -35,6 +35,10 @@
     <value xsi:type="xsd:string">The Salesforce file holding the logo printed on receipts and letters. Upload it in the Organization step of Getting Started rather than typing a value here.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Filled in when you upload your logo in Getting Started, Organization step. You rarely need to type here.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">getting-started.md</value>
   </values>

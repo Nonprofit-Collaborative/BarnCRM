@@ -9,7 +9,6 @@ accountingExport
 accountingPeriods
 acknowledgments
 addressPanel
-addressVerificationSetup
 affiliationPanel
 aiReadinessExport
 applicationReview
@@ -170,7 +169,6 @@ serviceDeliveryLog
 servicePlan
 sessionScheduleSessions
 sessionScheduler
-settingsSearch
 settingsSetupNotes
 setupAssistant
 setupStepFields

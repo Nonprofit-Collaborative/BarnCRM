@@ -114,7 +114,7 @@ public with sharing class AddressMoveController {
 			}
 			return fields;
 		} catch (Exception caught) {
-			throw ERRORS.wrap(caught, 'Addresses card: Address Card Fields');
+			throw ERRORS.wrap(caught, 'Addresses card: Extra fields on the Addresses card');
 		}
 	}
 

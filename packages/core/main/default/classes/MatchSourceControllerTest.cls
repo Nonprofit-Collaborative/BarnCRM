@@ -46,6 +46,7 @@ private class MatchSourceControllerTest {
 			Test.stopTest();
 
 			Assert.isTrue(view.canEdit, 'Metadata Admin may change sources');
+			Assert.isTrue(view.canSwitchShipped, 'With Manage BarnCRM Settings too, a shipped source switches');
 			Assert.areEqual(3, view.normalizations.size(), 'Email, Phone and Address');
 			Assert.areEqual(
 				Label.Core_MatchLogic_CompareEmail,
@@ -118,7 +119,23 @@ private class MatchSourceControllerTest {
 			Test.stopTest();
 
 			Assert.isFalse(view.canEdit, 'Changing a source needs Metadata Admin');
+			Assert.isFalse(view.canSwitchShipped, 'Nor may a shipped source be switched');
 			Assert.isFalse(view.sources.isEmpty(), 'But the sources are listed');
+		}
+	}
+
+	@IsTest
+	static void metadataAdminAloneEditsOwnSourcesButCannotSwitchShippedOnes() {
+		// The turned-off list of shipped sources is a BarnCRM setting, so switching one needs
+		// Manage BarnCRM Settings as well; the org's own sources need only Metadata Admin.
+		User metadataOnly = TestUsers.withPermissionSets(new List<String>{ 'BarnCRM_Metadata_Admin' });
+		System.runAs(metadataOnly) {
+			Test.startTest();
+			MatchSourceController.View view = MatchSourceController.getView();
+			Test.stopTest();
+
+			Assert.isTrue(view.canEdit, 'Metadata Admin adds and edits the org own sources');
+			Assert.isFalse(view.canSwitchShipped, 'A shipped source needs Manage BarnCRM Settings too');
 		}
 	}
 

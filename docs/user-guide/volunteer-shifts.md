@@ -103,7 +103,7 @@ You should see: "Sign-up added." under the figures, the person in the list, and 
 filled** up by one.
 
 More people than **Volunteers needed** can be signed up: **Slots remaining** then goes below
-zero. If your admin turned on **Waitlist when full**, a sign-up on a full shift is saved as
+zero. If your admin turned on **Waitlist sign-ups when a shift is full**, a sign-up on a full shift is saved as
 **Waitlisted** instead, and moves up to **Signed up** by itself when someone cancels.
 
 ## To Book a Group or a Weekly Regular
@@ -201,7 +201,7 @@ change their sign-up to **Cancelled**.
 
 ## To Know Whether a Short Shift Was Announced
 
-When your admin has turned on **Send unfilled shift nudges**, a shift that starts in the next few
+When your admin has turned on **Email past volunteers about open shifts**, a shift that starts in the next few
 days and still has open places emails the active volunteers who have helped on that job before
 and are not yet signed up, once, early in the morning. Open the shift and look at **Nudge Sent
 On**: a date and time means the email went out; empty means it has not yet, or nobody could be

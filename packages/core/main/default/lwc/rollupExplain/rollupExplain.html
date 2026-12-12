@@ -53,6 +53,9 @@
                 </template>
                 <p class="slds-text-body_small slds-text-color_weak" data-id="seen">{labels.seen}</p>
             </template>
+            <template lwc:if={more}>
+                <c-barn-notice variant="info" message={more} data-id="more"></c-barn-notice>
+            </template>
         </div>
     </lightning-card>
     </template>

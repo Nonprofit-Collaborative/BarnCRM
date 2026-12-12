@@ -180,4 +180,34 @@ public class ImportTestDataFactory {
 			ORDER BY Row_Number__c ASC
 		];
 	}
+
+	/**
+	 * Runs the row processor over every staged row of a batch, freshly read, with the template's
+	 * mapping: what one chunk of the import batch does.
+	 *
+	 * @param batch the batch whose rows are processed
+	 * @param template the template the batch imports with
+	 * @param dryRun true to check the rows without saving anything
+	 */
+	@NamespaceAccessible
+	public static ImportRowProcessor.Outcome run(Data_Job__c batch, Import_Template__c template, Boolean dryRun) {
+		return ImportRowProcessor.process(
+			batch,
+			template,
+			ImportMapping.parse(template.Column_Mapping_JSON__c),
+			reload(batch.Id),
+			dryRun
+		);
+	}
+
+	/** The rows' errors as "row number: message", joined, for an assertion message. */
+	public static String rowErrors(List<Import_Row__c> rows) {
+		List<String> errors = new List<String>();
+		for (Import_Row__c row : rows) {
+			if (row.Error_Message__c != null) {
+				errors.add(row.Row_Number__c + ': ' + row.Error_Message__c);
+			}
+		}
+		return String.join(errors, '; ');
+	}
 }

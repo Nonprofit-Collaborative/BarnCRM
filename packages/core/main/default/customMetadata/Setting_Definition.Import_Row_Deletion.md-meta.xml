@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <label>Delete import rows</label>
+  <label>When to delete an import's rows</label>
   <protected>true</protected>
   <values>
     <field>Setting_Key__c</field>
@@ -28,13 +28,21 @@
   </values>
   <values>
     <field>Picklist_Values__c</field>
-    <value xsi:type="xsd:string">Once_Complete:Once Complete;After_30_Days:After 30 Days;After_90_Days:After 90 Days;Never:Never</value>
+    <value xsi:type="xsd:string">Once_Complete:As soon as the import finishes;After_30_Days:30 days after it finishes;After_90_Days:90 days after it finishes;Never:Never</value>
   </values>
   <values>
     <field>Description__c</field>
     <value
       xsi:type="xsd:string"
-    >When the rows of a complete import are deleted, so you can see, correct and retry each row until then. The default is After 30 Days. Rejected rows waiting to be corrected follow the same choice. An import that was only previewed keeps its rows for at least 30 days. The nightly Record Cleanup deletes them; the import keeps its counts and run log, and can still be undone.</value>
+    >When the rows of a complete import are deleted, so you can see, correct and retry each row until then. The default is 30 days after it finishes. Rejected rows waiting to be corrected follow the same choice. An import that was only previewed keeps its rows for at least 30 days. The nightly Record Cleanup deletes them; the import keeps its counts and run log, and can still be undone.</value>
+  </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Rows stay visible for correcting and retrying until then; the import keeps its counts and log, and can still be undone.</value>
+  </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Data_Manager_Enabled=true</value>
   </values>
   <values>
     <field>Help_Path__c</field>

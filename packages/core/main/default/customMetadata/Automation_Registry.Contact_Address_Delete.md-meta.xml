@@ -4,7 +4,7 @@
     <protected>true</protected>
     <values>
         <field>Description__c</field>
-        <value xsi:type="xsd:string">When a person is deleted, deletes their addresses with them, or keeps them, as the Addresses of deleted records setting says, and restores them when the person is restored. A merge keeps them on the person who stays.</value>
+        <value xsi:type="xsd:string">When a person is deleted, deletes their addresses with them, or keeps them, as the When a record with addresses is deleted setting says, and restores them when the person is restored. A merge keeps them on the person who stays.</value>
     </values>
     <values>
         <field>Enabled_By_Default__c</field>

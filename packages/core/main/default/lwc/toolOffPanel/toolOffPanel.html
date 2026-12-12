@@ -2,6 +2,14 @@
     <c-barn-page-shell title={toolName} data-id="shell">
         <template lwc:if={helpReady}>
             <c-barn-notice variant="info" message={message} data-id="tool-off"></c-barn-notice>
+            <template lwc:if={showSettingsButton}>
+                <lightning-button
+                    class="slds-var-m-top_small"
+                    label={openSettingsLabel}
+                    onclick={handleOpenSettings}
+                    data-id="open-settings"
+                ></lightning-button>
+            </template>
         </template>
     </c-barn-page-shell>
 </template>

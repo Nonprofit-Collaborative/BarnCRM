@@ -63,7 +63,10 @@ public inherited sharing class VolunteerMinors {
 		for (Volunteer_Signup__c signup : checked) {
 			Contact person = people.get(signup.Contact__c);
 			Volunteer_Shift__c shift = shifts.get(signup.Volunteer_Shift__c);
-			Date onTheDay = shift == null || shift.Start_Time__c == null ? Date.today() : shift.Start_Time__c.date();
+			Date onTheDay = shift == null ||
+				shift.Start_Time__c == null
+				? Date.today()
+				: ShiftScheduleService.orgDate(shift.Start_Time__c);
 			if (person != null && !consented.contains(person.Id) && person.Birthdate.addYears(minorAge) > onTheDay) {
 				signup.Consent_Needed__c = true;
 			}

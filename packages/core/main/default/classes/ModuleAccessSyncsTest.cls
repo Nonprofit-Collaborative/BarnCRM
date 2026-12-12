@@ -146,6 +146,77 @@ private class ModuleAccessSyncsTest {
 	}
 
 	@IsTest
+	static void aWalkAtTheChainDepthLimitGoesOnFromAScheduledJob() {
+		System.runAs(TestUsers.admin()) {
+			ModuleAccessSyncs.AllJob rest = new ModuleAccessSyncs.AllJob(
+				false,
+				new List<String>{ 'Example_A' },
+				0,
+				null,
+				null
+			);
+
+			Test.startTest();
+			ModuleAccessSyncs.stackDepthForTest = 4;
+			Boolean belowLimit = ModuleAccessSyncs.atChainDepthLimit();
+			ModuleAccessSyncs.stackDepthForTest = 5;
+			Boolean atLimit = ModuleAccessSyncs.atChainDepthLimit();
+			Id triggerId = ModuleAccessSyncs.scheduleRestart(rest);
+			Test.stopTest();
+
+			Assert.isFalse(belowLimit, 'Below five the walk queues its next job');
+			Assert.isTrue(atLimit, 'At five, the lowest limit any org has, it stops queuing');
+			Assert.isNotNull(triggerId, 'The rest is scheduled');
+			Assert.areEqual(
+				1,
+				// The org's own scheduled jobs show in a test too, so only this one is counted.
+				[
+					SELECT COUNT()
+					FROM CronTrigger
+					WHERE Id = :triggerId AND CronJobDetail.Name LIKE 'BarnCRM Module Access Sync %'
+				],
+				'A one-time job carries the walk on'
+			);
+		}
+	}
+
+	@IsTest
+	static void theScheduledRestartQueuesTheRestAndRemovesItself() {
+		System.runAs(TestUsers.admin()) {
+			ModuleAccessSyncs.AllJob rest = new ModuleAccessSyncs.AllJob(
+				false,
+				new List<String>{ 'Example_A' },
+				0,
+				null,
+				null
+			);
+			Id triggerId = ModuleAccessSyncs.scheduleRestart(rest);
+
+			Test.startTest();
+			new ModuleAccessSyncs.WalkRestart(rest).execute(new RestartContext(triggerId));
+			Test.stopTest();
+
+			Assert.areEqual(
+				0,
+				[SELECT COUNT() FROM CronTrigger WHERE Id = :triggerId],
+				'The spent job removes its own trigger'
+			);
+		}
+	}
+
+	private class RestartContext implements SchedulableContext {
+		private final Id triggerId;
+
+		RestartContext(Id triggerId) {
+			this.triggerId = triggerId;
+		}
+
+		public Id getTriggerId() {
+			return triggerId;
+		}
+	}
+
+	@IsTest
 	static void theNightlyStepRunsInsideTheRunsQueuedLink() {
 		System.runAs(TestUsers.admin()) {
 			installedCatalog();

@@ -23,17 +23,26 @@ private class HealthCheckServiceTest {
 		);
 	}
 
+	/**
+	 * Only the Core check under this key, as Run Remaining Checks runs it: a test of one finding
+	 * need not run the other checks. The full run keeps its own tests (order, a check that
+	 * throws, the limits, extensions).
+	 */
+	private static List<HealthCheckService.Finding> runOnly(String checkKey) {
+		return HealthCheckRunner.run(new Set<String>{ checkKey });
+	}
+
 	@IsTest
 	static void npspOrgReportsNpspDetected() {
 		System.runAs(TestUsers.admin()) {
 			OrgShapeDetector.overrideShape = shape(true, false, false, false);
 
 			Test.startTest();
-			List<HealthCheckService.Finding> findings = HealthCheckRunner.run();
+			List<HealthCheckService.Finding> findings = runOnly('org_shape');
 			Test.stopTest();
 
 			HealthCheckService.Finding orgShape = find(findings, 'org_shape');
-			System.assertNotEquals(null, orgShape, 'The report always opens with the org shape.');
+			System.assertNotEquals(null, orgShape, 'The org shape step reports the org shape.');
 			System.assert(
 				orgShape.getDetail().contains(System.Label.Core_HealthCheck_NpspDetected),
 				'An org with NPSP installed is told, in those words, that NPSP was detected.'
@@ -46,7 +55,7 @@ private class HealthCheckServiceTest {
 		System.runAs(TestUsers.admin()) {
 			OrgShapeDetector.overrideShape = shape(false, true, true, true);
 
-			List<HealthCheckService.Finding> findings = HealthCheckRunner.run();
+			List<HealthCheckService.Finding> findings = runOnly('org_shape');
 
 			HealthCheckService.Finding orgShape = find(findings, 'org_shape');
 			System.assert(
@@ -69,7 +78,7 @@ private class HealthCheckServiceTest {
 		System.runAs(TestUsers.admin()) {
 			OrgShapeDetector.overrideShape = shape(false, false, false, false);
 
-			HealthCheckService.Finding orgShape = find(HealthCheckRunner.run(), 'org_shape');
+			HealthCheckService.Finding orgShape = find(runOnly('org_shape'), 'org_shape');
 
 			System.assert(
 				orgShape.getDetail().contains(System.Label.Core_HealthCheck_NothingDetected),
@@ -99,7 +108,7 @@ private class HealthCheckServiceTest {
 		System.runAs(TestUsers.admin()) {
 			OrgShapeDetector.overrideShape = shape(false, true, false, false);
 
-			HealthCheckService.Finding finding = find(HealthCheckRunner.run(), 'membership_mode_person_accounts');
+			HealthCheckService.Finding finding = find(runOnly('membership_mode'), 'membership_mode_person_accounts');
 
 			System.assertNotEquals(null, finding, 'This combination is always reported.');
 			System.assertEquals(
@@ -124,7 +133,7 @@ private class HealthCheckServiceTest {
 			OrgShapeDetector.overrideShape = shape(false, true, false, false);
 			HouseholdTestDataFactory.settings(HouseholdTestDataFactory.MODE_CONTACT);
 
-			List<HealthCheckService.Finding> findings = HealthCheckRunner.run();
+			List<HealthCheckService.Finding> findings = runOnly('membership_mode');
 
 			System.assertEquals(
 				null,
@@ -149,7 +158,7 @@ private class HealthCheckServiceTest {
 			insert HouseholdTestDataFactory.newContact('Maria', 'Garcia');
 			HouseholdTestDataFactory.settings(HouseholdTestDataFactory.MODE_CONTACT);
 
-			HealthCheckService.Finding finding = find(HealthCheckRunner.run(), 'membership_data_hidden');
+			HealthCheckService.Finding finding = find(runOnly('membership_data'), 'membership_data_hidden');
 
 			System.assertNotEquals(null, finding, 'Membership the mode cannot see is reported.');
 			System.assertEquals(
@@ -184,7 +193,7 @@ private class HealthCheckServiceTest {
 			insert as system maria;
 			HouseholdTestDataFactory.junctionSettingsWithoutAutomaticHouseholds();
 
-			HealthCheckService.Finding finding = find(HealthCheckRunner.run(), 'membership_data_hidden');
+			HealthCheckService.Finding finding = find(runOnly('membership_data'), 'membership_data_hidden');
 
 			System.assertNotEquals(null, finding, 'A person the mode cannot see is reported.');
 			System.assertEquals(
@@ -203,7 +212,7 @@ private class HealthCheckServiceTest {
 
 			System.assertEquals(
 				null,
-				find(HealthCheckRunner.run(), 'membership_data_hidden'),
+				find(runOnly('membership_data'), 'membership_data_hidden'),
 				'Membership records in the flexible way are exactly what that way reads.'
 			);
 		}
@@ -217,7 +226,7 @@ private class HealthCheckServiceTest {
 
 			System.assertEquals(
 				null,
-				find(HealthCheckRunner.run(), 'membership_mode_person_accounts'),
+				find(runOnly('membership_mode'), 'membership_mode_person_accounts'),
 				'Once membership is on the junction there is nothing to report.'
 			);
 		}
@@ -234,7 +243,7 @@ private class HealthCheckServiceTest {
 			OrgShapeDetector.overrideShape = shape(false, true, false, false);
 			HouseholdTestDataFactory.junctionSettingsWithoutAutomaticHouseholds();
 
-			HealthCheckService.Finding finding = find(HealthCheckRunner.run(), 'household_creation_disabled');
+			HealthCheckService.Finding finding = find(runOnly('household_creation'), 'household_creation_disabled');
 
 			System.assertNotEquals(null, finding, 'The state is always reported.');
 			System.assertEquals(
@@ -263,7 +272,7 @@ private class HealthCheckServiceTest {
 
 			System.assertEquals(
 				null,
-				find(HealthCheckRunner.run(), 'household_creation_disabled'),
+				find(runOnly('household_creation'), 'household_creation_disabled'),
 				'Every new person is getting a household, so there is nothing to report.'
 			);
 		}
@@ -282,7 +291,7 @@ private class HealthCheckServiceTest {
 
 			System.assertEquals(
 				null,
-				find(HealthCheckRunner.run(), 'household_creation_disabled'),
+				find(runOnly('household_creation'), 'household_creation_disabled'),
 				'This check is about the mode with no household field to fall back on.'
 			);
 		}
@@ -297,7 +306,7 @@ private class HealthCheckServiceTest {
 
 			System.assertEquals(
 				null,
-				find(HealthCheckRunner.run(), 'gift_sync_absent'),
+				find(runOnly('gift_sync'), 'gift_sync_absent'),
 				'The gift syncs come with BarnCRM Nonprofit, so an org that hid its modules is not told.'
 			);
 		}
@@ -310,7 +319,7 @@ private class HealthCheckServiceTest {
 			HealthCheckOrgShapeChecks.giftSyncInstalledOverride = false;
 			SettingsService.saveSystemValue(ModuleDetectionService.KEY_SHOW_NONPROFIT_MODULES, true);
 
-			HealthCheckService.Finding finding = find(HealthCheckRunner.run(), 'gift_sync_absent');
+			HealthCheckService.Finding finding = find(runOnly('gift_sync'), 'gift_sync_absent');
 
 			System.assertNotEquals(null, finding, 'The gift syncs are worth mentioning once.');
 			System.assertEquals(
@@ -343,7 +352,7 @@ private class HealthCheckServiceTest {
 
 			System.assertEquals(
 				null,
-				find(HealthCheckRunner.run(), 'gift_sync_absent'),
+				find(runOnly('gift_sync'), 'gift_sync_absent'),
 				'With BarnCRM Nonprofit installed there is nothing to suggest.'
 			);
 		}
@@ -373,7 +382,7 @@ private class HealthCheckServiceTest {
 			orgShape.put('isMultiCurrency', true);
 			OrgShapeDetector.overrideShape = orgShape;
 
-			HealthCheckService.Finding finding = find(HealthCheckRunner.run(), 'multi_currency');
+			HealthCheckService.Finding finding = find(runOnly('multi_currency'), 'multi_currency');
 
 			System.assertNotEquals(null, finding, 'Multi-currency is detected and reported.');
 			System.assertEquals(
@@ -398,7 +407,7 @@ private class HealthCheckServiceTest {
 				OrgShapeDetector.overrideShape = shape(false, false, false, false);
 				HealthCheckRunner.accessCountsOverride = new FixedAccessCounts(0, 0);
 
-				HealthCheckService.Finding finding = find(HealthCheckRunner.run(), 'no_admin');
+				HealthCheckService.Finding finding = find(runOnly('admin_role'), 'no_admin');
 
 				System.assertNotEquals(null, finding, 'An org where nobody can administer BarnCRM is told so.');
 				System.assertEquals(
@@ -473,7 +482,7 @@ private class HealthCheckServiceTest {
 
 				System.assertEquals(
 					null,
-					find(HealthCheckRunner.run(), 'no_admin'),
+					find(runOnly('admin_role'), 'no_admin'),
 					'Someone given the admin permission set by hand is still an administrator.'
 				);
 			}
@@ -490,7 +499,7 @@ private class HealthCheckServiceTest {
 				OrgShapeDetector.overrideShape = shape(false, false, false, false);
 				HealthCheckRunner.accessCountsOverride = new FixedAccessCounts(1, 3);
 
-				HealthCheckService.Finding finding = find(HealthCheckRunner.run(), 'users_without_access');
+				HealthCheckService.Finding finding = find(runOnly('users_without_access'), 'users_without_access');
 
 				System.assertNotEquals(
 					null,
@@ -568,7 +577,7 @@ private class HealthCheckServiceTest {
 			// A pause set from the page has its resume scheduled with it.
 			AutomationResumeJob.scheduleAt(pausedUntil);
 
-			HealthCheckService.Finding finding = find(HealthCheckRunner.run(), 'automation_paused');
+			HealthCheckService.Finding finding = find(runOnly('automation'), 'automation_paused');
 
 			System.assertNotEquals(null, finding, 'A pause is always visible while it is on.');
 			System.assertEquals(
@@ -578,7 +587,7 @@ private class HealthCheckServiceTest {
 			);
 			System.assertEquals(
 				null,
-				find(HealthCheckRunner.run(), 'automation_running'),
+				find(runOnly('automation'), 'automation_running'),
 				'Automation cannot be both paused and running.'
 			);
 		}
@@ -591,7 +600,7 @@ private class HealthCheckServiceTest {
 			// Written straight to the setting with no resume job, as an older pause would be.
 			TestDataFactory.pausedSettings(2);
 
-			List<HealthCheckService.Finding> findings = HealthCheckRunner.run();
+			List<HealthCheckService.Finding> findings = runOnly('automation');
 			HealthCheckService.Finding finding = find(findings, 'automation_paused_no_resume');
 
 			Assert.isNotNull(finding, 'A pause with no automatic resume is reported.');
@@ -616,7 +625,7 @@ private class HealthCheckServiceTest {
 			TestDataFactory.pausedSettings(AutomationControl.LONGEST_PAUSE_HOURS + 24);
 			AutomationResumeJob.scheduleAt(System.now().addHours(1));
 
-			HealthCheckService.Finding finding = find(HealthCheckRunner.run(), 'automation_paused_no_resume');
+			HealthCheckService.Finding finding = find(runOnly('automation'), 'automation_paused_no_resume');
 
 			Assert.isNotNull(finding, 'No page pause ends this late, so the job is not its end.');
 			Assert.areEqual(HealthCheckService.SEVERITY_WARNING, finding.getSeverity(), 'A warning.');
@@ -634,7 +643,7 @@ private class HealthCheckServiceTest {
 			);
 			ErrorDigestScheduler.start();
 
-			HealthCheckService.Finding finding = find(HealthCheckRunner.run(), 'error_digest_stale');
+			HealthCheckService.Finding finding = find(runOnly('error_digest'), 'error_digest_stale');
 
 			Assert.isNotNull(finding, 'Scheduled, but silent for three days.');
 			Assert.areEqual(HealthCheckService.SEVERITY_WARNING, finding.getSeverity(), 'A warning.');
@@ -653,13 +662,13 @@ private class HealthCheckServiceTest {
 			);
 
 			Assert.isNull(
-				find(HealthCheckRunner.run(), 'error_digest_stale'),
+				find(runOnly('error_digest'), 'error_digest_stale'),
 				'Not scheduled: an old last run means somebody stopped it.'
 			);
 
 			TestDataFactory.putSetting('Error_Digest_Last_Run__c', System.now().addHours(-3));
 			ErrorDigestScheduler.start();
-			Assert.isNull(find(HealthCheckRunner.run(), 'error_digest_stale'), 'Scheduled and ran this morning.');
+			Assert.isNull(find(runOnly('error_digest'), 'error_digest_stale'), 'Scheduled and ran this morning.');
 		}
 	}
 
@@ -668,7 +677,7 @@ private class HealthCheckServiceTest {
 		System.runAs(TestUsers.admin()) {
 			OrgShapeDetector.overrideShape = shape(false, false, false, false);
 
-			HealthCheckService.Finding finding = find(HealthCheckRunner.run(), 'automation_running');
+			HealthCheckService.Finding finding = find(runOnly('automation'), 'automation_running');
 
 			System.assertNotEquals(
 				null,
@@ -689,7 +698,7 @@ private class HealthCheckServiceTest {
 			OrgShapeDetector.overrideShape = shape(false, false, false, false);
 			TestDataFactory.pausedSettings(-1);
 
-			List<HealthCheckService.Finding> findings = HealthCheckRunner.run();
+			List<HealthCheckService.Finding> findings = runOnly('automation');
 
 			System.assertEquals(null, find(findings, 'automation_paused'), 'A pause that has expired is not news.');
 			System.assertNotEquals(
@@ -720,7 +729,7 @@ private class HealthCheckServiceTest {
 			System.runAs(maria) {
 				OrgShapeDetector.overrideShape = shape(false, false, false, false);
 
-				HealthCheckService.Finding finding = find(HealthCheckRunner.run(), 'error_log_new');
+				HealthCheckService.Finding finding = find(runOnly('error_log'), 'error_log_new');
 
 				System.assertNotEquals(null, finding, 'A new error is surfaced where Maria will see it.');
 				System.assertEquals(
@@ -793,7 +802,7 @@ private class HealthCheckServiceTest {
 
 				System.assertEquals(
 					null,
-					find(HealthCheckRunner.run(), 'error_log_new'),
+					find(runOnly('error_log'), 'error_log_new'),
 					'An empty Error Log produces no finding at all.'
 				);
 			}
@@ -823,7 +832,7 @@ private class HealthCheckServiceTest {
 			System.runAs(maria) {
 				OrgShapeDetector.overrideShape = shape(false, false, false, false);
 
-				HealthCheckService.Finding finding = find(HealthCheckRunner.run(), 'error_log_new');
+				HealthCheckService.Finding finding = find(runOnly('error_log'), 'error_log_new');
 
 				System.assertNotEquals(null, finding, 'Past the cap there is still a finding.');
 				String counted = String.format(
@@ -846,16 +855,12 @@ private class HealthCheckServiceTest {
 			AccountKinds.usableOverride = true;
 			System.assertEquals(
 				null,
-				find(HealthCheckRunner.run(), 'organization_record_type_unavailable'),
+				find(runOnly('organization_record_type'), 'organization_record_type_unavailable'),
 				'Nothing to say while the admin can use the record type.'
 			);
 
 			AccountKinds.usableOverride = false;
-			// A second full run in fresh limits: with every module installed, two runs in one
-			// transaction pass the run's own budget and the second stops before this check.
-			Test.startTest();
-			List<HealthCheckService.Finding> findings = HealthCheckRunner.run();
-			Test.stopTest();
+			List<HealthCheckService.Finding> findings = runOnly('organization_record_type');
 			HealthCheckService.Finding finding = find(findings, 'organization_record_type_unavailable');
 			System.assertNotEquals(
 				null,
@@ -883,7 +888,7 @@ private class HealthCheckServiceTest {
 			FiscalYearSelector.customFiscalYearsOverride = true;
 			FiscalYearSelector.setTestStartMonth(7);
 
-			HealthCheckService.Finding finding = find(HealthCheckRunner.run(), 'custom_fiscal_year');
+			HealthCheckService.Finding finding = find(runOnly('fiscal_year'), 'custom_fiscal_year');
 
 			System.assertNotEquals(
 				null,
@@ -911,7 +916,7 @@ private class HealthCheckServiceTest {
 			FiscalYearSelector.customFiscalYearsOverride = false;
 			FiscalYearSelector.setTestStartMonth(7);
 
-			List<HealthCheckService.Finding> findings = HealthCheckRunner.run();
+			List<HealthCheckService.Finding> findings = runOnly('fiscal_year');
 
 			System.assertEquals(
 				null,
@@ -933,7 +938,7 @@ private class HealthCheckServiceTest {
 		System.runAs(TestUsers.admin()) {
 			OrgShapeDetector.overrideShape = shape(true, false, false, false);
 			HealthCheckService.queryBudget = -1;
-			stub('AddressVerificationHealthCheckExtension', new FakeExtension(new List<HealthCheckService.Finding>()));
+			stub('ProgramsHealthCheckExtension', new FakeExtension(new List<HealthCheckService.Finding>()));
 
 			List<HealthCheckService.Finding> findings = HealthCheckRunner.run();
 
@@ -949,7 +954,7 @@ private class HealthCheckServiceTest {
 				'Never by internal key: ' + skipped.getDetail()
 			);
 			Assert.isTrue(
-				skipped.getDetail().contains('Address Verification'),
+				skipped.getDetail().contains('Programs'),
 				'A module extension by its module name: ' + skipped.getDetail()
 			);
 			Assert.isFalse(skipped.getDetail().contains('_extension'), 'Not by its key: ' + skipped.getDetail());
@@ -963,7 +968,7 @@ private class HealthCheckServiceTest {
 		System.runAs(TestUsers.admin()) {
 			OrgShapeDetector.overrideShape = shape(true, false, false, false);
 			stub(
-				'AddressVerificationHealthCheckExtension',
+				'ProgramsHealthCheckExtension',
 				new FakeExtension(
 					new List<HealthCheckService.Finding>{
 						new HealthCheckService.Finding(
@@ -1012,7 +1017,7 @@ private class HealthCheckServiceTest {
 		System.runAs(TestUsers.admin()) {
 			OrgShapeDetector.overrideShape = shape(true, false, false, false);
 			stub(
-				'AddressVerificationHealthCheckExtension',
+				'ProgramsHealthCheckExtension',
 				new FakeExtension(
 					new List<HealthCheckService.Finding>{
 						new HealthCheckService.Finding(
@@ -1348,7 +1353,7 @@ private class HealthCheckServiceTest {
 			HouseholdSelector.nativeHouseholdCollisionCountOverride = 0;
 
 			Test.startTest();
-			List<HealthCheckService.Finding> findings = HealthCheckRunner.run();
+			List<HealthCheckService.Finding> findings = runOnly('native_households');
 			Test.stopTest();
 
 			HealthCheckService.Finding finding = find(findings, 'native_households');
@@ -1375,7 +1380,7 @@ private class HealthCheckServiceTest {
 			HouseholdSelector.nativeHouseholdCollisionCountOverride = 0;
 
 			Test.startTest();
-			List<HealthCheckService.Finding> findings = HealthCheckRunner.run();
+			List<HealthCheckService.Finding> findings = runOnly('native_households');
 			Test.stopTest();
 
 			System.assertEquals(
@@ -1400,7 +1405,7 @@ private class HealthCheckServiceTest {
 			HouseholdSelector.nativeHouseholdCollisionCountOverride = 1;
 
 			Test.startTest();
-			List<HealthCheckService.Finding> findings = HealthCheckRunner.run();
+			List<HealthCheckService.Finding> findings = runOnly('native_household_collision');
 			Test.stopTest();
 
 			HealthCheckService.Finding finding = find(findings, 'native_household_collision');
@@ -1427,7 +1432,7 @@ private class HealthCheckServiceTest {
 			HouseholdSelector.nativeHouseholdCollisionCountOverride = 0;
 
 			Test.startTest();
-			List<HealthCheckService.Finding> findings = HealthCheckRunner.run();
+			List<HealthCheckService.Finding> findings = runOnly('native_household_collision');
 			Test.stopTest();
 
 			System.assertEquals(
@@ -1458,7 +1463,7 @@ private class HealthCheckServiceTest {
 			HouseholdSelector.nativeHouseholdCollisionCountOverride = 0;
 
 			Test.startTest();
-			HealthCheckService.Finding finding = find(HealthCheckRunner.run(), 'native_households');
+			HealthCheckService.Finding finding = find(runOnly('native_households'), 'native_households');
 			Test.stopTest();
 
 			Assert.isTrue(

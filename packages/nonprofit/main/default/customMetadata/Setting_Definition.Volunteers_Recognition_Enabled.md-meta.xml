@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <label>Send thank-you tasks</label>
+    <label>Create thank-you tasks at milestones</label>
     <protected>true</protected>
     <values>
         <field>Setting_Key__c</field>
@@ -20,7 +20,7 @@
     </values>
     <values>
         <field>Box__c</field>
-        <value xsi:type="xsd:string">Hours and Shifts</value>
+        <value xsi:type="xsd:string">Hours, Shifts and Volunteer Emails</value>
     </values>
     <values>
         <field>Module__c</field>
@@ -43,4 +43,8 @@
         <value xsi:type="xsd:string">volunteers.md</value>
     </values>
     <values><field>Default_Value__c</field><value xsi:type="xsd:string">false</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">When a volunteer reaches an hour milestone or volunteering anniversary, their contact owner gets a task to thank them. Off by default.</value>
+  </values>
 </CustomMetadata>

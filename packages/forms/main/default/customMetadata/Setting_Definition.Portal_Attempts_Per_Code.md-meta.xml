@@ -11,7 +11,7 @@
     </values>
     <values>
         <field>Box__c</field>
-        <value xsi:type="xsd:string">Limits and Retention</value>
+        <value xsi:type="xsd:string">Limits</value>
     </values>
     <values><field>Module__c</field><value xsi:type="xsd:string">Portal</value></values>
     <values><field>Data_Type__c</field><value xsi:type="xsd:string">Number</value></values>
@@ -21,4 +21,12 @@
     <values><field>Max_Value__c</field><value xsi:type="xsd:double">10</value></values>
     <values><field>Help_Path__c</field><value xsi:type="xsd:string">portal-builder.md</value></values>
     <values><field>Default_Value__c</field><value xsi:type="xsd:string">5</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Wrong entries before a sign-in code stops working and the person must ask for a new one. Default 5.</value>
+  </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Portal_Enabled=true</value>
+  </values>
 </CustomMetadata>

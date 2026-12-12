@@ -15,4 +15,8 @@
     <values><field>Description__c</field><value xsi:type="xsd:string">Requests staff log, triage, assign and resolve, linked to projects, tasks and change requests, with a Requests tab. While off, new requests are refused. Default: off.</value></values>
     <values><field>Help_Path__c</field><value xsi:type="xsd:string">projects-requests.md</value></values>
     <values><field>Default_Value__c</field><value xsi:type="xsd:string">false</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Staff log, assign and resolve requests linked to projects, with a Requests tab. Off: new requests are refused.</value>
+  </values>
 </CustomMetadata>

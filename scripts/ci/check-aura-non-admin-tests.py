@@ -9,6 +9,7 @@ test. Each class with an `@AuraEnabled` method needs at least one test class tha
     TestUsers.standardUser(...)            TestUsers.standardUserWith(...)
     TestUsers.peopleReaderWith(...)        TestUsers.minimumAccessUserWith(...)
     TestUsers.newStandardUser(...)         TestDataFactory.createUser(...)
+    HealthCheckTestHelper.priyaWithoutManageSettings()
     a User on TestUsers.readOnlyProfileId(), standardProfileId() or minimumAccessProfileId()
 
 `TestUsers.admin()`, `adminWith(...)`, `withPermissionSets(...)` and `onRunningProfileWith(...)`
@@ -35,7 +36,8 @@ CLASS_NAME = re.compile(r"\bclass\s+(\w+)", re.I)
 NON_ADMIN = re.compile(
     r"\bTestUsers\s*\.\s*(?:standardUser|standardUserWith|peopleReaderWith|minimumAccessUserWith"
     r"|newStandardUser|readOnlyProfileId|standardProfileId|minimumAccessProfileId)\s*\("
-    r"|\bTestDataFactory\s*\.\s*createUser\s*\(",
+    r"|\bTestDataFactory\s*\.\s*createUser\s*\("
+    r"|\bHealthCheckTestHelper\s*\.\s*priyaWithoutManageSettings\s*\(",
     re.I,
 )
 VENDORED = os.path.join("packages", "core", "main", "default", "classes", "vendor")

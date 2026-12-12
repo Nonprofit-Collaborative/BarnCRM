@@ -18,7 +18,7 @@ Notifications are on from the day BarnCRM is installed. There is nothing to set 
 To turn them off for everyone:
 
 1. Open the **BarnCRM Settings** tab and choose the **General** section.
-2. Clear **Send long job notifications**.
+2. Clear **Notify people when their long jobs end**.
 3. Click **Save**.
 
 Jobs still run and still record what they did on their own page or record; only the
@@ -28,8 +28,7 @@ notification stops. Tick the box again to bring notifications back.
 
 Start with no sample data loaded.
 
-1. Open the **BarnCRM Settings** tab, choose **General**, and check that **Send long job
-   notifications** is ticked.
+1. Open the **BarnCRM Settings** tab, choose **General**, and check that **Notify people when their long jobs end** is ticked.
 2. Open the **Sample Data** tab and click **Load Sample Data**. You can leave the page and
    carry on working.
 3. After a minute or two the bell at the top of the page shows a new notification:
@@ -91,5 +90,5 @@ finishes normally, the Sample Data card returns to **Not loaded** and nothing is
 
 | What you see | Where it is stored |
 |---|---|
-| Send long job notifications | A BarnCRM setting, kept as custom metadata, not reportable |
+| Notify people when their long jobs end | A BarnCRM setting, kept as custom metadata, not reportable |
 | The notification itself | Salesforce's own notifications, type **BarnCRM job finished**; not stored on a BarnCRM record |

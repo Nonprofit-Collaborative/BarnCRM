@@ -39,6 +39,10 @@
     <value xsi:type="xsd:string">Whether the logo you uploaded in the Organization section is printed at the top of receipts and statements. Turn it off if you would rather send a plain document: a receipt with no logo is still a valid receipt.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Prints your uploaded logo at the top of receipts and statements. A receipt without a logo is still valid.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">receipts.md</value>
   </values>

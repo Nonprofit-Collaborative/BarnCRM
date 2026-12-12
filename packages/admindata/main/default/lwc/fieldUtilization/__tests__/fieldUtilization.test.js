@@ -132,6 +132,18 @@ describe('c-field-utilization', () => {
     expect(getPlan).not.toHaveBeenCalled();
     expect(find(element, 'save').disabled).toBe(true);
     expect(find(element, 'results')).toBeNull();
+    expect(find(element, 'object').disabled).toBe(false);
+  });
+
+  it('keeps the picker closed until the object list is in', async () => {
+    const element = createElement('c-field-utilization', { is: FieldUtilization });
+    document.body.appendChild(element);
+    await flush();
+    expect(find(element, 'object').disabled).toBe(true);
+
+    listObjects.emit(OPTIONS);
+    await flush();
+    expect(find(element, 'object').disabled).toBe(false);
   });
 
   it('names the save button Save Snapshot and explains it in small text', async () => {

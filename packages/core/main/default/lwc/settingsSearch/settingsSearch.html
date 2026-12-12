@@ -14,13 +14,13 @@
             {labels.resultsHeading}
         </h3>
         <ul class="slds-has-dividers_bottom-space" aria-labelledby="settings-search-results">
-            <template for:each={results} for:item="hit">
-                <li key={hit.rowId} class="slds-item">
+            <template for:each={shownResults} for:item="hit">
+                <li key={hit.id} class="slds-item">
                     <button
                         type="button"
                         class="slds-button slds-button_reset slds-text-link"
                         data-section={hit.section}
-                        data-key={hit.key}
+                        data-key={hit.id}
                         onclick={handleSelect}
                     >
                         {hit.label}
@@ -33,8 +33,21 @@
         </ul>
     </template>
 
-    <template lwc:if={failed}>
-        <c-barn-notice class="slds-var-m-top_small" variant="error" message={labels.searchError} data-id="error"></c-barn-notice>
+    <template lwc:if={showOnlyHidden}>
+        <div class="slds-var-p-top_small" role="status">
+            <p class="slds-text-color_weak" data-id="only-hidden">{labels.onlyHidden}</p>
+            <ul class="slds-has-dividers_bottom-space">
+                <template for:each={hiddenResults} for:item="hit">
+                    <li key={hit.id} class="slds-item slds-text-color_weak" data-hidden-hit={hit.id}>
+                        {hit.label}
+                        <span class="slds-text-body_small"> ({hit.section})</span>
+                        <template lwc:if={hit.waitsOn}>
+                            <span class="slds-text-body_small slds-show" data-waits-on={hit.id}>{hit.waitsOn}</span>
+                        </template>
+                    </li>
+                </template>
+            </ul>
+        </div>
     </template>
 
     <template lwc:if={showNoResults}>

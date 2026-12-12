@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <label>Donor score monetary amount</label>
+  <label>Amounts given for scores 5 to 2</label>
   <protected>true</protected>
   <values>
     <field>Setting_Key__c</field>
@@ -37,6 +37,10 @@
   <values>
     <field>Description__c</field>
     <value xsi:type="xsd:string">Four amounts, falling. A donor who gave at least the first amount in the recent window earns a monetary score of 5, then 4, 3, 2, and 1 below the last. Default 5000,1000,250,50.</value>
+  </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Four amounts, largest first, given over the last two years by default. At least the first scores 5, and so on.</value>
   </values>
   <values>
     <field>Help_Path__c</field>

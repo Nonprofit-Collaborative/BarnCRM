@@ -17,8 +17,8 @@ The jobs in the run, by time of night:
 |---|---|---|---|
 | 0:15 | Role Access Check: gives the account tab permission set and each module's matching sets to people given a BarnCRM role in Setup | Core | Always on |
 | 0:30 | Seasonal Address Swap | Core | **Turn on seasonal addresses**, Addresses section |
-| 1:20 | Record Cleanup | Core | Always on; how long each kind of history is kept is set as below (the staged rows of finished imports follow **Delete import rows**, General, Limits and Retention) |
-| 1:45 | Empty Household Tidy-Up | Core | **Delete empty households**, People and Households section |
+| 1:20 | Record Cleanup | Core | Always on; how long each kind of history is kept is set as below (the staged rows of finished imports follow **When to delete an import's rows**, General, Limits and Retention) |
+| 1:45 | Empty Household Tidy-Up | Core | **Delete households left empty**, People and Households section |
 | 6:45 | Governance Hub reminders | Core | **Nightly Jobs** panel (on unless switched off) |
 | 7:00 | Error Log digest | Core | **Schedule Daily Run** and **Stop Daily Run**, Error Log section |
 
@@ -40,14 +40,13 @@ without a switch runs whenever its module is on):
 | 3:10 | Program session schedules | Programs | No switch |
 | 3:15 | Pledge reminders | Fundraising | Pledge Reminders section of the Thank-Yous and Reminders page (off until switched on) |
 | 3:40 | Indicator results | Logic Model Builder | No switch |
-| 3:50 | Address verification | Address Verification | **Nightly Jobs** panel (on unless switched off; runs only while a provider is connected and the Nightly Limit is above 0) |
 | 6:00 | Grant reminders | Grants | No switch |
 | 6:40 | Project health | Projects | **Nightly Jobs** panel (on unless switched off) |
 | 6:42 | Project revenue | Projects | **Nightly Jobs** panel (on unless switched off; runs only while **Show financials and recognize revenue** is on) |
 | 6:50 | Grantmaking reminders | Grantmaking | **Nightly Jobs** panel (on unless switched off) |
 | 6:55 | Membership renewals | Memberships | No switch |
 | 7:00 | Volunteer shift reminders | Volunteers | No switch |
-| 7:15 | Volunteer unfilled shift nudges | Volunteers | No switch (the **Send unfilled shift nudges** setting decides) |
+| 7:15 | Volunteer unfilled shift nudges | Volunteers | No switch (the **Email past volunteers about open shifts** setting decides) |
 | 7:15 | Summit Events import | Events | No switch (runs only while the Summit Events connection is set up) |
 | 7:30 | Event emails | Events | No switch (runs only while an event has an email to send or online payment is on) |
 | 7:30 | Volunteer anniversary thank-you tasks | Volunteers | No switch |
@@ -56,8 +55,7 @@ In Setup, **Scheduled Jobs**, every Fundraising job reads "BarnCRM Fundraising" 
 Installment Top Up, Installments Overdue, Donor Levels, Ask Reminders, Opportunity Sync, Gift
 Transaction Mirror, Thank-Yous and Pledge Reminders.
 
-The rollup recalculation goes over every record once a week (Sunday unless the **Night of the
-full recalculation** setting says otherwise) and over what changed on the other nights; see
+The rollup recalculation goes over every record once a week (Sunday unless the **Night to recalculate every total** setting says otherwise) and over what changed on the other nights; see
 [How the Nightly Run Works](rollups.md#how-the-nightly-run-works).
 
 The donor levels pass writes a donor only when its level or scores changed.
@@ -101,10 +99,10 @@ Every module's jobs, Fundraising's included, are on this one panel.
 The nightly run is scheduled for you when:
 
 - BarnCRM is installed new (the install schedules it; a schedule that already exists is kept and
-  no job's switch is changed), or you finish Start BarnCRM in Getting Started;
+  no job's switch is changed), or you finish Turn On BarnCRM in Getting Started;
 - you switch on a job that has its own switch, such as **Turn on seasonal addresses** or the
   Error Log's **Schedule Daily Run**;
-- you press **Schedule Nightly Jobs** on the panel, or Org Checkup's **Schedule All Nightly
+- you press **Start Scheduled Jobs** on the panel, or Org Checkup's **Schedule All Nightly
   Jobs** fix.
 
 A scheduled job runs as the person who scheduled it, so press the button as the administrator the
@@ -126,22 +124,21 @@ BarnCRM Settings, shows its default, and applies to the whole organization:
 | **Days to keep merge history** | General | 365 | 30 to 3650 | Job Run records of Kind Merge; every other kind (migration, household adoption, connection, receipt run and thank-you run) is kept until deleted (undo is offered for 15 days, so this does not shorten it) |
 | **Days to keep field history** | General | 730 | 30 to 3650 | The changes [Field History](field-history.md) kept |
 | **Days to keep settings changes** | General | 730 | 180 to 3650 | The record of who changed which setting |
-| **Days to keep import history** | General | 365 | 30 to 3650 | Finished imports and bulk jobs, with their rows and journal, once they can no longer be undone; and imports abandoned in Draft, Parsing or Preview (started and never committed), with their staged rows |
+| **Days to keep import and bulk job history** | General | 365 | 30 to 3650 | Finished imports and bulk jobs, with their rows and journal, once they can no longer be undone; and imports abandoned in Draft, Parsing or Preview (started and never committed), with their staged rows |
 | **Days to keep field usage counts** | Org Optimizer | 730 | 90 to 3650 | Saved Field Usage counts |
 | **Days to keep Error Log entries** | General | 180 | 1 to 3650, or 0 to keep every entry | Error Log entries, whatever their status |
 
 A value outside the accepted range is read as the nearest end. An import that is still running,
 or that can still be undone, is never deleted. An import is counted from the day it was
 started, so a wizard left open and forgotten goes with the rest of the history after the same
-number of days. The staged rows of a finished import go sooner or later by the **Delete Import
-Rows** choice in the Import section (see [Importing](importing.md)); Record Cleanup applies it
+number of days. The staged rows of a finished import go sooner or later by the **When to delete an import's rows** choice in the Data Manager section (see [Importing](importing.md)); Record Cleanup applies it
 every night.
 
 Modules that keep history of their own clean it up in the same job, while they are installed:
 
 | Module | Setting | Default | Accepted | What is deleted |
 |---|---|---|---|---|
-| Payments | **Days to keep payment events** (Payments section) | 365 | 30 to 3650 | Payment events that were processed (Applied, Ignored, Rejected or Failed); an event still Received is never deleted. See [Payments](payments.md) |
+| Payments | **Days to keep processor messages** (Payments section) | 365 | 30 to 3650 | Payment events that were processed (Applied, Ignored, Rejected or Failed); an event still Received is never deleted. See [Payments](payments.md) |
 | Portal Builder | None: a fixed 30 days | 30 | | Portal sign-in sessions that are over (Ended, past their expiry, or a sign-in left at a code that has expired); an active session is kept. See [Portal Builder](portal-builder.md) |
 
 ## How Long a Job May Take
@@ -159,7 +156,7 @@ and the new run waits for what it started before beginning.
 - **Deactivating the person who scheduled the run.** The run stops with them. Org Checkup
   says so; press **Schedule Them Again as Me** on that finding.
 - **Deleting the BarnCRM Nightly Jobs job in Setup.** Every nightly job stops. The panel and
-  Org Checkup both say it is not scheduled; press **Schedule Nightly Jobs** to put it back.
+  Org Checkup both say it is not scheduled; press **Start Scheduled Jobs** to put it back.
 - **Looking in Setup, Scheduled Jobs, for each job.** Only the one run is there, plus
   **BarnCRM Nightly Jobs Continue** while a run is waiting for a job that is due later in the
   night. The panel is where each job's result is.
@@ -167,7 +164,7 @@ and the new run waits for what it started before beginning.
 ## A Five-Minute Walkthrough
 
 1. Open **BarnCRM Settings**, choose **General**, and find **Nightly Jobs**.
-2. If it says the run is not scheduled, press **Schedule Nightly Jobs**. The panel now says it
+2. If it says the run is not scheduled, press **Start Scheduled Jobs**. The panel now says it
    is scheduled.
 3. Open the **Addresses** section and turn on **Turn on seasonal addresses**. Save.
 4. Back on **Nightly Jobs**, the seasonal address swap now reads **On**.

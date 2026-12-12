@@ -88,13 +88,7 @@ private class GiftImportProcessorTest {
 	}
 
 	private static ImportRowProcessor.Outcome run(Boolean dryRun) {
-		return ImportRowProcessor.process(
-			batch,
-			template,
-			ImportMapping.parse(template.Column_Mapping_JSON__c),
-			ImportTestDataFactory.reload(batch.Id),
-			dryRun
-		);
+		return ImportTestDataFactory.run(batch, template, dryRun);
 	}
 
 	private static List<Import_Row__c> rows() {

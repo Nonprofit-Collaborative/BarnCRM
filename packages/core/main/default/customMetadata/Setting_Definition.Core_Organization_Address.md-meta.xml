@@ -35,6 +35,10 @@
     <value xsi:type="xsd:string">Your mailing address, printed on receipts and letters. Leave it blank, or fill in Street, City, State and Zip Code (Street 2 and Country are optional).</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Your mailing address for receipts and letters; leave it blank or fill in street, city, state and ZIP code.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">getting-started.md</value>
   </values>

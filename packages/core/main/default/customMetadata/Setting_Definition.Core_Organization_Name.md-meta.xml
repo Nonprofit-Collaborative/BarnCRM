@@ -43,6 +43,10 @@
     <value xsi:type="xsd:string">Your organization's name, as Salesforce Setup holds it. To change it, click Open in Setup (Company Settings, Company Information), then Edit, change Organization Name and save.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Set in Salesforce Setup under Company Information.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">barncrm-settings.md</value>
   </values>

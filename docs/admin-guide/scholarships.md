@@ -84,9 +84,9 @@ Changes](barncrm-settings.md#saving-your-changes)). Each setting's description t
 
 | Setting | Default | What it does |
 |---|---|---|
-| Send Scholarships reminders | On | Sends the owner of the award's program a bell notification before a report or condition is due, once per date. |
+| Notify program owners before deadlines | On | Sends the owner of the award's program a bell notification before a report or condition is due, once per date. |
 | Days before a deadline to remind | 14 | How far ahead. |
-| Email recipients about reports | Off | Also emails the award's Recipient their own report link. Uses your org's daily email limit. |
+| Also email award recipients | Off | Also emails the award's Recipient their own report link. Uses your org's daily email limit. |
 
 The reminders are the **Scholarships reminders** step of [BarnCRM Nightly Jobs](nightly-jobs.md)
 (6:50 AM). The same step opens a Planned cycle on its Open Date and moves an Open cycle to
@@ -228,7 +228,7 @@ Record the answer with **Accepted** or **Declined** on the award, or let the rec
 Add **Progress Report** and **Final Report** requirements with due dates. With a Report Form on the
 cycle, each requirement carries the recipient's own signed report link; a submission from that
 link fills Report or Evidence, links the files and marks the requirement Submitted. Staff then mark
-it **Met**. Signed links expire after **Days a personal link works** in the Form Builder settings
+it **Met**. Signed links expire after **Days a personal form link works** in the Form Builder settings
 (default 30), so the nightly run renews the link kept on each open requirement and Draft
 application once it is a week old, and each report reminder carries a fresh one (see the Form Builder
 guide, Personal Links Expire).
@@ -266,7 +266,7 @@ should see every Outbound Funds record.
 | Disbursements | Copies each disbursement of an awarded request onto its award: amount, scheduled and paid dates, status (Pending and Approved become Scheduled) and method (EFT, ACH and wire become Bank Transfer; any other becomes Other). A Paid disbursement is only saved by someone with Manage Scholarships, so run this step as that person. |
 | Requirements | Copies each requirement of an awarded request onto its award, linked to its disbursement: its name as the instructions, due date, type (a report becomes Progress Report or Final Report, anything else Condition) and status (Complete and Accepted become Met). |
 
-Before you load requirements, switch **Send Scholarships reminders** off (BarnCRM Settings,
+Before you load requirements, switch **Notify program owners before deadlines** off (BarnCRM Settings,
 **Grantmaking (Scholarships and Awards)**) if you do not want reminders for old requirements, and switch it back
 on afterwards. The retire checklist reminds you
 to point applicants at BarnCRM, deactivate your own flows on Outbound Funds objects, and rebuild

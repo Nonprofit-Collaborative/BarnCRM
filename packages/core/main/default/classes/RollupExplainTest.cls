@@ -75,7 +75,9 @@ private class RollupExplainTest {
 			System.runAs(maria()) {
 				Account org = parent();
 				insert rollup;
-				explained = RollupExplainController.explain(org.Id);
+				RollupExplainController.Panel panel = RollupExplainController.explain(org.Id);
+				System.Assert.isNull(panel.note, 'Every rollup is explained');
+				explained = panel.totals;
 			}
 
 			System.Assert.areEqual(1, explained.size());
@@ -114,11 +116,11 @@ private class RollupExplainTest {
 				Account org = parent();
 				Rollup_Definition__c betaOnly = kidCount(nameStartsWith('Beta'), true);
 				insert betaOnly;
-				filtered = RollupExplainController.explain(org.Id);
+				filtered = RollupExplainController.explain(org.Id).totals;
 				betaOnly.Active__c = false;
 				betaOnly.Target_Filter_JSON__c = null;
 				update betaOnly;
-				off = RollupExplainController.explain(org.Id);
+				off = RollupExplainController.explain(org.Id).totals;
 			}
 
 			System.Assert.isTrue(filtered.isEmpty(), 'Parent Org does not start with Beta');
@@ -141,7 +143,7 @@ private class RollupExplainTest {
 			}
 			List<RollupExplainController.Explanation> explained;
 			System.runAs(reader) {
-				explained = RollupExplainController.explain(org.Id);
+				explained = RollupExplainController.explain(org.Id).totals;
 			}
 
 			System.Assert.areEqual(1, explained.size(), 'Rhea sees the total explained');
@@ -160,7 +162,7 @@ private class RollupExplainTest {
 				Account gone = TestDataFactory.organization(new Account(Name = 'Gone Org'));
 				insert gone;
 				delete gone;
-				explained = RollupExplainController.explain(gone.Id);
+				explained = RollupExplainController.explain(gone.Id).totals;
 			}
 
 			System.Assert.isTrue(explained.isEmpty(), 'Nothing to explain, and no error');
@@ -170,7 +172,110 @@ private class RollupExplainTest {
 	@IsTest
 	static void noRecordExplainsNothing() {
 		System.runAs(TestUsers.adminWith('Rollup_Builder_Admin')) {
-			System.Assert.isTrue(RollupExplainController.explain(null).isEmpty());
+			System.Assert.isTrue(RollupExplainController.explain(null).totals.isEmpty());
+		}
+	}
+
+	/** Rollups like the shipped totals of a household: the same records read under one filter. */
+	private static List<Rollup_Definition__c> kidCounts(Integer howMany, Boolean sameFilter) {
+		List<Rollup_Definition__c> rollups = new List<Rollup_Definition__c>();
+		for (Integer i = 0; i < howMany; i++) {
+			Rollup_Definition__c rollup = kidCount(null, true);
+			rollup.Name = 'Kid count ' + i;
+			rollup.Definition_Key__c = 'Test_Kid_count_' + i;
+			// 'Kid 7' matches no child: each rollup then asks its own questions.
+			rollup.Filter_JSON__c = nameStartsWith(sameFilter ? 'Kid' : 'Kid ' + i);
+			rollups.add(rollup);
+		}
+		return rollups;
+	}
+
+	@IsTest
+	static void manyTotalsReadingTheSameRecordsShareTheirQueries() {
+		System.runAs(TestUsers.adminWith('Rollup_Builder_Admin')) {
+			RollupExplainController.Panel panel;
+			Integer used;
+			System.runAs(maria()) {
+				Account org = parent();
+				insert kidCounts(32, true);
+				Test.startTest();
+				panel = RollupExplainController.explain(org.Id);
+				used = Limits.getQueries();
+				Test.stopTest();
+			}
+
+			System.Assert.areEqual(32, panel.totals.size(), 'Every total is explained');
+			System.Assert.isNull(panel.note);
+			System.Assert.isTrue(used <= 20, 'The 32 totals share their reads, not 32 times each: ' + used);
+			for (RollupExplainController.Explanation explanation : panel.totals) {
+				System.Assert.areEqual(
+					String.format(
+						BarnHelp.text('Rollups', 'Core_RollupEase_ExplainCounts'),
+						new List<String>{ (2).format(), (3).format(), (1).format() }
+					),
+					explanation.counts
+				);
+				System.Assert.areEqual(3, explanation.rows.rows.size());
+				System.Assert.areEqual(
+					String.format(
+						BarnHelp.text('Rollups', 'Core_RollupBuilder_PreviewResult'),
+						new List<String>{ (2).format(), (2).format() }
+					),
+					explanation.calculatedNow
+				);
+			}
+		}
+	}
+
+	@IsTest
+	static void manyDifferentTotalsStopWithANoteBeforeTheQueryLimit() {
+		System.runAs(TestUsers.adminWith('Rollup_Builder_Admin')) {
+			RollupExplainController.Panel panel;
+			Integer used;
+			System.runAs(maria()) {
+				Account org = parent();
+				insert kidCounts(60, false);
+				Test.startTest();
+				panel = RollupExplainController.explain(org.Id);
+				used = Limits.getQueries();
+				Test.stopTest();
+			}
+
+			System.Assert.isTrue(
+				used <= Limits.getLimitQueries() - RollupExplainController.QUERY_RESERVE,
+				'The panel stops before the limit: ' + used
+			);
+			System.Assert.isFalse(panel.totals.isEmpty(), 'The first totals are explained');
+			System.Assert.isTrue(panel.totals.size() < 60);
+			System.Assert.areEqual(
+				String.format(
+					BarnHelp.text('Rollups', 'Core_RollupEase_ExplainMore'),
+					new List<String>{ (60 - panel.totals.size()).format() }
+				),
+				panel.note,
+				'The rest are counted in a note, not failed'
+			);
+			for (RollupExplainController.Explanation explanation : panel.totals) {
+				System.Assert.areEqual(
+					String.format(
+						BarnHelp.text('Rollups', 'Core_RollupBuilder_PreviewResult'),
+						new List<String>{ (0).format(), (2).format() }
+					),
+					explanation.calculatedNow,
+					'Each total explained has its recalculation'
+				);
+			}
+		}
+	}
+
+	@IsTest
+	static void theAdministratorsRecalculationTakesOnlyTheTotalsThatFit() {
+		System.runAs(TestUsers.adminWith('Rollup_Builder_Admin')) {
+			RollupPlanner.Plan plan = RollupPlanner.plan(Account.SObjectType, kidCounts(5, false));
+			System.Assert.areEqual(5, RollupExplainController.fitting(plan, 100), 'All five fit');
+			// Two for the record and the rates, then one source query each.
+			System.Assert.areEqual(3, RollupExplainController.fitting(plan, 5));
+			System.Assert.areEqual(0, RollupExplainController.fitting(plan, 2));
 		}
 	}
 }

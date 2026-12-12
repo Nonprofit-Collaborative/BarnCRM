@@ -1,7 +1,7 @@
 /**
  * What the BarnCRM Admin and Data Management package does at install and at every upgrade:
  * the Org Optimizer area's setup below, then each other area's own (`ReportingPostInstall`,
- * `AddressVerificationPostInstall`, `MigrationPostInstall`), since a package has one
+ * `MigrationPostInstall`), since a package has one
  * post-install script and each area keeps its own catalog row and setup class.
  *
  * Each step is safe to run twice and none can abort an install, since every failure is written
@@ -26,7 +26,6 @@ public with sharing class OrgOptimizerPostInstall implements InstallHandler, Mod
 		Id installerId = context.installerId();
 		runSetup(installerId);
 		new ReportingPostInstall().runSetup(installerId);
-		new AddressVerificationPostInstall().runSetup(installerId);
 		new MigrationPostInstall().runSetup(installerId);
 	}
 

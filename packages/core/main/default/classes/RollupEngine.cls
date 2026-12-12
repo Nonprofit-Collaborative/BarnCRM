@@ -154,10 +154,42 @@ public with sharing class RollupEngine {
 		return preview;
 	}
 
+	/**
+	 * What each definition of one plan would write on one record, without saving anything:
+	 * the record is read once and every definition calculated in one pass, so the plan's
+	 * definitions share their source queries (Explain These Totals). Each preview is the one
+	 * `preview` gives for that definition alone.
+	 *
+	 * @param plan the definitions of one target entity, planned together
+	 * @param targetId a record of the plan's target entity
+	 * @return one preview per definition of the plan, in its order
+	 */
+	public static List<Preview> previewAll(RollupPlanner.Plan plan, Id targetId) {
+		List<Preview> previews = new List<Preview>();
+		Computation computation = new Computation();
+		if (targetId != null && targetId.getSObjectType() == plan.targetType && !plan.definitions.isEmpty()) {
+			computation = compute(plan, new Set<Id>{ targetId }, new Result());
+		}
+		for (Integer i = 0; i < plan.definitions.size(); i++) {
+			Preview preview = new Preview();
+			Map<Id, Object> values = computation.byDefinition.get(i);
+			preview.planned = values != null;
+			if (preview.planned && values.containsKey(targetId)) {
+				preview.admitted = true;
+				preview.calculated = values.get(targetId);
+				preview.current = computation.stored.get(targetId).get(plan.targetFields[i]);
+			}
+			previews.add(preview);
+		}
+		return previews;
+	}
+
 	/** The records read and the values calculated for them, before anything is written. */
 	private class Computation {
 		Map<Id, SObject> stored = new Map<Id, SObject>();
 		Map<Id, Map<Schema.SObjectField, Object>> computed = new Map<Id, Map<Schema.SObjectField, Object>>();
+		/** Each calculated definition's values by record, by its index in the plan. */
+		Map<Integer, Map<Id, Object>> byDefinition = new Map<Integer, Map<Id, Object>>();
 	}
 
 	/** Calculates and writes one plan for one set of records of its target entity. */
@@ -262,6 +294,8 @@ public with sharing class RollupEngine {
 				field.getDescribe().getType() == Schema.DisplayType.CURRENCY &&
 				RollupCurrency.isCurrencyPath(definition.Source_Object__c, definition.Source_Field__c);
 			Map<Id, RollupAggregator.Tally> tallies = answer.tallies.get(i);
+			Map<Id, Object> ofDefinition = new Map<Id, Object>();
+			computation.byDefinition.put(i, ofDefinition);
 			for (Id targetId : admittedByDefinition[i]) {
 				SObject current = stored.get(targetId);
 				if (current == null) {
@@ -279,6 +313,7 @@ public with sharing class RollupEngine {
 					computed.put(targetId, new Map<Schema.SObjectField, Object>());
 				}
 				computed.get(targetId).put(field, value);
+				ofDefinition.put(targetId, value);
 			}
 		}
 		return computation;

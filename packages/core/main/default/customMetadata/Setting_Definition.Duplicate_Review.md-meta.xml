@@ -15,6 +15,14 @@
     <value xsi:type="xsd:string">Duplicate Manager and its matching logic are on the Duplicate Manager tab: scan the records you already have for possible duplicate people and households, merge two households, say a pair is not the same, and choose which related records (emails, phones, addresses) pair people or households alongside your Salesforce duplicate rules.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Scan for possible duplicate people and households, merge them, or mark a pair as different.</value>
+  </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Duplicate_Manager_Enabled=true</value>
+  </values>
+  <values>
     <field>Navigation_Target__c</field>
     <value xsi:type="xsd:string">Duplicate_Manager</value>
   </values>

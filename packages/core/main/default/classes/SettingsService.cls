@@ -30,6 +30,14 @@ public with sharing class SettingsService {
 	public static final String RECORD_TYPE_LIST = 'RecordTypeList';
 	public static final String FIELD_LIST = 'FieldList';
 	public static final String PICKLIST_FROM_FIELD = 'PicklistFromField';
+	/**
+	 * One of Record Object's active records, stored by its unique name (DeveloperName), such as
+	 * an email template: a dropdown in the console, never a name typed by hand.
+	 */
+	public static final String RECORD_NAME = 'RecordName';
+	/** The most records a Record Name dropdown lists; past it, the row is a text box. */
+	@TestVisible
+	private static Integer recordNameLimit = 500;
 
 	/**
 	 * The Core text settings that hold less than the store's 255 characters, by key in lower
@@ -480,6 +488,7 @@ public with sharing class SettingsService {
 		Boolean fillable =
 			PICKLIST.equalsIgnoreCase(dataType) ||
 			PICKLIST_FROM_FIELD.equalsIgnoreCase(dataType) ||
+			RECORD_NAME.equalsIgnoreCase(dataType) ||
 			NUMBER_TYPE.equalsIgnoreCase(dataType) ||
 			TEXT_TYPE.equalsIgnoreCase(dataType);
 		if (!blank) {
@@ -602,6 +611,13 @@ public with sharing class SettingsService {
 			}
 			String name = key.trim().toLowerCase();
 			if (SettingsState.isStateKey(name)) {
+				// Run state (how far Getting Started has got, the last Org Checkup, when the error
+				// digest last covered) is BarnCRM's own bookkeeping, never a setting: a console save
+				// refuses it, so nobody can mark Turn On BarnCRM done or stop the digest that way.
+				// BarnCRM writes it through saveBookkeeping and saveSystemValue.
+				if (requireDefinition) {
+					throw new SettingsException(BarnHelp.text('Core', 'Core_Settings_UnknownKeyError'));
+				}
 				state.put(SettingsState.coreKey(name), stateValue(values.get(key)));
 				continue;
 			}
@@ -1042,6 +1058,10 @@ public with sharing class SettingsService {
 			checkFieldPicklist(definition, String.valueOf(newValue), asText(oldValue));
 			return;
 		}
+		if (RECORD_NAME.equalsIgnoreCase(definition.Data_Type__c)) {
+			checkRecordName(definition, String.valueOf(newValue), asText(oldValue));
+			return;
+		}
 		if (RECORD.equalsIgnoreCase(definition.Data_Type__c)) {
 			checkRecord(definition, String.valueOf(newValue));
 			return;
@@ -1161,6 +1181,60 @@ public with sharing class SettingsService {
 			}
 		}
 		return active;
+	}
+
+	/**
+	 * A Record Name row holds the unique name of one of its object's active records, or the value
+	 * already stored (kept, so a section still saves after that record is retired). While the
+	 * row is a text box (`namedRecordChoices` is null), any text saves.
+	 */
+	private static void checkRecordName(Setting_Definition__mdt definition, String candidate, String stored) {
+		if (candidate != null && candidate.equals(stored)) {
+			return;
+		}
+		List<SObject> choices = namedRecordChoices(definition);
+		if (choices == null) {
+			return;
+		}
+		for (SObject choice : choices) {
+			if (String.valueOf(choice.get('DeveloperName')).equals(candidate)) {
+				return;
+			}
+		}
+		throw new SettingsException(BarnHelp.text('Core', 'Core_Settings_InvalidValueError'));
+	}
+
+	/**
+	 * The records a Record Name row offers, by name: Record Object's active ones (where the
+	 * object has IsActive), read as the person sees them, with `DeveloperName` and `Name`. Null,
+	 * so the console shows a text box, when this org has no such object, the person cannot read
+	 * it, or it has more than `recordNameLimit`, so no record is ever out of reach.
+	 */
+	public static List<SObject> namedRecordChoices(Setting_Definition__mdt definition) {
+		Schema.SObjectType type = recordObjectType(definition);
+		if (type == null) {
+			return null;
+		}
+		Schema.DescribeSObjectResult describe = type.getDescribe(SObjectDescribeOptions.DEFERRED);
+		Map<String, Schema.SObjectField> fields = describe.fields.getMap();
+		if (!fields.containsKey('DeveloperName') || !fields.containsKey('Name')) {
+			return null;
+		}
+		String query =
+			'SELECT DeveloperName, Name FROM ' +
+			describe.getName() +
+			(fields.containsKey('IsActive') ? ' WHERE IsActive = true' : '') +
+			' ORDER BY Name LIMIT :most';
+		try {
+			List<SObject> found = Database.queryWithBinds(
+				query,
+				new Map<String, Object>{ 'most' => recordNameLimit + 1 },
+				AccessLevel.USER_MODE
+			);
+			return found.size() > recordNameLimit ? null : found;
+		} catch (Exception unreadable) {
+			return null;
+		}
 	}
 
 	/** A Record row holds the Id of a record of its own object, and nothing else. */

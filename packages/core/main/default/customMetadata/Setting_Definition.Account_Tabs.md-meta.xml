@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <label>Account tabs</label>
+  <label>Tab people use for organizations</label>
   <protected>true</protected>
   <values>
     <field>Data_Type__c</field>
@@ -10,7 +10,11 @@
     <field>Description__c</field>
     <value
       xsi:type="xsd:string"
-    >Which tab people with a BarnCRM role see for organizations. Organizations Tab shows the Organizations tab. Accounts Tab (Standard) shows Salesforce's own Accounts tab instead, whose list view menu already holds Households, My Households, Organizations and My Organizations. Both shows the two. The Households tab comes with every BarnCRM role whatever you choose. A person whose profile already shows the Accounts tab keeps it whatever you choose: only the profile can hide it.</value>
+    >Which tab people with a BarnCRM role see for organizations. Organizations tab shows the Organizations tab. Salesforce Accounts tab instead shows Salesforce's own Accounts tab, whose list view menu already holds Households, My Households, Organizations and My Organizations. Both tabs shows the two. The Households tab comes with every BarnCRM role whatever you choose. A person whose profile already shows the Accounts tab keeps it whatever you choose: only the profile can hide it.</value>
+  </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Chooses which tab BarnCRM roles get for organizations; the Households tab always comes too, and profiles already showing Accounts keep it.</value>
   </values>
   <values>
     <field>Help_Path__c</field>
@@ -22,7 +26,7 @@
   </values>
   <values>
     <field>Picklist_Values__c</field>
-    <value xsi:type="xsd:string">Organizations and Households:Organizations Tab;Accounts:Accounts Tab (Standard);Both:Both: Organizations and Accounts Tabs</value>
+    <value xsi:type="xsd:string">Organizations and Households:Organizations tab;Accounts:Salesforce Accounts tab instead;Both:Both tabs</value>
   </values>
   <values>
     <field>Section__c</field>

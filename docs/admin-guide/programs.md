@@ -70,7 +70,7 @@ setting's description in BarnCRM Settings explains it.
 A program's **Capacity** (optional) is how many people it can have **Enrolled** at once. Empty
 means no limit.
 
-- With **Waitlist when full** off (the default), Capacity only shows; nothing is refused or
+- With **Waitlist people when a program is full** off (the default), Capacity only shows; nothing is refused or
   waitlisted.
 - Turn it on and an enrollment saved as **Enrolled** into a full program (new, moved to Enrolled,
   or moved from another program) is saved as **Waitlisted** instead, whichever screen or import
@@ -525,6 +525,9 @@ default, **Last Month**, **This Year**, **Last Year** or **Last 12 Months**). Ti
 | Served Without Enrollment | People counted without names (service counts, above) in the period. Kept apart from People Served. |
 | Services Delivered | Service deliveries marked Present in the period. |
 | Attendance Rate | Present deliveries as a share of all deliveries in the period, absences included. A dash, labeled "None yet", when there were no deliveries. |
+
+When a period holds more than about 20,000 service deliveries the people and delivery figures
+are left out and a note asks for a shorter period; the enrollment figures still show.
 
 Below the tiles, **Tools** has a tile for each Programs tab the person can open (Programs,
 Cohorts, Sessions, Enrollments, Service Deliveries, Case Notes, Referrals, Service Counts and

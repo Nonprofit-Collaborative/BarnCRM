@@ -57,7 +57,7 @@ describe('c-rollup-explain', () => {
   });
 
   it('explains each total with its counts, last calculation and records read (U5)', async () => {
-    const element = await build([EXPLAINED]);
+    const element = await build({ totals: [EXPLAINED] });
 
     expect(explain).toHaveBeenCalledWith({ recordId: '003000000000001AAA' });
     expect(query(element, 'heading').textContent).toBe('Total Giving: 4,250');
@@ -73,13 +73,15 @@ describe('c-rollup-explain', () => {
   });
 
   it('shows an administrator what it would calculate now, and a household note', async () => {
-    const element = await build([
-      {
-        ...EXPLAINED,
-        calculatedNow: 'Calculated: 4,300. On the record now: 4,250.',
-        rows: { total: 0, counted: 0, rows: [], note: 'Read through a household.' }
-      }
-    ]);
+    const element = await build({
+      totals: [
+        {
+          ...EXPLAINED,
+          calculatedNow: 'Calculated: 4,300. On the record now: 4,250.',
+          rows: { total: 0, counted: 0, rows: [], note: 'Read through a household.' }
+        }
+      ]
+    });
 
     expect(query(element, 'admin').textContent).toBe(
       'For admins: Calculated: 4,300. On the record now: 4,250.'
@@ -88,11 +90,28 @@ describe('c-rollup-explain', () => {
     expect(query(element, 'rows-note').textContent).toBe('Read through a household.');
   });
 
-  it('says so when no rollup fills the record, and reads again on Refresh', async () => {
-    const element = await build([]);
-    expect(query(element, 'empty')).not.toBeNull();
+  it('notes the totals left unexplained when the page ran short of reads', async () => {
+    const more = '3 more totals fill this record but are not explained here.';
+    const element = await build({ totals: [EXPLAINED], note: more });
 
-    explain.mockResolvedValue([EXPLAINED]);
+    expect(element.shadowRoot.querySelectorAll('[data-id="explanation"]')).toHaveLength(1);
+    expect(query(element, 'more').message).toBe(more);
+    expect(query(element, 'empty')).toBeNull();
+  });
+
+  it('shows only the note, not the empty state, when no total could be explained', async () => {
+    const element = await build({ totals: [], note: '16 more totals.' });
+
+    expect(query(element, 'empty')).toBeNull();
+    expect(query(element, 'more').message).toBe('16 more totals.');
+  });
+
+  it('says so when no rollup fills the record, and reads again on Refresh', async () => {
+    const element = await build({ totals: [] });
+    expect(query(element, 'empty')).not.toBeNull();
+    expect(query(element, 'more')).toBeNull();
+
+    explain.mockResolvedValue({ totals: [EXPLAINED] });
     query(element, 'refresh').click();
     await flush();
     expect(explain).toHaveBeenCalledTimes(2);

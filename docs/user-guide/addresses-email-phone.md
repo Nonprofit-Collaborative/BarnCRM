@@ -30,11 +30,11 @@ automatically and carries a **Primary** badge.
   keeps its own address, and the person keeps theirs when the household moves later.
 - If you edit a person's mailing address in the person's own **Mailing Address** field
   (**Reaching This Person** section), what happens
-  depends on your org's **Address updates** setting: either the whole household moves, or
+  depends on your org's **When one person's address changes** setting: either the whole household moves, or
   the person gets an address of their own. Ask your admin which yours is.
 - If you edit a household's **Billing Address** field, the new address becomes the
   household's primary address, and everyone in the household moves with it except a person
-  with an address of their own. If your org's setting is **Nobody moves until you choose**,
+  with an address of their own. If your org's setting is **That person now, others when you choose**,
   only the household moves until someone chooses **Give This Address to Members** from the
   **More** menu of its primary address.
 
@@ -99,8 +99,7 @@ on their card without the **Primary** badge.
 
 ## To Give Everyone in the Household Its Address
 
-Use this to bring people back to the household's address, or, if your org's **Address
-Updates** setting is **Nobody moves until you choose**, to move them after the household's
+Use this to bring people back to the household's address, or, if your org's **When one person's address changes** setting is **That person now, others when you choose**, to move them after the household's
 address changes.
 
 1. Open the household. On the **Addresses** card, open the **More** menu of the primary
@@ -142,23 +141,6 @@ You should see: the change on the record's **Addresses** card without a reload.
 Deleting a household, organization or person also deletes their addresses, unless your
 administrator chose to keep them. Restoring the record from the Recycle Bin brings its
 addresses back. Merging two people keeps both people's addresses on the one you keep.
-
-## To Check Whether an Address Is Verified
-
-Where your admin installed Address Verification, each current address is checked with your
-organization's address service soon after you add or change it.
-
-1. Open the address from the **Addresses** tab or related list.
-2. Look at **Verification Status** and **Latest Verified Date**.
-
-You should see: **Verified** with today's date a moment after saving a deliverable address,
-**Failed** when the service could not confirm it (check the street and postal code), or
-**Unverified** while it waits. Changing the street, city, state, postal code or country sets it
-back to Unverified until it is checked again. If your admin turned on corrections, a verified
-address may show the service's spelling, such as "St" for "Street". If your addresses stay
-Unverified until the next day, your admin has not given you the **Address Verification User**
-permission set, so they are checked overnight instead. See
-[Address Verification](../admin-guide/address-verification.md).
 
 ## To Set a Person's Email Addresses
 

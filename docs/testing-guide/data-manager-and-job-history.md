@@ -79,7 +79,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 ## T-DM-05: A Bulk Editor Run Appears in Job History, with a Notification
 
 **Purpose:** Confirm a Bulk Editor run is listed newest first with its counts, the filter works, and the starter gets one bell notification.
-**Prerequisites:** admin. In **BarnCRM Settings**, **General**, **Send long job notifications** is ticked.
+**Prerequisites:** admin. In **BarnCRM Settings**, **General**, **Notify people when their long jobs end** is ticked.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -150,7 +150,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **Org Optimizer** and choose **Data Quality**. | The **Data Quality** section (a heading with a help icon and **Recount**, no card of its own) shows a spinner (**Counting records**), then ten checks, each with a number, **records found** and a **Needs Attention** or **All Clear** badge, starting with **People with No Household** and ending with **People Not Changed in 5 Years**. |
+| 1 | Open **Org Optimizer** and choose **Data Quality**. | The **Data Quality** section (a heading with a help icon and **Recount**, no card of its own) shows a spinner (**Counting records**), then nine checks (**Primary Addresses That Failed Verification** is listed only once an address holds a status other than **Unverified**), each with a number, **records found** and a **Needs Attention** or **All Clear** badge, starting with **People with No Household** and ending with **People Not Changed in 5 Years**. |
 | 2 | Read **People with No Household**. | **0** on fresh sample data. |
 | 3 | Read **Deceased People Who Can Still Be Emailed**. | A number above 0 (sample data has deceased people with an email, for example Sung Silva). |
 | 4 | Click **Open in Record Finder** on that check. | A message reads "Opened Data Quality: Deceased People Who Can Still Be Emailed in Record Finder." and the **Record Finder** tab opens with that saved search already run, with no need to press **Run**. Sung Silva is in the list. |
@@ -168,7 +168,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | 1 | On **Home**, click **New Household**, rename it `Empty Test Household`, and add nobody. | The household saves. |
 | 2 | On **Org Optimizer**, **Data Quality**, click **Recount**. | **Households with Nobody in Them** has gone up by 1. |
 | 3 | Open it in Record Finder. | `Empty Test Household` is in the list. |
-| 4 | In **BarnCRM Settings**, **Org Optimizer**, set **Years before a person is not changed** to `25` and click **Save**. | Nothing is saved: the value is marked and the page says **A number is outside the range its setting takes, so nothing was saved. Correct the marked value and save again.** (or the server message **Years before a person is not changed takes a number from 1 to 20, so nothing was saved. Change it and save again.**). |
+| 4 | In **BarnCRM Settings**, **Org Optimizer**, set **Years unchanged before flagging a person** to `25` and click **Save**. | Nothing is saved: the value is marked and the page says **A number is outside the range its setting takes, so nothing was saved. Correct the marked value and save again.** (or the server message **Years unchanged before flagging a person takes a number from 1 to 20, so nothing was saved. Change it and save again.**). |
 | 5 | Set it to `3`, save, then **Recount** on **Data Quality**. | **Your settings are saved.** The last check now reads **People Not Changed in 3 Years**. |
 
 **Cleanup:** Set the years back to `5`. Keep `Empty Test Household` if you run T-HC-05 next; otherwise delete it.
@@ -199,12 +199,12 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | In **BarnCRM Settings**, **General**, clear **Send long job notifications** and click **Save**. | **Your settings are saved.** |
+| 1 | In **BarnCRM Settings**, **General**, clear **Notify people when their long jobs end** and click **Save**. | **Your settings are saved.** |
 | 2 | Run a Bulk Editor run as in T-DM-05, steps 1 and 2, setting **Title** to `Quiet`. | The job completes and is listed in **Job History**. |
 | 3 | Check the bell. | No new notification. |
 | 4 | Undo the job as in T-DM-06 (type `6`). | The job reaches undone; no notification. |
 
-**Cleanup:** Tick **Send long job notifications** again and save.
+**Cleanup:** Tick **Notify people when their long jobs end** again and save.
 
 ## T-DM-13: Snapshot History Compares, Shows and Deletes Saved Counts
 

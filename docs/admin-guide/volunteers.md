@@ -23,7 +23,7 @@ account; a household or organization shows its hour totals once it has some. Oth
 their own person page (see Readiness at a glance, under Onboarding requirements).
 
 Staff enter hours; with Portal Builder, volunteers can also sign up and log their own hours on
-a Volunteer Portal (see [Portal Builder](portal-builder.md)). When **Require hours approval** is
+a Volunteer Portal (see [Portal Builder](portal-builder.md)). When **Hold hours until a coordinator approves** is
 on, a new entry waits as **Submitted** until a coordinator approves or rejects it, and only
 approved hours count in any total. Marking a sign-up **Attended** creates its hours for you (the
 **Create hours from attendance** setting, on by default), so nobody types them twice. While
@@ -224,26 +224,26 @@ and delete those entries (or reject them) before you delete the person.
 ## Settings
 
 As an admin, open the **Volunteers** section of **BarnCRM Settings**. Each setting's own
-description there explains it, and it saves as you change it (see
+description there explains it, and you choose **Save** to keep your changes (see
 [Saving Your Changes](barncrm-settings.md#saving-your-changes)). The defaults, and when a change
 takes effect:
 
 | Setting | Default | Takes effect | More |
 |---|---|---|---|
-| Require hours approval | On | Now | [Approving Hours](#approving-hours) |
+| Hold hours until a coordinator approves | On | Now | [Approving Hours](#approving-hours) |
 | Create hours from attendance | On | Now | [Logging Hours](#logging-hours) |
 | Weeks ahead to create shifts | 8 | A longer horizon at the next nightly run or schedule save; a shorter one removes no shift already created | [Recurring Shifts](#recurring-shifts) |
 | Send shift reminders | Off | At the next 7:00 AM run | [Shift Reminders](#shift-reminders) |
 | Days before a shift to remind | 1 | At the next 7:00 AM run | [Shift Reminders](#shift-reminders) |
-| Send unfilled shift nudges | Off | At the next 7:15 AM run | [Unfilled Shift Nudges](#unfilled-shift-nudges) |
-| Days before a shift to nudge | 3 | At the next 7:15 AM run | [Unfilled Shift Nudges](#unfilled-shift-nudges) |
+| Email past volunteers about open shifts | Off | At the next 7:15 AM run | [Unfilled Shift Nudges](#unfilled-shift-nudges) |
+| Days before an open shift to email | 3 | At the next 7:15 AM run | [Unfilled Shift Nudges](#unfilled-shift-nudges) |
 | Value of one volunteer hour | 34.79 | Now | [Value of Volunteer Time](#value-of-volunteer-time) |
-| Send thank-you tasks | Off | At the next 7:30 AM run | [Thank-You Tasks](#thank-you-tasks) |
+| Create thank-you tasks at milestones | Off | At the next 7:30 AM run | [Thank-You Tasks](#thank-you-tasks) |
 | Hour milestones | 25, 50, 100, 250, 500, 1000 | At the next 7:30 AM run | [Thank-You Tasks](#thank-you-tasks) |
-| Waitlist when full | Off | Now | [Waitlists and Shift Minimums](#waitlists-and-shift-minimums) |
-| Guardian consent required | Off | Now | [Young Volunteers and Guardian Consent](#young-volunteers-and-guardian-consent) |
-| Minor age | 18 | Now | [Young Volunteers and Guardian Consent](#young-volunteers-and-guardian-consent) |
-| Self-service profile form | Empty (no personal page) | At the next 7:00 AM reminder run | [Public Sign-Up Page](#public-sign-up-page) |
+| Waitlist sign-ups when a shift is full | Off | Now | [Waitlists and Shift Minimums](#waitlists-and-shift-minimums) |
+| Flag minors who need guardian consent | Off | Now | [Young Volunteers and Guardian Consent](#young-volunteers-and-guardian-consent) |
+| Age under which consent is needed | 18 | Now | [Young Volunteers and Guardian Consent](#young-volunteers-and-guardian-consent) |
+| Volunteer profile form | Empty (no personal page) | At the next 7:00 AM reminder run | [Public Sign-Up Page](#public-sign-up-page) |
 
 ## Value of Volunteer Time
 
@@ -262,7 +262,7 @@ Set it to 0 to hide the figure and the personal page's value; the two tokens the
 
 ## Thank-You Tasks
 
-With **Send thank-you tasks** on, a morning run at 7:30 AM (your org time zone) creates an open
+With **Create thank-you tasks at milestones** on, a morning run at 7:30 AM (your org time zone) creates an open
 task due today, named for the volunteer, for each contact who:
 
 - reached one of the **Hour milestones** in their **Volunteer Hours Total** since the last
@@ -283,7 +283,7 @@ is the fewest it needs to go ahead. While fewer places are filled than the minim
 to come that are short. Nothing is cancelled for you. The minimum cannot be more than Volunteers
 Needed.
 
-With **Waitlist when full** off (the default), a full shift still takes sign-ups and **Slots
+With **Waitlist sign-ups when a shift is full** off (the default), a full shift still takes sign-ups and **Slots
 Remaining** goes below zero. Turn it on and:
 
 - A sign-up made as Signed up or Confirmed on a full shift is saved as **Waitlisted** instead,
@@ -314,7 +314,7 @@ pattern's shifts.
 
 ## Young Volunteers and Guardian Consent
 
-With **Guardian consent required** on, a sign-up for a contact younger than **Minor age** on the
+With **Flag minors who need guardian consent** on, a sign-up for a contact younger than **Age under which consent is needed** on the
 day of the shift (from their **Birthdate**), who has no current **Guardian consent** step, is
 saved with **Consent Needed** ticked and gets a **Guardian consent** onboarding step, Not
 started, unless an unfinished one is already there. Complete that step like any other: set its
@@ -355,11 +355,11 @@ when full** off says sign-up is closed.
 volunteers who should sign in to see everything use the Portal instead (see
 [Public Site](public-site.md#site-page-or-portal-one-rule)). Build a second public form for profile updates with the questions
 `availabilityDays`, `availabilityTimes`, `emergencyContactName` and `emergencyContactPhone`, publish
-it, and put its record ID in **Self-service profile form**. Each shift reminder then ends with a
+it, and pick it by name in **Volunteer profile form**. Each shift reminder then ends with a
 private link to the volunteer's own page: their upcoming shifts, approved hours this year and in
 total with their value, their last ten approved entries, and the profile form. The link is signed
 for that person and cannot be changed to show anyone else; answers update only that person's
-availability and emergency contact. The link works for **Days a personal link works** in the
+availability and emergency contact. The link works for **Days a personal form link works** in the
 Form Builder settings (default 30); each reminder carries a fresh one, and an older link shows a kind
 note that it has expired (see the Form Builder guide, Personal Links Expire). With no form set, or
 Form Builder not on a Site, the line is left out of reminders.
@@ -397,9 +397,8 @@ no separate from address setting for volunteer reminders.
 
 ## Unfilled Shift Nudges
 
-When **Send unfilled shift nudges** is on, a job named **Volunteer Unfilled Shift Nudges** runs
-each morning at 7:15 AM and writes once, for each open shift that starts within **Days before a
-shift to nudge** days and still has open places (**Slots Remaining** above zero). The email goes
+When **Email past volunteers about open shifts** is on, a job named **Volunteer Unfilled Shift Nudges** runs
+each morning at 7:15 AM and writes once, for each open shift that starts within **Days before an open shift to email** days and still has open places (**Slots Remaining** above zero). The email goes
 to active volunteers (**Volunteer Status** Active) who have approved hours on that shift's job,
 are not already signed up for the shift in any status, have an email address and do not have
 Email Opt Out checked. It names the job, the day and time and the place, and asks the person to
@@ -410,7 +409,7 @@ shift, starting with the people who have given the most hours on that job. A shi
 one person writes to three, not to the whole roster.
 
 **Turning it on.** The setting ships off, because turning it on emails real people. Switch it on
-in **BarnCRM Settings**, **Volunteers**, and set **Days before a shift to nudge**. The job is a
+in **BarnCRM Settings**, **Volunteers**, and set **Days before an open shift to email**. The job is a
 step of [BarnCRM Nightly Jobs](nightly-jobs.md) with no switch of its own. The emails come from
 the user who scheduled the nightly run.
 
@@ -879,7 +878,7 @@ Do this as Maria, who holds the Admin role, with a second user, Priya, who has n
 6. Click **Attended** on that sign-up's row. The panel says an hours entry was recorded. On
    **Volunteer Hours**, a 3-hour entry for that person on that shift now exists. It is
    **Submitted** and appears in the **Awaiting Approval** list view (or **Approved** if
-   **Require hours approval** is off). You can also enter hours by hand there.
+   **Hold hours until a coordinator approves** is off). You can also enter hours by hand there.
 7. Choose **Dashboards**, open the **BarnCRM Volunteers** folder and open **Volunteers**. The
    hours from step 6 show under **Hours awaiting approval** with their days waiting, and the
    shift from step 4 shows under **Unfilled shifts, next 14 days** until it has three sign-ups.
@@ -909,8 +908,7 @@ Use these headings in the first row of a CSV or Excel file. Order does not matte
 | Hours | Yes | **Hours**, greater than zero, to two decimal places. |
 | Notes | No | What the person did. |
 
-There is no Status column, and a file cannot approve its own hours. While **Require hours
-approval** is on (the default), every row starts **Submitted** and waits in
+There is no Status column, and a file cannot approve its own hours. While **Hold hours until a coordinator approves** is on (the default), every row starts **Submitted** and waits in
 the **Awaiting Approval** list view for a coordinator; a template changed to name any other
 status has those rows rejected. When it is off, rows are **Approved** at once, by the person who
 runs the import, as for hours entered by hand. There is no Shift column, because shift names
@@ -934,7 +932,7 @@ so it cannot alter hours a coordinator has approved. Importing a file twice adds
 twice. To take back a wrong import, use **Undo** on its results (see [Importing](importing.md),
 section 5). Undo removes only entries that are still **Submitted**, and only when the person
 undoing holds the Volunteers Coordinator or Admin role; approved hours are never deleted, so
-they are kept and listed in the import's journal. With **Require hours approval** off every
+they are kept and listed in the import's journal. With **Hold hours until a coordinator approves** off every
 imported entry is Approved at once, so check the file before you import: taking one back means
 a coordinator reopens it (back to Submitted) and then deletes it.
 
@@ -960,7 +958,7 @@ undone, like any import.
 | Sign-Ups | V4S hours that are not Completed and are on a shift | A sign-up of the same contact on the shift the second step made. Confirmed stays Confirmed; Web Sign Up and Prospect become Signed up; No-Show becomes No show; Canceled becomes Cancelled. Comments become Notes. |
 | Completed Hours | V4S hours that are Completed | Hours of the same contact on the job and shift the kit made, with Date Worked from the V4S start date, Hours from Hours Worked and Notes from Comments. |
 
-**Hours and approval.** A load cannot approve hours while **Require hours approval** is on (the
+**Hours and approval.** A load cannot approve hours while **Hold hours until a coordinator approves** is on (the
 default), so completed V4S hours arrive **Submitted** and wait in **Approve Hours**. To bring
 them in already approved, turn the setting off in the Volunteers section of BarnCRM Settings for
 the Completed Hours step, then turn it back on.

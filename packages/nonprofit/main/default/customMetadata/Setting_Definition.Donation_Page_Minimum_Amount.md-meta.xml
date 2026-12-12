@@ -20,7 +20,7 @@
     </values>
     <values>
         <field>Box__c</field>
-        <value xsi:type="xsd:string">Gift Defaults</value>
+        <value xsi:type="xsd:string">Gift Entry and Online Giving</value>
     </values>
     <values>
         <field>Module__c</field>
@@ -54,4 +54,8 @@
         <field>Default_Value__c</field>
         <value xsi:type="xsd:string">5</value>
     </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Online donation pages refuse smaller gifts, which stops stolen cards being tested with tiny amounts. Default 5.</value>
+  </values>
 </CustomMetadata>

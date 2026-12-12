@@ -17,4 +17,12 @@
     <values><field>Max_Value__c</field><value xsi:type="xsd:double">365</value></values>
     <values><field>Help_Path__c</field><value xsi:type="xsd:string">scholarships.md</value></values>
     <values><field>Default_Value__c</field><value xsi:type="xsd:string">14</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">How many days before an award report or condition is due the reminder goes out, 1 to 365. Default 14.</value>
+  </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Scholarships_Reminders_Enabled=true</value>
+  </values>
 </CustomMetadata>

@@ -87,9 +87,9 @@ Before you run it:
 
 - Install BarnCRM Fundraising and give yourself the **Salesforce Records Sync** permission set on the
   Access page (it lets you write each gift's Opportunity ID and each appeal's Campaign ID).
-- Leave **Opportunity Sync direction** at **Off** while the gifts load, so no Opportunity is
+- Leave **Opportunity sync direction** at **Off** while the gifts load, so no Opportunity is
   written to. Switch it on afterwards if you want.
-- Switch **Send thank-yous** off (BarnCRM Settings, Fundraising, Thank-Yous) so donors
+- Switch **Queue new gifts for thank-yous** off (BarnCRM Settings, Fundraising, Thank-Yous) so donors
   are not thanked again for old gifts, and switch it back on after the Gifts step is done.
 
 What the gifts step leaves to you, each shown in the preview so you can correct the row on

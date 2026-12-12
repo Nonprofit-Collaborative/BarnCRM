@@ -213,9 +213,9 @@ with Sam **Attended** (with an email) and Max **Registered**.
 |---|---|---|
 | 1 | Open **BarnCRM Settings**, **Events**. | Six settings: the three switches Off, lead days 2, the two shipped template names. |
 | 2 | Leave them off; in **Nightly Jobs**, run the step **Event reminders, follow-ups and no-shows** now (or wait for 7:30 AM). | Nothing is emailed; no attendee changes. |
-| 3 | Turn **Send event reminders**, **Send follow-ups** and **Mark no-shows** on, then reload BarnCRM Settings; run the step again. | Each change shows "Saving..." then "Your settings are saved."; after the reload all three are still on. Jane gets the reminder naming the event; her **Reminder Sent On** is set. Sam gets the follow-up; **Follow-Up Sent On** is set. Max is **No-Show**. |
+| 3 | Turn **Send event reminders**, **Email attendees after the event** and **Mark no-shows after each event** on, then reload BarnCRM Settings; run the step again. | Each change shows "Saving..." then "Your settings are saved."; after the reload all three are still on. Jane gets the reminder naming the event; her **Reminder Sent On** is set. Sam gets the follow-up; **Follow-Up Sent On** is set. Max is **No-Show**. |
 | 4 | Run the step again. | No second email to Jane or Sam. |
-| 5 | Set **Reminder email template** to `No_Such_Template`; clear Jane's **Reminder Sent On**; run again. | No email; the **Error Log** has a Warning naming `No_Such_Template`; Jane's stamp stays blank. |
+| 5 | Set **Reminder email template name** to `No_Such_Template`; clear Jane's **Reminder Sent On**; run again. | No email; the **Error Log** has a Warning naming `No_Such_Template`; Jane's stamp stays blank. |
 | 6 | Type `0` in **Days before an event to remind**. | Refused: the value must be from 1 to 30. |
 
 **Cleanup:** Set the template back to `BarnCRM_Event_Reminder` and turn the three settings off.
@@ -440,7 +440,7 @@ a Confirmed speaker and an Invited one, and the form's record ID in **Registrati
 | 1 | In a private browser window, open `<site address>/FormsPublic?record=<event ID>`. | `This page isn't available right now.`: Public Page is off. |
 | 2 | Tick **Public Page** on the event; reload. | The event's name, dates, venue and description; **Tickets** lists General with `$25.00` and `Pay at the door or by arrangement with us.`, and Student with **Free**; **Agenda** lists Keynote only. No Old ticket, Secret Talk, speakers, seat counts or online link. The registration form shows under **Register**. The browser tab shows the event's name, not the form's (if the Site doesn't allow it, the tab shows `Form`: note it). |
 | 3 | Tick **Show Speakers** and **Show Seats Left**; reload. | **Speakers** lists the Confirmed speaker only (name, headline, bio); Keynote reads `With` and their name; each ticket shows `Seats left: 2`. |
-| 4 | In **BarnCRM Settings**, Events, change **Public page payment note** to `Pay by check at the door.`; reload. | General shows the new note. |
+| 4 | In **BarnCRM Settings**, Events, change **Payment note on public event pages** to `Pay by check at the door.`; reload. | General shows the new note. |
 | 5 | Fill in the form as `Robin Zzpage`, ticket `General`, and send. | The form's confirmation shows. Within 15 minutes (or after **Process Again** on the Received submission), **Registrations** shows Robin with source **Form**, ticket General, amount owed 25. |
 | 6 | Reload the page. | General shows `Seats left: 1`. |
 | 7 | Open `<site address>/FormsPublic?list=events`. | **Upcoming Events** lists the event, linked to its page; the browser tab reads `Upcoming Events`. |
@@ -475,7 +475,8 @@ address you can read.
 | 7 | On **Registrations**, open the menu of Pat's registration (made with the setting off) and choose **Send Payment Link**. | `The payment link was emailed to the registrant.`; Payment Status **Link Sent**; the registration stays **Registered**. |
 | 8 | Open the menu of a free registration, then of Sam's paid one. | Neither menu offers **Send Payment Link**. |
 | 9 | Register `Lee Zzpay` (General, your test email) and process it; keep the first link email (link A). On **Registrations**, choose **Send Payment Link** on Lee's registration (link B). Pay link A with `4242 4242 4242 4242`. Then set link B's payment created date back three days in a scratch org, or wait two days, and let processing run. | Within 15 minutes of paying, Lee's registration is **Registered**, Payment Status **Paid**, **Payment Link** empty, and the **Error Log** has a warning that an older link was paid. After link B is cancelled, the registration stays **Registered** and **Paid** and Lee keeps the seat. |
-| 10 | With the setting on, untick **Turn on Payments** in BarnCRM Settings, Payments, and run **Org Checkup**. | Warning **Event Payments Are Not Ready**; form registrations are confirmed at once as in step 1. |
+| 10 | With the setting on, untick **Turn on Payments** in BarnCRM Settings, Payments, and run **Org Checkup**. | No **Event Payments Are Not Ready** warning (**Take payment online** is hidden and counts as off); form registrations are confirmed at once as in step 1. |
+| 11 | Turn Payments back on without entering its processor keys and run **Org Checkup**. | Warning **Event Payments Are Not Ready**, which says to finish Payments Setup or turn Payments off. |
 
 **Cleanup:** delete the Zzpay registrations and contacts; turn **Take payment online** off.
 

@@ -143,9 +143,8 @@ Each count stops at 1,000 and then says **More than 1,000**.
 | Objects Near Their Custom Field Limit | Account, Contact and BarnCRM's own objects with 80% or more of the custom fields your edition allows (100 on Professional, 500 on Enterprise and Developer, 800 on Unlimited and Performance, 500 when the edition is not known). Each example says how many of how many. | Fields from installed packages, which do not count against the limit, and every other object. |
 | Record Types No Record Uses, or Inactive | Record types on Account, Contact and BarnCRM's own objects that are inactive, or that no record you can see uses. At most 50 active record types are looked at. | Record types on other objects. |
 
-Two thresholds are settings, in the **Limits and Retention** box of the **Org Optimizer**
-section of **BarnCRM Settings**: **Days before a user
-is unused** (90 unless you change it; 30 to 365) and **Days before a report is unused** (365;
+Two thresholds are settings, in the **Thresholds and Retention** box of the **Org Optimizer**
+section of **BarnCRM Settings**: **Days without login to flag a user** (90 unless you change it; 30 to 365) and **Days without a run to flag a report** (365;
 90 to 1,095). The settings page refuses a value outside the range and saves nothing, and each
 check's name shows the number in use. The 90 days that keep new email templates and flows out are fixed.
 Nothing here is deleted or changed for you:
@@ -166,7 +165,7 @@ anything from an installed package.
 | Active Flows With No Description | Active flows with an empty description, so nobody can tell what they are for. | Inactive flows and flows from installed packages. |
 | Inactive Flows | The check described above: flows with no active version, last changed more than 90 days ago. | Flows from installed packages, and recent work. |
 
-The version is a setting, **Old API version**, in the **Limits and Retention** box of the **Org Optimizer** section of **BarnCRM
+The version is a setting, **API version below which code is old**, in the **Thresholds and Retention** box of the **Org Optimizer** section of **BarnCRM
 Settings**. It starts at **50**; anything from 21 to 80 is accepted, and the settings page
 refuses a value outside that range. Each check's name shows the number in use. Counts stop at
 1,000, show up to five names, and each has **Open in Setup**, as above.

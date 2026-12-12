@@ -7,7 +7,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 ## T-REL-01: Add a Relationship and Get the Other Side
 
 **Purpose:** a relationship entered on one person appears on the other with the matching type.
-**Prerequisites:** staff user. **Keep both sides of relationships in step** on (ships on).
+**Prerequisites:** staff user. **Record each relationship for both people** on (ships on).
 **Smoke:** yes
 
 | Step | Action | Expected result |
@@ -70,7 +70,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | In **BarnCRM Settings**, **People and Households**, **Relationships** box, untick **Keep both sides of relationships in step** and save. | Saved. |
+| 1 | In **BarnCRM Settings**, **People and Households**, **Relationships** box, untick **Record each relationship for both people** and save. | Saved. |
 | 2 | On Luis, add Related Person **Diego Garcia**, Type **Child**. | Luis shows Diego, Child. Diego's card does not show Luis. |
 | 3 | On Luis, add the same relationship again. | Still refused as a duplicate (T-REL-03). |
 | 4 | Turn the setting back on and save. Open Luis's relationship to Diego on the **Relationships** tab, select **Edit**, and save without changes. | Diego's card now shows **Luis Garcia**, **Parent**. |
@@ -160,15 +160,15 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As admin open **BarnCRM Settings**, **General**, **Custom Metadata**. Under **Relationship types**, open the menu of **Spouse** in **Shipped with BarnCRM**. | The menu offers only **Turn Off**. |
+| 1 | As admin open **BarnCRM Settings**, **General**, **Lists You Can Add To**. Under **Relationship types**, open the menu of **Spouse** in **Shipped with BarnCRM**. | The menu offers only **Turn Off**. |
 | 2 | Choose **Turn Off**. | At once, with no wait, the page says **Spouse is turned off. It is no longer offered for new relationships, and the ones that already have it keep it.** The Spouse row's status is **Off**. |
 | 3 | As staff open Harper Garcia. | The Luis line still reads **Luis Garcia**, **Spouse**. |
 | 4 | Edit the Luis line (menu, **Edit**), change **Description**, and save. Open Luis. | Saved. Luis's Harper line is still **Spouse** and shows the new description. |
 | 5 | On Harper select **Add Relationship** and open the **Type** list. | **Spouse** is not offered; the other ten types are. |
 | 6 | On the **Relationships** tab select **New**, choose Harper and Diego Garcia, Type **Spouse**, and save. | Refused: **Spouse is turned off for new relationships in this organization. Choose another type, or ask your BarnCRM admin to turn it back on in BarnCRM Settings, Custom Metadata.** |
-| 7 | As admin, look at **Recent Changes** on the Custom Metadata page. | A change to the relationship types turned off lists **Spouse** as the new value, with your name. |
+| 7 | As admin, look at **Recent Changes** on the Lists You Can Add To page. | A change to the relationship types turned off lists **Spouse** as the new value, with your name. |
 | 8 | Choose **Turn On** from the Spouse row's menu. | The page says **Spouse is turned on and offered for new relationships again.** Status **In use**. As staff, reload Harper: **Spouse** is offered again. |
-| 9 | Optional, on an org where the **Relationships** feature has not been turned on yet: open **Custom Metadata**. | There is no **Relationship types** list; **Merge Rules** is still there. |
+| 9 | Optional, on an org where the **Relationships** feature has not been turned on yet: open **Lists You Can Add To**. | There is no **Relationship types** list; **Merge Rules** is still there. |
 
 **Cleanup:** make sure Spouse is turned on (step 8).
 
@@ -183,7 +183,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | 2 | Open Harper Garcia and click the **Connections** tab. | There is no **Relationships** card; the other cards are there. |
 | 3 | Open the **Data Manager** tab and look at the import mappings card. | No **Relationships** mapping is listed. |
 | 4 | Open **Import** and look at the templates offered. | No **Relationships** template is offered. |
-| 5 | Open **BarnCRM Settings**, **People and Households**, then **General**, **Custom Metadata**. | **Turn on relationships** shows unticked, with no other **Relationships** box, and there is no **Relationship types** list. |
+| 5 | Open **BarnCRM Settings**, **People and Households**, then **General**, **Lists You Can Add To**. | **Turn on relationships** shows unticked, with no other **Relationships** box, and there is no **Relationship types** list. |
 | 6 | Open **Sample Data** in **BarnCRM Settings**, **General**. | The counts show no **Relationships** tile. |
 | 7 | Tick **Turn on relationships** again and save. Repeat steps 2 to 4 and 6. | The card, the mapping, the template and the tile are back; Harper's Luis line is still **Spouse**. |
 
@@ -199,7 +199,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | 1 | Open **BarnCRM Settings**, **People and Households**, untick **Turn on affiliations** and save. | "Your settings are saved." |
 | 2 | Open Harper Garcia, then an organization, then the same records in the Fundraising, Programs and Volunteers apps. | The **Affiliations** card is gone on every page; the **Addresses** card is still there. |
 | 3 | Open **Automation**. | The Affiliations automation row is still listed (rows are never hidden), switched off, and under its description reads "Stopped: its feature's switch is turned off in BarnCRM Settings. It runs again when the switch is turned on." |
-| 4 | Tick **Turn on affiliations** again, and on **Addresses** untick **Turn on addresses**; save. Open **Automation**, then repeat step 2. | The Affiliations automation row is switched on again. The **Affiliations** card is back and the **Addresses** card is gone on every page. |
-| 5 | Tick **Turn on addresses** again and save. | The **Addresses** card is back. |
+| 4 | Tick **Turn on affiliations** again, and on **Addresses** untick **Turn on multiple addresses**; save. Open **Automation**, then repeat step 2. | The Affiliations automation row is switched on again. The **Affiliations** card is back and the **Addresses** card is gone on every page. |
+| 5 | Tick **Turn on multiple addresses** again and save. | The **Addresses** card is back. |
 
 **Cleanup:** leave both features on (step 5).

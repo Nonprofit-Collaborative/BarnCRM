@@ -324,7 +324,7 @@
     "Events_Payment_LinkNotEmailed": "The payment link was made but could not be emailed. Check the payment link email template in Events settings and the registrant's email address; the link is on the registration.",
     "Events_Public_PayOnlineNote": "Pay online after you register: we email you a link to a secure payment page.",
     "Events_Health_PaymentsNotReadyTitle": "Event Payments Are Not Ready",
-    "Events_Health_PaymentsNotReadyDetail": "Take payment online is on in the Events settings, but Payments is turned off or its keys are not entered. Until it is ready, registrations from event forms are confirmed at once with nothing paid. Turn Payments on in BarnCRM Settings and enter its keys on Payments Setup, or turn the setting off.",
+    "Events_Health_PaymentsNotReadyDetail": "Take payment online is on in the Events settings, but Payments is not ready: its keys are not entered or its processor is not connected. Until it is ready, registrations from event forms are confirmed at once with nothing paid. Finish Payments Setup, or turn Payments off in BarnCRM Settings.",
     "Events_Registrations_SendPaymentLink": "Send Payment Link",
     "Events_Registrations_EditBadge": "Edit Badge",
     "Events_Speakers_Checklist": "Checklist {0} of 3",

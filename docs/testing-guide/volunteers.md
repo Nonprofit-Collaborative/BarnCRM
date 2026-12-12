@@ -2,7 +2,7 @@
 
 Scripts for jobs, shifts, sign-ups, hours approval, skills and Volunteers access. Setup detail: [Volunteers](../admin-guide/volunteers.md).
 
-Before you start: an org from [Before you test](before-you-test.md), with Core and Volunteers deployed and sample data loaded unless a script says otherwise. Volunteers is a nonprofit module: run every script here with **Show Nonprofit Modules** ticked (see [Showing the nonprofit modules](before-you-test.md#showing-the-nonprofit-modules)). Leave **Require hours approval** and **Create hours from attendance** on (the defaults) unless a script says otherwise.
+Before you start: an org from [Before you test](before-you-test.md), with Core and Volunteers deployed and sample data loaded unless a script says otherwise. Volunteers is a nonprofit module: run every script here with **Show Nonprofit Modules** ticked (see [Showing the nonprofit modules](before-you-test.md#showing-the-nonprofit-modules)). Leave **Hold hours until a coordinator approves** and **Create hours from attendance** on (the defaults) unless a script says otherwise.
 
 ## T-VOL-01: Open the Volunteers App
 
@@ -124,17 +124,17 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 
 ## T-VOL-08: Hours Without Approval
 
-**Purpose:** confirm turning **Require hours approval** off makes new hours Approved at once, and back on restores Submitted.
+**Purpose:** confirm turning **Hold hours until a coordinator approves** off makes new hours Approved at once, and back on restores Submitted.
 **Prerequisites:** admin user.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Volunteers**. | The section shows **Require hours approval**, **Create hours from attendance** and **Weeks ahead to create shifts** (8 weeks). |
-| 2 | Turn **Require hours approval** off, then reload BarnCRM Settings. | The change shows "Saving..." then "Your settings are saved."; after the reload it is still off. |
+| 1 | Open **BarnCRM Settings**, **Volunteers**. | The section shows **Hold hours until a coordinator approves**, **Create hours from attendance** and **Weeks ahead to create shifts** (8 weeks). |
+| 2 | Turn **Hold hours until a coordinator approves** off, then reload BarnCRM Settings. | The change shows "Saving..." then "Your settings are saved."; after the reload it is still off. |
 | 3 | Create an hours entry for a sample person on job **Front desk**, 1 hour, yesterday. | It saves with **Status** Approved and **Reviewed By** you. |
-| 4 | Turn **Require hours approval** back on. Create a second entry the same way. | It saves with **Status** Submitted. |
+| 4 | Turn **Hold hours until a coordinator approves** back on. Create a second entry the same way. | It saves with **Status** Submitted. |
 
-**Cleanup:** reopen the Approved entry on **Approve Hours**, then delete both entries. Confirm **Require hours approval** is on.
+**Cleanup:** reopen the Approved entry on **Approve Hours**, then delete both entries. Confirm **Hold hours until a coordinator approves** is on.
 
 ## T-VOL-09: Skills, and Retiring a Skill
 
@@ -357,15 +357,15 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Volunteers**. | **Send unfilled shift nudges** is off by default and **Days before a shift to nudge** reads 3. |
+| 1 | Open **BarnCRM Settings**, **Volunteers**. | **Email past volunteers about open shifts** is off by default and **Days before an open shift to email** reads 3. |
 | 2 | Create a shift for that job that starts in 2 days and needs 2 people. Sign up the third contact. Open the shift. | **Slots Remaining** is 1. **Nudge Sent On** is empty and read-only for a Team Member, editable for a Coordinator. |
-| 3 | Switch **Send unfilled shift nudges** on. In the Developer Console, run `VolunteerNudgeBatch.startMorning();` as the admin. | The run starts. |
+| 3 | Switch **Email past volunteers about open shifts** on. In the Developer Console, run `VolunteerNudgeBatch.startMorning();` as the admin. | The run starts. |
 | 4 | Check the mailbox of the first contact and open the shift. | One email naming the job, day and time. The opted-out and the already booked contacts received nothing. The shift now holds **Nudge Sent On**. |
 | 5 | Run `VolunteerNudgeBatch.startMorning();` again. | No second email. |
 | 6 | Clear **Nudge Sent On** and run it once more. | The email is sent again and the field is filled. |
 | 7 | Sign up one more person so the shift is full, clear **Nudge Sent On**, run it again. | No email: a full shift is never nudged. |
 
-**Cleanup:** switch **Send unfilled shift nudges** off; cancel the test shift.
+**Cleanup:** switch **Email past volunteers about open shifts** off; cancel the test shift.
 
 ## T-VOL-24: Value of Volunteer Time
 
@@ -388,8 +388,8 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | In the Developer Console run `VolunteerRecognitionJob.startMorning();`. | Nothing happens: **Send thank-you tasks** is off by default. |
-| 2 | Turn **Send thank-you tasks** on and run it again. | Contact A has one open task for 25 hours, due today, owned by A's owner; A's **Last Hour Milestone** is 25. Contact B has one anniversary task. |
+| 1 | In the Developer Console run `VolunteerRecognitionJob.startMorning();`. | Nothing happens: **Create thank-you tasks at milestones** is off by default. |
+| 2 | Turn **Create thank-you tasks at milestones** on and run it again. | Contact A has one open task for 25 hours, due today, owned by A's owner; A's **Last Hour Milestone** is 25. Contact B has one anniversary task. |
 | 3 | Run it again. | No new task for A or B: a person gets one anniversary task a day. |
 | 4 | Approve hours so A reaches 120, run again. | One task, for 100; Last Hour Milestone is 100. |
 
@@ -404,12 +404,12 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 |---|---|---|
 | 1 | Sign up person 1. Open **Shifts Below Minimum**. | The shift is listed with **Below Minimum** ticked. |
 | 2 | Try Minimum Volunteers 3. | Refused: the minimum can't be more than Volunteers Needed. |
-| 3 | With **Waitlist when full** off, sign up persons 2 and 3. | All three are Signed up; Slots Remaining is -1. Cancel person 3. |
-| 4 | Turn **Waitlist when full** on. Sign up person 4, then person 3 again (reopen the cancelled row to Signed up). | Both are saved as **Waitlisted**; Slots Filled stays 2. |
+| 3 | With **Waitlist sign-ups when a shift is full** off, sign up persons 2 and 3. | All three are Signed up; Slots Remaining is -1. Cancel person 3. |
+| 4 | Turn **Waitlist sign-ups when a shift is full** on. Sign up person 4, then person 3 again (reopen the cancelled row to Signed up). | Both are saved as **Waitlisted**; Slots Filled stays 2. |
 | 5 | Cancel person 2. | Person 4 (waitlisted first) becomes **Signed up**; person 3 stays Waitlisted. |
 | 6 | Raise Volunteers Needed to 3. | Person 3 becomes **Signed up**. |
 
-**Cleanup:** turn **Waitlist when full** off; cancel the shift.
+**Cleanup:** turn **Waitlist sign-ups when a shift is full** off; cancel the shift.
 
 ## T-VOL-27: Group and Standing Sign-Ups
 
@@ -419,7 +419,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | On the 10-place shift, sign up a leader and set **Group Size** 6, **Group Name** "Acme team". | **Places** is 6; the shift's Slots Filled is 6. |
-| 2 | With **Waitlist when full** on, sign up a group of 5 there. | Saved as **Waitlisted** (4 places left). A single person signed up next is Signed up. |
+| 2 | With **Waitlist sign-ups when a shift is full** on, sign up a group of 5 there. | Saved as **Waitlisted** (4 places left). A single person signed up next is Signed up. |
 | 3 | On the schedule's first shift, sign up a person and tick **Standing**. | Within seconds the person is Signed up, Standing, on every later shift of the schedule. |
 | 4 | Click **Create Shifts Now** after raising the horizon to 10 weeks. | The new shifts also have the standing person. |
 | 5 | Cancel the person's sign-ups from week 5 on, then create shifts again. | No new sign-ups for them. |
@@ -433,13 +433,13 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | With **Guardian consent required** off, sign them up. | Saved; **Consent Needed** unticked; no new onboarding step. Delete the sign-up. |
+| 1 | With **Flag minors who need guardian consent** off, sign them up. | Saved; **Consent Needed** unticked; no new onboarding step. Delete the sign-up. |
 | 2 | Turn it on and sign them up again. | Saved, **Consent Needed** ticked; their **Volunteer Readiness** card shows **Guardian consent**, Not started. |
 | 3 | Sign them up for a second shift. | Flagged again, and still one Guardian consent step. |
 | 4 | Complete the step with a **Guardian**, today's Completed Date and an Expires a year out; sign them up for a third shift. | Not flagged. |
-| 5 | Set **Minor age** to 14 and sign up another 15-year-old with no consent. | Not flagged. |
+| 5 | Set **Age under which consent is needed** to 14 and sign up another 15-year-old with no consent. | Not flagged. |
 
-**Cleanup:** turn the setting off; set Minor age back to 18.
+**Cleanup:** turn the setting off; set Age under which consent is needed back to 18.
 
 ## T-VOL-29: Background Check Details
 
@@ -465,8 +465,8 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 | 2 | On the job tick **Show on Public Page**, paste the form's ID in **Sign-Up Form**; reload. | Both shifts are listed, soonest first. As a staff user the two fields are read only. |
 | 3 | Open a shift. | The job's description, the shift's day, time and place, places left and the form. No names of people booked. |
 | 4 | Fill the form with C's name and email and send. | The confirmation shows. As the admin, C has a Signed up sign-up on that shift and no duplicate contact. |
-| 5 | Fill the shift up, then reload its page with **Waitlist when full** off. | Sign-up is closed. Turn the waitlist on: the form shows and a new sign-up is Waitlisted. |
-| 6 | Set **Self-service profile form** to the profile form; run `VolunteerReminderBatch.startMorning();` with C's shift inside the reminder window. | C's reminder ends with a personal link. |
+| 5 | Fill the shift up, then reload its page with **Waitlist sign-ups when a shift is full** off. | Sign-up is closed. Turn the waitlist on: the form shows and a new sign-up is Waitlisted. |
+| 6 | Pick the profile form in **Volunteer profile form**; run `VolunteerReminderBatch.startMorning();` with C's shift inside the reminder window. | C's reminder ends with a personal link. |
 | 7 | Open the link. | C's first name, upcoming shift, hours this year and total with their value, and the profile form. |
 | 8 | Change one character of the link's signature and open it. | The page says it is not available. |
 | 9 | On the real link, pick availability days and an emergency contact name and send. | C's Availability Days and Emergency Contact Name now hold those values. |

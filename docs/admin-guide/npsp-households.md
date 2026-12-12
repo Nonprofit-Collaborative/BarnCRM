@@ -82,7 +82,7 @@ contact and custom name go back to what they were.
 ## Then Turn On Households
 
 While NPSP households are in use, BarnCRM's **Households** cannot be turned on: saving **Turn
-on households** says why, and Start BarnCRM does not offer it. Otherwise a
+on households** says why, and Turn On BarnCRM does not offer it. Otherwise a
 new person could get a BarnCRM household and an NPSP household at once, and NPSP's household
 rollups, soft credits and Opportunity accounts would drift apart from BarnCRM's.
 

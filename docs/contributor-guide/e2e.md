@@ -21,8 +21,8 @@ It runs locally only, like the org gate. CI never runs it: it needs a signed-in 
   the org (module not deployed), a tab hidden for the running user (feature off), and the
   Salesforce-only Reports and Dashboards tabs.
 - `e2e/newer-pages.spec.js`: deeper checks for the newer pages: Advanced Reporting home and
-  its dashboards, Advanced Reporting under Data in BarnCRM Settings, Payments Setup, Address
-  Verification Setup, and Org Checkup showing Run Remaining Checks exactly when a run left
+  its dashboards, Advanced Reporting under Data in BarnCRM Settings, Payments Setup,
+  and Org Checkup showing Run Remaining Checks exactly when a run left
   checks. Nothing in the smoke tests saves a record; opening pages is the only change they make.
 - `e2e/workflows/*.spec.js`: the workflow tests, one file per package or area, about 30
   journeys (a household, an import, a duplicate merge, a gift batch, a volunteer sign-up, a form
@@ -85,7 +85,9 @@ the namespaced, every package run) and never on a sandbox with real data. The su
 any test data a test could not clean up, with its marker.
 
 The alias is any sf CLI alias for a test org whose default user has the BarnCRM admin permission
-sets. Use `barn-sales` for development runs; never point it at a production org or a sandbox
+sets, where BarnCRM is turned on (Getting Started, Turn On BarnCRM), a default fund is set and
+the default user's profile has the Household record type visible (no BarnCRM permission set gives
+it, by design; the household merge and rollup tests create households through the API). Use `barn-sales` for development runs; never point it at a production org or a sandbox
 you have not been cleared to open. The script prints a pass, fail and skip count, the skip
 reasons, and each failure. Full results are in `e2e-results/results.json`, with a screenshot of
 each failure under `e2e-results/artifacts/`. The smoke tests take a few minutes on `barn-sales`;

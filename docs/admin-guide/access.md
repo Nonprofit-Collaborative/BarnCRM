@@ -38,7 +38,7 @@ so it is listed only where Fundraising is installed, which makes four:
 
 | Role | Who it is for | What it gives |
 |---|---|---|
-| BarnCRM Admin | The person who configures the app, usually you | Everything, including BarnCRM Settings, saving Custom Metadata, matching logic and setting up Create New Field in an import |
+| BarnCRM Admin | The person who configures the app, usually you | Everything, including BarnCRM Settings, saving Lists You Can Add To, matching logic and setting up Create New Field in an import |
 | Fundraising Staff (with Fundraising) | Development and fundraising staff | Day to day work with people, households, and giving, including the Fundraising Staff Access permission set |
 | Team Member | Staff, members, or volunteers who do the day to day work | Day to day work with people, households, and organizations, plus each installed module's staff access (programs, volunteer shifts and hours, and so on) |
 | Read Only | Board members, auditors, and anyone who should look but not change | Read access, no editing |
@@ -114,12 +114,12 @@ above need Read, and Edit where people change them, from the profile as well.
 
 ## Who Can Create Organizations
 
-Every BarnCRM role gives BarnCRM's own **BarnCRM Organization** record type. Under the role
+Every BarnCRM role gives BarnCRM's own **Organization** record type. Under the role
 cards, a **Who Can Create Organizations** box on the Access page says who can create
 organizations with the record type chosen in
 **Record type for organizations** ([BarnCRM Settings](barncrm-settings.md#record-type-for-organizations)):
 
-- **BarnCRM Organization** or **No record type**: everyone with the Admin or Team Member role
+- **Organization** (BarnCRM's own) or **No record type**: everyone with the Admin or Team Member role
   and Create on Accounts (see the table above). Nothing else to do.
 - **A record type of your org's own**: BarnCRM's roles do not give it. People need it from their
   profile's Record Type Settings or from a permission set of your own. The page names the record
@@ -236,7 +236,7 @@ Core's seven are always listed:
 | BarnCRM Bulk Delete | Delete many records at once from a Record Finder query, with undo from the Recycle Bin. Includes Record Finder and Export, so nothing else is needed. Marked with a warning. |
 | BarnCRM Erase People | Erase a person on their request (the right to be forgotten), which cannot be undone. Marked with a warning. |
 | BarnCRM Duplicate Manager | Review suggested duplicate people and households, including reading the **Review** list on the Duplicate Manager tab (scanning, dismissing and merging there stay with BarnCRM Admin). Works only for people with a Sales Cloud or Service Cloud license. |
-| BarnCRM Metadata Admin | Save changes on the Custom metadata page of BarnCRM Settings and in matching logic, which change the org's configuration. BarnCRM Admin already includes this, so it is only for someone who is not a BarnCRM Admin. |
+| BarnCRM Metadata Admin | Save changes on the Lists You Can Add To panel of BarnCRM Settings and in matching logic, which change the org's configuration. BarnCRM Admin already includes this, so it is only for someone who is not a BarnCRM Admin. |
 | Sample Data | Open the **Sample Data** tab and see what sample data is loaded. Loading and removing it also need **Manage BarnCRM Settings**. BarnCRM Admin already includes it, so it is only for someone who is not a BarnCRM Admin. |
 
 A module's sets are listed after them, only where that module is installed:
@@ -301,10 +301,12 @@ The tool tabs come with the role or extra permission that opens the tool:
 
 Every BarnCRM role shows the BarnCRM app and the Households tab, and BarnCRM Admin also shows
 BarnCRM Admin Console. A tool's tab shows even while the tool is turned off in BarnCRM Settings:
-its page then says the tool is off and that an administrator can turn it on there.
+its page then says the tool is off, names the switch that turns it on and the BarnCRM Settings
+section it is in, and gives anyone who holds Manage BarnCRM Settings an **Open BarnCRM Settings**
+button that goes straight to that section.
 
-The one tab BarnCRM gives itself is the account tab the **Account tabs** setting chooses (see
-[BarnCRM Settings](barncrm-settings.md#account-tabs)). Its two sets are never listed on this
+The one tab BarnCRM gives itself is the account tab the **Tab people use for organizations** setting chooses (see
+[BarnCRM Settings](barncrm-settings.md#tab-people-use-for-organizations)). Its two sets are never listed on this
 page, grant nothing but the tab, and need nobody to hold Assign Permission Sets.
 
 ## What Still Needs Setup

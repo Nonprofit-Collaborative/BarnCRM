@@ -42,19 +42,27 @@
 
         <section class="slds-var-m-bottom_medium" data-id="months">
           <h2 class="slds-text-heading_small slds-var-m-bottom_x-small">{labels.months}</h2>
-          <ul>
-            <template for:each={months} for:item="row">
-              <li key={row.key} class="slds-grid slds-grid_vertical-align-center slds-var-m-bottom_xx-small">
-                <span class="slds-size_1-of-4">{row.label}</span>
-                <span class="slds-size_2-of-4">
-                  <lightning-progress-bar value={row.share} size="medium"></lightning-progress-bar>
-                </span>
-                <span class="slds-size_1-of-4 slds-text-align_right">
-                  <lightning-formatted-number value={row.total} format-style="currency"></lightning-formatted-number>
-                </span>
-              </li>
-            </template>
-          </ul>
+          <template lwc:if={monthsTooLarge}>
+            <p class="slds-text-color_weak" data-id="months-too-large">{labels.monthsTooLarge}</p>
+          </template>
+          <template lwc:else>
+            <ul>
+              <template for:each={months} for:item="row">
+                <li key={row.key} class="slds-grid slds-grid_vertical-align-center slds-var-m-bottom_xx-small">
+                  <span class="slds-size_1-of-4">{row.label}</span>
+                  <span class="slds-size_2-of-4">
+                    <lightning-progress-bar value={row.share} size="medium"></lightning-progress-bar>
+                  </span>
+                  <span class="slds-size_1-of-4 slds-text-align_right">
+                    <lightning-formatted-number
+                      value={row.total}
+                      format-style="currency"
+                    ></lightning-formatted-number>
+                  </span>
+                </li>
+              </template>
+            </ul>
+          </template>
         </section>
 
         <template lwc:if={hasUnmatched}>

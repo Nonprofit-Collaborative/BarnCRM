@@ -26,4 +26,8 @@
     <values><field>Description__c</field><value xsi:type="xsd:string">Move records from NPSP, Nonprofit Cloud, Volunteers for Salesforce, PMM, Outbound Funds or Memberships Essentials into BarnCRM, step by step, and adopt NPSP or Nonprofit Cloud households.</value></values>
     <values><field>Sort_Order__c</field><value xsi:type="xsd:double">0.5</value></values>
     <values><field>Help_Path__c</field><value xsi:type="xsd:string">migration-assistant.md</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Move records from NPSP, Nonprofit Cloud, Volunteers for Salesforce and similar packages into BarnCRM, step by step.</value>
+  </values>
 </CustomMetadata>

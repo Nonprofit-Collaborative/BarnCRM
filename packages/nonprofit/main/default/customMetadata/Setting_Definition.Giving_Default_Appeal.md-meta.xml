@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <label>Default appeal</label>
+    <label>Appeal filled in on Quick Gift Entry</label>
     <protected>true</protected>
     <values>
         <field>Setting_Key__c</field>
@@ -20,7 +20,7 @@
     </values>
     <values>
         <field>Box__c</field>
-        <value xsi:type="xsd:string">Gift Defaults</value>
+        <value xsi:type="xsd:string">Gift Entry and Online Giving</value>
     </values>
     <values>
         <field>Module__c</field>
@@ -40,10 +40,14 @@
     </values>
     <values>
         <field>Description__c</field>
-        <value xsi:type="xsd:string">The appeal proposed on a new gift when the entry form does not name one. Search for the appeal by name, or leave it empty.</value>
+        <value xsi:type="xsd:string">The appeal filled in for you on Quick Gift Entry when you start a new gift. You can change it on any gift. It applies only to Quick Gift Entry, not to gifts made another way, and only while the appeal is active. Search for the appeal by name, or leave it empty.</value>
     </values>
     <values>
         <field>Help_Path__c</field>
         <value xsi:type="xsd:string">appeals.md</value>
     </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Quick Gift Entry starts each new gift with this appeal, which staff can change. Leave empty for none.</value>
+  </values>
 </CustomMetadata>

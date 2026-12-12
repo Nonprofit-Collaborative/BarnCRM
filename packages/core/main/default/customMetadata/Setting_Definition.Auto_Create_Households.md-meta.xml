@@ -11,6 +11,14 @@
     <value xsi:type="xsd:string">When you save a new person with no household, one is created for them and named from your patterns. It works the same way whichever way people belong to a household, and whether your org stores people as contacts or as accounts. Turn it off and no new person gets a household, which Org Checkup reports.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Gives each new person saved without a household a household of their own, named from your patterns.</value>
+  </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Households_Enabled=true</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">households.md</value>
   </values>

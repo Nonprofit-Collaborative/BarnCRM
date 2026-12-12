@@ -133,7 +133,7 @@ public with sharing class VolunteerSignupService {
 					Volunteer_Shift__c = shift.Id,
 					Volunteer_Job__c = shift.Volunteer_Job__c,
 					Volunteer_Signup__c = signup.Id,
-					Date_Worked__c = shift.Start_Time__c.date(),
+					Date_Worked__c = ShiftScheduleService.orgDate(shift.Start_Time__c),
 					Hours__c = hours
 				)
 			);

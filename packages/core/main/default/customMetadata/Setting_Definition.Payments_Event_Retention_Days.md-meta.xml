@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <label>Days to keep payment events</label>
+    <label>Days to keep processor messages</label>
     <protected>true</protected>
     <values><field>Setting_Key__c</field><value xsi:type="xsd:string">Event_Retention_Days__c</value></values>
     <values><field>Settings_Object__c</field><value xsi:type="xsd:string">Payments_Settings__c</value></values>
@@ -21,4 +21,12 @@
     <values><field>Max_Value__c</field><value xsi:type="xsd:double">3650</value></values>
     <values><field>Help_Path__c</field><value xsi:type="xsd:string">payments.md</value></values>
     <values><field>Default_Value__c</field><value xsi:type="xsd:string">365</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Processed messages from Stripe or PayPal are deleted nightly after this many days; unprocessed ones are kept. Default 365.</value>
+  </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Payments_Enabled=true</value>
+  </values>
 </CustomMetadata>

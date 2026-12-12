@@ -15,6 +15,10 @@
     <value xsi:type="xsd:string">Every automation switch is on the Automation tab: turn individual pieces of automation off and on, and pause all of them for a set time while you load or correct data in bulk.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Turn individual automations off and on, or pause them all for a set time while you load or fix data.</value>
+  </values>
+  <values>
     <field>Navigation_Target__c</field>
     <value xsi:type="xsd:string">Automation_Control</value>
   </values>

@@ -20,7 +20,7 @@ Three things to know first:
 - **Everyone sees only what they may.** A segment runs with the person's own access, so the
   same segment shows a fundraiser only the donors and fields they can see.
 - **There are no settings.** Nothing to switch on in BarnCRM Settings. The export row limit
-  is Record Finder's own (**BarnCRM Settings**, General, Limits and Retention, **Export row limit**).
+  is Record Finder's own (**BarnCRM Settings**, General, Limits and Retention, **Most rows in a Record Finder export**).
 
 ## Who Can Use It
 

@@ -5,15 +5,11 @@ import saveMap from '@salesforce/apex/MapController.saveMap';
 import renameMap from '@salesforce/apex/MapController.renameMap';
 import deleteMap from '@salesforce/apex/MapController.deleteMap';
 import mapUsers from '@salesforce/apex/MapController.mapUsers';
-import UNEXPECTED_ERROR from '@salesforce/label/c.Core_UnexpectedError';
 import CANCEL from '@salesforce/label/c.Core_CmdtManager_CancelButton';
 import BarnConfirmModal from 'c/barnConfirmModal';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
+import { bodyMessage as errorText } from 'c/findCsv';
 import { format } from 'c/mapDocument';
-
-function errorText(error) {
-  return (error && error.body && error.body.message) || UNEXPECTED_ERROR;
-}
 
 /**
  * The Saved Maps panel of Data Manager (admin guide mapper.md): every saved

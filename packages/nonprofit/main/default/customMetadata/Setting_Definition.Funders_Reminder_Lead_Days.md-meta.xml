@@ -50,4 +50,12 @@
         <field>Default_Value__c</field>
         <value xsi:type="xsd:string">14</value>
     </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">How many days before a grant requirement is due its reminder goes out, 1 to 90. Default 14.</value>
+  </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Funders_Reminder_Tasks_Enabled=true|Funders_Reminder_Emails_Enabled=true</value>
+  </values>
 </CustomMetadata>

@@ -24,7 +24,7 @@ once:
 1. Create at least one fund and mark it as the default (see the Funds page). A gift saved
    without a designation goes there.
 2. Open **BarnCRM Settings**, choose **Fundraising**, and check the settings on that page:
-   **Default fund**, **Default appeal** (optional), and **Auto-create household soft credits**.
+   **Default fund**, **Appeal filled in on Quick Gift Entry** (optional), and **Soft credit other household members**.
 
 Then give your fundraising staff the **Fundraising Staff** role on the Access page: it
 includes the **Fundraising Staff Access** permission set. Give yourself **Fundraising Admin**. People who only

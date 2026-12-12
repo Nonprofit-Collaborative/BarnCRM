@@ -113,17 +113,17 @@ Test contacts for the delete scripts: create three contacts with first names `De
 
 **Cleanup:** keep the contacts for T-BULK-07 and T-BULK-08, then delete them and their households.
 
-## T-BULK-07: Bulk Delete Run Limit
+## T-BULK-07: Most Records One Bulk Delete Removes
 
 **Purpose:** confirm a delete over the run limit is refused before it starts.
 **Prerequisites:** admin with **BarnCRM Bulk Delete**; the three `Bulkdeltest` contacts.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **General**, **Limits and Retention**, set **Bulk delete run limit** to `2`, and save. | Saved. |
+| 1 | Open **BarnCRM Settings**, **General**, **Limits and Retention**, set **Most records one bulk delete removes** to `2`, and save. | Saved. |
 | 2 | In Record Finder, run the `Bulkdeltest` query, select **Bulk Delete**, then **Preview**. | Refused: "More than 2 records match, the run limit for one bulk delete. Narrow the query, or run it in parts." Nothing is deleted. |
 
-**Cleanup:** set **Bulk delete run limit** back to `10000`.
+**Cleanup:** set **Most records one bulk delete removes** back to `10000`.
 
 ## T-BULK-08: Delete by File
 
@@ -206,12 +206,12 @@ Test contacts for the delete scripts: create three contacts with first names `De
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | In BarnCRM Settings, **General**, **Limits and Retention**, set **Bulk Editor run limit** to `10`. Open **Bulk Editor**, choose **Contact**, with no condition. | **Matching Records** shows 11 with an **Over the Limit** badge and a warning that more records match than the 10 one run may change. **Preview** is disabled. |
-| 2 | Set **Bulk Editor run limit** back to `48000` and reload **Bulk Editor**. Choose **Contact**, choose **Title**, **Set To**, type `x`, and press **Preview**. | The table lists 25 contacts. |
+| 1 | In BarnCRM Settings, **General**, **Limits and Retention**, set **Most records one Bulk Editor run changes** to `10`. Open **Bulk Editor**, choose **Contact**, with no condition. | **Matching Records** shows 11 with an **Over the Limit** badge and a warning that more records match than the 10 one run may change. **Preview** is disabled. |
+| 2 | Set **Most records one Bulk Editor run changes** back to `48000` and reload **Bulk Editor**. Choose **Contact**, choose **Title**, **Set To**, type `x`, and press **Preview**. | The table lists 25 contacts. |
 | 3 | Press **Run Bulk Editor**. | The confirmation has a field "Type N to confirm" (N is the count), and **Run** stays disabled until N is typed. Press **Cancel**. |
 | 4 | Add the condition **Last Name** **equals** `Garcia`, choose **Title** **Clear**, and press **Preview**. | Every **Title** cell that is already empty is not shaded and shows only "(blank)"; the line under the table counts them. |
 
-**Cleanup:** check **Bulk Editor run limit** reads 48,000.
+**Cleanup:** check **Most records one Bulk Editor run changes** reads 48,000.
 
 ## T-BULK-13: Bulk Editor Steps and Permissions
 
@@ -323,7 +323,7 @@ Test contacts for the delete scripts: create three contacts with first names `De
 ## T-BULK-19: Scheduled Backup Sets
 
 **Purpose:** confirm a Backup Set's schedule is saved and kept, the nightly Backup Sets step starts only the sets due, and a scheduled set keeps only its newest runs' files.
-**Prerequisites:** T-BULK-17's admin, contacts and saved query `Baktest people` added to Backup Sets; the nightly jobs scheduled (BarnCRM Settings, General, Nightly Jobs). A second saved query `Baktest other` added to Backup Sets. In BarnCRM Settings, Org Optimizer, Limits and Retention, **Backup runs kept** set to 2.
+**Prerequisites:** T-BULK-17's admin, contacts and saved query `Baktest people` added to Backup Sets; the nightly jobs scheduled (BarnCRM Settings, General, Nightly Jobs). A second saved query `Baktest other` added to Backup Sets. In BarnCRM Settings, Org Optimizer, Limits and Retention, **Backup runs to keep in Files** set to 2.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -335,7 +335,7 @@ Test contacts for the delete scripts: create three contacts with first names `De
 | 6 | Turn the nightly jobs' **Backup Sets** step off. Reopen Backup Sets. | A warning says the nightly jobs are not scheduled or their Backup Sets step is off. Turn the step back on. |
 | 7 | **Edit Schedule** on `Baktest people`, choose **Not scheduled**, **Save Schedule**, then **Run Now** twice. | Every run keeps its file: a set run only on demand keeps every file. |
 
-**Cleanup:** delete the runs' files and `Baktest other`; set **Backup runs kept** back to 7; then T-BULK-17's cleanup.
+**Cleanup:** delete the runs' files and `Baktest other`; set **Backup runs to keep in Files** back to 7; then T-BULK-17's cleanup.
 
 ## T-BULK-20: Off-Platform Backups and Archives
 
@@ -346,13 +346,13 @@ Test contacts for the delete scripts: create three contacts with first names `De
 |---|---|---|
 | 1 | Without BarnCRM Integration Builder installed, open Backup Sets and press **Edit Schedule**. Open Record Finder, archive any query (Data Manager, **Archive by Query**) up to **Preview**. | No **Save To** choice; a note says to install BarnCRM Integration Builder and set up a backup destination. The archive panel shows the same note and no send option. |
 | 2 | With the Integration Builder set up, **Edit Schedule** on `Baktest people`, choose **Daily** and **Files and backup destination**, **Save Schedule**, then **Run Now**. | **Recent Runs** shows "Sending to backup destination", then "Sent to backup destination". The endpoint received one CSV file per part, named as in Files. The files are still in Files. |
-| 3 | In BarnCRM Settings, Org Optimizer, turn on **Remove Files copy after sending**. **Run Now** again. | Once sent, the run's file link is gone and its log says the files were removed from Files. |
+| 3 | In BarnCRM Settings, Org Optimizer, turn on **Delete backup files once sent elsewhere**. **Run Now** again. | Once sent, the run's file link is gone and its log says the files were removed from Files. |
 | 4 | Make the endpoint refuse uploads (or point the connection's path at a place it refuses). **Run Now**. | The run shows "Not all sent: the next scheduled run tries again"; the Error Log has an Error naming the file and the endpoint's answer; the file stays in Files even with step 3's setting on. |
 | 5 | Let the endpoint accept uploads again. In BarnCRM Settings, General, Nightly Jobs, **Run Now** on **Backup Sets**. | The waiting run becomes "Sent to backup destination". |
 | 6 | Archive three test contacts with **Send the file to your backup destination before deleting** ticked while the endpoint refuses uploads. | The job ends **Failed**; its log says the file was not sent so nothing was deleted; the three contacts remain; the file is in Files. |
 | 7 | Repeat step 6 with the endpoint accepting uploads. | The log says the files were sent, then the delete runs and the three contacts are deleted. |
 
-**Cleanup:** turn **Remove Files copy after sending** off; set `Baktest people` back to **Not scheduled** and **Files**; delete the endpoint's test files and the runs' files; then T-BULK-17's cleanup.
+**Cleanup:** turn **Delete backup files once sent elsewhere** off; set `Baktest people` back to **Not scheduled** and **Files**; delete the endpoint's test files and the runs' files; then T-BULK-17's cleanup.
 ## T-BULK-21: Archive Rules to the Big Object
 
 **Purpose:** confirm an archive rule copies records into the Archived Record big object before deleting them, keeps records changed during the run, counts archived rows, runs on its schedule, empties the Recycle Bin only when chosen, and skips a scheduled rule whose owner lost access. A record given a related record between its copy and its delete is kept live; the Apex tests cover that timing.
@@ -430,10 +430,10 @@ Test contacts for the delete scripts: create three contacts with first names `De
 | 1 | In **Archive Rules**, press **Preview and Run** on `Arcbak`, type `2` and press **Run Now**. | The message says the backup is saved first. Until it is saved, **Run Now** stays off for the rule. |
 | 2 | Open **Backup Sets** and look under **Recent Runs**. | A **Backup** run named `Arcbak` is Complete with 2 records; its log says the archive has started. Files holds a Contact file and a Task file for it. |
 | 3 | Back in **Archive Rules**, wait for the run to end. | The Archive run is Complete with 2 records moved; its log says they were backed up first. Both contacts are in **Archived Records**. |
-| 4 | In **BarnCRM Settings**, **Import**, tick **Skip backup before archive**, then press **Cancel** in the dialog. | The dialog **Turn This Setting On?** says archiving without a backup is riskier. After Cancel the box is unticked and nothing is saved. |
+| 4 | In **BarnCRM Settings**, **Org Optimizer**, tick **Archive without backing up first**, then press **Cancel** in the dialog. | The dialog **Turn This Setting On?** says archiving without a backup is riskier. After Cancel the box is unticked and nothing is saved. |
 | 5 | Tick it again, press **Turn On**, then save. | The box stays ticked; under it: "Turned on by" your name with today's date and time. **Recent Changes** lists the change with your name. |
 | 6 | Create `Arcbak Three`, then run `Arcbak` again. | No Backup run is added. The Archive run starts at once; its log says it started without a backup and who turned the setting on. |
-| 7 | Untick **Skip backup before archive** and save. | No dialog. The "Turned on by" line is gone; **Recent Changes** keeps both changes. |
+| 7 | Untick **Archive without backing up first** and save. | No dialog. The "Turned on by" line is gone; **Recent Changes** keeps both changes. |
 | 8 | Edit the saved query `Arcbak` to use a field you then delete, and run the rule. | The backup fails; the rule's run is **Failed** with the reason, nothing is archived or deleted, and the Error Log has an entry from ArchiveBackupGate. |
 
 **Cleanup:** restore or delete the archived `Arcbak` contacts, delete their backup files from Files, and remove the rule, saved query and test field.

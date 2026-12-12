@@ -25,4 +25,8 @@
     <values><field>Description__c</field><value xsi:type="xsd:string">Each form is set up on its own record: its questions, where answers are saved, its rules and whether it is published. Open Forms to build or change one.</value></values>
     <values><field>Sort_Order__c</field><value xsi:type="xsd:double">10</value></values>
     <values><field>Help_Path__c</field><value xsi:type="xsd:string">forms.md</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Each form is built on its own record. Open Forms to build or change one.</value>
+  </values>
 </CustomMetadata>

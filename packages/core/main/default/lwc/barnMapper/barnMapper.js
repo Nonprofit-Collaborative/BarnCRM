@@ -5,7 +5,6 @@ import getTargetFields from '@salesforce/apex/MapController.getTargetFields';
 import previewMap from '@salesforce/apex/MapController.previewMap';
 import listObjects from '@salesforce/apex/FindController.listObjects';
 import getObjectInfo from '@salesforce/apex/QueryFieldCatalog.getObjectInfo';
-import UNEXPECTED_ERROR from '@salesforce/label/c.Core_UnexpectedError';
 import GUESS_BADGE from '@salesforce/label/c.Core_Import_GuessBadge';
 import GUESS_ACCEPT from '@salesforce/label/c.Core_Import_GuessAccept';
 import GUESS_ACCEPT_ALL from '@salesforce/label/c.Core_Import_GuessAcceptAll';
@@ -31,6 +30,7 @@ import { dragMessages, dragInstructions } from 'c/barnDragText';
 import { score } from 'c/importFieldPicker';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
 import { keepInnerChangesInside } from 'c/barnFormat';
+import { bodyMessage as errorText } from 'c/findCsv';
 import {
   autoMatch,
   columnSentence,
@@ -77,10 +77,6 @@ const STEP_WORDS = {
 };
 /** Field types whose values a match by field may compare. */
 const MATCH_TYPES = ['string', 'email', 'phone'];
-
-function errorText(error) {
-  return (error && error.body && error.body.message) || UNEXPECTED_ERROR;
-}
 
 function lowerFirst(text) {
   const value = String(text || '');

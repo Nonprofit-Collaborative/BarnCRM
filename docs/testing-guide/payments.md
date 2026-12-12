@@ -145,7 +145,7 @@ Open the debug log and copy the `checkoutUrl` value into a browser.
 ## T-PAY-09: Automatic Recurring Payments With Stripe
 
 **Purpose:** confirm a subscription's first payment, a renewal, a failed charge, a card update and a cancellation.
-**Prerequisites:** admin; T-PAY-03's Stripe webhook with `invoice.paid`, `invoice.payment_failed` and `customer.subscription.deleted` added; **Automatic recurring payments** on in BarnCRM Settings, Payments.
+**Prerequisites:** admin; T-PAY-03's Stripe webhook with `invoice.paid`, `invoice.payment_failed` and `customer.subscription.deleted` added; **Charge recurring payments automatically** on in BarnCRM Settings, Payments.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -158,9 +158,9 @@ Open the debug log and copy the `checkoutUrl` value into a browser.
 | 7 | Run with `'subscriptionId' => 'I-NOTSTRIPE'` and no customer. | Refused: only a Stripe subscription has a card page. |
 | 8 | Cancel the subscription in Stripe; process. | Payment Events shows `customer.subscription.deleted` **Applied**; no payment changes. |
 | 9 | With PayPal connected (T-PAY-06), run the snippet with `'processor' => 'PayPal', 'interval' => 'month', 'intervalCount' => 1` added. | A one-time `checkoutUrl` on `sandbox.paypal.com`; the payment has no **Subscription Id**. |
-| 10 | Turn **Automatic recurring payments** off and repeat step 1. | A one-off checkout: Stripe's page shows no "monthly". |
+| 10 | Turn **Charge recurring payments automatically** off and repeat step 1. | A one-off checkout: Stripe's page shows no "monthly". |
 
-**Cleanup:** turn Automatic recurring payments off.
+**Cleanup:** turn Charge recurring payments automatically off.
 
 ## T-PAY-10: Payment Dates Use the Org's Time Zone
 
@@ -176,17 +176,17 @@ Open the debug log and copy the `checkoutUrl` value into a browser.
 
 ## T-PAY-11: Payment Events Kept
 
-**Purpose:** confirm the setting Days to keep payment events shows its default and the nightly Record Cleanup deletes only processed events past it.
+**Purpose:** confirm the setting Days to keep processor messages shows its default and the nightly Record Cleanup deletes only processed events past it.
 **Prerequisites:** admin.
 **Smoke:** no
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Payments**. | **Days to keep payment events** shows 365. |
+| 1 | Open **BarnCRM Settings**, **Payments**. | **Days to keep processor messages** shows 365. |
 | 2 | Enter 10 and save, then 60 and save. | 10 is refused with a message naming the range 30 to 3650; 60 is saved. |
 | 3 | Ask a developer to run the nightly Record Cleanup in the test org with events older than 60 days in place (or see the Apex test `PaymentEventCleanupTest`). | Applied, Ignored, Rejected and Failed events older than 60 days are deleted; newer ones and every **Received** event stay. Payments are unchanged. |
 
-**Cleanup:** set **Days to keep payment events** back to 365.
+**Cleanup:** set **Days to keep processor messages** back to 365.
 
 ## T-PAY-12: One Processor's Outage Never Holds Up the Other
 

@@ -11,6 +11,10 @@
     <value xsi:type="xsd:string">Leave this empty to send the digest to everyone with the Manage BarnCRM Settings permission, or list the email addresses of the users who should get it, separated by commas. Each address has to belong to an active user of your Salesforce: the digest is never sent outside it.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Leave empty to email everyone with Manage BarnCRM Settings, or list active users' email addresses, separated by commas.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">error-log.md</value>
   </values>

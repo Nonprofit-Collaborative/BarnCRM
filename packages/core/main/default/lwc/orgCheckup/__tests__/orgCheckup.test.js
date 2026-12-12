@@ -43,7 +43,7 @@ describe('c-org-checkup', () => {
     const element = await render();
 
     const shell = one(element, 'c-barn-page-shell');
-    expect(shell.title).toBe('c.Core_HealthCheck_OrgCheckupTitle');
+    expect(shell.title).toBe('c.Core_HealthCheck_Title');
     expect(shell.purpose).toBe('c.Core_OrgOptimizer_HealthCheckIntro');
     await expectAccessible(element);
   });

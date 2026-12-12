@@ -41,11 +41,11 @@ measures the release you are installing, against your org.
 and every section on it (Data Quality, Field Usage, Access Explorer and the rest), the
 Archive and Backup tab (Backup Sets, Archive Rules, Archived Records), the
 Advanced Duplicates tab (similar-name pairing, Auto-Merge, Merge Records), Advanced Reporting,
-Address Verification, and the Migration Assistant with the NPSP and Nonprofit Cloud household
-tools. It is about 385,000 characters of Apex (comments left out), 64 custom labels and two
+and the Migration Assistant with the NPSP and Nonprofit Cloud household
+tools. It is about 340,000 characters of Apex (comments left out), 63 custom labels and two
 custom objects (the saved field usage counts and the archive big object). Without it there is
 no Org Optimizer tab, no Archive and Backup tab, no Advanced Duplicates tab,
-no Advanced Reporting, no Address Verification and no Migration Assistant; the rest of BarnCRM
+no Advanced Reporting and no Migration Assistant; the rest of BarnCRM
 works as before (see [Org Optimizer](org-optimizer.md#2-where-it-comes-from)).
 
 **More room for Apex code.** If the pre-check says your Apex code will not fit, install fewer
@@ -96,7 +96,7 @@ once: in Setup, search for **Apex Settings**, check **Deploy Metadata from Non-C
 Versions via Apex**, and save. Do it before installing, so the install's own setup can save
 its settings. If you install first, BarnCRM runs on its defaults, every save on BarnCRM Settings
 says it was refused, and Org Checkup reports **Setup never ran for** Core: turn the setting on,
-then choose **Finish Setup** on that finding. The same setting lets Start BarnCRM and Org
+then choose **Finish Setup** on that finding. The same setting lets Turn On BarnCRM and Org
 Checkup add **Log a Call**, **New Task** and **New Event** to BarnCRM's page layouts, which a
 package cannot ship. An org built by deploying the source needs no change.
 
@@ -149,7 +149,7 @@ module's row in **BarnCRM Settings**, **Modules**
 ### Step 3: Set It Up
 
 Open the BarnCRM app and follow [Getting Started](getting-started.md) on the home page. Its
-first step, **Start BarnCRM**, also schedules BarnCRM's
+first step, **Turn On BarnCRM**, also schedules BarnCRM's
 nightly run as you: a package install schedules no job, because a
 job scheduled during an install would run as Salesforce's install user, who holds no BarnCRM
 permission set.

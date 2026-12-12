@@ -166,7 +166,7 @@ const PAGE = {
   modeOptions: [
     { value: 'Real-time', label: 'Instantly' },
     { value: 'Scheduled', label: 'Every night' },
-    { value: 'Both', label: 'Both (recommended)' }
+    { value: 'Both', label: 'Instantly, and checked every night (recommended)' }
   ],
   rollups: [ROLLUP]
 };
@@ -319,7 +319,7 @@ describe('c-rollup-definitions', () => {
     expect(combobox.options).toEqual([
       { value: 'Real-time', label: 'Instantly' },
       { value: 'Scheduled', label: 'Every night' },
-      { value: 'Both', label: 'Both (recommended)' }
+      { value: 'Both', label: 'Instantly, and checked every night (recommended)' }
     ]);
     expect(combobox.value).toBe('Both');
   });

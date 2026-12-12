@@ -35,6 +35,10 @@
     <value xsi:type="xsd:string">Your organization's tax identification number, the EIN in the United States. Receipts print it so that a donor can claim the deduction.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Printed on receipts so donors can claim the deduction; the EIN in the United States.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">getting-started.md</value>
   </values>

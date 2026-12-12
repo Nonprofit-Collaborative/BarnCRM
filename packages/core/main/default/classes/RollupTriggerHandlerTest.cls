@@ -35,13 +35,7 @@ private class RollupTriggerHandlerTest {
 	}
 
 	private static Account organization(String name, Id parentId) {
-		return TestDataFactory.organization(
-			new Account(
-				Name = name,
-				ParentId = parentId,
-				RecordTypeId = AccountKindsTestData.organizationRecordTypeId()
-			)
-		);
+		return RollupTestSupport.organization(name, parentId);
 	}
 
 	private static Integer countOn(Id parentId) {

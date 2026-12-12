@@ -334,6 +334,22 @@ describe('c-custom-metadata-manager', () => {
     );
     await flush();
     expect(find(element, 'status').textContent).toBe('c.Core_CmdtManager_TurnedOn');
+    expect(find(element, 'shipped-needs-settings')).toBeNull();
+  });
+
+  it('offers no Turn Off without Manage BarnCRM Settings, and says why', async () => {
+    const switchable = types();
+    switchable[0].shippedArchivable = true;
+    switchable[0].shippedSwitch = true;
+    switchable[0].canSwitchShipped = false;
+    getTypes.mockResolvedValue(switchable);
+    const element = await build();
+
+    const shipped = find(element, 'shipped-rows');
+    expect(shipped.columns.find((column) => column.type === 'action')).toBeUndefined();
+    expect(find(element, 'shipped-needs-settings').textContent.trim()).toBe(
+      'c.Core_CmdtManager_ShippedSwitchNeedsSettings'
+    );
   });
 
   it('shows a load failure in words', async () => {

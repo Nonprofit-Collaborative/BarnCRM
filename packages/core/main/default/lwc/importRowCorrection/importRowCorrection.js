@@ -16,18 +16,11 @@ import RETRY_ROW from '@salesforce/label/c.Core_ImportRow_RetryRow';
 import RETRY_ALL from '@salesforce/label/c.Core_ImportRow_RetryAll';
 import REFRESH from '@salesforce/label/c.Core_OrgOptimizer_Refresh';
 import LOADING from '@salesforce/label/c.Core_AccessExplorer_Loading';
-import UNEXPECTED_ERROR from '@salesforce/label/c.Core_UnexpectedError';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
+import { messageFrom as errorText } from 'c/findCsv';
 
 // ImportRowProcessor.STATUS_REJECTED
 const REJECTED = 'Rejected';
-
-function errorText(error) {
-  if (error && error.body && error.body.message) {
-    return error.body.message;
-  }
-  return (error && error.message) || UNEXPECTED_ERROR;
-}
 
 /**
  * The Super Importer Row card on an import row's record page: each column's file value

@@ -401,13 +401,21 @@ public without sharing class PortalAuth {
 		if (String.isBlank(challenge)) {
 			throw new RefusalException('code_invalid');
 		}
-		List<Portal_Session__c> found = [
-			SELECT Id, Stage__c, Token_Hash__c, Code_Hash__c, Code_Expires__c, Attempts__c, Portal_Access__c
-			FROM Portal_Session__c
-			WHERE Token_Hash__c = :PortalTokens.hash(challenge)
-			WITH SYSTEM_MODE
-			LIMIT 1
-		];
+		// Locked, so parallel guesses at one code are counted one after another: the Attempts per
+		// code limit holds under load. A check that cannot get the lock is refused.
+		List<Portal_Session__c> found;
+		try {
+			found = [
+				SELECT Id, Stage__c, Token_Hash__c, Code_Hash__c, Code_Expires__c, Attempts__c, Portal_Access__c
+				FROM Portal_Session__c
+				WHERE Token_Hash__c = :PortalTokens.hash(challenge)
+				WITH SYSTEM_MODE
+				LIMIT 1
+				FOR UPDATE
+			];
+		} catch (QueryException busy) {
+			throw new RefusalException('code_invalid');
+		}
 		if (found.isEmpty() || !stages.contains(found[0].Stage__c)) {
 			throw new RefusalException('code_invalid');
 		}
@@ -415,23 +423,28 @@ public without sharing class PortalAuth {
 	}
 
 	private static Portal_Access__c accessOf(Portal_Session__c session) {
-		Portal_Access__c access = [
-			SELECT
-				Id,
-				Portal__c,
-				Person__c,
-				Person__r.Email,
-				Status__c,
-				Failed_Attempts__c,
-				Locked_Until__c,
-				Second_Factor_Enrolled__c,
-				Second_Factor_Secret__c,
-				Second_Factor_Last_Step__c
-			FROM Portal_Access__c
-			WHERE Id = :session.Portal_Access__c
-			WITH SYSTEM_MODE
-		];
-		return access;
+		// Locked for the same reason as `pending`: Failures before lockout must count every miss.
+		try {
+			return [
+				SELECT
+					Id,
+					Portal__c,
+					Person__c,
+					Person__r.Email,
+					Status__c,
+					Failed_Attempts__c,
+					Locked_Until__c,
+					Second_Factor_Enrolled__c,
+					Second_Factor_Secret__c,
+					Second_Factor_Last_Step__c
+				FROM Portal_Access__c
+				WHERE Id = :session.Portal_Access__c
+				WITH SYSTEM_MODE
+				FOR UPDATE
+			];
+		} catch (QueryException busy) {
+			throw new RefusalException('code_invalid');
+		}
 	}
 
 	private static Portal__c portalOf(Portal_Access__c access) {

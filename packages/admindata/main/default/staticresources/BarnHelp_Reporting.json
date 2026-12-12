@@ -29,7 +29,6 @@
     "Reporting_Home_Help": "Each dashboard counts and totals records across BarnCRM objects and the modules installed, including fields of related records, under filters shared by its widgets. Everything runs with your own access, so two people opening the same dashboard each see only what they may read.",
     "Reporting_Home_NoDashboards": "No Dashboards Yet",
     "Reporting_Home_NoDashboardsHelp": "A dashboard shows here once its module is installed and you can read its records.",
-    "Reporting_Home_OpenNamed": "Open {0}",
     "Reporting_Home_Purpose": "Dashboards across your BarnCRM records",
     "Reporting_Home_Title": "Advanced Reporting",
     "Reporting_Home_WidgetCount": "{0} widgets",

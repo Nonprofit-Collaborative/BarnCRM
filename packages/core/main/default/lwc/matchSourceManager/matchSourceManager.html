@@ -37,6 +37,11 @@
         {labels.readOnly}
       </p>
     </template>
+    <template lwc:if={showSwitchBlocked}>
+      <p class="slds-text-body_small slds-var-m-bottom_small" data-id="shipped-needs-settings">
+        {labels.shippedNeedsSettings}
+      </p>
+    </template>
     <template lwc:if={canEdit}>
       <lightning-button
         data-id="add"
@@ -56,7 +61,7 @@
                 <template lwc:if={source.shipped}>
                   <c-barn-status-badge status="info" label={labels.shipped} data-id="shipped"></c-barn-status-badge>
                 </template>
-                <template lwc:if={showReadOnly}>
+                <template lwc:if={source.showsStatus}>
                   <c-barn-status-badge
                     status={source.statusTone}
                     label={source.statusText}
@@ -66,7 +71,7 @@
               </div>
               <p class="slds-text-body_small" data-id="summary">{source.summary}</p>
             </div>
-            <template lwc:if={canEdit}>
+            <template lwc:if={source.canToggle}>
               <div class="slds-col slds-no-flex">
                 <lightning-input
                   type="toggle"

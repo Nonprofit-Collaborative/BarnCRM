@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <label>Invoice payment return page</label>
+    <label>Page clients see after paying online</label>
     <protected>true</protected>
     <values><field>Setting_Key__c</field><value xsi:type="xsd:string">Invoice_Return_Url__c</value></values>
     <values><field>Settings_Object__c</field><value xsi:type="xsd:string">Projects_Settings__c</value></values>
@@ -14,4 +14,12 @@
     <values><field>Sort_Order__c</field><value xsi:type="xsd:double">93</value></values>
     <values><field>Description__c</field><value xsi:type="xsd:string">The https page a client returns to after paying an invoice online, such as your website's thank you page. Default: your Salesforce My Domain address, used while this is blank.</value></values>
     <values><field>Help_Path__c</field><value xsi:type="xsd:string">projects-psa.md</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">The https page a client lands on after paying an invoice, such as your thank-you page. Empty uses your Salesforce address.</value>
+  </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Projects_Online_Payments_Enabled=true</value>
+  </values>
 </CustomMetadata>

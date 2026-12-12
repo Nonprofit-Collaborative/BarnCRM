@@ -11,6 +11,10 @@
     <value xsi:type="xsd:string">Entries older than this are deleted, whatever their status, by the nightly Record Cleanup. The default is 180. Type 1 to 3,650, or 0 to keep every entry. Saving deletes nothing.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Older Error Log entries are deleted nightly whatever their status; 0 keeps every entry. Default 180.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">error-log.md</value>
   </values>

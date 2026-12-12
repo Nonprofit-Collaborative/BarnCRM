@@ -15,6 +15,9 @@ public with sharing class MatchSourceController {
 	public class View {
 		@AuraEnabled
 		public Boolean canEdit = false;
+		/** Turning a shipped source off or on changes a BarnCRM setting: Manage BarnCRM Settings too. */
+		@AuraEnabled
+		public Boolean canSwitchShipped = false;
 		@AuraEnabled
 		public List<SourceView> sources = new List<SourceView>();
 		@AuraEnabled
@@ -88,6 +91,7 @@ public with sharing class MatchSourceController {
 		try {
 			View view = new View();
 			view.canEdit = FeatureManagement.checkPermission(METADATA_PERMISSION);
+			view.canSwitchShipped = view.canEdit && FeatureManagement.checkPermission(SETTINGS_PERMISSION);
 			for (Match_Source__mdt row : MatchSourceSelector.selectAllSources()) {
 				view.sources.add(sourceView(row));
 			}

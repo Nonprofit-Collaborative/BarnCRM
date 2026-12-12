@@ -4,7 +4,7 @@
   <label>BarnCRM Auto: Accounts Tab</label>
   <description>
     Shows the standard Accounts tab and nothing else. Given and taken by BarnCRM to every
-    BarnCRM role while Account Tabs is Accounts Tab (Standard) or Both; do not assign
+    BarnCRM role while Tab people use for organizations is Salesforce Accounts tab instead or Both tabs; do not assign
     by hand.
   </description>
   <tabSettings>

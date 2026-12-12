@@ -1,7 +1,7 @@
 /**
  * Organization test data for Core and every module. A test never names the record type for
  * organizations: it asks here for the one the org uses, which is what `AccountKinds` resolves
- * in the test context (an org's own, Core's own BarnCRM Organization where the org has none,
+ * in the test context (an org's own, Core's own Organization (`BarnCRM_Organization`) where the org has none,
  * or null for No record type, which saves an account with none).
  *
  * A test must pass on any org shape, whatever record types and access the org was left with.

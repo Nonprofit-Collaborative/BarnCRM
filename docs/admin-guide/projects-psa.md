@@ -4,19 +4,18 @@
 
 The PSA (professional services automation) parts of BarnCRM Projects are for organizations that staff, bill or account for project work, such
 as a consultant running Salesforce implementations for clients, or a nonprofit that bills a
-partner for program work. **Enable PSA** ships off and hides every part while it is off; with it
+partner for program work. **Allow professional services tools** ships off and hides every part while it is off; with it
 on, each part still has its own setting and ships off, so nothing changes until you turn a part
 on. Turning Track time and budgets off also hides every part. Requests (staff-logged requests,
 shared comments and the Requests queue) stay available whether PSA is on or off. Turning PSA off
-hides the parts and keeps their records; a project's Actual Cost keeps following the Use rate
-cards setting, so no cost is recalculated.
+hides the parts and keeps their records; a project's Actual Cost keeps following the Bill and cost time by person and role setting, so no cost is recalculated.
 
 | Part | Setting | What you get |
 |---|---|---|
-| Rate cards | Use rate cards | Bill and cost rates by person and role, kept on each time entry when it is logged |
-| Timesheets and approvals | Approve time and expenses | A weekly timesheet; submit, approve or reject; approved time locked; only approved time counts |
+| Rate cards | Bill and cost time by person and role | Bill and cost rates by person and role, kept on each time entry when it is logged |
+| Timesheets and approvals | Approve timesheets before time counts | A weekly timesheet; submit, approve or reject; approved time locked; only approved time counts |
 | Expenses | Track expenses | Project expenses with a receipt, through the same approvals |
-| Resource management | Manage resources | Skills and capacity per person, resource requests, a Staffing page and weekly allocation |
+| Resource management | Plan staffing by skills and capacity | Skills and capacity per person, resource requests, a Staffing page and weekly allocation |
 | Billing and invoices | Create invoices | Billing types, invoice records, a printable invoice, Export Invoices, and Pay Online through Payments when it is on |
 | Financials and revenue | Show financials and recognize revenue | Revenue, cost and margin against budget, and recognized revenue for each closed month |
 | Change requests | Track change requests | Scope changes with hours and an amount; approved ones add to the budget |
@@ -31,15 +30,15 @@ BarnCRM Settings, **Projects** (see [Saving Your Changes](barncrm-settings.md#sa
 
 | Setting | Default | What it does |
 |---|---|---|
-| Enable PSA | Off | Shows the PSA parts below, each still turned on by its own setting, and their tiles on Projects Home. Off: every part is hidden and its records are kept. |
-| Use rate cards | Off | Rates by person and role. Off: one Hourly Rate per project. |
-| Approve time and expenses | Off | Timesheets and approvals. Off: time and expenses count as soon as they are saved. |
+| Allow professional services tools | Off | Shows the PSA parts below, each still turned on by its own setting, and their tiles on Projects Home. Off: every part is hidden and its records are kept. |
+| Bill and cost time by person and role | Off | Rates by person and role. Off: one Hourly Rate per project. |
+| Approve timesheets before time counts | Off | Timesheets and approvals. Off: time and expenses count as soon as they are saved. |
 | Track expenses | Off | The Project Expenses tab, Add Expense and expenses on the timesheet. |
-| Manage resources | Off | The Staffing page, resource requests and the allocation view. |
+| Plan staffing by skills and capacity | Off | The Staffing page, resource requests and the allocation view. |
 | Create invoices | Off | Billing Type on projects, New Invoice, the invoice actions and Export Invoices. |
 | Take invoice payments online | Off | Send Payment Link on a sent invoice. Needs Create invoices, and Payments turned on in BarnCRM Settings. |
-| Invoice payment return page | Your My Domain address | The https page a client returns to after paying online, such as your website's thank you page. While it is blank, your My Domain address is used. |
-| Invoice due days | 30 | Days from the invoice date to its due date (1 to 365). |
+| Page clients see after paying online | Your My Domain address | The https page a client returns to after paying online, such as your website's thank you page. While it is blank, your My Domain address is used. |
+| Days until an invoice is due | 30 | Days from the invoice date to its due date (1 to 365). |
 | Show financials and recognize revenue | Off | The financials card on the project page and the monthly recognized revenue rows. |
 | Track change requests | Off | New change requests are refused while it is off. Requests saved while it was on keep counting and can still be edited (see below). |
 
@@ -53,8 +52,7 @@ and approved ones already counted, keep counting toward the budget whatever the 
 
 Do this as Maria, with the sample data loaded. It takes time from logged to invoiced.
 
-1. In BarnCRM Settings, **Projects**, turn on **Enable PSA**, **Use rate cards**, **Approve time
-   and expenses** and **Create invoices**, and save.
+1. In BarnCRM Settings, **Projects**, turn on **Allow professional services tools**, **Bill and cost time by person and role**, **Approve timesheets before time counts** and **Create invoices**, and save.
 2. Open the **Project Rates** tab (BarnCRM Admin Console app) and add a rate for yourself as
    the **Person**, with a **Bill Rate** and a start date.
 3. Open **Projects Home** and click **Apply Rates**. Time logged before you turned rates on
@@ -86,7 +84,7 @@ with Projects Admin. A bookkeeper who is not a BarnCRM admin needs Projects Admi
 
 ## Rate Cards
 
-1. Turn on **Use rate cards**.
+1. Turn on **Bill and cost time by person and role**.
 2. Open the **Project Rates** tab (BarnCRM Admin Console app) and add rates. Each rate is for one
    **Person** or one **Role** (the same words as the Role on Project Assignments, such as Project
    Manager or Data Migration), with a **Bill Rate**, an optional **Cost Rate** and the dates it
@@ -104,7 +102,7 @@ person) before it is approved. With rate cards on, **Actual Cost** is the sum of
 hours times the rate it was logged at.
 
 **Actual Cost** is saved on the project and updated whenever the project or its counted time
-changes. After you turn **Use rate cards** on or off and save, every project's Actual Cost
+changes. After you turn **Bill and cost time by person and role** on or off and save, every project's Actual Cost
 follows the new setting within a few minutes (a background pass starts with the save); the
 nightly Projects step repeats the pass if one did not finish.
 
@@ -114,7 +112,7 @@ costs you; Projects Admin only).
 
 ## Timesheets and Approvals
 
-With **Approve time and expenses** on:
+With **Approve timesheets before time counts** on:
 
 - New time starts **Open**. People fill in the week on the **Timesheet** page (Monday to Sunday)
   and **Submit Week**; they can **Recall** it until it is decided.
@@ -141,10 +139,9 @@ Expense, Category field).
 
 ## Resource Management
 
-With **Manage resources** on:
+With **Plan staffing by skills and capacity** on:
 
-- **Project Resources** tab: one record per person who can be staffed, with **Skills**, **Weekly
-  Capacity Hours** (blank uses the Weekly capacity hours setting, so part-time people can have
+- **Project Resources** tab: one record per person who can be staffed, with **Skills**, **Weekly Capacity Hours** (blank uses the Standard weekly hours per person setting, so part-time people can have
   their own) and a **Default Role**. Edit the skills list in Setup, Picklist Value Sets,
   **Project Skills**.
 - **Resource Requests** on a project: a role, skills, hours and dates the project needs.
@@ -180,7 +177,7 @@ invoice is Draft.
    can be deleted (use Void on the others), and a project with a Sent, Paid or Void invoice
    cannot be deleted. A period with more than about 9,000 records of work is refused with a
    message asking for a shorter period; build the invoice in parts.
-2. Check the lines, then **Send**: the Invoice Date and Due Date (plus Invoice due days) are filled
+2. Check the lines, then **Send**: the Invoice Date and Due Date (plus Days until an invoice is due) are filled
    in and the lines are locked.
 3. **Print** saves a PDF of the invoice to its Files, to email from Salesforce or your mail.
 4. When the client pays you directly, **Mark Paid** with the Paid Date; Amount Paid is set to the invoice total. **Void** cancels an invoice

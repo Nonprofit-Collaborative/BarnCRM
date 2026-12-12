@@ -11,6 +11,10 @@
     <value xsi:type="xsd:string">How many days each field change is kept. The nightly run deletes older history, after which it can no longer be seen or restored. The default is 730 (two years), and anything from 30 to 3650 is accepted; a value outside that range is read as the nearest end.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Field changes older than this are deleted nightly and can no longer be seen or restored. Default 730 (two years).</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">field-history.md</value>
   </values>

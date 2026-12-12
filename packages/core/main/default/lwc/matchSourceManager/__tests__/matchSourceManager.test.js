@@ -200,6 +200,32 @@ describe('c-match-source-manager', () => {
     expect(one(element, '[data-id="status"]')).not.toBeNull();
   });
 
+  it('keeps a shipped source switch from someone without Manage BarnCRM Settings, and says why', async () => {
+    getView.mockResolvedValue({
+      ...view(true, [source(), source({ developerName: 'Org_Own', label: 'Own', shipped: false })]),
+      canSwitchShipped: false
+    });
+    const element = await render();
+
+    expect(one(element, '[data-id="shipped-needs-settings"]').textContent).toContain(
+      'Core_CmdtManager_ShippedSwitchNeedsSettings'
+    );
+    const sources = all(element, '[data-id="source"]');
+    expect(sources[0].querySelector('[data-id="toggle"]')).toBeNull();
+    expect(sources[0].querySelector('[data-id="status-badge"]').status).toBe('active');
+    // The organization's own source still switches, and the add button stays.
+    expect(sources[1].querySelector('[data-id="toggle"]')).not.toBeNull();
+    expect(one(element, '[data-id="add"]')).not.toBeNull();
+  });
+
+  it('shows no permission note to someone who may switch shipped sources', async () => {
+    getView.mockResolvedValue({ ...view(true, [source()]), canSwitchShipped: true });
+    const element = await render();
+
+    expect(one(element, '[data-id="shipped-needs-settings"]')).toBeNull();
+    expect(one(element, '[data-id="toggle"]')).not.toBeNull();
+  });
+
   it('adds a source in the modal, and waits for the save it started', async () => {
     jest.useFakeTimers();
     getView.mockResolvedValue(view(true, []));

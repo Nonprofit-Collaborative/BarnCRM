@@ -15,6 +15,14 @@
     <value xsi:type="xsd:string">Shows five sample households as you type a pattern, and offers a recompute of every household that is not marked as a custom name.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">See five sample households as you type a pattern, then rename every household not marked as named by hand.</value>
+  </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Households_Enabled=true</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">household-naming.md</value>
   </values>

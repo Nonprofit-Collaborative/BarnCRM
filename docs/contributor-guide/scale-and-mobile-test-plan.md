@@ -66,7 +66,7 @@ and a rule switched on earlier run in the gift triggers and change the load timi
 - **Donor levels.** The feature is off until the organization turns it on, and
   `DonorLevelController.recalculate()` refuses in two cases: the running user lacks the
   `Manage_BarnCRM_Settings` custom permission (in the BarnCRM Admin permission set; a plain
-  System Administrator does not have it), or **Turn on donor levels** is off in the Giving settings
+  System Administrator does not have it), or **Place donors on levels automatically** is off in the Giving settings
   (`Donor_Levels_Enabled__c`). Running the batch directly skips the ladder, so do not.
   Supported start: as a user with BarnCRM Admin, open BarnCRM Settings,
   Giving, **Donor Levels**, create three rungs (for example Friend 100 to 1,000, Sustainer 1,000
@@ -202,7 +202,6 @@ module installed and turned on, and records the same figures as the runs table.
 | Projects | 200 projects, 20,000 timesheet rows, 2,000 requests | Billing export and At Risk views open in under 5 seconds; request triage list pages without `Too many query rows` |
 | Memberships | 10,000 memberships with renewals due across a year | Renewal batch finishes with no failed batches; rollups match |
 | Scholarships | 3,000 applications, 5 reviewers each | Review board opens in under 5 seconds; award totals match |
-| Address Verification | Verify 10,000 addresses (mock provider in the test org) | Batch finishes within the callout limits; failures logged once per batch, not per row |
 
 These are not run yet; the release notes of the version that runs them will carry the figures.
 

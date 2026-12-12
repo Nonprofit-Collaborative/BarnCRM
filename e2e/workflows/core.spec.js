@@ -213,7 +213,8 @@ test('Core: change a setting in BarnCRM Settings, save it, and put it back', asy
 }, testInfo) => {
   test.slow();
   skipUnlessInOrg(org, ADMIN_APP, 'BarnCRM_Settings');
-  const section = 'Error Log';
+  // Core's keep-for-days values sit in General's Limits and Retention box.
+  const section = 'General';
   const label = 'Days to keep Error Log entries';
 
   await openSettings(sf, section);
@@ -284,7 +285,7 @@ async function archiveHistoryField(sf, label) {
   await sf.page.getByRole('menuitem', { name: 'Archive', exact: true }).click();
 }
 
-test('Core: add a History Fields row in the Custom Metadata manager, then archive it', async ({
+test('Core: add a History Fields row in the Lists You Can Add To panel, then archive it', async ({
   sf,
   org,
   api,
@@ -305,7 +306,7 @@ test('Core: add a History Fields row in the Custom Metadata manager, then archiv
   // the panel's module is not installed (a product fault, not a test one).
   await expect(
     manager,
-    'BarnCRM Settings, General, Custom Metadata shows the manager (not "not installed")'
+    'BarnCRM Settings, General, Lists You Can Add To shows the manager (not "not installed")'
   ).toBeVisible({ timeout: 60_000 });
   const section = manager.locator(`section[data-type$="${HISTORY_FIELD}"]`);
   await section.locator('[data-id="add"]').getByRole('button').click();

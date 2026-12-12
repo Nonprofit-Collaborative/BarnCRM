@@ -34,24 +34,19 @@ test('BarnCRM Settings opens with Advanced Reporting under Data', async ({ sf, o
   await sf.expectHealthy(testInfo);
 });
 
-for (const [tab, title] of [
-  ['Payments_Setup', 'Payments Setup'],
-  ['Address_Verification_Setup', 'Address Verification Setup']
-]) {
-  test(`${title} opens`, async ({ sf, org }, testInfo) => {
-    skipUnlessInOrg(org, ADMIN_APP, tab);
-    await sf.open(ADMIN_APP, `/n/${tab}`);
-    await expect(sf.main().locator('[data-id="title"]').first()).toHaveText(title);
-    await sf.expectHealthy(testInfo);
-  });
-}
+test('Payments Setup opens', async ({ sf, org }, testInfo) => {
+  skipUnlessInOrg(org, ADMIN_APP, 'Payments_Setup');
+  await sf.open(ADMIN_APP, '/n/Payments_Setup');
+  await expect(sf.main().locator('[data-id="title"]').first()).toHaveText('Payments Setup');
+  await sf.expectHealthy(testInfo);
+});
 
 test('Org Checkup shows Run Remaining Checks exactly when checks were left', async ({
   sf,
   org
 }, testInfo) => {
-  skipUnlessInOrg(org, ADMIN_APP, 'Org_Optimizer');
-  await sf.open(ADMIN_APP, '/n/Org_Optimizer?c__section=healthCheck');
+  skipUnlessInOrg(org, ADMIN_APP, 'Org_Checkup');
+  await sf.open(ADMIN_APP, '/n/Org_Checkup');
   const main = sf.main();
   const panel = main.locator(sf.names.tag('c-health-check-panel'));
   const notRun = main.locator('[data-id="health-check-empty"]');

@@ -13,6 +13,10 @@
     >Turn this on to take payments through your own Stripe or PayPal account for the modules that charge, such as online gifts, event tickets, memberships and project invoices. It shows only once such a module is installed, and is on until you turn it off. Turning it off stops new checkouts, answers the processors' webhooks with a retry later, and hides its settings; every payment record stays.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Lets installed modules take payments through your Stripe or PayPal account; turning it off stops new checkouts and keeps payment records.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">payments.md</value>
   </values>

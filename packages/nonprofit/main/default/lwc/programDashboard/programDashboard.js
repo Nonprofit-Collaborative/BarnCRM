@@ -121,6 +121,9 @@ export default class ProgramDashboard extends NavigationMixin(LightningElement) 
     get moreThanShown() {
       return helpText('Programs', 'Programs_Dashboard_MoreThanShown');
     },
+    get deliveriesTooLarge() {
+      return helpText('Programs', 'Programs_Dashboard_DeliveriesTooLarge');
+    },
     get noAccess() {
       return helpText('Programs', 'Programs_Dashboard_NoAccess');
     },
@@ -238,6 +241,10 @@ export default class ProgramDashboard extends NavigationMixin(LightningElement) 
 
   get moreThanShown() {
     return !!(this.dashboard && this.dashboard.moreThanShown);
+  }
+
+  get deliveriesTooLarge() {
+    return !!(this.dashboard && this.dashboard.deliveriesTooLarge);
   }
 
   handlePeriodChange(event) {

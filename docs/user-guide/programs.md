@@ -69,7 +69,7 @@ program is refused, with a message naming the program. Change the enrollment tha
 instead.
 
 **When the program is full.** If the program has a **Capacity** and your admin turned on
-**Waitlist when full**, an enrollment into a full program is saved as **Waitlisted** instead of
+**Waitlist people when a program is full**, an enrollment into a full program is saved as **Waitlisted** instead of
 Enrolled. When someone completes or withdraws, or the capacity is raised, the person waiting
 longest moves to **Enrolled** by itself, with today as the Start Date. Without the setting,
 Capacity only shows on the program.

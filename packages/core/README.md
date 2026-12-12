@@ -90,7 +90,7 @@ if given (a count only, so a public page may ask it, for example to refuse card 
 
 #### Automatic Recurring Payments
 
-With the setting **Automatic recurring payments** on, `startCheckout` with `'interval' =>
+With the setting **Charge recurring payments automatically** on, `startCheckout` with `'interval' =>
 'month'` (`week`, `month` or `year`) and `'intervalCount' => 1` (1 to 12) starts a Stripe
 subscription instead of one payment; with it off, or with PayPal, both keys are ignored and the
 checkout is one payment. Ask first with `call('isReady', new Map<String, Object>{ 'recurring' =>

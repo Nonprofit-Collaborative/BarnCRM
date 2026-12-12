@@ -77,8 +77,7 @@ export default class ReportingHome extends LightningElement {
       count: format(
         helpText('Reporting', 'Reporting_Home_WidgetCount'),
         template.dashboard.widgets.length
-      ),
-      openLabel: format(helpText('Reporting', 'Reporting_Home_OpenNamed'), template.dashboard.title)
+      )
     }));
   }
 

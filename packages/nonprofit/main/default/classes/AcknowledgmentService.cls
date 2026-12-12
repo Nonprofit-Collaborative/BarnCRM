@@ -60,6 +60,11 @@ public with sharing class AcknowledgmentService {
 			) {
 				continue;
 			}
+			// On an update, only a change to what the rules read can change the answer, so a
+			// payment, receipt or allocation update costs no query here.
+			if (oldGifts != null && oldGifts.containsKey(gift.Id) && !ruleInputChanged(gift, oldGifts.get(gift.Id))) {
+				continue;
+			}
 			undecided.add(gift);
 		}
 		if (undecided.isEmpty()) {
@@ -90,6 +95,17 @@ public with sharing class AcknowledgmentService {
 				? AcknowledgmentRuleService.STATUS_NOT_REQUIRED
 				: AcknowledgmentRuleService.STATUS_TO_ACKNOWLEDGE;
 		}
+	}
+
+	/** Whether a field the thank-you rules or the queue status read differs from the saved gift. */
+	private static Boolean ruleInputChanged(Gift__c gift, Gift__c before) {
+		return gift.Amount__c != before.Amount__c ||
+			gift.Type__c != before.Type__c ||
+			gift.Appeal__c != before.Appeal__c ||
+			gift.Donor_Contact__c != before.Donor_Contact__c ||
+			gift.Donor_Account__c != before.Donor_Account__c ||
+			gift.Status__c != before.Status__c ||
+			gift.Acknowledgment_Status__c != before.Acknowledgment_Status__c;
 	}
 
 	/**

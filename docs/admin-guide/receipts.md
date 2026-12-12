@@ -39,11 +39,11 @@ In the Receipts section:
 
 - **Receipt number prefix.** Two or three letters, usually your initials. The number is
   built as prefix, year, counter: `HFH-2026-000001`.
-- **Receipt next counter.** Leave it at 1 unless you are moving from another system and want to
+- **First receipt number each year.** Leave it at 1 unless you are moving from another system and want to
   carry on from where it stopped. Set it once, before you issue anything. This is the only
   place a receipt number is ever chosen by a person: BarnCRM issues every number itself,
   from this counter, when it creates the receipt.
-- **Statement year.** The tax year the year-end run covers. It starts at 0, which means last
+- **Year-end statement tax year.** The tax year the year-end run covers. It starts at 0, which means last
   year, so a January run needs no change; type a year only to run a different one.
 - **Place of issue.** The city and region you issue from. Optional in the United States. Left
   blank, the receipt has no "Issued at" line. A Canadian receipt must state where it was
@@ -74,10 +74,11 @@ Still in the Receipts section:
   no logo is a valid receipt**, so this costs you nothing legally.
 - **Logo width in millimetres.** Forty is about a third of the width of the page, which suits
   a wide wordmark. A tall square logo usually wants twenty five.
-- **Logo delivery route.** Leave it empty or on File download, which is the same thing. It exists because how an image reaches the PDF has
-  not been confirmed in a real org yet (see the last section of this page), and it lets you or
-  BarnCRM support try another route without waiting for a new version. Its dropdown offers
-  the three routes: File download, Embedded image and Document server.
+- **How the logo gets into the PDF.** Leave it on File download (recommended), the default. It exists because how an image reaches the PDF has
+  not been confirmed in a real org yet (see the last section of this page), and it lets you
+  try another route without waiting for a new version. Its dropdown offers the three routes:
+  File download (recommended), Embedded image (try if the logo is missing) and Document server
+  (try if the logo is missing).
 
 ### 4. Write Your Two Letters
 
@@ -243,7 +244,7 @@ Recorded here rather than hidden, because each may change what you see:
    does not print, that is this, not your setup. Three things are worth trying before you
    conclude anything: check that the logo file is shared with the people who issue receipts,
    because BarnCRM will not print a file the running user cannot see and writes an Error
-   Log warning saying so; try the other two values of **Logo delivery route**; and if none of
+   Log warning saying so; try the other two values of **How the logo gets into the PDF**; and if none of
    them works, turn **Print the logo on receipts** off so your documents are deliberately
    plain rather than accidentally so.
 2. **Two people cannot issue receipts at the same instant.** Receipt numbers come from one

@@ -20,7 +20,7 @@
     </values>
     <values>
         <field>Box__c</field>
-        <value xsi:type="xsd:string">Hours and Shifts</value>
+        <value xsi:type="xsd:string">Hours, Shifts and Volunteer Emails</value>
     </values>
     <values>
         <field>Module__c</field>
@@ -51,4 +51,8 @@
         <value xsi:type="xsd:string">volunteers.md</value>
     </values>
     <values><field>Default_Value__c</field><value xsi:type="xsd:string">8</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Repeating shift schedules keep this many weeks of future shifts created, 1 to 26. Default 8.</value>
+  </values>
 </CustomMetadata>

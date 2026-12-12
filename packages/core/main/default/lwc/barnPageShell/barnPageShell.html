@@ -1,6 +1,6 @@
 <template>
     <article class="slds-card" data-id="shell">
-        <div class="slds-page-header slds-page-header_joined">
+        <div class={headerClass} data-id="header">
             <div class="slds-page-header__row slds-wrap">
                 <div class="slds-page-header__col-title">
                     <div class="slds-media">
@@ -54,8 +54,8 @@
 
         <div class="slds-assistive-text" role="status" aria-live="polite" data-id="live">{statusMessage}</div>
 
-        <div class="slds-card__body slds-card__body_inner" data-id="body">
-            <slot></slot>
+        <div class={bodyClass} data-id="body">
+            <slot onslotchange={handleBodySlotChange}></slot>
         </div>
 
         <footer class={footerClass} data-id="footer">

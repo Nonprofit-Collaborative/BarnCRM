@@ -8,7 +8,7 @@ else. It asks its questions one step at a time, in the order that makes each ans
 remembers where you got to. Close the browser in the middle of step four and come back tomorrow:
 Getting Started opens on step four.
 
-BarnCRM Core on its own has five steps: **Start BarnCRM**, **Households**, **Access**,
+BarnCRM Core on its own has five steps: **Turn On BarnCRM**, **Households**, **Access**,
 **Organization** and **Bring In Data**. When the **Fundraising** module is installed as well, it
 adds a step for the default fund and appeal, the receipt details on the Organization step, and a
 first gift on Bring In Data, which makes six steps. This page numbers the steps as they appear
@@ -32,8 +32,9 @@ done") under the title. Each step has a progress ring (a check mark when it is d
 mark when you skipped it) and a **Done**, **Skipped** or **To Do** badge. The open step expands in
 place under its name; click any other step's name to open that one instead. An open step has
 **Skip for Now**, then **Next** (**Finish** on the last step), and a **Where This Lives in
-Settings** link to the settings section its answers live in. Step one has no **Next**: its own
-**Start BarnCRM** button finishes it.
+Settings** link to the settings section its answers live in. Step one has no **Skip for
+Now**, and no **Next** until **Turn On BarnCRM** is done, because nothing runs until it is
+done: its own **Turn On BarnCRM** button finishes it.
 
 When every step is done, Getting Started collapses to a small **Getting Started Complete** tile
 that shows how many steps you finished. **Reopen Getting Started** is the tile's only button, so
@@ -83,7 +84,7 @@ than to go and find:
 - With Fundraising: your logo, as a PNG or JPG file.
 - With Fundraising: a scan of the signature that goes on receipt letters, if you use one.
 
-### Step 1: Start BarnCRM
+### Step 1: Turn On BarnCRM
 
 **On a new install, BarnCRM's automation does nothing until this step is finished.** Every Core
 switch starts off, so its automation is held: no household is created for a new contact, no
@@ -99,7 +100,7 @@ One Setting in Setup**: "Salesforce did not accept a test save of BarnCRM's sett
 setting can be saved yet. In Setup, open Apex Settings, turn on Deploy Metadata from
 Non-Certified Package Versions via Apex, and save. Then come back here and click Check Again."
 Click **Open in Setup** (a new tab), turn the switch on, save, come back and click **Check
-Again**. **Start BarnCRM** stays greyed out until the check passes. A save that is still running
+Again**. **Turn On BarnCRM** stays greyed out until the check passes. A save that is still running
 when the check stops waiting does not hold you up.
 
 Then the step asks two things:
@@ -115,7 +116,7 @@ Then the step asks two things:
    each one on or off later in BarnCRM Settings." **Household Upkeep** cannot be ticked while NPSP
    households are in use, and its line says why.
 
-Click **Start BarnCRM**. What you left ticked is turned on fully: its settings and its
+Click **Turn On BarnCRM**. What you left ticked is turned on fully: its settings and its
 automations. Starting also gives the account tab to everyone holding a BarnCRM role, within a few
 minutes, schedules the nightly run if it is not already scheduled, puts **Log a Call**, **New
 Task** and **New Event** on the BarnCRM page layouts installed now, and takes BarnCRM's
@@ -125,7 +126,7 @@ its own section (see [BarnCRM Settings, Turn On Switches](barncrm-settings.md#tu
 Starting with every feature unticked still finishes the step.
 
 **What Maria sees:** the check passes in a moment, **Show Nonprofit Modules** ticked, and eight
-features ticked. She clicks **Start BarnCRM**, and Getting Started moves to step two.
+features ticked. She clicks **Turn On BarnCRM**, and Getting Started moves to step two.
 
 **What she decides:** whether to see the nonprofit modules, and whether any feature waits.
 
@@ -280,11 +281,12 @@ because it is.
 
 ## Common Mistakes
 
-- **Adding or importing people before Start BarnCRM.** Nothing runs until step one is finished:
+- **Adding or importing people before Turn On BarnCRM.** Nothing runs until step one is finished:
   only households are caught up afterwards. Finish step one first.
 - **Treating Skip for Now as done.** Skipping moves you on without marking the step finished, on
   purpose. A skipped step shows a **Skipped** badge, not **Done**, and the next time you open the
-  home page Getting Started opens on it again. A skipped Start BarnCRM leaves every automation off.
+  home page Getting Started opens on it again. Step one, **Turn On BarnCRM**, has no **Skip for
+  Now**, because nothing runs until it is done.
 - **Changing the way of belonging after an import.** Changing **How people belong to a household**
   later is allowed and is a real change: it changes how household membership is tracked from that
   point on. Read the note on the People and Households page first, and do it before you import,
