@@ -35,7 +35,7 @@ With Fundraising installed Getting Started has six steps; with Core alone it has
 |---|---|---|
 | 1 | Open the **BarnCRM Console** app, **Home**. Untick **Show Nonprofit Modules**, **Data Manager** and **Duplicate Manager**. Click **Turn On BarnCRM**. | Step 1 shows **Done**. |
 | 2 | Open **BarnCRM Settings**, **Data Manager** and **Duplicate Manager**. | **Turn on Data Manager** and **Turn on Duplicate Manager** are unticked; the other six **Turn on** switches are ticked. Only **Turn on Data Manager** shows on **Import**; the section's other rows are hidden. |
-| 3 | Open the app's navigation menu, then the **Data Manager** tab. | **Data Manager** is listed (it comes with the BarnCRM Admin role). The page says "Data Manager is turned off. An administrator can turn it on in BarnCRM Settings." |
+| 3 | Open the app's navigation menu, then the **Data Manager** tab. | **Data Manager** is listed (it comes with the BarnCRM Admin role). The page says "Data Manager is turned off. An administrator can turn it on: Turn on Data Manager, in BarnCRM Settings, Data Manager." An **Open BarnCRM Settings** button opens the **Data Manager** section. |
 | 4 | Open **BarnCRM Settings**, **Modules**. | Core and the modules every organization can use; the **Nonprofit Modules** section shows only its **Show Nonprofit Modules** checkbox, unticked, and no nonprofit module rows. The Home page **Modules** card lists no nonprofit module either (none is installed in this org). |
 | 5 | Tick **Show Nonprofit Modules**. Reload. | The nonprofit modules are listed again, here and on Home. Nothing was installed. **General**, **Recent Changes** lists the change. |
 

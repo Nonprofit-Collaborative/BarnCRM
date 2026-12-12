@@ -397,6 +397,8 @@
     "Core_Feature_Relationships_Description": "Keeps both sides of a relationship between two people in step.",
     "Core_Feature_RollupBuilder_Description": "Keeps totals on households, people, organizations and other records, instantly, every night or both, from rollups you can change in Rollup Builder.",
     "Core_Feature_ToolOff": "{0} is turned off. An administrator can turn it on in BarnCRM Settings.",
+    "Core_Feature_ToolOffOpenSettings": "Open BarnCRM Settings",
+    "Core_Feature_ToolOffSwitch": "{0} is turned off. An administrator can turn it on: {1}, in BarnCRM Settings, {2}.",
     "Core_Feature_UnknownKeyError": "That feature does not exist in this org.",
     "Core_FieldHistory_Cut": "(cut short, cannot be restored)",
     "Core_FieldHistory_Empty": "No change to a chosen field has been kept for this record yet.",

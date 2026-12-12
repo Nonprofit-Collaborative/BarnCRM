@@ -158,7 +158,7 @@ The **Records to count** option in step 2 is named from your org's object and fi
 
 **Cleanup:** assign **Rollup Builder Read Only** to the read-only user again.
 
-## T-RB-09: Default Rollup Mode Decides How a New Rollup Starts
+## T-RB-09: How New Rollups Update Decides How a New Rollup Starts
 
 **Purpose:** confirm the Rollups section of BarnCRM Settings shows the shipped defaults on a fresh org and changes the mode a new rollup starts with.
 **Prerequisites:** admin user. For step 1, a fresh org or a source-deployed one where nobody has saved these two settings yet.

@@ -149,7 +149,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 **Cleanup:** Set **Days without login to flag a user** back to `90`.
 
-## T-HC-10: Technical Debt Findings Follow the Old API Version Setting
+## T-HC-10: Technical Debt Findings Follow the API Version Below Which Code Is Old Setting
 
 **Purpose:** Confirm the technical debt checks list Apex and flows on old API versions as Org Checkup findings and follow a bounded setting.
 **Prerequisites:** admin; BarnCRM Admin and Data Management deployed.

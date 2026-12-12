@@ -224,7 +224,7 @@ and delete those entries (or reject them) before you delete the person.
 ## Settings
 
 As an admin, open the **Volunteers** section of **BarnCRM Settings**. Each setting's own
-description there explains it, and it saves as you change it (see
+description there explains it, and you choose **Save** to keep your changes (see
 [Saving Your Changes](barncrm-settings.md#saving-your-changes)). The defaults, and when a change
 takes effect:
 
@@ -240,7 +240,7 @@ takes effect:
 | Value of one volunteer hour | 34.79 | Now | [Value of Volunteer Time](#value-of-volunteer-time) |
 | Create thank-you tasks at milestones | Off | At the next 7:30 AM run | [Thank-You Tasks](#thank-you-tasks) |
 | Hour milestones | 25, 50, 100, 250, 500, 1000 | At the next 7:30 AM run | [Thank-You Tasks](#thank-you-tasks) |
-| Waitlist when full | Off | Now | [Waitlists and Shift Minimums](#waitlists-and-shift-minimums) |
+| Waitlist sign-ups when a shift is full | Off | Now | [Waitlists and Shift Minimums](#waitlists-and-shift-minimums) |
 | Flag minors who need guardian consent | Off | Now | [Young Volunteers and Guardian Consent](#young-volunteers-and-guardian-consent) |
 | Age under which consent is needed | 18 | Now | [Young Volunteers and Guardian Consent](#young-volunteers-and-guardian-consent) |
 | Volunteer profile form ID | Empty (no personal page) | At the next 7:00 AM reminder run | [Public Sign-Up Page](#public-sign-up-page) |
@@ -283,7 +283,7 @@ is the fewest it needs to go ahead. While fewer places are filled than the minim
 to come that are short. Nothing is cancelled for you. The minimum cannot be more than Volunteers
 Needed.
 
-With **Waitlist when full** off (the default), a full shift still takes sign-ups and **Slots
+With **Waitlist sign-ups when a shift is full** off (the default), a full shift still takes sign-ups and **Slots
 Remaining** goes below zero. Turn it on and:
 
 - A sign-up made as Signed up or Confirmed on a full shift is saved as **Waitlisted** instead,

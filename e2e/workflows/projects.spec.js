@@ -1,5 +1,5 @@
 // Project Management journeys: a new project from a shipped template on Projects Home, and a
-// week of hours entered on the Timesheet and saved (Approve time and expenses turned on for the
+// week of hours entered on the Timesheet and saved (Approve timesheets before time counts turned on for the
 // test and put back after).
 
 const { test, expect, skipUnlessInOrg } = require('../fixtures');
@@ -59,8 +59,8 @@ test('Project Management: enter hours for a week on the Timesheet and save them'
   test.slow();
   skipUnlessInOrg(org, APP, 'Projects_Timesheet');
   const marker = data.marker;
-  // The Timesheet needs Approve time and expenses (and Track time and budgets, on by default).
-  await useSetting(sf, data, 'Projects', 'Approve time and expenses', true);
+  // The Timesheet needs Approve timesheets before time counts (and Track time and budgets, on by default).
+  await useSetting(sf, data, 'Projects', 'Approve timesheets before time counts', true);
   const project = data.create('Project__c', {
     Name: marker,
     Status__c: 'Active',

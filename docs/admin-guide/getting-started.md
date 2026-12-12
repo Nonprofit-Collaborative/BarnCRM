@@ -32,9 +32,9 @@ done") under the title. Each step has a progress ring (a check mark when it is d
 mark when you skipped it) and a **Done**, **Skipped** or **To Do** badge. The open step expands in
 place under its name; click any other step's name to open that one instead. An open step has
 **Skip for Now**, then **Next** (**Finish** on the last step), and a **Where This Lives in
-Settings** link to the settings section its answers live in. Step one has neither **Skip for
-Now** nor **Next**, because nothing runs until it is done: its own **Turn On BarnCRM** button
-finishes it.
+Settings** link to the settings section its answers live in. Step one has no **Skip for
+Now**, and no **Next** until **Turn On BarnCRM** is done, because nothing runs until it is
+done: its own **Turn On BarnCRM** button finishes it.
 
 When every step is done, Getting Started collapses to a small **Getting Started Complete** tile
 that shows how many steps you finished. **Reopen Getting Started** is the tile's only button, so

@@ -103,7 +103,7 @@ You should see: "Sign-up added." under the figures, the person in the list, and 
 filled** up by one.
 
 More people than **Volunteers needed** can be signed up: **Slots remaining** then goes below
-zero. If your admin turned on **Waitlist when full**, a sign-up on a full shift is saved as
+zero. If your admin turned on **Waitlist sign-ups when a shift is full**, a sign-up on a full shift is saved as
 **Waitlisted** instead, and moves up to **Signed up** by itself when someone cancels.
 
 ## To Book a Group or a Weekly Regular

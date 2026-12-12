@@ -623,7 +623,7 @@ appeals, or when the ID is not an appeal's, the panel says nothing about an appe
 ## Settings
 
 As an admin, open the **Events** section of **BarnCRM Settings**. Each setting's own description
-there explains it, and it saves as you change it (see
+there explains it, and you choose **Save** to keep your changes (see
 [Saving Your Changes](barncrm-settings.md#saving-your-changes)). The defaults, and when a change
 takes effect:
 

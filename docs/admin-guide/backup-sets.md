@@ -168,4 +168,4 @@ undone like any other.
 
 The backup an [archive rule](archive-rules.md#a-backup-before-every-run) makes before each run is
 listed among these runs by the rule's name. It is not a Backup Set: it is never sent off platform,
-and Backup Runs Kept never removes its files.
+and Backup runs to keep in Files never removes its files.

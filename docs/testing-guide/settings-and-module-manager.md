@@ -1,6 +1,6 @@
 # Settings and Module Manager
 
-Scripts for the BarnCRM Settings console, Access, the Module Manager, Automation, Features, Show Nonprofit Modules, Custom metadata, the Error Log tile and the BarnCRM home page. Setup detail: [BarnCRM Settings](../admin-guide/barncrm-settings.md).
+Scripts for the BarnCRM Settings console, Access, the Module Manager, Automation, Features, Show Nonprofit Modules, Lists You Can Add To, the Error Log tile and the BarnCRM home page. Setup detail: [BarnCRM Settings](../admin-guide/barncrm-settings.md).
 
 Before you start: an org from [Before you test](before-you-test.md), with every module deployed, **Show Nonprofit Modules** ticked, every feature turned on in Turn On BarnCRM, and sample data loaded unless a script says otherwise. Create the staff and read-only users from [Test users](before-you-test.md#test-users) first. In a [Core-only real-org sandbox](before-you-test.md#core-only-real-org-sandbox) there is no sample data and no module: skip the scripts that need a module or a staff user, and put back any setting you change.
 
@@ -270,10 +270,10 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 **Cleanup:** leave **Show Nonprofit Modules** ticked.
 
-## T-SET-10: Custom Metadata: Relationship Types
+## T-SET-10: Lists You Can Add To: Relationship Types
 
-**Purpose:** confirm a person who can save Custom Metadata (BarnCRM Admin or Metadata Admin) can add, archive and restore a relationship type, that a missing picklist value is refused, and that match sources are not on this page (they are tested in [T-DUP-06 and T-DUP-07](duplicates.md#t-dup-06-a-deactivated-match-source-finds-nothing)).
-**Prerequisites:** admin user holding **BarnCRM Admin**, which includes the permission to save Custom Metadata. Scratch orgs need no Apex Settings change; in an org where BarnCRM is installed as a package, turn on **Deploy Metadata from Non-Certified Package Versions via Apex** first. In Setup, Object Manager, Relationship, Fields & Relationships, **Type**: add `Mentor` and `Mentee`. Do not add `Godparent`.
+**Purpose:** confirm a person who can save Lists You Can Add To (BarnCRM Admin or Metadata Admin) can add, archive and restore a relationship type, that a missing picklist value is refused, and that match sources are not on this page (they are tested in [T-DUP-06 and T-DUP-07](duplicates.md#t-dup-06-a-deactivated-match-source-finds-nothing)).
+**Prerequisites:** admin user holding **BarnCRM Admin**, which includes the permission to save Lists You Can Add To. Scratch orgs need no Apex Settings change; in an org where BarnCRM is installed as a package, turn on **Deploy Metadata from Non-Certified Package Versions via Apex** first. In Setup, Object Manager, Relationship, Fields & Relationships, **Type**: add `Mentor` and `Mentee`. Do not add `Godparent`.
 
 | Step | Action | Expected result |
 |---|---|---|

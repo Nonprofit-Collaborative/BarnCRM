@@ -133,7 +133,7 @@ What turning off does:
   relationship of that type, or a change to that type, is refused wherever it is saved
   (Salesforce's own edit page, an import, the API) with "Grandparent is turned off for new
   relationships in this organization. Choose another type, or ask your BarnCRM admin to turn
-  it back on in BarnCRM Settings, Custom Metadata." Loading sample data skips it.
+  it back on in BarnCRM Settings, Lists You Can Add To." Loading sample data skips it.
 - Relationships that already have the type keep it, still show it, and both sides stay in
   step.
 - BarnCRM still writes the other side of a pair whose other side is turned off. If you turn
@@ -158,6 +158,6 @@ in the **Matching Logic** area of the **Duplicate Manager** tab; see
 | Relationship types | Add, edit, archive; turn a shipped one off and on | BarnCRM reads the list directly, so an entry you add is used at once. Shown while the Relationships feature is on. |
 | Merge rules | Add, edit, archive | BarnCRM reads the list directly at each merge. |
 | Match sources | On the Duplicate Manager tab, Matching Logic: add, edit, deactivate; deactivate and activate a shipped one | BarnCRM reads the list directly when it scans for duplicates and matches an import. |
-| Rollups, import templates | No | BarnCRM copies the shipped entries into the Rollups and Import pages, which is where you add and change your own. |
+| Rollups, import templates | No | BarnCRM copies the shipped entries into the Rollups and Super Importer pages, which is where you add and change your own. |
 | Automations, settings | No | These describe BarnCRM's own code and pages. An entry you added would point at nothing. |
 | Document templates (receipt letters, volunteer letters, funder reports) | No | Copied into the Document Templates list, where you edit your own: receipt letters on the Receipt Letters page. |

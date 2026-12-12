@@ -286,9 +286,9 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 **Cleanup:** mark Phoenix **Current** again and put its dates back to January 1 to March 31.
 
-## T-ADDR-19: Address Card Fields
+## T-ADDR-19: Extra Fields on the Addresses Card
 
-**Purpose:** the admin's Address Card Fields choice adds fields to every address on the card, and nothing is added until something is ticked.
+**Purpose:** the admin's Extra fields on the Addresses card choice adds fields to every address on the card, and nothing is added until something is ticked.
 **Prerequisites:** admin, T-ADDR-01 done.
 
 | Step | Action | Expected result |

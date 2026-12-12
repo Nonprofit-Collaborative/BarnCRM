@@ -432,7 +432,7 @@ grant in the chain, earlier and later, with its award period and amounts.
 ## Settings
 
 Open **BarnCRM Settings**, **Grants**. Each setting's own description there explains it, and it
-saves as you change it (see [Saving Your Changes](barncrm-settings.md#saving-your-changes)).
+you choose **Save** to keep your changes (see [Saving Your Changes](barncrm-settings.md#saving-your-changes)).
 
 | Setting | Default | More |
 |---|---|---|

@@ -70,7 +70,7 @@ setting's description in BarnCRM Settings explains it.
 A program's **Capacity** (optional) is how many people it can have **Enrolled** at once. Empty
 means no limit.
 
-- With **Waitlist when full** off (the default), Capacity only shows; nothing is refused or
+- With **Waitlist people when a program is full** off (the default), Capacity only shows; nothing is refused or
   waitlisted.
 - Turn it on and an enrollment saved as **Enrolled** into a full program (new, moved to Enrolled,
   or moved from another program) is saved as **Waitlisted** instead, whichever screen or import

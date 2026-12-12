@@ -75,7 +75,7 @@ Only point it at a scratch or test org: the tests create, change and delete reco
 | | Import a small contact list | Super Importer: People and Organizations, the contact list template, a three row CSV made in the test, Check Columns, Preview (nothing written), Import; three people, each in a household. |
 | | Find and merge a duplicate pair | Two households with the same name and address; Duplicate Manager, Scan for Duplicates, Refresh until the pair is listed, Merge Households; one household left, holding the member. |
 | | Change a setting and put it back | BarnCRM Settings, General, Limits and Retention, Days to keep Error Log entries: change, save, see it after reopening, put it back and see that hold. |
-| | Custom metadata row | BarnCRM Settings, General, Custom Metadata: Add a History Fields row (named with the marker) for `Address__c.Seasonal_End_Day__c`, Save; once Salesforce applies it, Archive it from its row menu. |
+| | Custom metadata row | BarnCRM Settings, General, Lists You Can Add To: Add a History Fields row (named with the marker) for `Address__c.Seasonal_End_Day__c`, Save; once Salesforce applies it, Archive it from its row menu. |
 | | Match source | Duplicate Manager, Matching Logic, Add: a source on Contact (Asst. Phone, Account ID, Phone), Save; once applied, turn it off with its switch. |
 | | Import Files and Undo | Data Manager, Import Files: a zip made in the test (a manifest and one text file for the test person), Dry Run, Load; one file on the person; Undo from Recent loads; the file is gone. |
 | `giving.spec.js` | Gift batch | A batch with a control total; two lines (Add Line, donor picker, amount), Save, Create Gifts; two gifts for the total. |
@@ -126,7 +126,7 @@ empty values, so these screens send their input as JSON text instead (CI's
 `check-aura-param-types.py` keeps new ones from taking a class). Each has a test above that saves
 through it on a scratch org, with numbers typed the way people type them: Quick Gift Entry, Close
 Ask, New Commitment (preview and save), Edit Funds, Stewardship Plans (template and step),
-the Custom Metadata manager, Matching Logic, Import Files, Field Usage, the Timesheet and
+the Lists You Can Add To panel, Matching Logic, Import Files, Field Usage, the Timesheet and
 the service delivery log (day and session). The Rollup Builder's save is covered by the Rollup
 Builder test.
 
@@ -160,7 +160,7 @@ whose name or last name holds the marker. The things a test can leave behind:
 | Form Builder | The form (named with the marker), its version and the submission |
 | Events | The event (named with the marker), its ticket type, registration and attendee |
 | Programs | The program and the enrollment; for the service delivery log also its service, session and deliveries |
-| Custom metadata row, Match source | A custom metadata row cannot be deleted: each test archives (turns off) its row named with the marker, so an archived History Fields row and an off match source stay after every run. A run stopped before that leaves the row on: archive it in BarnCRM Settings, General, Custom Metadata, or turn it off in Duplicate Manager, Matching Logic |
+| Custom metadata row, Match source | A custom metadata row cannot be deleted: each test archives (turns off) its row named with the marker, so an archived History Fields row and an off match source stay after every run. A run stopped before that leaves the row on: archive it in BarnCRM Settings, General, Lists You Can Add To, or turn it off in Duplicate Manager, Matching Logic |
 | Import Files | The load (named `<marker>.zip`) and the file on the test person, when the test stopped before Undo |
 | Quick Gift Entry, Close an ask, Gift allocations | The gift and its allocations; the ask; the two funds `<marker> Alpha` and `<marker> Beta` |
 | New Commitment | The commitment and its payments |

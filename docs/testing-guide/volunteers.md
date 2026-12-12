@@ -404,12 +404,12 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 |---|---|---|
 | 1 | Sign up person 1. Open **Shifts Below Minimum**. | The shift is listed with **Below Minimum** ticked. |
 | 2 | Try Minimum Volunteers 3. | Refused: the minimum can't be more than Volunteers Needed. |
-| 3 | With **Waitlist when full** off, sign up persons 2 and 3. | All three are Signed up; Slots Remaining is -1. Cancel person 3. |
-| 4 | Turn **Waitlist when full** on. Sign up person 4, then person 3 again (reopen the cancelled row to Signed up). | Both are saved as **Waitlisted**; Slots Filled stays 2. |
+| 3 | With **Waitlist sign-ups when a shift is full** off, sign up persons 2 and 3. | All three are Signed up; Slots Remaining is -1. Cancel person 3. |
+| 4 | Turn **Waitlist sign-ups when a shift is full** on. Sign up person 4, then person 3 again (reopen the cancelled row to Signed up). | Both are saved as **Waitlisted**; Slots Filled stays 2. |
 | 5 | Cancel person 2. | Person 4 (waitlisted first) becomes **Signed up**; person 3 stays Waitlisted. |
 | 6 | Raise Volunteers Needed to 3. | Person 3 becomes **Signed up**. |
 
-**Cleanup:** turn **Waitlist when full** off; cancel the shift.
+**Cleanup:** turn **Waitlist sign-ups when a shift is full** off; cancel the shift.
 
 ## T-VOL-27: Group and Standing Sign-Ups
 
@@ -419,7 +419,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | On the 10-place shift, sign up a leader and set **Group Size** 6, **Group Name** "Acme team". | **Places** is 6; the shift's Slots Filled is 6. |
-| 2 | With **Waitlist when full** on, sign up a group of 5 there. | Saved as **Waitlisted** (4 places left). A single person signed up next is Signed up. |
+| 2 | With **Waitlist sign-ups when a shift is full** on, sign up a group of 5 there. | Saved as **Waitlisted** (4 places left). A single person signed up next is Signed up. |
 | 3 | On the schedule's first shift, sign up a person and tick **Standing**. | Within seconds the person is Signed up, Standing, on every later shift of the schedule. |
 | 4 | Click **Create Shifts Now** after raising the horizon to 10 weeks. | The new shifts also have the standing person. |
 | 5 | Cancel the person's sign-ups from week 5 on, then create shifts again. | No new sign-ups for them. |
@@ -465,7 +465,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 | 2 | On the job tick **Show on Public Page**, paste the form's ID in **Sign-Up Form**; reload. | Both shifts are listed, soonest first. As a staff user the two fields are read only. |
 | 3 | Open a shift. | The job's description, the shift's day, time and place, places left and the form. No names of people booked. |
 | 4 | Fill the form with C's name and email and send. | The confirmation shows. As the admin, C has a Signed up sign-up on that shift and no duplicate contact. |
-| 5 | Fill the shift up, then reload its page with **Waitlist when full** off. | Sign-up is closed. Turn the waitlist on: the form shows and a new sign-up is Waitlisted. |
+| 5 | Fill the shift up, then reload its page with **Waitlist sign-ups when a shift is full** off. | Sign-up is closed. Turn the waitlist on: the form shows and a new sign-up is Waitlisted. |
 | 6 | Set **Volunteer profile form ID** to the profile form; run `VolunteerReminderBatch.startMorning();` with C's shift inside the reminder window. | C's reminder ends with a personal link. |
 | 7 | Open the link. | C's first name, upcoming shift, hours this year and total with their value, and the profile form. |
 | 8 | Change one character of the link's signature and open it. | The page says it is not available. |

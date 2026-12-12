@@ -158,7 +158,7 @@ The Households and Organizations tabs open the standard Account list page with t
 
 **"We would rather use the standard Accounts tab."**
 Set **Tab people use for organizations** on **General** in BarnCRM Settings: see
-[Account Tabs](barncrm-settings.md#account-tabs). The Households tab stays with every
+[Tab People Use for Organizations](barncrm-settings.md#tab-people-use-for-organizations). The Households tab stays with every
 BarnCRM role.
 
 **"There is no Households tab."**

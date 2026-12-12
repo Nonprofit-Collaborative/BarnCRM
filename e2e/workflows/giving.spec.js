@@ -151,12 +151,12 @@ test('Giving: issue a receipt for a donor gift', async ({ sf, org, api, data }, 
 });
 
 /**
- * Sets up a letter thank-you for one gift (Send thank-yous on, a letter rule matching only this
+ * Sets up a letter thank-you for one gift (Queue new gifts for thank-yous on, a letter rule matching only this
  * gift's amount, first in order) and presses Download Letters to Merge on the Thank-Yous page.
  * Returns the gift's id. Letters are files to merge and print: nothing is emailed.
  */
 async function produceLetters(sf, api, data) {
-  await useSetting(sf, data, 'Fundraising', 'Send thank-yous', true);
+  await useSetting(sf, data, 'Fundraising', 'Queue new gifts for thank-yous', true);
   const amount = 8000 + (Date.now() % 997) + 0.37;
   data.create('Thank_You_Rule__c', {
     Name: data.marker,

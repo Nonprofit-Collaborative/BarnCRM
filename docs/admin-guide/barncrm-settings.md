@@ -70,8 +70,8 @@ Events, Memberships or Projects. Until then the Payments section is hidden here 
 Started, and Payments counts as off.
 
 While a switch is off, its other rows in this page are hidden (a box left empty disappears), its
-automations do not run, and a tool's pages say the tool is off and that an administrator can
-turn it on in BarnCRM Settings. Ticking it shows its settings and starts its automations.
+automations do not run, and a tool's pages say the tool is off, name its switch and section, and
+give anyone who holds Manage BarnCRM Settings an **Open BarnCRM Settings** button that goes to it. Ticking it shows its settings and starts its automations.
 Unticking it stops them again: the Automation page switches its automations off, as ticking
 switched them on. Nothing is deleted: records, saved values and permission sets stay as they
 are, and ticking it again brings everything back.
@@ -85,7 +85,7 @@ are, and ticking it again brings everything back.
 | **Turn on Payments** | Payments | Checkout, the payment receiver, processing and Payments Setup | Checkouts are refused, the receiver answers 503 ("try later") so Stripe and PayPal send again later, modules hide their pay online options, its permission sets are not given to BarnCRM's roles, and the Payments section's other rows are hidden |
 | **Turn on households** | People and Households | Creating, naming and tidying households | Its three automations and the household naming and tidy-up rows |
 | **Turn on multiple addresses** | Addresses | Address capture, the primary address, and the addresses of deleted records | Its five automations, the Addresses section and the Addresses card on every record page that shows it |
-| **Turn on relationships** | People and Households | Keeping both sides of a relationship in step | Its automation, the Relationships box on People and Households, the Relationships card on a person's Connections tab, the Relationships tile on the Sample Data card, the Relationship types list in Custom Metadata, and import mappings that load relationships (in Data Manager and the Import wizard; kept, and listed again when it is turned back on) |
+| **Turn on relationships** | People and Households | Keeping both sides of a relationship in step | Its automation, the Relationships box on People and Households, the Relationships card on a person's Connections tab, the Relationships tile on the Sample Data card, the Relationship types list in Lists You Can Add To, and import mappings that load relationships (in Data Manager and the Import wizard; kept, and listed again when it is turned back on) |
 | **Turn on affiliations** | People and Households | The primary affiliation | Its automation and the Affiliations card on every record page that shows it |
 | **Turn on preferred email and phone** | People and Households | Copying the preferred email into the standard email and the preferred phone into the standard phone | Its three automations |
 
@@ -118,7 +118,7 @@ tick the setting and its rows appear at once, untick it and they go.
 **Which tabs people see.** Each tab comes with the role or extra permission that opens it (see
 [Access](access.md)). A tool's tab shows while the tool is off; its page then says so.
 
-### Account Tabs
+### Tab People Use for Organizations
 
 **Tab people use for organizations**, on **General**, chooses which tab people with a BarnCRM role see for
 organizations: **Organizations tab** (the default), **Salesforce Accounts tab instead** or **Both
@@ -233,7 +233,7 @@ progress) and the automation pause are not settings: they describe this org only
 never deployed.
 
 Every panel inside a section (Module Manager, Error Digest, Adopt NPSP
-Households, household naming, the organization address, Sample Data, Custom Metadata,
+Households, household naming, the organization address, Sample Data, Lists You Can Add To,
 Automation, Access and the others) says **Saves on its own** beside its heading: what you do in
 it is saved by the panel itself, never by the bar, and does not count in the bar. A panel that
 has a **Save** button (household naming, the organization address) has it at the top of the
@@ -330,8 +330,7 @@ on, because import, addresses and Fundraising use organizations either way. Acco
 type chosen here are your organizations: they appear on the **Organizations** tab, get the
 organization parts of the record page, are matched as organizations by import, and an import
 creates new organizations with it. Where your org has no Account record type of its own
-(Household and person account record types do not count), organizations use **BarnCRM
-Organization** (below). **No record type** is offered only when your org has none of its own
+(Household and person account record types do not count), organizations use **Organization** (below). **No record type** is offered only when your org has none of its own
 and BarnCRM's own **Organization** record type is inactive; then every account without a record type is an
 organization. Anywhere else an account saved without a record type takes the user's default
 record type, and Salesforce refuses no record type for a user who can use another one, so **No
@@ -491,7 +490,7 @@ those the button opens the list and the first step says which one to click.
 
 | Section | What to change in Setup | Open in Setup opens | Checked by BarnCRM |
 |---|---|---|---|
-| General | To save Custom Metadata entries: hold **Manage BarnCRM Metadata**, which BarnCRM Admin and **BarnCRM Metadata Admin** carry. Assign one of those sets | Permission Sets | Yes, with Check Again: the permission directly (not the Apex Settings switch) |
+| General | To save Lists You Can Add To entries: hold **Manage BarnCRM Metadata**, which BarnCRM Admin and **BarnCRM Metadata Admin** carry. Assign one of those sets | Permission Sets | Yes, with Check Again: the permission directly (not the Apex Settings switch) |
 | Duplicate Manager | To review duplicates: keep the standard duplicate rules active. The **BarnCRM Duplicate Manager** permission is given on the Access page, under Extra Permissions, to people with a Sales Cloud or Service Cloud license | Duplicate Rules | No: the Duplicates panel shows each rule as On or Off |
 | Rollups | Create the field a new rollup writes to before you build it | Object Manager (click the object, then Fields & Relationships, New) | No |
 | Error Log | Allow the org to send email, or no digest is sent (Access level: All email) | Deliverability | Yes, with Check Again |
