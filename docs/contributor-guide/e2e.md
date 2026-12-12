@@ -85,7 +85,9 @@ the namespaced, every package run) and never on a sandbox with real data. The su
 any test data a test could not clean up, with its marker.
 
 The alias is any sf CLI alias for a test org whose default user has the BarnCRM admin permission
-sets. Use `barn-sales` for development runs; never point it at a production org or a sandbox
+sets, where BarnCRM is turned on (Getting Started, Turn On BarnCRM), a default fund is set and
+the default user's profile has the Household record type visible (no BarnCRM permission set gives
+it, by design; the household merge and rollup tests create households through the API). Use `barn-sales` for development runs; never point it at a production org or a sandbox
 you have not been cleared to open. The script prints a pass, fail and skip count, the skip
 reasons, and each failure. Full results are in `e2e-results/results.json`, with a screenshot of
 each failure under `e2e-results/artifacts/`. The smoke tests take a few minutes on `barn-sales`;

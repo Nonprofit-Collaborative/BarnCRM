@@ -80,6 +80,12 @@ export default class DonorLevels extends NavigationMixin(LightningElement) {
     if (result.data) {
       this.ladder = result.data;
       this.errorMessage = undefined;
+      // A view saying "off" may be one cached before donor levels were turned on in Settings:
+      // ask the server once for a fresh one.
+      if (result.data.enabled === false && !this.checkedOff) {
+        this.checkedOff = true;
+        refreshApex(result);
+      }
     }
     if (result.error) {
       this.errorMessage = bodyMessage(

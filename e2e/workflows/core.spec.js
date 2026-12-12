@@ -213,7 +213,8 @@ test('Core: change a setting in BarnCRM Settings, save it, and put it back', asy
 }, testInfo) => {
   test.slow();
   skipUnlessInOrg(org, ADMIN_APP, 'BarnCRM_Settings');
-  const section = 'Error Log';
+  // Core's keep-for-days values sit in General's Limits and Retention box.
+  const section = 'General';
   const label = 'Days to keep Error Log entries';
 
   await openSettings(sf, section);
