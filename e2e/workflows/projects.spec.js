@@ -59,7 +59,9 @@ test('Project Management: enter hours for a week on the Timesheet and save them'
   test.slow();
   skipUnlessInOrg(org, APP, 'Projects_Timesheet');
   const marker = data.marker;
-  // The Timesheet needs Approve timesheets before time counts (and Track time and budgets, on by default).
+  // The Timesheet needs Approve timesheets before time counts, which shows once Allow
+  // professional services tools is on. Put back in reverse order: approvals first.
+  await useSetting(sf, data, 'Projects', 'Allow professional services tools', true);
   await useSetting(sf, data, 'Projects', 'Approve timesheets before time counts', true);
   const project = data.create('Project__c', {
     Name: marker,

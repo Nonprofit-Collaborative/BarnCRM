@@ -19,7 +19,7 @@ jest.mock('@salesforce/label/c.Programs_Settings_Default', () => ({ default: 'De
 });
 jest.mock(
   '@salesforce/label/c.Programs_Settings_ChangeFor',
-  () => ({ default: 'Change {0} in Setup' }),
+  () => ({ default: 'Change in Setup: {0}' }),
   { virtual: true }
 );
 
@@ -96,7 +96,7 @@ describe('c-programs-settings', () => {
     expect(findAll(element, 'picklist')).toHaveLength(2);
     const link = findAll(element, 'setup-link')[0];
     expect(link.getAttribute('href')).toContain('FieldsAndRelationships/00N1/view');
-    expect(link.getAttribute('aria-label')).toBe('Change Referral Source in Setup');
+    expect(link.getAttribute('aria-label')).toBe('Change in Setup: Referral Source');
     expect(find(element, 'no-access')).toBeNull();
   });
 

@@ -30,7 +30,7 @@
         <language>en_US</language>
         <protected>true</protected>
         <shortDescription>Settings console: screen reader name of the keep button; {0} is the setting</shortDescription>
-        <value>Keep {0} as a saved setting</value>
+        <value>Keep This Setting: {0}</value>
     </labels>
     <labels>
         <fullName>Core_Settings_NotSet</fullName>

@@ -36,7 +36,7 @@ jest.mock('@salesforce/label/c.Core_Settings_HelpAria', () => ({ default: 'About
 
 jest.mock(
   '@salesforce/label/c.Core_Settings_KeepDefaultAria',
-  () => ({ default: 'Keep {0} as a saved setting' }),
+  () => ({ default: 'Keep This Setting: {0}' }),
   { virtual: true }
 );
 
@@ -1436,7 +1436,7 @@ describe('c-settings-console', () => {
       const button = keepButton(element, 'Coexistence_Mode__c');
       expect(button.label).toBe('c.Core_Settings_KeepDefaultButton');
       expect(button.ariaLabel || button.getAttribute('aria-label')).toBe(
-        'Keep Coexistence_Mode__c as a saved setting'
+        'Keep This Setting: Coexistence_Mode__c'
       );
       expect(keepButton(element, 'Error_Digest_Frequency__c')).toBeNull();
     });

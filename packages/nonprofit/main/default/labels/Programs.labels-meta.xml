@@ -198,7 +198,7 @@
         <language>en_US</language>
         <protected>true</protected>
         <shortDescription>Accessible name of the Setup link; {0} is the field</shortDescription>
-        <value>Change {0} in Setup</value>
+        <value>Change in Setup: {0}</value>
     </labels>
     <labels>
         <fullName>Programs_Settings_PrivacyTitle</fullName>
