@@ -54,7 +54,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 
 **Cleanup:** remove the **Salesforce Records Sync** permission set from staff.
 
-## T-MIR-04: Opportunity Sync, Gifts to Opportunities
+## T-MIR-04: Opportunity Sync, Copy each gift to an Opportunity
 
 **Purpose:** confirm a run gives every gift in the totals an Opportunity and the reconciliation agrees.
 **Prerequisites:** admin, with the **Salesforce Records Sync** permission set. Sample data, with rollups recalculated.
@@ -64,9 +64,9 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 |---|---|---|
 | 1 | Open **Fundraising Settings** from the App Launcher, then the **Connections** tab, and read **Opportunity Sync**. | `The Opportunity Sync is off. Choose a direction in BarnCRM Settings, Fundraising, Opportunity sync direction.` |
 | 2 | In **BarnCRM Settings**, **Fundraising**, set **Opportunity sync direction** to **Copy each gift to an Opportunity** and save. | The setting saves. |
-| 3 | Reopen **Opportunity Sync**. | `Direction: Gifts to Opportunities. Every gift in the totals gets a matching Opportunity.`, `The nightly run is not scheduled.` and `No run has completed yet.` |
+| 3 | Reopen **Opportunity Sync**. | `Direction: Copy each gift to an Opportunity. Every gift in the totals gets a matching Opportunity.`, `The nightly run is not scheduled.` and `No run has completed yet.` |
 | 4 | Click **Run Now**. | `The run has started. Its summary is written to the Error Log when it ends.` |
-| 5 | Wait a minute and reload. | The last run line reads `Last completed run: started <time>. Opportunity Sync run, Gifts to Opportunities: <n> Opportunities created, 0 updated, ...` |
+| 5 | Wait a minute and reload. | The last run line reads `Last completed run: started <time>. Opportunity Sync run, Copy each gift to an Opportunity: <n> Opportunities created, 0 updated, ...` |
 | 6 | Under **Reconciliation**, set **From** to 1 January of this year and **To** to today. Click **Compare**. | `Gifts: <n>, total <amount>` and `Won Opportunities: <n>, total <amount>` show the same count and total, and `No differences.` |
 | 7 | Record a gift of 100 from Luis Garcia on the **Quick Gift Entry** tab. Open the newest Opportunity from the App Launcher. | Amount 100, Stage Closed Won, Close Date today, Luis Garcia as primary contact. |
 | 8 | Change the gift's amount to 150 and save. Reload the Opportunity. | Amount 150. |
@@ -89,15 +89,15 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 
 **Cleanup:** None.
 
-## T-MIR-06: Opportunities to Gifts, Start Date and the Nightly Run
+## T-MIR-06: Make a gift from each won Opportunity, Start Date and the Nightly Run
 
 **Purpose:** confirm a won Opportunity becomes a gift only after the start date, and the nightly run can be scheduled and stopped.
 **Prerequisites:** admin, with the **Salesforce Records Sync** permission set.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | In **Fundraising**, set **Opportunity sync direction** to **Make a gift from each won Opportunity**, leave **Earliest close date to turn into gifts** empty, save, and open **Opportunity Sync**. | `Direction: Opportunities to Gifts, but no start date is set, so no Opportunity becomes a gift. Set Earliest close date to turn into gifts in BarnCRM Settings.` |
-| 2 | Set **Earliest close date to turn into gifts** to today and save. Reopen the page. | `Direction: Opportunities to Gifts. Won Opportunities closed on or after <today> become gifts.` |
+| 1 | In **Fundraising**, set **Opportunity sync direction** to **Make a gift from each won Opportunity**, leave **Earliest close date to turn into gifts** empty, save, and open **Opportunity Sync**. | `Direction: Make a gift from each won Opportunity, but no start date is set, so no Opportunity becomes a gift. Set Earliest close date to turn into gifts in BarnCRM Settings.` |
+| 2 | Set **Earliest close date to turn into gifts** to today and save. Reopen the page. | `Direction: Make a gift from each won Opportunity. Won Opportunities closed on or after <today> become gifts.` |
 | 3 | Create a won Opportunity of 60, closed today, with Luis Garcia's account and Luis as primary contact. Click **Run Now** and wait a minute. | A gift of 60 appears on Luis Garcia's record. In **Gifts and Their Opportunities** its **Opportunity ID** names that Opportunity. |
 | 4 | Create a won Opportunity of 80 closed last month and click **Run Now**. | No gift of 80 is made. |
 | 5 | Click **Schedule Nightly Run**. | `Next nightly run: <date> 1:30 AM`. The button changes to **Stop Nightly Run**. The sync is now a switched-on step of [BarnCRM Nightly Jobs](../admin-guide/nightly-jobs.md), the one nightly run. |
@@ -108,7 +108,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 ## T-MIR-07: Opportunity Sync Access
 
 **Purpose:** confirm the page and run buttons are closed to people without the permission set or Manage BarnCRM Settings.
-**Prerequisites:** read-only; staff given the **Salesforce Records Sync** permission set. Direction **Gifts to Opportunities**.
+**Prerequisites:** read-only; staff given the **Salesforce Records Sync** permission set. Direction **Copy each gift to an Opportunity**.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -226,7 +226,7 @@ If step 1 answers `donor_not_found`, the API user cannot see contacts: see [Inbo
 |---|---|---|
 | 1 | As admin, give yourself the **Salesforce Records Sync** permission set, then open **BarnCRM Settings**, **Fundraising**. | **Gift Transaction sync** shows **Off**, **Status given to copied Gift Transactions** shows `Paid`, and **Copy gifts dated on or after** is empty with `Not set` under it. |
 | 2 | Open **Gift Transaction Sync** from **Fundraising**. | `This org has no Nonprofit Cloud Gift Transactions you can use, so there is nothing to mirror. ...` No run buttons and no **Reconciliation** section. |
-| 3 | Set the direction to **Gifts to Gift Transactions**, the start date to today, and save. Record a gift of 25 from Luis Garcia on **Quick Gift Entry**. | The gift saves as usual. The page still says the sync is not available, and the **Error Log** has no Gift Transaction Sync entry. |
+| 3 | Set the direction to **Copy received gifts to Gift Transactions**, the start date to today, and save. Record a gift of 25 from Luis Garcia on **Quick Gift Entry**. | The gift saves as usual. The page still says the sync is not available, and the **Error Log** has no Gift Transaction Sync entry. |
 | 4 | On the **Gifts** tab, choose **Gifts and Their Gift Transactions**, type `abc` into a gift's **Gift Transaction ID** and save. | Saved: without Gift Transactions nothing is checked. Clear the value again. |
 | 5 | As staff, search the App Launcher for `Gift Transaction Sync`. | No **Gift Transaction Sync** item is found. |
 
@@ -239,8 +239,8 @@ If step 1 answers `donor_not_found`, the API user cannot see contacts: see [Inbo
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | In **Fundraising**, set **Status given to copied Gift Transactions** to a value that is not a Status of your Gift Transactions, the start date to the first of this month, the direction to **Gifts to Gift Transactions**, and save. Open **Gift Transaction Sync**. | `The Status given to copied Gift Transactions, <value>, is not one of the active Status values ...` **Run Now** is disabled. |
-| 2 | Set the paid status back to your paid value (`Paid` in a standard org; in an org with Nonprofit Cloud it is a dropdown of the active Status values, and a saved value Setup has since retired still shows in it) and reopen the page. | `Direction: Gifts to Gift Transactions. Received gifts dated on or after <date> get a matching Gift Transaction with status <value>.` |
+| 1 | In **Fundraising**, set **Status given to copied Gift Transactions** to a value that is not a Status of your Gift Transactions, the start date to the first of this month, the direction to **Copy received gifts to Gift Transactions**, and save. Open **Gift Transaction Sync**. | `The Status given to copied Gift Transactions, <value>, is not one of the active Status values ...` **Run Now** is disabled. |
+| 2 | Set the paid status back to your paid value (`Paid` in a standard org; in an org with Nonprofit Cloud it is a dropdown of the active Status values, and a saved value Setup has since retired still shows in it) and reopen the page. | `Direction: Copy received gifts to Gift Transactions. Received gifts dated on or after <date> get a matching Gift Transaction with status <value>.` |
 | 3 | On the **Funds** tab, choose **Funds and Their Gift Designations** and paste a Gift Designation's record ID into the default fund's **Gift Designation ID**. | Saved. |
 | 4 | Record a gift of 100 from Luis Garcia on **Quick Gift Entry**, dated today. On the page click **Run Now**, wait a minute and reload. | `Last completed run: started <time>. Gift Transaction Sync run: <n> Gift Transactions created, ...` with at least one designation written. The gift's **Gift Transaction ID** is filled in; that Gift Transaction has Original Amount 100, Transaction Date today and one designation of 100. |
 | 5 | Change the gift's amount to 150, click **Run Now**, wait and reload the Gift Transaction. | Original Amount 150. The designation is unchanged. |

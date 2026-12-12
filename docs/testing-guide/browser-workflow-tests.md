@@ -29,7 +29,7 @@ Once per org, before the first run, give the test user what an admin gives staff
 - **Campaign Sync and the Opportunity Sync.** Assign the permission set Salesforce Records Sync
   (`Salesforce_Records_Sync`, which shows Campaign Sync and Opportunity Sync in the Connections
   section of Fundraising Settings), then
-  in BarnCRM Settings, Fundraising, turn on Keep a Campaign for every appeal and set Opportunity sync direction to Gifts to Opportunities. Without these, the two Mirror tests skip.
+  in BarnCRM Settings, Fundraising, turn on Keep a Campaign for every appeal and set Opportunity sync direction to Copy each gift to an Opportunity. Without these, the two Mirror tests skip.
 
 The receipt test fills in Organization legal name (BarnCRM Settings, Organization) when it is
 blank, because a receipt states who issued it, and empties it again afterwards.
@@ -109,7 +109,7 @@ Only point it at a scratch or test org: the tests create, change and delete reco
 | `org-optimizer.spec.js` | Org Checkup | Run Org Checkup (or Run Again); findings in groups; reopened, the page shows the last run's time. |
 | | Field Usage | Field Usage section, Contact: the fields are counted; Save; the counts saved as snapshots (deleted after). |
 | `mirror.spec.js` | Campaign Sync | Keep a Campaign for every appeal on; Campaign Sync, in the Connections section of Fundraising Settings, says it is on; a new appeal gets its Campaign. Skipped when the org has no Campaign Sync. |
-| | Opportunity Sync | Opportunity sync direction Gifts to Opportunities; Opportunity Sync, in the same section, shows the direction; a new gift gets a won Opportunity for its amount. |
+| | Opportunity Sync | Opportunity sync direction Copy each gift to an Opportunity; Opportunity Sync, in the same section, shows the direction; a new gift gets a won Opportunity for its amount. |
 
 ## Job History Tests
 

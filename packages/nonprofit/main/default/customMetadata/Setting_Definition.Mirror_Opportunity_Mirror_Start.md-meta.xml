@@ -36,7 +36,7 @@
     </values>
     <values>
         <field>Description__c</field>
-        <value xsi:type="xsd:string">Opportunities to Gifts only: won Opportunities closed on this date or later, in your organization's time zone, become gifts; the time is ignored. Until you set it, none do, so an org with years of Opportunities does not get a gift, and a thank you, for every one.</value>
+        <value xsi:type="xsd:string">Make a gift from each won Opportunity only: won Opportunities closed on this date or later, in your organization's time zone, become gifts; the time is ignored. Until you set it, none do, so an org with years of Opportunities does not get a gift, and a thank you, for every one.</value>
     </values>
     <values>
         <field>Help_Path__c</field>

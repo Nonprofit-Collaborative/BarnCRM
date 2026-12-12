@@ -24,7 +24,7 @@
             <value>
                 <fullName>Both</fullName>
                 <default>false</default>
-                <label>Both (recommended)</label>
+                <label>Instantly, and checked every night (recommended)</label>
             </value>
         </valueSetDefinition>
     </valueSet>

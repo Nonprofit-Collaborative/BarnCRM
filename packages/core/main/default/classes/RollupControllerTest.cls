@@ -46,7 +46,7 @@ private class RollupControllerTest {
 				modeLabels.add(option.label);
 			}
 			System.Assert.areEqual(
-				new List<String>{ 'Instantly', 'Every night', 'Both (recommended)' },
+				new List<String>{ 'Instantly', 'Every night', 'Instantly, and checked every night (recommended)' },
 				modeLabels,
 				'The admin reads the new names; the stored values are unchanged'
 			);

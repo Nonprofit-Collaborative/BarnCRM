@@ -40,7 +40,7 @@
     </values>
     <values>
         <field>Description__c</field>
-        <value xsi:type="xsd:string">Gifts to Opportunities only: a map from Gift to Opportunity, made in the Field Mapper, whose columns copy extra fields to each gift's Opportunity. Search for the map by name; it stays chosen when renamed. Empty copies no extra field.</value>
+        <value xsi:type="xsd:string">Copy each gift to an Opportunity only: a map from Gift to Opportunity, made in the Field Mapper, whose columns copy extra fields to each gift's Opportunity. Search for the map by name; it stays chosen when renamed. Empty copies no extra field.</value>
     </values>
     <values>
         <field>Help_Path__c</field>

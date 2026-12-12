@@ -143,7 +143,7 @@ changes: changing the map later does not change a saved step list.
 
 ## 7. Opportunity Sync: Extra Fields
 
-With the Fundraising module and **Gifts to Opportunities** chosen, the Opportunity Sync can
+With the Fundraising module and **Copy each gift to an Opportunity** chosen, the Opportunity Sync can
 copy more fields than its own (see [Opportunity Sync](opportunity-mirror.md)). Make a map
 **From** a record of kind **Gift** **To** a record of kind **Opportunity**, save it, and choose
 it in **BarnCRM Settings**, **Sync with Salesforce Records**, **Extra fields to copy to Opportunities**. Each line

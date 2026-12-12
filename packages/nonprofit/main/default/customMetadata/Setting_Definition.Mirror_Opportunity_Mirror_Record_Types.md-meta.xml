@@ -40,7 +40,7 @@
     </values>
     <values>
         <field>Description__c</field>
-        <value xsi:type="xsd:string">Opportunities to Gifts only: tick the record types whose won Opportunities become gifts. With none ticked, every record type counts.</value>
+        <value xsi:type="xsd:string">Make a gift from each won Opportunity only: tick the record types whose won Opportunities become gifts. With none ticked, every record type counts.</value>
     </values>
     <values>
         <field>Help_Path__c</field>
