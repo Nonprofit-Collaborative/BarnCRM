@@ -384,7 +384,7 @@ Dot,Zzshirt,dot.zzshirt@example.org,M,2026-10-04
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As the admin, open BarnCRM Settings, **Import** page, **Create Fields From an Import**. | Status reads **Not set up**, with **Set Up Connection**. |
+| 1 | As the admin, open BarnCRM Settings, **Data Manager** page, **Create Fields From an Import**. | Status reads **Not set up**, with **Set Up Connection**. |
 | 2 | Choose **People and Organizations**, upload `import-test-shirts.csv` and open the field picker for **T-Shirt Size**. | The last choice is **Create New Field**. |
 | 3 | Choose it. | The dialog shows the details to copy (Object Contact, Field Label T-Shirt Size, API Name T_Shirt_Size__c, Field Type Picklist, values S and M), the Setup steps and **Refresh Fields**; there is no **Create Field**. Close it: the column is still **Do not load**. |
 | 4 | Back on the settings page, select **Set Up Connection**. | Status reads **Set up, one step left**, with the steps to turn on **Enabled for Callouts** and **Check Again**; **Set Up Connection** is gone. Setup, Named Credentials lists **BarnCRM: this org** (`Barn_Org_Connection`) with callouts off. Choosing **Create New Field** now still shows the Setup fallback. |
@@ -392,7 +392,7 @@ Dot,Zzshirt,dot.zzshirt@example.org,M,2026-10-04
 | 5 | Choose **Create New Field** for **T-Shirt Size** again, keep the suggestions and select **Create Field**. | "Creating the field" shows; within a minute the dialog closes and the column is mapped to **T-Shirt Size**. In Setup, the Contact field `T_Shirt_Size__c` is a picklist with S and M; BarnCRM Admin and BarnCRM Staff have read and edit, BarnCRM Read Only has read. |
 | 6 | Choose **Create New Field** for **Joined On**. | The suggested type is **Date** and the API name `Joined_On`. Change the API name to `T_Shirt_Size` and select **Create Field**: "This API name is already used on this object" shows and the dialog stays open. Cancel. |
 | 7 | Preview and import. | 4 people are created, each with the T-Shirt Size from the file. |
-| 8 | As the second user, open the same file's column step. | The field picker has no **Create New Field**, and the Import page of BarnCRM Settings has no **Create Fields From an Import**. |
+| 8 | As the second user, open the same file's column step. | The field picker has no **Create New Field**, and the Data Manager page of BarnCRM Settings has no **Create Fields From an Import**. |
 | 9 | As the admin, in Setup, Named Credentials, edit **BarnCRM: this org** and change its URL to `https://example.com`. Choose **Create New Field** for **Joined On** and select **Create Field**. Then set the URL back to the org's My Domain address. | The field is not created; the Error Log has a row saying the org connection points to example.com, not this org, and that nothing was sent. After the URL is set back, **Create Field** works again. |
 
 **Cleanup:** undo the import (see T-IMP-03), delete the Contact field `T_Shirt_Size__c` in Setup, and delete the Named Credential `Barn_Org_Connection` unless the org keeps it.

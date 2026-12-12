@@ -320,7 +320,8 @@ edited in a portal").
 ## Settings
 
 BarnCRM Settings, Portals (see [Saving Your Changes](barncrm-settings.md#saving-your-changes)).
-Every setting but Portal sign-in is in the section's **Limits and Retention** box:
+Every setting but Portal sign-in is in the section's **Limits** box, which shows while Portal
+sign-in is on:
 
 | Setting | Default | What it does |
 |---|---|---|

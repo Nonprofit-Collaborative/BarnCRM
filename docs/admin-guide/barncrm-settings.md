@@ -8,9 +8,10 @@ automations run, who has access, and how this org fits alongside anything you al
 Settings are grouped into sections on the left, and on each section's page into boxes, each
 with its own heading (see "Sections and their boxes" below). The section list is grouped under
 short headings (Organization, People, Data, Fundraising, Programs, System), and each section
-has its own icon. Every setting has a plain-language description: click the info icon under
-the setting to read it, and **Learn More** beside the icon opens this guide's page for it in a
-new tab. There is a search box for when you remember the word but not the section.
+has its own icon. Under each setting's name, one short line in grey says what it does; a
+screen reader reads it with the setting. The longer plain-language description is behind the
+info icon under the setting, and **Learn More** beside the icon opens this guide's page for it
+in a new tab. There is a search box for when you remember the word but not the section.
 
 Every setting applies to the whole organization, never to one person.
 
@@ -77,7 +78,7 @@ are, and ticking it again brings everything back.
 
 | Switch | Section | What it covers | Hidden or stopped while off |
 |---|---|---|---|
-| **Turn on Data Manager** | Import | Data Manager, Super Importer, Record Finder and Bulk Editor | Those four pages say the tool is off, and the Import section's other rows are hidden |
+| **Turn on Data Manager** | Data Manager | Data Manager, Super Importer, Record Finder and Bulk Editor | Those four pages say the tool is off, and the Data Manager section's other rows are hidden |
 | **Turn on Duplicate Manager** | Duplicate Manager | Duplicate suggestions, review and matching logic | The Duplicate Manager page says it is off, and the section's other rows are hidden |
 | **Turn on Governance Hub** | Governance Hub | Boards, policies, compliance, agreements and the data protection log | Its automations, its settings rows, and its place in the module list and access syncs. Ticking it runs its setup: its templates, and its permission sets for you and BarnCRM's roles |
 | **Turn on Rollup Builder** | Rollups | The rollup engine, the Rollup Builder page and the totals it keeps | Its automations (instant totals, the Rollup Queue and the nightly recalculation), the Rollups section's other rows and its permission sets for BarnCRM's roles. Its pages say it is off. Ticking it catches up on the totals it skipped |
@@ -94,6 +95,25 @@ are, and ticking it again brings everything back.
 Rules that enforce data (relationship, affiliation and rollup definition checks) belong to no
 switch and always run. While a switch is on, the Automation section still lets you pause any
 single automation for fine-grained control.
+
+### Settings That Show Only When They Apply
+
+Some settings matter only while another one is on or set a certain way, so they show only
+then: the reminder days and template under **Send renewal reminders** show while it is ticked,
+the error digest's admin summary shows while the digest is weekly, and every row a **Turn on**
+switch covers shows while that switch is on. The page follows what you do before you save:
+tick the setting and its rows appear at once, untick it and they go.
+
+- A chain hides together: on **Projects**, unticking time tracking also hides the
+  professional services settings, billing, online payments and the invoice return page that
+  depend on it.
+- The setting a row depends on may be on another page or come from Core: the Events setting
+  for taking payment online shows while **Turn on Payments** is ticked on **Payments**.
+- If a row depends on a module that is not installed, it shows.
+- Hiding never changes or clears a value. A change you made before a row was hidden is still
+  saved with the others, and the row shows its value again when it reappears.
+- Search does not list a hidden row, and **Save All Defaults** keeps only the defaults of the
+  rows on screen. A section whose every row is hidden leaves the section list.
 
 **Which tabs people see.** Each tab comes with the role or extra permission that opens it (see
 [Access](access.md)). A tool's tab shows while the tool is off; its page then says so.
@@ -130,10 +150,10 @@ Start with the sample data loaded. Steps 1 to 6 are Maria. Step 7 is David.
    left and the first section showing on the right. The page name shows once, in the page
    header. The sections are listed in groups: **Organization** (General, Organization,
    Governance Hub), **People** (People and Households, Addresses, and with the module installed
-   Forms, Portals, Memberships), **Data** (Import, Duplicate Manager, Field History, Rollups,
+   Forms, Portals, Memberships), **Data** (Data Manager, Duplicate Manager, Field History, Rollups,
    and with the module installed Org Optimizer, Advanced Reporting), **Fundraising** (Fundraising,
    Receipts, Grants, Grantmaking, and Payments once a module that takes payments is installed),
-   **Programs** (Programs, Logic Model Builder, Volunteers, and with the module installed
+   **Programs** (Programs, Logic Models, Volunteers, and with the module installed
    Events, Projects) and
    **System** (Modules, Access, Automation, Integrations, Org Checkup, Error Log). A section a
    module adds that is not in these groups is listed under **More**, before System, so Error
@@ -232,27 +252,28 @@ with the section's name.
 | General | Preferences; Nightly Jobs; Tools; Limits and Retention |
 | Organization | Organization Details; Organization Address; Receipt Logo and Signature; Public Site |
 | People and Households | People; Households; Household Names and Greetings; Relationships |
-| Addresses | Address Updates; Address Card; Seasonal Addresses |
-| Fundraising | Gift Defaults (with **Open Fundraising Settings**); Commitments and Installments; Donor Levels and Scores; Thank-Yous and Stewardship; Gift Syncs and Exports |
+| Addresses | Address Upkeep and Verification; Address Card; Seasonal Addresses |
+| Fundraising | Gift Entry and Online Giving (with **Open Fundraising Settings**); Commitments and Scheduled Payments; Donor Levels and Scores; Thank-Yous and Stewardship; Sync with Salesforce Records |
 | Receipts | Receipt Details; Receipt Printing |
-| Rollups | Rollup Processing; Rollup Builder |
-| Volunteers | Hours and Shifts |
+| Rollups | Rollup Timing; Rollup Builder |
+| Volunteers | Hours, Shifts and Volunteer Emails |
 | Error Log | Error Log (the **Open Error Log** button); Error Digest |
-| Import | Importing; Gift Matching on Import |
+| Data Manager | Importing; Gift Matching on Import |
 
 ### Limits and Retention
 
 Batch sizes, run limits and how long BarnCRM keeps its history are in one box, **Limits and
 Retention**, always the last box on its section and closed until you open it. Choose its
-heading to open or close it. Search finds every setting in it and opens the box for you.
+heading to open or close it. Search finds every setting in it and opens the box for you. A
+module box of the same kind is last and closed too: **Thresholds and Retention** on Org
+Optimizer, **Request Due Dates** on Projects, and **Limits** on Forms and on Portals.
 
 The Limits and Retention box on **General** holds Core's: Records per batch in imports,
 Records per batch in background jobs, the trial import's rows, the most rows Record Finder
 exports, the Bulk Editor and Bulk Delete run limits, how long an import can be undone, when
 import rows are deleted, and how many days to keep import and bulk job history, merge
-history, Error Log entries, field history and setting change history. A module with values of
-the same kind (Org Optimizer, Portals, Forms, Payments, Projects) has its own Limits and
-Retention box on its section.
+history, Error Log entries, field history and setting change history. Payments has its own
+Limits and Retention box.
 
 ### Org Checkup and Error Log
 

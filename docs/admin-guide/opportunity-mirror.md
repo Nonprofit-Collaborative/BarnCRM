@@ -29,7 +29,7 @@ remembers its Opportunity in its **Opportunity ID**, whichever side came first.
 
 **Extra fields.** To copy more, make a map in the Field Mapper **From** a record of kind **Gift** **To**
 a record of kind **Opportunity** (for example Payment Reference to Description, or a fixed Lead
-Source), and choose it in **BarnCRM Settings**, **Gift Syncs and Exports**, **Opportunity
+Source), and choose it in **BarnCRM Settings**, **Sync with Salesforce Records**, **Opportunity
 Sync Map** (search by its name; it stays chosen when renamed). Each line of the map copies one gift field or a fixed value, with its changes,
 and a change to a gift field the map reads copies the gift again. A map never replaces the
 fields above; lookups, gift fields the person saving cannot read and Opportunity fields they

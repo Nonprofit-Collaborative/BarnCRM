@@ -75,7 +75,7 @@ pledge, the payment's due date and the amount expected.
 - **None: a new gift on its own** is always in the list. It is what the form did before.
 - A payment is marked **suggested** when its due date is within the date window of the gift
   date and its expected amount is within the allowed difference of the amount. These are the
-  same two settings gift imports use to match payments: **BarnCRM Settings**, **Import**,
+  same two settings gift imports use to match payments: **BarnCRM Settings**, **Data Manager**,
   **Days either side of a payment's due date** (7 unless you changed it) and **Amount
   difference allowed** (0, the amounts must be equal).
 - When exactly one payment is suggested, the form chooses it for you and says so under the

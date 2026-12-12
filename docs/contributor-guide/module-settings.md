@@ -55,13 +55,18 @@ through `SettingDefinitionSelector.getAllShortFields()`, which cuts long text to
 |---|---|
 | `Section__c` | The page (section) on BarnCRM Settings, in title case. Any name: a new name is a new page. |
 | `Group__c` | The navigation group the page is listed under: Organization, People, Data, Fundraising, Programs or System. Blank means More. Rows of one page that set it agree. |
-| `Box__c` | The box (sub-section) on the page, in title case. Blank means the box titled with the page. On a page where any row names a box other than Limits and Retention, every row names one. |
+| `Box__c` | The box (sub-section) on the page, in title case. Blank means the box titled with the page. On a page where any row names a box other than a closed box (Limits and Retention, Thresholds and Retention, Request Due Dates, Limits), every row names one. |
 | `Section_Icon__c` | The page's icon in the navigation (`utility:moneybag`). Set on one row of the page, normally its first. |
 | `Section_Order__c` | The page's place in its group, lowest first (10, 20, 30). Set on the same row as the icon. |
 | `Sort_Order__c` | The row's place on the page. Boxes show in the order of their first row. |
+| `Help_Line__c` | One short sentence shown under the setting's name. The longer `Description__c` stays behind the info icon. |
+| `Shown_When__c` | `DeveloperName=value`: the row shows only while that row holds the value (`true` for a ticked checkbox, otherwise the stored picklist value); several conditions separated by `\|` show it when any is met. Blank means always shown. The console reads it live, before saving; a row also hides while the row it names is hidden; a condition naming a row that is not installed is ignored. Hiding never changes the stored value. `check-custom-metadata.py` checks each named row ships and each value is one it can hold. |
 
 Batch sizes, run limits and keep-for-days values go in the box `Limits and Retention`: it is
-always last on its page and closed until opened, and search still finds and opens it.
+always last on its page and closed until opened, and search still finds and opens it. A page
+may name its own box of that kind instead (`Thresholds and Retention`, `Request Due Dates`,
+`Limits`); a new one is added to `CLOSED_BOXES` in `settingsGroups.js` and
+`check-custom-metadata.py`.
 
 A link to Settings may name a page or a box (`c__section=Households`): the console opens the
 page the box is on and scrolls to it. A Getting Started step's target is checked the same way
@@ -92,7 +97,7 @@ place it:
 </values>
 <values>
   <field>Box__c</field>
-  <value xsi:type="xsd:string">Gift Defaults</value>
+  <value xsi:type="xsd:string">Gift Entry and Online Giving</value>
 </values>
 ```
 

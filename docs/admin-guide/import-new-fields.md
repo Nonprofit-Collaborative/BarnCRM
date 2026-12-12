@@ -18,7 +18,7 @@ Record, or a person (Contact) or an organization (Account) for People and Organi
 1. **BarnCRM Admin** already includes the permissions for this (a person who is not a
    BarnCRM Admin needs the **BarnCRM Metadata Admin** permission set). You also need Import access and the Salesforce permissions **Customize Application** and
    **Modify Metadata**, which the System Administrator profile has.
-2. Open **BarnCRM Settings**, **Import** page, **Create Fields From an Import**, and select
+2. Open **BarnCRM Settings**, **Data Manager** page, **Create Fields From an Import**, and select
    **Set Up Connection**. This creates a Named Credential called `Barn_Org_Connection` that lets
    BarnCRM call your org's own Metadata API. It is done once for the org and stores no password.
 3. Salesforce creates the Named Credential with callouts turned off, and only an administrator
@@ -26,7 +26,7 @@ Record, or a person (Contact) or an organization (Account) for People and Organi
    1. In Setup, enter **Named Credentials** in Quick Find and open **Named Credentials**.
    2. Select **BarnCRM: this org**, then **Edit**.
    3. Turn on **Enabled for Callouts** and select **Save**.
-   4. Back on the Import page, select **Check Again**. The status reads **Connected**.
+   4. Back on the Data Manager page, select **Check Again**. The status reads **Connected**.
 
 Until the status reads **Connected**, **Create New Field** shows the Setup fallback below.
 
