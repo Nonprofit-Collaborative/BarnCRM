@@ -89,6 +89,7 @@ export default class RecurringDonorHealth extends LightningElement {
       active: helpText('Giving', 'Giving_RecurringHealth_Active'),
       atRisk: helpText('Giving', 'Giving_RecurringHealth_AtRisk'),
       months: helpText('Giving', 'Giving_RecurringHealth_Months'),
+      monthsTooLarge: helpText('Giving', 'Giving_RecurringHealth_MonthsTooLarge'),
       list: helpText('Giving', 'Giving_RecurringHealth_List'),
       noRows: helpText('Giving', 'Giving_RecurringHealth_NoRows'),
       followUp: helpText('Giving', 'Giving_RecurringHealth_FollowUp')
@@ -147,6 +148,10 @@ export default class RecurringDonorHealth extends LightningElement {
         year: 'numeric'
       })
     }));
+  }
+
+  get monthsTooLarge() {
+    return Boolean(this.page && this.page.monthsTooLarge);
   }
 
   get hasUnmatched() {

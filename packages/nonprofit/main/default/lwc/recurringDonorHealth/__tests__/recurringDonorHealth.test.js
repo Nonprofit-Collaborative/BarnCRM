@@ -65,6 +65,16 @@ describe('c-recurring-donor-health', () => {
     expect(element.shadowRoot.querySelectorAll('[data-id="months"] li')).toHaveLength(12);
   });
 
+  it('says the chart is too large to total instead of drawing it', async () => {
+    getPage.mockResolvedValue({ ...PAGE, monthsTooLarge: true });
+    const element = mount();
+    await flush();
+
+    expect(find(element, 'months-too-large')).not.toBeNull();
+    expect(element.shadowRoot.querySelectorAll('[data-id="months"] li')).toHaveLength(0);
+    expect(find(element, 'active').textContent).toBe('3');
+  });
+
   it('creates a follow-up task for the row', async () => {
     getPage.mockResolvedValue(PAGE);
     createFollowUp.mockResolvedValue('00T000000000001AAA');

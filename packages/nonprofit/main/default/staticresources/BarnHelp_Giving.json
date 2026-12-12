@@ -7,6 +7,7 @@
     "Giving_RecurringHealth_Active": "Active Recurring Gifts",
     "Giving_RecurringHealth_AtRisk": "Monthly Revenue at Risk",
     "Giving_RecurringHealth_Months": "Recurring Gifts Received, Last 12 Months",
+    "Giving_RecurringHealth_MonthsTooLarge": "The last 12 months hold too many recurring gifts to total on this page. The rest of the page is complete; use the Giving reports for monthly totals.",
     "Giving_RecurringHealth_List": "Gifts That Need Attention",
     "Giving_RecurringHealth_NoRows": "No recurring gift needs attention.",
     "Giving_RecurringHealth_FollowUp": "Create Follow-Up Task",
