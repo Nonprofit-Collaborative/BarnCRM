@@ -1,6 +1,6 @@
 # BarnCRM Testing Guide
 
-Applies to: BarnCRM main at 675f7989. Pre-release: Beta package versions only, none released; this tracks the newest code on main.
+Applies to: BarnCRM main at f81e9ca7. Pre-release: Beta package versions only, none released; this tracks the newest code on main.
 
 Manual, step-by-step test scripts for checking a build in a scratch org or sandbox, feature by
 feature. Written for a tester: the project owner or a pilot org admin. Start with
