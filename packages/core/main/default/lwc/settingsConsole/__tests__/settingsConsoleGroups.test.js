@@ -333,9 +333,7 @@ describe('settingsGroups against the shipped registry', () => {
     const boxFor = (page, key) =>
       groupRows(page, byPage[page]).find((box) => box.rows.some((one) => one.key === key));
 
-    expect(boxFor('Addresses', 'Contact_Address_Change_Behavior__c').id).toBe(
-      'Address Upkeep and Verification'
-    );
+    expect(boxFor('Addresses', 'Contact_Address_Change_Behavior__c').id).toBe('Address Upkeep');
     expect(boxFor('Addresses', 'Address_Card_Fields__c').id).toBe('Address Card');
     expect(boxFor('General', 'Job_Notifications__c').id).toBe('Preferences');
     expect(boxFor('General', 'Import_Chunk_Size__c').id).toBe(LIMITS_BOX);

@@ -252,7 +252,7 @@ with the section's name.
 | General | Preferences; Nightly Jobs; Tools; Limits and Retention |
 | Organization | Organization Details; Organization Address; Receipt Logo and Signature; Public Site |
 | People and Households | People; Households; Household Names and Greetings; Relationships |
-| Addresses | Address Upkeep and Verification; Address Card; Seasonal Addresses |
+| Addresses | Address Upkeep; Address Card; Seasonal Addresses |
 | Fundraising | Gift Entry and Online Giving (with **Open Fundraising Settings**); Commitments and Scheduled Payments; Donor Levels and Scores; Thank-Yous and Stewardship; Sync with Salesforce Records |
 | Receipts | Receipt Details; Receipt Printing |
 | Rollups | Rollup Timing; Rollup Builder |

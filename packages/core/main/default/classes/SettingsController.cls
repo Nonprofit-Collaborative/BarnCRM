@@ -653,7 +653,7 @@ public with sharing class SettingsController {
 			if (setting == null) {
 				continue;
 			}
-			onPage.add(definition.DeveloperName.toLowerCase());
+			onPage.add(definition.DeveloperName == null ? '' : definition.DeveloperName.toLowerCase());
 			SectionModel section = sectionsByName.get(setting.section);
 			if (section == null) {
 				section = new SectionModel();
@@ -680,7 +680,9 @@ public with sharing class SettingsController {
 	private static List<String> hiddenControllers(List<Setting_Definition__mdt> definitions, Set<String> onPage) {
 		Map<String, String> installed = new Map<String, String>();
 		for (Setting_Definition__mdt definition : definitions) {
-			installed.put(definition.DeveloperName.toLowerCase(), definition.DeveloperName);
+			if (definition.DeveloperName != null) {
+				installed.put(definition.DeveloperName.toLowerCase(), definition.DeveloperName);
+			}
 		}
 		Set<String> found = new Set<String>();
 		List<String> names = new List<String>();
