@@ -16,7 +16,7 @@ private class UserSelectorTest {
 	 * @return the inserted user
 	 */
 	private static User insertUser(String firstName, String lastName) {
-		return TestUsers.insertNamed(firstName, lastName);
+		return TestUsers.standardUser(firstName, lastName);
 	}
 
 	@IsTest

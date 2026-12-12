@@ -237,7 +237,7 @@ public class TestUsers {
 	 * @param lastName the user's last name
 	 * @return the inserted user
 	 */
-	public static User insertNamed(String firstName, String lastName) {
+	public static User standardUser(String firstName, String lastName) {
 		String suffix = String.valueOf(Math.abs(Crypto.getRandomLong()));
 		User person = new User(
 			FirstName = firstName,
