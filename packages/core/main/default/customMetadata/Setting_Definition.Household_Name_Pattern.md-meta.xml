@@ -15,6 +15,10 @@
     <value xsi:type="xsd:string">How household names are written, for example The {LastName} Family; when surnames differ, they are listed instead.</value>
   </values>
   <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Households_Enabled=true</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">household-naming.md</value>
   </values>

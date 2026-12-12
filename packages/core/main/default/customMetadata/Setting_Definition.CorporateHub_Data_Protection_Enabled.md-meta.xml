@@ -21,4 +21,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">Shows data protection lists on Governance Hub Home and reminds owners of request and breach deadlines; for GDPR or similar duties.</value>
   </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Governance_Hub_Enabled=true</value>
+  </values>
 </CustomMetadata>

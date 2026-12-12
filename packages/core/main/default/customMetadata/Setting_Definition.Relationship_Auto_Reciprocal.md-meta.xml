@@ -15,6 +15,10 @@
     <value xsi:type="xsd:string">Enter a relationship once and BarnCRM adds and updates the matching one on the other person; turn off only if another system does this.</value>
   </values>
   <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Relationships_Enabled=true</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">relationships.md</value>
   </values>

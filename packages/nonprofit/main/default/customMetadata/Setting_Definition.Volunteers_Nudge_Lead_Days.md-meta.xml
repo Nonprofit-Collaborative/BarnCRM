@@ -55,4 +55,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">How many days before a shift that still needs people its email goes out, 1 to 14. Default 3.</value>
   </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Volunteers_Nudges_Enabled=true</value>
+  </values>
 </CustomMetadata>

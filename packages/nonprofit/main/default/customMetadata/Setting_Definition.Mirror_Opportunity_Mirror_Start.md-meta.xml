@@ -46,4 +46,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">Won Opportunities closed on or after this date become gifts. Empty means none do, so old Opportunities are not thanked again.</value>
   </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Mirror_Opportunity_Mirror_Direction=OpportunitiesToGifts</value>
+  </values>
 </CustomMetadata>

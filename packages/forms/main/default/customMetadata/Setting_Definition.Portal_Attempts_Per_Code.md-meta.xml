@@ -25,4 +25,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">Wrong entries before a sign-in code stops working and the person must ask for a new one. Default 5.</value>
   </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Portal_Enabled=true</value>
+  </values>
 </CustomMetadata>

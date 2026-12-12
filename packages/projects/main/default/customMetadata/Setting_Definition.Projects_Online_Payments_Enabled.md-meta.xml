@@ -19,4 +19,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">Sent invoices get a Pay Online link through your Stripe or PayPal; paying marks the invoice Paid. Needs Payments on. Off by default.</value>
   </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Projects_Billing_Enabled=true</value>
+  </values>
 </CustomMetadata>

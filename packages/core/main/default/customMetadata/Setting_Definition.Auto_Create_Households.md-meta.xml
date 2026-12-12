@@ -15,6 +15,10 @@
     <value xsi:type="xsd:string">Gives each new person saved without a household a household of their own, named from your patterns.</value>
   </values>
   <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Households_Enabled=true</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">households.md</value>
   </values>

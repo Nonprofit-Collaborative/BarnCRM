@@ -25,4 +25,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">How many sign-in codes one person can ask for in an hour. Extra requests quietly send nothing. Default 5.</value>
   </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Portal_Enabled=true</value>
+  </values>
 </CustomMetadata>

@@ -45,4 +45,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">Registrations that owe money wait for payment through an emailed Stripe or PayPal link. Off: confirmed at once, paid outside BarnCRM.</value>
   </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Payments_Enabled=true</value>
+  </values>
 </CustomMetadata>

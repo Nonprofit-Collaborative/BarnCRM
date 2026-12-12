@@ -803,7 +803,10 @@ public with sharing class SettingsController {
 		return !name.contains('__') && String.isNotBlank(prefix) && FeatureManagement.checkPermission(prefix + name);
 	}
 
-	/** The rows of the Core features that are off, read once per transaction. */
+	/**
+	 * The switches of the Core features that are not shown in this org, read once per
+	 * transaction. The rows of a switch that is off are hidden by their Shown When instead.
+	 */
 	private static Set<String> hiddenByFeature;
 
 	private static Boolean isHiddenByFeature(Setting_Definition__mdt definition) {

@@ -21,4 +21,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">Connect Stripe or PayPal: the webhook address to give them, where to enter secrets in Setup, and Check Connection.</value>
   </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Payments_Enabled=true</value>
+  </values>
 </CustomMetadata>

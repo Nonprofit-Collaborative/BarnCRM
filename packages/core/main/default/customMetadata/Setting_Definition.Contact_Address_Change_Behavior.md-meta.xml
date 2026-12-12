@@ -17,6 +17,10 @@
     <value xsi:type="xsd:string">Choose whether editing one person's address moves their whole household, only them, or only them until you update everyone from the address card.</value>
   </values>
   <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Addresses_Enabled=true</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">addresses.md</value>
   </values>

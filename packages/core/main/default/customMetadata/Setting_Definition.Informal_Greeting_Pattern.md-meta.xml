@@ -15,6 +15,10 @@
     <value xsi:type="xsd:string">How the greeting on personal notes is written, for example {FirstName}.</value>
   </values>
   <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Households_Enabled=true</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">household-naming.md</value>
   </values>

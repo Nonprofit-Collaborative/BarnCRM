@@ -43,4 +43,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">The unique name of the template sent after events with a survey; it carries the survey link. Default BarnCRM_Event_Survey.</value>
   </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Events_Follow_Ups_Enabled=true</value>
+  </values>
 </CustomMetadata>

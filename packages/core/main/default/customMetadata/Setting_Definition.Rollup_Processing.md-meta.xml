@@ -24,4 +24,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">For rollups that update instantly: after the save keeps saves fast with totals a minute behind; during the save is slower and can fail.</value>
   </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Rollup_Builder_Enabled=true</value>
+  </values>
 </CustomMetadata>

@@ -25,4 +25,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">Wrong codes in a row before a person is locked out of that portal. Clear Locked Until to unlock sooner. Default 10.</value>
   </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Portal_Enabled=true</value>
+  </values>
 </CustomMetadata>

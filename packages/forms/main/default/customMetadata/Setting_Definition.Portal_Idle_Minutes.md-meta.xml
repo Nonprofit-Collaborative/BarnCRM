@@ -25,4 +25,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">Minutes a portal session can sit unused before the person must sign in again, 5 to 480. Default 30.</value>
   </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Portal_Enabled=true</value>
+  </values>
 </CustomMetadata>

@@ -25,4 +25,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">Processed messages from Stripe or PayPal are deleted nightly after this many days; unprocessed ones are kept. Default 365.</value>
   </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Payments_Enabled=true</value>
+  </values>
 </CustomMetadata>

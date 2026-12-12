@@ -19,4 +19,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">The award's recipient is emailed before a report or condition is due, with a link to their form. Uses your org's email limit.</value>
   </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Scholarships_Reminders_Enabled=true</value>
+  </values>
 </CustomMetadata>

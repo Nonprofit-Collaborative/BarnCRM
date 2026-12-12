@@ -39,6 +39,10 @@
     <value xsi:type="xsd:string">Leave at 200; lower it, for example to 50, only if a Bulk Editor run or bulk delete stops with a limit error.</value>
   </values>
   <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Data_Manager_Enabled=true</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">bulk-update.md</value>
   </values>

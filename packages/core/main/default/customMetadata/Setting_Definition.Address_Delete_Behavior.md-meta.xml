@@ -17,6 +17,10 @@
     <value xsi:type="xsd:string">Choose whether a deleted household, organization or person's addresses go to the Recycle Bin with it or stay on file unattached.</value>
   </values>
   <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Addresses_Enabled=true</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">addresses.md</value>
   </values>

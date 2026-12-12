@@ -39,6 +39,10 @@
     <value xsi:type="xsd:string">How long after an import you can still undo it; changing it affects later imports only. Default 30.</value>
   </values>
   <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Data_Manager_Enabled=true</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">importing.md</value>
   </values>

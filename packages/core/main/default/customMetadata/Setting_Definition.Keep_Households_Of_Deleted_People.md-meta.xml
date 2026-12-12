@@ -15,6 +15,10 @@
     <value xsi:type="xsd:string">Stops the nightly tidy-up that deletes a household once everyone deleted from it has left the Recycle Bin.</value>
   </values>
   <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Households_Enabled=true</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">households.md</value>
   </values>

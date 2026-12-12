@@ -21,4 +21,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">One person's normal working hours in a week, used for utilization and staffing. Default 40.</value>
   </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Projects_Time_Tracking_Enabled=true</value>
+  </values>
 </CustomMetadata>

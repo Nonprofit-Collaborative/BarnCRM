@@ -25,4 +25,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">Every total BarnCRM keeps, what it counts and when it was last calculated.</value>
   </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Rollup_Builder_Enabled=true</value>
+  </values>
 </CustomMetadata>

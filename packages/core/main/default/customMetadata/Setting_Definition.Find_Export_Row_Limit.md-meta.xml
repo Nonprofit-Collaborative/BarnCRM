@@ -39,6 +39,10 @@
     <value xsi:type="xsd:string">Caps one Record Finder export to a CSV file; leave at 50,000 and use Data Loader for larger exports.</value>
   </values>
   <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Data_Manager_Enabled=true</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">find.md</value>
   </values>

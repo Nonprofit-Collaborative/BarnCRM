@@ -18,4 +18,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">The https page a client lands on after paying an invoice, such as your thank-you page. Empty uses your Salesforce address.</value>
   </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Projects_Online_Payments_Enabled=true</value>
+  </values>
 </CustomMetadata>

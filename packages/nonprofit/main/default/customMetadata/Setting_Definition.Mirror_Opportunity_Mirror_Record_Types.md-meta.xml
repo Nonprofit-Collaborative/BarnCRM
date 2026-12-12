@@ -50,4 +50,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">Only won Opportunities of the ticked record types become gifts. None ticked means every record type.</value>
   </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Mirror_Opportunity_Mirror_Direction=OpportunitiesToGifts</value>
+  </values>
 </CustomMetadata>

@@ -47,6 +47,10 @@
     <value xsi:type="xsd:string">Set up once so an import can create a new field for a column; without it, you create the field in Setup.</value>
   </values>
   <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Data_Manager_Enabled=true</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">import-new-fields.md</value>
   </values>

@@ -21,4 +21,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">A sent invoice is due this many days after its invoice date, unless it already has a due date. Default 30.</value>
   </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Projects_Billing_Enabled=true</value>
+  </values>
 </CustomMetadata>

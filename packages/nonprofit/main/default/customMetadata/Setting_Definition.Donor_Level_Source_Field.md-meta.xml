@@ -54,4 +54,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">Which amount decides a donor's level. Fiscal year totals start again each fiscal year, like an annual giving society.</value>
   </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Donor_Levels_Enabled=true</value>
+  </values>
 </CustomMetadata>

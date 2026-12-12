@@ -19,6 +19,10 @@
     <value xsi:type="xsd:string">Scan for possible duplicate people and households, merge them, or mark a pair as different.</value>
   </values>
   <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Duplicate_Manager_Enabled=true</value>
+  </values>
+  <values>
     <field>Navigation_Target__c</field>
     <value xsi:type="xsd:string">Duplicate_Manager</value>
   </values>

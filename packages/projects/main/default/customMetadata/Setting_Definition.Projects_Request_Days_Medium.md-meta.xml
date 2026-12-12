@@ -25,4 +25,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">A new Medium or no-priority request is due this many weekdays after it is created, unless a due date is entered. Default 5.</value>
   </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Projects_Requests_Enabled=true</value>
+  </values>
 </CustomMetadata>

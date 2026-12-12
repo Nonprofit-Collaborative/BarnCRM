@@ -15,6 +15,10 @@
     <value xsi:type="xsd:string">A seasonal address takes over when its season starts and the previous address returns when it ends, checked nightly.</value>
   </values>
   <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Addresses_Enabled=true</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">addresses.md</value>
   </values>

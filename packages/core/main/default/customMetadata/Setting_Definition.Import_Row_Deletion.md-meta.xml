@@ -41,6 +41,10 @@
     <value xsi:type="xsd:string">Rows stay visible for correcting and retrying until then; the import keeps its counts and log, and can still be undone.</value>
   </values>
   <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Data_Manager_Enabled=true</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">importing.md</value>
   </values>

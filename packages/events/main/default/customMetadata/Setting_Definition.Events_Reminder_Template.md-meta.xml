@@ -43,4 +43,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">The unique name of the email template reminders use. Default BarnCRM_Event_Reminder, which you can edit.</value>
   </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Events_Reminders_Enabled=true</value>
+  </values>
 </CustomMetadata>

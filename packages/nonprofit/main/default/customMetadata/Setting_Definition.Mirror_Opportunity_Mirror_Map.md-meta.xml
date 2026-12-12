@@ -50,4 +50,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">A Field Mapper map from Gift to Opportunity naming extra fields to copy. Empty copies only the standard fields.</value>
   </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Mirror_Opportunity_Mirror_Direction=GiftsToOpportunities</value>
+  </values>
 </CustomMetadata>

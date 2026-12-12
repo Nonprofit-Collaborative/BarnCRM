@@ -20,4 +20,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">Test uses your processor's test keys and moves no money; switch to Live after a test payment works end to end.</value>
   </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Payments_Enabled=true</value>
+  </values>
 </CustomMetadata>

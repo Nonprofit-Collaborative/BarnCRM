@@ -47,4 +47,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">Total hours that earn a thank-you task, as whole numbers separated by commas. Default 25, 50, 100, 250, 500, 1000.</value>
   </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Volunteers_Recognition_Enabled=true</value>
+  </values>
 </CustomMetadata>

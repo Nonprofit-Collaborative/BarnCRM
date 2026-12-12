@@ -15,6 +15,10 @@
     <value xsi:type="xsd:string">Keeps a person who has died in the household name and formal greeting, as "the late"; the informal greeting always leaves them out.</value>
   </values>
   <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Households_Enabled=true</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">household-naming.md</value>
   </values>

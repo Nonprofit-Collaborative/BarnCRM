@@ -28,4 +28,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">Used when the module taking a payment does not choose one; enter its keys on Payments Setup.</value>
   </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Payments_Enabled=true</value>
+  </values>
 </CustomMetadata>

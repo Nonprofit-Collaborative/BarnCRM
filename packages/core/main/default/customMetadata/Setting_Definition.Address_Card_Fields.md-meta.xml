@@ -15,6 +15,10 @@
     <value xsi:type="xsd:string">Tick fields to show on each address on the Addresses card, beyond the street, city, type, status and dates it always shows.</value>
   </values>
   <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Addresses_Enabled=true</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">addresses.md</value>
   </values>

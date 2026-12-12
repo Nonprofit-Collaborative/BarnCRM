@@ -25,4 +25,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">Records with very many under them, like a busy fund, are recalculated at most this often; 0 means as soon as possible. Default 1.</value>
   </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Rollup_Builder_Enabled=true</value>
+  </values>
 </CustomMetadata>

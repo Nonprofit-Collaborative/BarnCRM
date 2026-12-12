@@ -37,6 +37,10 @@
     <value xsi:type="xsd:string">Names this alike or more are paired only if they also share an email, phone or postal code; 100 means identical names. Default 90.</value>
   </values>
   <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Duplicate_Manager_Enabled=true</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">duplicates.md</value>
   </values>

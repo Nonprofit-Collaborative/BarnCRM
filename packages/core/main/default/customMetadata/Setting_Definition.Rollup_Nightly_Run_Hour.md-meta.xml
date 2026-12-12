@@ -24,4 +24,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">When the nightly run recalculates totals, in the scheduler's time zone; later nightly steps rely on fresh totals.</value>
   </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Rollup_Builder_Enabled=true</value>
+  </values>
 </CustomMetadata>

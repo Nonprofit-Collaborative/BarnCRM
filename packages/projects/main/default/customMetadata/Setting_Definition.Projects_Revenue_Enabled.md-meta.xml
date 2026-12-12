@@ -19,4 +19,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">Adds a financials card (revenue, cost, margin) and a recognized revenue row per project each closed month. Off by default.</value>
   </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Projects_PSA_Enabled=true</value>
+  </values>
 </CustomMetadata>

@@ -24,4 +24,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">Other nights recalculate only totals that may have changed; Every night does the full run nightly, which is slower on large orgs.</value>
   </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Rollup_Builder_Enabled=true</value>
+  </values>
 </CustomMetadata>

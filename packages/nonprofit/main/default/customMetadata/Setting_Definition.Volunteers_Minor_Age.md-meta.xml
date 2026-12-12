@@ -55,4 +55,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">Volunteers younger than this on the day of the shift need guardian consent, 1 to 21. Default 18.</value>
   </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Volunteers_Minor_Consent_Required=true</value>
+  </values>
 </CustomMetadata>

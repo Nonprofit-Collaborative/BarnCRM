@@ -32,4 +32,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">The timing a newly created rollup starts with; you can change each rollup later.</value>
   </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Rollup_Builder_Enabled=true</value>
+  </values>
 </CustomMetadata>

@@ -27,4 +27,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">Each morning, owners of obligations, agreements and documents get a bell notification before they are due; staff only.</value>
   </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Governance_Hub_Enabled=true</value>
+  </values>
 </CustomMetadata>

@@ -43,6 +43,10 @@
     <value xsi:type="xsd:string">40 is about a third of the page, good for a wide logo; a square logo usually suits 25.</value>
   </values>
   <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Giving_Receipt_Print_Logo=true</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">receipts.md</value>
   </values>

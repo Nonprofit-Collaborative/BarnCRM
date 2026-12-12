@@ -112,31 +112,55 @@ private class SettingsControllerTest {
 		}
 	}
 
+	/**
+	 * A row of a feature that is off arrives with the condition the console hides it by; a switch
+	 * that is not shown at all is left out, and named as hidden so the rows that name it hide too.
+	 */
 	@IsTest
-	static void hidesTheRowsOfAFeatureThatIsOff() {
+	static void theRowsOfAFeatureThatIsOffHideByTheirSwitch() {
 		System.runAs(TestUsers.admin()) {
 			stubDefinitions();
+			SettingDefinitionSelector.stubbedRows[0].Shown_When__c = 'Payments_Enabled=true';
+			SettingDefinitionSelector.stubbedRows[1].Shown_When__c = 'Households_Enabled=true';
+			SettingDefinitionSelector.stubbedRows.add(
+				new Setting_Definition__mdt(
+					DeveloperName = 'Payments_Enabled',
+					MasterLabel = 'Turn on Payments',
+					Setting_Key__c = 'Payments_Enabled__c',
+					Section__c = 'Payments',
+					Module__c = 'Core',
+					Data_Type__c = 'Checkbox',
+					Sort_Order__c = 1
+				)
+			);
+			// Payments serves only modules that charge, and none is installed here.
+			FeatureSwitchService.onlyWithIsMetInTests = false;
+			for (String moduleName : new List<String>{ 'Giving', 'Events', 'Memberships', 'Projects' }) {
+				ModuleDetectionService.installedOverride.put(moduleName, false);
+			}
 			TestSettings.newInstall();
 
 			Test.startTest();
 			SettingsController.ConsoleModel model = SettingsController.getConsoleModel();
 			Test.stopTest();
 
-			Set<String> keys = new Set<String>();
+			Map<String, SettingsController.SettingModel> byKey = new Map<String, SettingsController.SettingModel>();
 			for (SettingsController.SectionModel section : model.sections) {
 				for (SettingsController.SettingModel setting : section.settings) {
-					keys.add(setting.key);
+					byKey.put(setting.key, setting);
 				}
 			}
-			Assert.isFalse(
-				keys.contains(CHECKBOX_KEY),
-				'Household upkeep is off on a new install, so its row is hidden'
+			Assert.areEqual(
+				'Households_Enabled=true',
+				byKey.get(CHECKBOX_KEY).shownWhen,
+				'Household upkeep is off on a new install; its row arrives with the switch it waits for'
 			);
-			Assert.isFalse(
-				keys.contains(TEXT_KEY),
-				'The naming pattern rows belong to Household upkeep, so they are hidden too'
+			Assert.isFalse(byKey.containsKey('Payments_Enabled__c'), 'A switch that is not shown is left out');
+			Assert.isTrue(
+				model.hiddenControllers.contains('Payments_Enabled'),
+				'And named, so the rows that depend on it hide with it: ' + model.hiddenControllers
 			);
-			Assert.isTrue(keys.contains('Test_Fit_Choice__c'), 'A row of no feature still shows');
+			Assert.isTrue(byKey.containsKey('Test_Fit_Choice__c'), 'A row of no feature still shows');
 		}
 	}
 
