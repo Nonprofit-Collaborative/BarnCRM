@@ -117,9 +117,10 @@ public with sharing class MergeSettlement implements Queueable {
 	}
 
 	/**
-	 * The subscriber of `Merge_Settlement_Ready__e`: queues one job per event, in the merge's
-	 * place. Its delivery batch is 50 events (`PlatformEventSubscriberConfig`), within the jobs
-	 * one transaction may queue, so normally every event is queued. Should the jobs run out
+	 * The subscriber of `Merge_Settlement_Ready__e`: queues one job per run of events from
+	 * one publisher (up to 200 survivors), in the merge's place. Its delivery batch is 50 events
+	 * (`PlatformEventSubscriberConfig`), within the jobs one transaction may queue, so normally
+	 * every event is queued. Should the jobs run out
 	 * anyway, it sets a resume checkpoint after each event it queued and stops: the platform
 	 * sends the events after the checkpoint again in a new call. When not even the first
 	 * could be queued there is no checkpoint, so it asks for the whole batch again with
