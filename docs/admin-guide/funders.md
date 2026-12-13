@@ -365,7 +365,10 @@ Grants.gov page.
 **Application Deadline**, **Funding Source** Federal, the agency as **Federal Agency** and the
 first assistance listing number. The funder is the organization with the agency's exact name, or
 a new organization when you have none. A result already saved shows **Saved** with a link to its
-grant. Saving needs permission to create grants (Grants Admin or Staff).
+grant. Saving needs permission to create grants (Grants Admin or Staff). Making a new funder also
+needs the record type for organizations (General, **Record type for organizations**): BarnCRM's
+roles give Core's own, but a record type of your org's own has to be given on the person's profile
+or a permission set, and until it is, the save says so.
 
 Only the words you search leave your org. BarnCRM installs the Remote Site Setting
 **BarnCRM_Grants_Gov** (`https://api.grants.gov`) so the search works without a Setup step; keep

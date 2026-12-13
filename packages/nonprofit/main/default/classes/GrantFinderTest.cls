@@ -42,6 +42,9 @@ private class GrantFinderTest {
 	static void aSearchSavesAProspectOnce() {
 		System.runAs(TestUsers.adminWith(GrantTestData.ADMIN)) {
 			Test.setMock(HttpCalloutMock.class, new GrantsGov(200, FOUND));
+			// The save makes the agency's organization: in an org whose own record type for
+			// organizations this user's profile does not give, the test uses one they can.
+			AccountKindsTestData.useRecordTypeTheUserCanUse();
 
 			Test.startTest();
 			List<GrantFinder.Listing> listings = GrantFinderController.search('literacy', BOTH);
