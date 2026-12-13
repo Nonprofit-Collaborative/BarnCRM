@@ -179,6 +179,17 @@ public with sharing class GrantFinder {
 		}
 		Account organization = new Account(Name = agency);
 		if (organizationType != null) {
+			// An org's own record type for organizations is given by the org, not by BarnCRM's
+			// roles: say so rather than let the platform refuse the insert with a bare Id.
+			Schema.RecordTypeInfo info = Schema.SObjectType.Account.getRecordTypeInfosById().get(organizationType);
+			if (info == null || !info.isAvailable()) {
+				throw new GrantFinderException(
+					String.format(
+						BarnHelp.text('Funders', 'Funders_Finder_RecordTypeUnavailable'),
+						new List<String>{ info == null ? String.valueOf(organizationType) : info.getName() }
+					)
+				);
+			}
 			organization.RecordTypeId = organizationType;
 		}
 		insert as user organization;

@@ -50,6 +50,7 @@
     "Funders_Finder_OffHeading": "Grant Finder Is Off",
     "Funders_Finder_Opens": "Opens",
     "Funders_Finder_Posted": "Posted",
+    "Funders_Finder_RecordTypeUnavailable": "The listing was not saved, because its agency needs an organization as its funder and you cannot use the {0} record type that BarnCRM Settings uses for organizations (Record type for organizations, on General). Ask your BarnCRM admin to give you that record type on your profile or a permission set.",
     "Funders_Finder_Save": "Save to Pipeline",
     "Funders_Finder_Saved": "Saved: open the grant",
     "Funders_Finder_SavedToast": "Saved to the pipeline as a prospect.",

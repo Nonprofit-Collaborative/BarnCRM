@@ -529,6 +529,11 @@ private class GivingSampleDataTest {
 			insertSamplePeople();
 			use(trimmed());
 			loadEverything();
+
+			// The load and the checks after stopTest share one set of limits, which came within a
+			// few queries of the limit (and over it in an installed org with its own Organization
+			// record type): your own records are made in the removal's set instead, which has room.
+			Test.startTest();
 			Fund__c ownFund = GivingTestDataFactory.buildFund('Our own fund', true);
 			insert ownFund;
 			Contact ownDonor = GivingTestDataFactory.insertHouseholdContact('The Real Family', 'Ada', 'Real');
@@ -536,8 +541,6 @@ private class GivingSampleDataTest {
 			insert ownGift;
 			Id original = gift('G0704').Id;
 			Id reversal = gift('G0705').Id;
-
-			Test.startTest();
 			SampleDataFile.RemoveStages stages = new SampleDataFile.RemoveStages(FILE);
 			Assert.areEqual(12, stages.stageCount(), 'One chunk of 100 for each of the six entries, and a spare each');
 			stages.runStage(0);
