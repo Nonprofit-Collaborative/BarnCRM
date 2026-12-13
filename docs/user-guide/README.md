@@ -1,6 +1,6 @@
 # User Guide
 
-Applies to: BarnCRM main at f81e9ca7. Pre-release: Beta package versions only, none released; this tracks the newest code on main.
+Applies to: BarnCRM main at ce531d0a. Pre-release: Beta package versions only, none released; this tracks the newest code on main.
 
 ## Who This Is For
 
