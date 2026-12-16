@@ -778,21 +778,15 @@ public class TestUsers {
 		if (!grants.isEmpty()) {
 			Database.delete(grants, false, AccessLevel.SYSTEM_MODE);
 		}
-		// The same install gives every profile the package's object and field access, so a staff
-		// user on Standard User could edit a field only an admin set grants. Neither table can be
-		// filtered on the namespace in SOQL, so it is matched here.
+		// The same install gives every profile the package's object access, so a staff user on
+		// Standard User could create a record only an admin set allows. ObjectPermissions cannot be
+		// filtered on the namespace in SOQL, so it is matched here. Its field grants (about 440 on
+		// Minimum Access) stay: deleting them took about 70 seconds per profile, in nearly every
+		// test class's setup, which ran a Nonprofit package build past Salesforce's package creation
+		// time limit, and no module test needs them gone (every module's tests pass with them, in
+		// an org where Core is installed for all users).
 		String prefix = namespace + '__';
 		List<SObject> access = new List<SObject>();
-		for (FieldPermissions grant : [
-			SELECT Id, Field
-			FROM FieldPermissions
-			WHERE Parent.ProfileId = :profileId AND Parent.IsOwnedByProfile = TRUE
-			WITH SYSTEM_MODE
-		]) {
-			if (grant.Field.contains(prefix)) {
-				access.add(grant);
-			}
-		}
 		for (ObjectPermissions grant : [
 			SELECT Id, SobjectType
 			FROM ObjectPermissions
