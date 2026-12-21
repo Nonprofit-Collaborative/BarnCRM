@@ -33,6 +33,31 @@
  */
 public with sharing class MatchingGiftService {
 	/**
+	 * Gifts being deleted in this transaction. Clearing a deleted gift's partner fires this
+	 * service again for the partner, which would otherwise clear the deleted gift's own side
+	 * too; that side is what an undelete restores the link from, so it is left as it is.
+	 */
+	private static Set<Id> deleting = new Set<Id>();
+
+	/** The delete path: clears the partners' side of the links these gifts are leaving. */
+	public static void clearLinksForDelete(List<Gift__c> deleted, Map<Id, Gift__c> priorById) {
+		List<Gift__c> cleared = new List<Gift__c>();
+		for (Gift__c gift : deleted) {
+			if (gift.Matched_Gift__c != null) {
+				cleared.add(new Gift__c(Id = gift.Id, Matched_Gift__c = null));
+				deleting.add(gift.Id);
+			}
+		}
+		try {
+			applyLinkChanges(cleared, priorById);
+		} finally {
+			for (Gift__c gift : cleared) {
+				deleting.remove(gift.Id);
+			}
+		}
+	}
+
+	/**
 	 * The trigger path: someone typed into Matched Gift on a gift record, or an import did.
 	 * Refuses a link the rules do not allow, writes the other side of the one they do, and
 	 * maintains the matched donor credit either way.
@@ -84,7 +109,7 @@ public with sharing class MatchingGiftService {
 			if (oldPartner == null || oldPartner.Matched_Gift__c == giftId) {
 				creditsToRemoveFor.add(oldPartnerId);
 			}
-			if (oldPartner != null && oldPartner.Matched_Gift__c == giftId) {
+			if (oldPartner != null && oldPartner.Matched_Gift__c == giftId && !deleting.contains(oldPartnerId)) {
 				updateById.put(oldPartnerId, new Gift__c(Id = oldPartnerId, Matched_Gift__c = null));
 			}
 		}

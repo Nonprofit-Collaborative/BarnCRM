@@ -133,9 +133,12 @@ private class ReceiptNumberSequenceTest {
 			String lostStatement = ReceiptNumberSequence.allocate(ReceiptNumberSequence.TYPE_STATEMENT, YEAR, 1)[0];
 			String perGiftNumber = ReceiptNumberSequence.allocateOne(ReceiptNumberSequence.TYPE_PER_GIFT, YEAR);
 			Contact donor = GivingTestDataFactory.insertHouseholdContact('The Osei Family', 'Kofi', 'Osei');
+			Gift__c gift = ReceiptTestDataFactory.plainCashGift(donor.Id, 80, Date.newInstance(YEAR, 3, 4));
+			insert gift;
 			insert as system new Receipt__c(
 				Receipt_Number__c = perGiftNumber,
 				Type__c = ReceiptNumberSequence.TYPE_PER_GIFT,
+				Gift__c = gift.Id,
 				Status__c = ReceiptService.STATUS_ISSUED,
 				Statement_Year__c = YEAR,
 				Donor_Contact__c = donor.Id,

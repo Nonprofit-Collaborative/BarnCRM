@@ -244,16 +244,20 @@ private class MembershipRenewalsTest {
 				[SELECT COUNT() FROM Membership_Term__c WHERE Previous_Term__c = :terms[3].Id WITH USER_MODE],
 				'no half-made renewal'
 			);
-			Assert.areEqual(
-				2,
-				[
-					SELECT COUNT()
-					FROM Error_Log__c
-					WHERE Context__c = 'MembershipRenewals.lapse' AND Record_Reference__c IN :brokenRefs
-					WITH SYSTEM_MODE
-				],
-				'each failure is logged with its term'
-			);
+			// Failures with the same message fold into one Error Log row that lists every record.
+			Set<String> logged = new Set<String>();
+			for (Error_Log__c entry : [
+				SELECT Record_Reference__c, Other_Record_Ids__c
+				FROM Error_Log__c
+				WHERE Context__c = 'MembershipRenewals.lapse'
+				WITH SYSTEM_MODE
+			]) {
+				logged.add(entry.Record_Reference__c);
+				if (String.isNotBlank(entry.Other_Record_Ids__c)) {
+					logged.addAll(entry.Other_Record_Ids__c.split(','));
+				}
+			}
+			Assert.isTrue(logged.containsAll(brokenRefs), 'each failure is logged with its term: ' + logged);
 		}
 	}
 

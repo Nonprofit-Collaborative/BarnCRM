@@ -50,13 +50,7 @@ public with sharing class GiftMatchingGiftHandler extends TriggerHandler {
 	}
 
 	public override void beforeDelete() {
-		List<Gift__c> cleared = new List<Gift__c>();
-		for (Gift__c gift : asGifts(oldRecords())) {
-			if (gift.Matched_Gift__c != null) {
-				cleared.add(new Gift__c(Id = gift.Id, Matched_Gift__c = null));
-			}
-		}
-		MatchingGiftService.applyLinkChanges(cleared, priorById(oldRecordsById()));
+		MatchingGiftService.clearLinksForDelete(asGifts(oldRecords()), priorById(oldRecordsById()));
 	}
 
 	/**
