@@ -112,8 +112,8 @@ public with sharing class MembershipService {
 		if (endDate == null || endDate >= today) {
 			return CURRENT;
 		}
-		Integer grace = graceDays == null ? 0 : graceDays.intValue();
-		return endDate.addDays(grace) >= today ? GRACE : LAPSED;
+		Integer allowed = graceDays == null ? 0 : graceDays.intValue();
+		return endDate.addDays(allowed) >= today ? GRACE : LAPSED;
 	}
 
 	/**
@@ -213,11 +213,10 @@ public with sharing class MembershipService {
 				: levels.get(request.levelId != null ? request.levelId : old.Level__c);
 			String refusal = refusalOf(old, level);
 			if (refusal != null) {
-				String message = BarnHelp.text('Memberships', refusal);
 				if (refusals == null) {
-					throw new MembershipException(message);
+					throw new MembershipException(refusal);
 				}
-				refusals.add(message);
+				refusals.add(refusal);
 				refusedIds.add(request.termId);
 				continue;
 			}
@@ -249,15 +248,15 @@ public with sharing class MembershipService {
 		}
 	}
 
-	/** The help key saying why a term cannot be renewed, or null when it can. */
+	/** Why a term cannot be renewed, fit to show, or null when it can. */
 	private static String refusalOf(Membership_Term__c old, Membership_Level__c level) {
 		if (old == null) {
-			return 'Memberships_Error_NotFound';
+			return BarnHelp.text('Memberships', 'Memberships_Error_NotFound');
 		}
 		if (old.Status__c != CURRENT && old.Status__c != GRACE && old.Status__c != LAPSED) {
-			return 'Memberships_Error_CannotRenew';
+			return BarnHelp.text('Memberships', 'Memberships_Error_CannotRenew');
 		}
-		return level == null ? 'Memberships_Error_NoLevel' : null;
+		return level == null ? BarnHelp.text('Memberships', 'Memberships_Error_NoLevel') : null;
 	}
 
 	/** Levels by id, read in system mode: levels are reference data every member's term names. */
