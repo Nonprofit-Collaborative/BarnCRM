@@ -1960,15 +1960,18 @@ private class HouseholdServiceTest {
 			Test.stopTest();
 
 			Assert.areEqual(1, [SELECT COUNT() FROM Account WHERE Id = :fromHousehold], 'Not checked, so kept');
-			Assert.areEqual(
-				1,
-				[
-					SELECT COUNT()
-					FROM Error_Log__c
-					WHERE Severity__c = :ErrorLogger.SEVERITY_INFO AND Message__c LIKE :('%' + fromHousehold + '%')
-				],
-				'The household left unchecked is reported'
-			);
+			// Message__c is a long text area, which SOQL cannot filter: match it here.
+			Integer reported = 0;
+			for (Error_Log__c entry : [
+				SELECT Message__c
+				FROM Error_Log__c
+				WHERE Severity__c = :ErrorLogger.SEVERITY_INFO
+			]) {
+				if (entry.Message__c != null && entry.Message__c.contains(String.valueOf(fromHousehold))) {
+					reported++;
+				}
+			}
+			Assert.areEqual(1, reported, 'The household left unchecked is reported');
 		}
 	}
 
