@@ -32,6 +32,8 @@ function lineText(value) {
       return helpText('Core', 'Core_HubHome_QuickLinkEnterGiftLine');
     case 'Core_HubHome_QuickLinkLogHoursLine':
       return helpText('Core', 'Core_HubHome_QuickLinkLogHoursLine');
+    case 'Core_HubHome_QuickLinkLogServiceLine':
+      return helpText('Core', 'Core_HubHome_QuickLinkLogServiceLine');
     case 'Core_HubHome_QuickLinkEnrollLine':
       return helpText('Core', 'Core_HubHome_QuickLinkEnrollLine');
     default:

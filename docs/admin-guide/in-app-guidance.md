@@ -15,7 +15,7 @@ In-App Guidance (prompts), so they look and behave like any other Salesforce tip
 
 Each tip appears once for each person, in the **BarnCRM Console** app only (a Salesforce tip
 names exactly one app, and this is the app the tips were first made for). The tips do not repeat the
-Getting Started or the What's new card on the Home tab: those already show themselves on the
+Getting Started or the What's new card on the BarnCRM Home tab: those already show themselves on the
 home page, so the Settings tip only says where they are.
 
 Nobody needs a licence for these tips. They are single prompts, not walkthroughs, so they do
@@ -27,7 +27,7 @@ Enablement add-on, and Salesforce sets no limit today on prompts installed with 
 There is nothing to turn on. The tips are active as soon as BarnCRM is installed.
 
 - **Who sees them:** anyone who opens the page in the BarnCRM Console app, including a page
-  opened there from the Home tab's **Quick Links** or the app launcher. A person who cannot open a
+  opened there from the BarnCRM Home tab's **Quick Links** or the app launcher. A person who cannot open a
   tab (for example Import without the BarnCRM Admin role) never sees its tip.
 - **How often:** once per person per tip. Salesforce also waits 24 hours between any two tips
   in the same app, counting your organization's own prompts, so someone who opens Settings and
@@ -40,7 +40,7 @@ There is nothing to turn on. The tips are active as soon as BarnCRM is installed
 ## A Five-Minute Walkthrough
 
 1. As a person who has never opened BarnCRM Settings, open the **BarnCRM Console** app and,
-   under **Quick Links** on the Home tab, **BarnCRM Settings**. Result: a docked panel opens at the bottom right, headed "BarnCRM
+   under **Quick Links** on the BarnCRM Home tab, **BarnCRM Settings**. Result: a docked panel opens at the bottom right, headed "BarnCRM
    tips", with three short paragraphs.
 2. Minimize the panel. Result: it closes. It does not come back on your next visit.
 3. The next day, open the **Record Finder** tab. Result: a small floating tip titled "Find exactly the

@@ -729,6 +729,7 @@
     "Core_HubHome_QuickLinkImportLine": "Load people, gifts or other records from a spreadsheet.",
     "Core_HubHome_QuickLinkHouseholdsLine": "Every household and its members.",
     "Core_HubHome_QuickLinkLogHoursLine": "Hours a volunteer worked, in one short form.",
+    "Core_HubHome_QuickLinkLogServiceLine": "Record one service a person received, in one short form.",
     "Core_HubHome_QuickLinkOrganizationsLine": "Every organization and its affiliations.",
     "Core_HubHome_QuickLinkPeopleLine": "Every person, with their household.",
     "Core_HubHome_QuickLinkSettingsLine": "Every BarnCRM setting in one place.",

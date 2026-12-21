@@ -118,7 +118,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | 1 | Open **BarnCRM Settings**, **Modules**. | **Core** first, then the 8 modules every organization can use, in catalog order: **BarnCRM Events**, **BarnCRM Form Builder**, **BarnCRM Portal Builder**, **BarnCRM Memberships**, **BarnCRM Projects**, **BarnCRM Advanced Reporting**, **BarnCRM Migration** and **BarnCRM Org Optimizer**. Then a **Nonprofit Modules** section at the bottom with the 6 nonprofit modules: **BarnCRM Fundraising**, **BarnCRM Volunteers**, **BarnCRM Programs**, **BarnCRM Logic Model Builder**, **BarnCRM Grants** and **BarnCRM Grantmaking**. Each row says **Installed** or **Not installed** by what this org has deployed, shows a **Beta** badge (Core has none; see T-SET-06A) and has **What this module does**. || 2 | Look at a **Not installed** row. | "No install link is published for this module yet." (no module has a published install version on main). |
 | 3 | Look at the **Core** row. | **Installed**, with no **Turn Off** button. |
 | 4 | On the **BarnCRM Volunteers** row, click **Turn Off**. | The row says **Installed and off**. **Turn On** replaces **Turn Off**. A volunteer shift's public page (if the org has a Site) now shows nothing. |
-| 5 | Open the **Home** tab and find the **Modules** card. | **BarnCRM Volunteers** shows **Off**. |
+| 5 | Open the **BarnCRM Home** tab and find the **Modules** card. | **BarnCRM Volunteers** shows **Off**. |
 | 6 | Back in **Modules**, click **Turn On** on the Volunteers row. | The row says **Installed** again. No error shows. |
 | 7 | Click **What an Uninstall Deletes** on the Volunteers row. | A box starts "A package uninstalls whole, with every area it holds." and lists each object with a count (a `+` means at least that many): the Volunteers objects first, then those of the other BarnCRM Nonprofit areas installed (Fundraising, Programs and the rest), then **Open Installed Packages**. |
 | 8 | Click **Check again**. | The report box closes and the list reloads with the same statuses. |
@@ -138,7 +138,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open **BarnCRM Settings**, **Modules**. | A **Beta** badge shows beside the name of every module row (installed or not). The **Core** row has none. A screen reader reads the badge as "Beta". |
-| 2 | Open the **Home** tab and find the **Modules** card. | Each installed module's name is followed by a **Beta** badge; Core's is not. |
+| 2 | Open the **BarnCRM Home** tab and find the **Modules** card. | Each installed module's name is followed by a **Beta** badge; Core's is not. |
 | 3 | In Setup, open **Custom Metadata Types**, **BarnCRM Module**, **Manage Records**, and clear **Beta** on one module's record. Reload the two places above. | That module's badge is gone everywhere; every other module still has it. |
 | 4 | Tick **Beta** on the record again. | The badge returns. |
 
@@ -154,7 +154,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | 1 | Open **BarnCRM Settings**, **Automation**. | A card titled **Automation** lists each automation with a description, "Runs on" and its object, and a switch. **How long** shows **2 hours**. |
 | 2 | Open **How long**. | Options **1 hour**, **2 hours**, **4 hours**, **8 hours**, **24 hours**. |
 | 3 | Choose **1 hour** and click **Pause All Automation**. | A yellow box: "Automation is paused until" a date and time one hour from now, then "Paused by" your name and "It turns itself back on then.", with a **Resume Automation** button inside it. **How long** and **Pause All Automation** are gone, and there is no other **Resume Automation** button. Every switch stays where it was. |
-| 4 | Open the **Home** tab. | Under **Welcome to BarnCRM**: "BarnCRM automation is paused. Households and greetings are not being updated until it resumes." in a yellow warning box with a **Resume Automation** link. Click the link: **BarnCRM Settings** opens on **Automation**. |
+| 4 | Open the **BarnCRM Home** tab. | Under **Welcome to BarnCRM**: "BarnCRM automation is paused. Households and greetings are not being updated until it resumes." in a yellow warning box with a **Resume Automation** link. Click the link: **BarnCRM Settings** opens on **Automation**. |
 | 5 | Back in **Automation**, click **Resume Automation** in the yellow box. | The yellow box disappears, and **How long** with **Pause All Automation** is back; no **Resume Automation** button shows. On **Home** the banner is gone after a reload. |
 | 6 | Switch off **Record each relationship for both people**. | Next to the switch, for a few seconds: "Record each relationship for both people is off. Turn it back on here." A screen reader announces it. Reload the page: the switch is still off. |
 | 7 | Switch it back on, open **General** and scroll to **Recent Changes**. | Rows for **Automation Paused Until** record the pause and the resume, and rows record both switch changes, each with your name. |
@@ -264,7 +264,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 |---|---|---|
 | 1 | Open **BarnCRM Settings**, **General**. | No **Edition** row: the choice lives in **Modules**. |
 | 2 | Open **Modules** and clear **Show Nonprofit Modules**. | The nonprofit rows are hidden. |
-| 3 | Open the **Home** tab and find the **Modules** card. | No nonprofit module that is not installed is listed. Installed ones still are. |
+| 3 | Open the **BarnCRM Home** tab and find the **Modules** card. | No nonprofit module that is not installed is listed. Installed ones still are. |
 | 4 | Open **Org Checkup** and click **Run Org Checkup**. | No **Gift Transaction Sync Comes With BarnCRM Nonprofit** finding. |
 | 5 | Tick **Show Nonprofit Modules** again, reload **Home** and run Org Checkup again. | The nonprofit modules are listed on Home; on the step 4 org the Gift Transaction Sync finding is back. **General**, **Recent Changes** lists both changes as **Show nonprofit modules**. |
 
@@ -294,12 +294,12 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As admin, open the **BarnCRM Console** app, **Home** tab. | **What's New in BarnCRM** at the top ("Here is what changed since you last dismissed this card.", a **Version** heading showing **1.0** and the 1.0 Core notes, each with a bold headline and lines under it: "One place to set up, check and control BarnCRM", "Data tools for loading, finding, fixing and merging records" and "People, households and relationships on standard Contacts and Accounts"; no note for an earlier version), then **Welcome to BarnCRM**, **Getting Started** or **Getting Started Complete**, **Quick Links**, and **Needs Attention** below them only if something needs action. There is no Modules card, no errors chart and no rollups or seasonal address card. |
+| 1 | As admin, open the **BarnCRM Console** app, **BarnCRM Home** tab. | **What's New in BarnCRM** at the top ("Here is what changed since you last dismissed this card.", a **Version** heading showing **1.0** and the 1.0 Core notes, each with a bold headline and lines under it: "One place to set up, check and control BarnCRM", "Data tools for loading, finding, fixing and merging records" and "People, households and relationships on standard Contacts and Accounts"; no note for an earlier version), then **Welcome to BarnCRM**, **Getting Started** or **Getting Started Complete**, **Quick Links**, and **Needs Attention** below them only if something needs action. There is no Modules card, no errors chart and no rollups or seasonal address card. |
 | 2 | In **Quick Links**, click the **Households** tile, go back, then the **BarnCRM Settings** tile. | Three icon tiles, each with a one-line description; each opens its tab. **Organizations** is also listed. |
 | 3 | In an org where Org Checkup has never run, look at **Needs Attention** and click **Open Org Checkup**. | One row reads "Org Checkup has not run yet. Open it to check this org." The link opens the **Org Checkup** tab. Run it there. |
 | 4 | Fix or clear what Org Checkup found until it is all clear, make sure the Error Log has no **New** entries, and reload **Home**. | **Needs Attention** is not shown at all. In an org where rollups or the seasonal swap have never run, there is still no row for them. |
 | 5 | On **Home**, click **Dismiss** on What's new. Reload. | The card is gone and stays gone. |
-| 6 | As staff, open the **Home** tab. | What's new is still shown (dismissing is per person). Staff sees **Welcome to BarnCRM**, **New Household** and **Quick Links** only: no Getting Started and no Needs Attention card. |
+| 6 | As staff, open the **BarnCRM Home** tab. | What's new is still shown (dismissing is per person). Staff sees **Welcome to BarnCRM**, **New Household** and **Quick Links** only: no Getting Started and no Needs Attention card. |
 | 7 | As staff, click **New Household**. | A household named **New Household** is created and its page opens, with no record type prompt. As admin, delete it. |
 
 **Cleanup:** None.

@@ -48,8 +48,8 @@ finishes, BarnCRM does four things on its own:
    enrollments and service deliveries already in the org (see Participant Privacy).
 
 Then open the **BarnCRM Programs** app from the App Launcher. Its tabs are **Programs
-Dashboard**, **Programs**, **Cohorts**, **Sessions**, **Enrollments**, **Service Deliveries**,
-**Case Notes**, **Referrals**, **Service Counts**, **Goals** and **Reports**. These tabs also join
+Dashboard**, **Contacts**, **Programs**, **Cohorts**, **Sessions**, **Enrollments**, **Service Deliveries**,
+**Log a Service**, **Case Notes**, **Referrals**, **Service Counts**, **Goals** and **Reports**. These tabs also join
 the BarnCRM apps.
 
 ## Programs Settings

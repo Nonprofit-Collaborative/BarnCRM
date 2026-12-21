@@ -98,11 +98,13 @@
   <label>BarnCRM Volunteers</label>
   <navType>Console</navType>
   <tabs>Volunteers_Home</tabs>
+  <tabs>standard-Contact</tabs>
   <tabs>Volunteer_Job__c</tabs>
   <tabs>Volunteer_Shift__c</tabs>
   <tabs>Volunteer_Signup__c</tabs>
   <tabs>Volunteer_Hours__c</tabs>
   <tabs>Volunteer_Approve_Hours</tabs>
+  <tabs>Log_Hours</tabs>
   <tabs>Document_Template__c</tabs>
   <tabs>Skill__c</tabs>
   <tabs>Volunteer_Requirement__c</tabs>
@@ -142,6 +144,12 @@
     </mappings>
     <mappings>
       <tab>standard-report</tab>
+    </mappings>
+    <mappings>
+      <tab>Log_Hours</tab>
+    </mappings>
+    <mappings>
+      <tab>standard-Contact</tab>
     </mappings>
   </workspaceConfig>
 </CustomApplication>

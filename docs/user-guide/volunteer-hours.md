@@ -45,10 +45,10 @@ and the last date.
 
 Use this for work that was not on a shift, or a shift with no hours recorded.
 
-1. Click the **Volunteer Hours** tab, then **New**.
-2. Fill in **Contact** (or **Account**, if your people are person accounts: one or the other,
-   never both).
-3. Fill in **Job**, **Volunteer Shift**, or both.
+1. In the **BarnCRM Volunteers** app, click the **Log Hours** tab. (You can also use **Log
+   Hours** under **Quick Links** on **BarnCRM Home**.)
+2. Pick the **Person** (a contact, or an account, but never both).
+3. Pick the **Job**, the **Volunteer Shift**, or both.
 4. Fill in **Date Worked** and **Hours**. Add **Notes** if useful.
 5. Click **Save**.
 

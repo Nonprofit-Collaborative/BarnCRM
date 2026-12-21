@@ -16,6 +16,22 @@
     <skipRecordTypeSelect>false</skipRecordTypeSelect>
     <type>LightningComponent</type>
   </actionOverrides>
+  <actionOverrides>
+    <actionName>View</actionName>
+    <comment>Commitment: the org default, so every app and global search opens the BarnCRM page</comment>
+    <content>Commitment_Record_Page</content>
+    <formFactor>Large</formFactor>
+    <skipRecordTypeSelect>false</skipRecordTypeSelect>
+    <type>Flexipage</type>
+  </actionOverrides>
+  <actionOverrides>
+    <actionName>View</actionName>
+    <comment>Commitment: the org default, so every app and global search opens the BarnCRM page</comment>
+    <content>Commitment_Record_Page</content>
+    <formFactor>Small</formFactor>
+    <skipRecordTypeSelect>false</skipRecordTypeSelect>
+    <type>Flexipage</type>
+  </actionOverrides>
   <compactLayoutAssignment>Commitment_Overview</compactLayoutAssignment>
   <deploymentStatus>Deployed</deploymentStatus>
   <description>A promise to give: a pledge or an open-ended recurring gift.</description>

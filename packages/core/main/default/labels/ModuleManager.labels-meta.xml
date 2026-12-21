@@ -57,6 +57,22 @@
         <value>What an Uninstall Deletes</value>
     </labels>
     <labels>
+        <fullName>Core_ModuleManager_AppManagerLink</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Module Manager: link to App Manager in Setup, beside the add-tabs steps</shortDescription>
+        <value>Open App Manager</value>
+    </labels>
+    <labels>
+        <fullName>Core_ModuleManager_VersionsLink</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Module Manager: Versions page link, shown when a module has no install link</shortDescription>
+        <value>See the Versions Page</value>
+    </labels>
+    <labels>
         <fullName>Core_ModuleManager_InstalledPackagesLink</fullName>
         <categories>Core</categories>
         <language>en_US</language>
