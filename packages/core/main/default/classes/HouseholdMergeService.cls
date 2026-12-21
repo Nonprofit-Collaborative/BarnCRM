@@ -307,8 +307,8 @@ public with sharing class HouseholdMergeService {
 	 * Undoes the move and anything else the merge did, logs the reasons for the administrator,
 	 * and gives the person at the screen the plain message. The rollback matters to a caller
 	 * that catches the exception. HouseholdMergeController rethrows, so in the app the whole
-	 * transaction rolls back and this Error Log entry goes with it; only a caller that catches
-	 * keeps it.
+	 * transaction rolls back, but the Error Log entry survives it: ErrorLogWriter publishes it
+	 * as an event that is delivered whether or not the transaction commits.
 	 */
 	private static void failMerge(Savepoint beforeMerge, List<String> reasons, Id survivorId) {
 		Database.rollback(beforeMerge);
@@ -497,16 +497,20 @@ public with sharing class HouseholdMergeService {
 		}
 
 		List<HouseholdService.Person> moving = new List<HouseholdService.Person>();
+		Set<Id> movingIds = new Set<Id>();
 		List<HouseholdService.Person> members = HouseholdService.getMembers(new Set<Id>{ householdId })
 			.get(householdId);
 		if (members != null) {
 			for (HouseholdService.Person person : members) {
-				if (personIds.contains(person.id)) {
+				if (personIds.contains(person.id) && movingIds.add(person.id)) {
 					moving.add(person);
 				}
 			}
 		}
-		if (moving.isEmpty()) {
+		// Everybody named has to be in the household being split. Somebody who is not (the
+		// page was out of date, or the call named the wrong person) refuses the whole split
+		// rather than being pulled out of whichever household they are really in.
+		if (moving.isEmpty() || !movingIds.containsAll(personIds)) {
 			throw new HouseholdException(BarnHelp.text('Core', 'Core_HouseholdMerge_ErrorSplitNotMembers'));
 		}
 
@@ -515,7 +519,7 @@ public with sharing class HouseholdMergeService {
 			destination = HouseholdService.createHouseholdFor(moving, bothEnds);
 		}
 
-		Set<Id> affected = HouseholdService.moveMembersWithoutUpkeep(personIds, destination, householdId, false);
+		Set<Id> affected = HouseholdService.moveMembersWithoutUpkeep(movingIds, destination, householdId, false);
 		affected.add(householdId);
 		// One settle-up for the whole split, however many people moved: counts, names and
 		// greetings on both households, and the household left empty tidied away when the

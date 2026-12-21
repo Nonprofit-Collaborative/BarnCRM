@@ -197,12 +197,16 @@ exceptions, both on purpose:
   a household. This is the ordinary outcome when someone with a giving or volunteering history
   moves out on their own, so it is not written to the Error Log. Leave it in place to keep its
   history together, or merge it into another household to combine the history with theirs.
-- A household that something outside BarnCRM still points at is left alone, because deleting
-  it would delete those records too. BarnCRM writes an Info entry in the Error Log naming it.
-  In an org that also runs Salesforce Nonprofit Cloud this happens most often because the
-  household is a second record attached to the same account and its members are held where
-  BarnCRM cannot count them. Open the household, check what else is using it, and delete it by
-  hand if you are sure.
+- A household that any other record still points at is left alone, because deleting it would
+  delete those records too: tasks, events, opportunities, files, notes, relationships, any other
+  record, whichever product made it, and in the flexible way of belonging a person whose account
+  is still that household. It checks the same records the nightly tidy-up checks, except the
+  past memberships of the people who moved out, which go with the household. BarnCRM writes an
+  Info entry in the Error Log naming it. In an org that also runs Salesforce Nonprofit Cloud
+  this happens most often because the household is a second record attached to the same
+  account and its members are held where BarnCRM cannot count them. Open the household, check
+  what else is using it, and delete it by hand if you are sure. When a very large change leaves
+  too little room to check, the households it emptied are kept and one Info entry says how many.
 
 If the setting is off, keeping empty households is a reasonable choice. Delete one by hand, and
 turn the setting on if you want it done for you next time.

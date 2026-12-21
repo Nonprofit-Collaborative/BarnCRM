@@ -689,4 +689,32 @@ private class ErrorLoggerTest {
 			Assert.isFalse(ErrorLogWriter.hasRoom(150, 150), 'None left: nothing is spent.');
 		}
 	}
+
+	/** A publish that fails for some events falls back for those alone, so none is written twice. */
+	@IsTest
+	static void onlyTheEntriesNotPublishedAreWrittenDirectly() {
+		System.runAs(TestUsers.admin()) {
+			Error_Log__c published = new Error_Log__c(Message__c = 'Published.');
+			Error_Log__c refused = new Error_Log__c(Message__c = 'Refused.');
+			Error_Log__c unanswered = new Error_Log__c(Message__c = 'No result.');
+			List<Database.SaveResult> results = (List<Database.SaveResult>) JSON.deserialize(
+				'[{"success":true},{"success":false,"errors":[{"message":"Refused","statusCode":"UNKNOWN_EXCEPTION"}]}]',
+				List<Database.SaveResult>.class
+			);
+
+			List<Error_Log__c> fallback = ErrorLogWriter.unpublished(
+				new List<Error_Log__c>{ published, refused, unanswered },
+				results
+			);
+
+			Assert.areEqual(2, fallback.size(), 'The published entry is not written again.');
+			Assert.areEqual('Refused.', fallback[0].Message__c, 'The refused entry falls back.');
+			Assert.areEqual('No result.', fallback[1].Message__c, 'An entry with no result falls back.');
+			Assert.areEqual(
+				3,
+				ErrorLogWriter.unpublished(new List<Error_Log__c>{ published, refused, unanswered }, null).size(),
+				'With no results at all, every entry falls back.'
+			);
+		}
+	}
 }

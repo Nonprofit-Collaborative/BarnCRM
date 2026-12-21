@@ -467,4 +467,51 @@ private class ContactTriggerHandlerTest {
 			);
 		}
 	}
+
+	/**
+	 * A delete of several people that another handler fails for as a whole: the dispatcher
+	 * undoes the attempt and runs the after delete again over fewer people at a time, and each
+	 * of those runs still has the membership rows the before delete took away.
+	 */
+	@IsTest
+	static void aNarrowedDeleteStillRecountsTheHouseholdsThePeopleLeft() {
+		System.runAs(TestUsers.admin()) {
+			HouseholdTestDataFactory.junctionSettingsWithoutAutomaticHouseholds();
+			Account garcia = HouseholdTestDataFactory.newHousehold('The Garcia Family');
+			Account chen = HouseholdTestDataFactory.newHousehold('The Chen Family');
+			Database.insert(new List<Account>{ garcia, chen }, AccessLevel.SYSTEM_MODE);
+			Contact maria = HouseholdTestDataFactory.newContact('Ms.', 'Maria', 'Garcia');
+			Contact ana = HouseholdTestDataFactory.newContact('Ms.', 'Ana', 'Garcia');
+			Contact wei = HouseholdTestDataFactory.newContact('Mr.', 'Wei', 'Chen');
+			Contact li = HouseholdTestDataFactory.newContact('Ms.', 'Li', 'Chen');
+			insert new List<Contact>{ maria, ana, wei, li };
+			insert new List<Household_Member__c>{
+				new Household_Member__c(Household__c = garcia.Id, Contact__c = maria.Id),
+				new Household_Member__c(Household__c = garcia.Id, Contact__c = ana.Id),
+				new Household_Member__c(Household__c = chen.Id, Contact__c = wei.Id),
+				new Household_Member__c(Household__c = chen.Id, Contact__c = li.Id)
+			};
+
+			Automation_Registry__mdt people = TestDataFactory.registryEntry('ContactTriggerHandler', true);
+			people.Handler_Class__c = 'ContactTriggerHandler';
+			people.Object_Name__c = 'Contact';
+			people.Execution_Order__c = 10;
+			Automation_Registry__mdt failing = TestDataFactory.registryEntry('Failing_Test', true);
+			failing.Handler_Class__c = 'TestFailingHandler';
+			failing.Object_Name__c = 'Contact';
+			failing.Execution_Order__c = 20;
+			TestDataFactory.useRegistry(new List<Automation_Registry__mdt>{ people, failing });
+			TestFailingHandler.failDeletesTogether = true;
+			TestFailingHandler.attempts = 0;
+
+			Test.startTest();
+			delete new List<Contact>{ maria, wei };
+			Test.stopTest();
+
+			Assert.isTrue(TestFailingHandler.attempts > 1, 'The dispatcher narrowed the after delete');
+			for (Account household : [SELECT Name, Member_Count__c FROM Account WHERE Id IN (:garcia.Id, :chen.Id)]) {
+				Assert.areEqual(1, household.Member_Count__c, household.Name + ' counts the one person still in it');
+			}
+		}
+	}
 }

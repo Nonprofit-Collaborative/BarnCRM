@@ -13,6 +13,7 @@ private class BulkDeleteUndoTest {
 	@TestSetup
 	static void createTestUser() {
 		TestUsers.admin();
+		TestUsers.setupRunner();
 	}
 
 	private static final String VOLUNTEERS = JSON.serialize(
@@ -187,6 +188,57 @@ private class BulkDeleteUndoTest {
 				[SELECT COUNT() FROM Account WHERE Id IN :households AND Member_Count__c = 1],
 				'Each household has its person back'
 			);
+		}
+	}
+
+	/**
+	 * A household somebody else deleted after the bulk delete, and emptied from the Recycle Bin,
+	 * cannot come back with its person: the undo says so in the Error Log.
+	 */
+	@IsTest
+	static void aHouseholdThatCannotComeBackIsLogged() {
+		System.runAs(TestUsers.admin()) {
+			HouseholdTestDataFactory.settings(HouseholdTestDataFactory.MODE_CONTACT);
+			DataProtectedFields.targetsOverride = new Map<String, Set<String>>();
+			Account household = HouseholdTestDataFactory.newHousehold('The Purged Family');
+			Database.insert(household, AccessLevel.SYSTEM_MODE);
+			insert TestDataFactory.person(
+				new Contact(AccountId = household.Id, LastName = 'Purged', Title = 'Volunteer')
+			);
+			Id jobId;
+			System.runAs(deleter()) {
+				Data_Job__c created = BulkDeleteService.createJob(BulkDeleteService.plan(VOLUNTEERS), 1, 1);
+				jobId = created.Id;
+				BulkDeleteBatch job = new BulkDeleteBatch(created.Id);
+				List<SObject> scope = new List<SObject>();
+				Database.QueryLocatorIterator records = job.start(null).iterator();
+				while (records.hasNext()) {
+					scope.add(records.next());
+				}
+				job.execute(null, scope);
+				job.finish(null);
+			}
+			// Arranging a household deleted and purged by somebody else is an administrator's work.
+			System.runAs(TestUsers.setupRunner()) {
+				delete new Account(Id = household.Id);
+				Database.emptyRecycleBin(new List<Id>{ household.Id });
+			}
+
+			Test.startTest();
+			System.runAs(deleter()) {
+				BulkDeleteService.undo(jobId, 1);
+			}
+			Test.stopTest();
+
+			List<Error_Log__c> logged = [
+				SELECT Message__c, Record_Reference__c
+				FROM Error_Log__c
+				WHERE Context__c = 'BulkDeleteUndoBatch.restoreTidiedHouseholds'
+				WITH SYSTEM_MODE
+			];
+			System.Assert.areEqual(1, logged.size(), 'The household that did not come back is logged');
+			System.Assert.areEqual(String.valueOf(household.Id), logged[0].Record_Reference__c);
+			System.Assert.isTrue(logged[0].Message__c.contains(String.valueOf(household.Id)), logged[0].Message__c);
 		}
 	}
 
