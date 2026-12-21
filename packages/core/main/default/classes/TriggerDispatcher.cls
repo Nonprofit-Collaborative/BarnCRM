@@ -211,6 +211,26 @@ public with sharing class TriggerDispatcher {
 		DEFERRED_BY_RUN[DEFERRED_BY_RUN.size() - 1].add(work);
 	}
 
+	/** The work each trigger run under way runs once it has ended, the innermost last. */
+	private static final List<List<Deferred>> CLEANUP_BY_RUN = new List<List<Deferred>>();
+
+	/**
+	 * Runs `work` once the trigger run under way has ended, after any attempt the dispatcher
+	 * undid and ran again over fewer records, or at once when no trigger run is under way.
+	 * For a handler that forgets static state it has used: forgetting it during the run would
+	 * leave a narrowed attempt without it. Meant for forgetting state, nothing that can fail.
+	 */
+	public static void afterRun(Deferred work) {
+		if (work == null) {
+			return;
+		}
+		if (CLEANUP_BY_RUN.isEmpty()) {
+			work.run();
+			return;
+		}
+		CLEANUP_BY_RUN[CLEANUP_BY_RUN.size() - 1].add(work);
+	}
+
 	/** A handler with the registry row it came from. */
 	private class Registered {
 		final TriggerHandler handler;
@@ -322,10 +342,16 @@ public with sharing class TriggerDispatcher {
 
 		void start() {
 			TriggerHandler.enterRun();
+			List<Deferred> cleanup = new List<Deferred>();
+			CLEANUP_BY_RUN.add(cleanup);
 			try {
 				execute();
 			} finally {
+				CLEANUP_BY_RUN.remove(CLEANUP_BY_RUN.size() - 1);
 				TriggerHandler.leaveRun();
+				for (Deferred work : cleanup) {
+					work.run();
+				}
 			}
 		}
 

@@ -40,6 +40,19 @@ public class TestFailingHandler extends TriggerHandler {
 		}
 	}
 
+	/**
+	 * When set, an after delete over more than one record fails and one over a single record
+	 * succeeds, so the dispatcher narrows the run and every narrowed attempt goes through.
+	 */
+	public static Boolean failDeletesTogether = false;
+
+	public override void afterDelete() {
+		attempts++;
+		if (failDeletesTogether && oldRecords().size() > 1) {
+			throw new IllegalArgumentException('These records cannot be deleted together.');
+		}
+	}
+
 	private void failForRefusedNames() {
 		for (Contact person : (List<Contact>) newRecords()) {
 			if (person.LastName != null && person.LastName.startsWith(REFUSED_PREFIX)) {

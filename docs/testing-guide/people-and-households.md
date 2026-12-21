@@ -150,9 +150,10 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | 2 | Switch **How people belong to a household** to the other way and save. | Refused with a message starting **You cannot switch to the flexible way of belonging yet.** (or **...to the simple way...**) naming how many people it affects. The setting is unchanged. |
 | 3 | Tick **Delete households left empty** and save. | Saved. |
 | 4 | Create contact `Dee` `Testempty`, then move Dee into The Testwell Family with **Move to Another Household**. | Dee's own household is deleted (it is gone from the **Households** tab). |
-| 5 | Untick **Delete households left empty** and save. | Saved. |
+| 5 | Create contact `Dot` `Testkeep`, open her household and log a task on it (**New Task**, any subject), then move Dot into The Testwell Family the same way. | Dot's own household stays, with Member Count **0**, and the task is still on it. The Error Log has an Info entry naming that household and saying records still point at it. |
+| 6 | Untick **Delete households left empty** and save. | Saved. |
 
-**Cleanup:** delete Dee Testempty.
+**Cleanup:** delete Dee Testempty, Dot Testkeep and Dot's household with its task.
 
 ## T-HH-10: Read-Only User on People and Households
 

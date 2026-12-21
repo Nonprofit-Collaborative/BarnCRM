@@ -1944,13 +1944,20 @@ public with sharing class HouseholdService {
 		Id sourceHouseholdId,
 		Boolean keepStartDates
 	) {
+		// A bypass the caller already set is left in place: only the ones set here are cleared.
+		Boolean contactHeld = AutomationControl.isBypassed(CONTACT_HANDLER);
+		Boolean memberHeld = AutomationControl.isBypassed(MEMBER_HANDLER);
 		AutomationControl.bypass(CONTACT_HANDLER);
 		AutomationControl.bypass(MEMBER_HANDLER);
 		try {
 			return move(personIds, targetHouseholdId, sourceHouseholdId, keepStartDates == true);
 		} finally {
-			AutomationControl.clearBypass(CONTACT_HANDLER);
-			AutomationControl.clearBypass(MEMBER_HANDLER);
+			if (!contactHeld) {
+				AutomationControl.clearBypass(CONTACT_HANDLER);
+			}
+			if (!memberHeld) {
+				AutomationControl.clearBypass(MEMBER_HANDLER);
+			}
 		}
 	}
 
@@ -1973,28 +1980,56 @@ public with sharing class HouseholdService {
 				rows.add(row);
 			}
 		}
+		Boolean held = AutomationControl.isBypassed(MEMBER_HANDLER);
 		AutomationControl.bypass(MEMBER_HANDLER);
 		try {
 			removeMembershipsFor(personIds);
 		} finally {
-			AutomationControl.clearBypass(MEMBER_HANDLER);
+			if (!held) {
+				AutomationControl.clearBypass(MEMBER_HANDLER);
+			}
 		}
 		return result;
 	}
 
 	/**
-	 * The rows `removeMembershipsWithoutUpkeep` answered for these deleted records, taken out
-	 * of what the handler holds, so that each after delete settles only its own records.
+	 * The rows `removeMembershipsWithoutUpkeep` answered for these deleted records, so that
+	 * each after delete settles only its own records. They are taken out of what the handler
+	 * holds once the trigger run has ended, not now: when a handler fails, the dispatcher
+	 * undoes the attempt and runs the after delete again over the records still standing, and
+	 * that attempt needs the same rows.
 	 */
 	public static List<Household_Member__c> takeDeparting(Map<Id, List<Household_Member__c>> held, List<SObject> gone) {
 		List<Household_Member__c> result = new List<Household_Member__c>();
+		Set<Id> taken = new Set<Id>();
 		for (SObject record : gone) {
-			List<Household_Member__c> rows = held.remove(record.Id);
+			List<Household_Member__c> rows = held.get(record.Id);
 			if (rows != null) {
 				result.addAll(rows);
+				taken.add(record.Id);
 			}
 		}
+		if (!taken.isEmpty()) {
+			TriggerDispatcher.afterRun(new ForgetDeparting(held, taken));
+		}
 		return result;
+	}
+
+	/** Takes the rows handed over by `takeDeparting` out of what the handler holds. */
+	private class ForgetDeparting implements TriggerDispatcher.Deferred {
+		private final Map<Id, List<Household_Member__c>> held;
+		private final Set<Id> personIds;
+
+		ForgetDeparting(Map<Id, List<Household_Member__c>> held, Set<Id> personIds) {
+			this.held = held;
+			this.personIds = personIds;
+		}
+
+		public void run() {
+			for (Id personId : personIds) {
+				held.remove(personId);
+			}
+		}
 	}
 
 	/** The households of these membership rows, kept for the person records' after delete. */
@@ -2020,11 +2055,14 @@ public with sharing class HouseholdService {
 		if (survivorByMerged == null || survivorByMerged.isEmpty()) {
 			return new Set<Id>();
 		}
+		Boolean held = AutomationControl.isBypassed(MEMBER_HANDLER);
 		AutomationControl.bypass(MEMBER_HANDLER);
 		try {
 			return moveMembershipsToSurvivors(removed, survivorByMerged);
 		} finally {
-			AutomationControl.clearBypass(MEMBER_HANDLER);
+			if (!held) {
+				AutomationControl.clearBypass(MEMBER_HANDLER);
+			}
 		}
 	}
 
@@ -2732,7 +2770,11 @@ public with sharing class HouseholdService {
 	 *
 	 * A household that an installed package still credits records to is kept as well, asked
 	 * through `HouseholdDependentsExtensions` because Core may not know what those records
-	 * are.
+	 * are. So is one that any other record still points at through a child relationship of
+	 * Account, in either membership mode, checked as the nightly tidy-up checks it
+	 * (`EmptyHouseholdTidyBatch.householdsWithChildRecords`) and reported the same way as a
+	 * Nonprofit Cloud dependent. Membership rows are not such records: in junction mode the
+	 * ended rows of the people who left go with the household, as they always have.
 	 */
 	// Module API; Core uses the private form.
 	public static void deleteEmptyHouseholds(Set<Id> householdIds) {
@@ -2786,15 +2828,46 @@ public with sharing class HouseholdService {
 				emptyIds = new Map<Id, Account>(empties).keySet();
 			}
 		}
-		Set<Id> dependent = HouseholdSelector.getAccountsWithNativeDependents(emptyIds);
+		Set<Id> dependent = new Set<Id>(HouseholdSelector.getAccountsWithNativeDependents(emptyIds));
 		// Records another BarnCRM package still credits to the household, such as the gifts
 		// given from it, which keep that household when the donor moves. Kept quietly:
 		// it is the ordinary outcome of a move, not something to act on.
 		Set<Id> credited = HouseholdDependentsExtensions.householdsWithDependents(emptyIds);
+		// Any other record pointing at the household (a task, an opportunity, a file, a
+		// contact whose account it still is in junction mode), read the way the nightly
+		// tidy-up reads it: deleting the household would delete those records with it. A save
+		// with too little room left to ask keeps every household it could not check.
+		Set<Id> keptQuietly = new Set<Id>(credited);
+		List<Account> unchecked = new List<Account>();
+		Set<Id> open = new Set<Id>(emptyIds);
+		open.removeAll(credited);
+		open.removeAll(dependent);
+		if (!open.isEmpty()) {
+			if (EmptyHouseholdTidyBatch.affordsChildRecordCheck()) {
+				dependent.addAll(EmptyHouseholdTidyBatch.householdsWithChildRecords(open));
+			} else {
+				for (Account household : empties) {
+					if (open.contains(household.Id)) {
+						unchecked.add(household);
+					}
+				}
+			}
+		}
+		if (!unchecked.isEmpty()) {
+			ErrorLogger.logMessage(
+				String.format(
+					BarnHelp.text('Core', 'Core_Households_SkippedUnchecked'),
+					new List<String>{ String.valueOf(unchecked.size()), String.valueOf(unchecked[0].Id) }
+				),
+				Label.Core_Households_ErrorContextMembership,
+				ErrorLogger.SEVERITY_INFO
+			);
+			keptQuietly.addAll(new Map<Id, Account>(unchecked).keySet());
+		}
 		List<Account> deletable = new List<Account>();
 		List<String> skipped = new List<String>();
 		for (Account household : empties) {
-			if (credited.contains(household.Id) && !dependent.contains(household.Id)) {
+			if (keptQuietly.contains(household.Id) && !dependent.contains(household.Id)) {
 				continue;
 			}
 			if (dependent.contains(household.Id)) {

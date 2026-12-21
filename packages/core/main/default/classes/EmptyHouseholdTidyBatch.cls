@@ -34,6 +34,13 @@ public without sharing class EmptyHouseholdTidyBatch implements Database.Batchab
 	/** Child relationship subqueries per probe query. */
 	private static final Integer SUBQUERIES_PER_QUERY = 10;
 
+	/** Queries and subqueries the immediate delete leaves for the rest of the save. */
+	private static final Integer QUERY_RESERVE = 20;
+	private static final Integer SUBQUERY_RESERVE = 40;
+
+	/** Relationships logged as unreadable by `householdsWithChildRecords` in this transaction. */
+	private static final Set<String> UNREADABLE_LOGGED_IN_TRANSACTION = new Set<String>();
+
 	/**
 	 * Child objects that are the household's own bookkeeping, not records depending on it.
 	 * `RecordActionHistory` (a History) also matters for another reason: it is stored as a big
@@ -185,7 +192,7 @@ public without sharing class EmptyHouseholdTidyBatch implements Database.Batchab
 			return dependent;
 		}
 		dependent.addAll(withLivingMembers(householdIds));
-		dependent.addAll(withChildRecords(householdIds));
+		dependent.addAll(withChildRecords(householdIds, unreadableLogged));
 		dependent.addAll(HouseholdSelector.getAccountsWithNativeDependents(householdIds));
 		dependent.addAll(HouseholdDependentsExtensions.householdsWithDependents(householdIds));
 		dependent.retainAll(householdIds);
@@ -212,19 +219,45 @@ public without sharing class EmptyHouseholdTidyBatch implements Database.Batchab
 		return found;
 	}
 
+	/**
+	 * Of these households, those with a record in any dependent child relationship, for the
+	 * immediate delete of a household left empty (`HouseholdService`), which keeps a
+	 * household for the same records the tidy-up does. Reads without sharing, so a record the
+	 * running user cannot see still keeps the household. Ask `affordsChildRecordCheck` first:
+	 * the check spends one query per ten relationships.
+	 */
+	public static Set<Id> householdsWithChildRecords(Set<Id> householdIds) {
+		if (householdIds == null || householdIds.isEmpty()) {
+			return new Set<Id>();
+		}
+		return withChildRecords(householdIds, UNREADABLE_LOGGED_IN_TRANSACTION);
+	}
+
+	/**
+	 * Whether the transaction has room for `householdsWithChildRecords` and still keeps a
+	 * reserve of queries and subqueries for the rest of the save. Past either limit the
+	 * platform ends the transaction, which cannot be caught.
+	 */
+	public static Boolean affordsChildRecordCheck() {
+		Integer relationships = dependentRelationships().size();
+		Integer queries = (relationships + SUBQUERIES_PER_QUERY - 1) / SUBQUERIES_PER_QUERY;
+		return Limits.getQueries() + queries + QUERY_RESERVE <= Limits.getLimitQueries() &&
+			Limits.getAggregateQueries() + relationships + SUBQUERY_RESERVE <= Limits.getLimitAggregateQueries();
+	}
+
 	/** Of these households, those with a record in any dependent child relationship. */
-	private Set<Id> withChildRecords(Set<Id> householdIds) {
+	private static Set<Id> withChildRecords(Set<Id> householdIds, Set<String> unreadableLogged) {
 		Set<Id> found = new Set<Id>();
 		List<String> pending = new List<String>();
 		for (String relationship : dependentRelationships()) {
 			pending.add(relationship);
 			if (pending.size() == SUBQUERIES_PER_QUERY) {
-				found.addAll(probe(pending, householdIds));
+				found.addAll(probe(pending, householdIds, unreadableLogged));
 				pending = new List<String>();
 			}
 		}
 		if (!pending.isEmpty()) {
-			found.addAll(probe(pending, householdIds));
+			found.addAll(probe(pending, householdIds, unreadableLogged));
 		}
 		return found;
 	}
@@ -234,7 +267,7 @@ public without sharing class EmptyHouseholdTidyBatch implements Database.Batchab
 	 * own, so one unreadable relationship does not hide the others. Each relationship that
 	 * cannot be read is logged by name, once a run, and keeps every household in the chunk.
 	 */
-	private Set<Id> probe(List<String> relationships, Set<Id> householdIds) {
+	private static Set<Id> probe(List<String> relationships, Set<Id> householdIds, Set<String> unreadableLogged) {
 		try {
 			return childRecordsIn(relationships, householdIds);
 		} catch (Exception groupFailed) {

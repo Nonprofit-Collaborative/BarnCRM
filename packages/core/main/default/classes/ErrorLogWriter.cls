@@ -44,15 +44,16 @@ public without sharing class ErrorLogWriter {
 			return;
 		}
 		Boolean dmlLeft = hasRoom(Limits.getDmlStatements(), Limits.getLimitDmlStatements());
-		if (
-			dmlLeft &&
-			hasRoom(Limits.getPublishImmediateDML(), Limits.getLimitPublishImmediateDML()) &&
-			publish(entries)
-		) {
+		List<Error_Log__c> unwritten = entries;
+		if (dmlLeft && hasRoom(Limits.getPublishImmediateDML(), Limits.getLimitPublishImmediateDML())) {
+			unwritten = publish(entries);
+		}
+		if (unwritten.isEmpty()) {
 			return;
 		}
 		if (dmlLeft) {
-			writeDirectly(entries);
+			// Only the entries that were not published, so none is written twice.
+			writeDirectly(unwritten);
 			return;
 		}
 		// Deliberate last resort: one more statement would end the caller's transaction, so
@@ -74,10 +75,10 @@ public without sharing class ErrorLogWriter {
 	}
 
 	/**
-	 * Publishes one event per entry. Returns false if anything at all went wrong, so that the
-	 * caller can fall back to the direct write.
+	 * Publishes one event per entry, and answers the entries that were not published, so that
+	 * the caller writes only those directly: every entry when publishing failed outright.
 	 */
-	private static Boolean publish(List<Error_Log__c> entries) {
+	private static List<Error_Log__c> publish(List<Error_Log__c> entries) {
 		try {
 			List<Error_Log_Event__e> events = new List<Error_Log_Event__e>();
 			for (Error_Log__c entry : entries) {
@@ -93,12 +94,7 @@ public without sharing class ErrorLogWriter {
 					)
 				);
 			}
-			for (Database.SaveResult published : EventBus.publish(events)) {
-				if (!published.isSuccess()) {
-					return false;
-				}
-			}
-			return true;
+			return unpublished(entries, EventBus.publish(events));
 		} catch (Exception cannotPublish) {
 			// Deliberate: publish failing is the expected trigger for the writeDirectly
 			// fallback below, so this is a normal branch rather than a last resort, but there
@@ -108,8 +104,20 @@ public without sharing class ErrorLogWriter {
 				LoggingLevel.ERROR,
 				'BarnCRM could not publish an Error Log event: ' + cannotPublish.getMessage()
 			);
-			return false;
+			return entries;
 		}
+	}
+
+	/** The entries whose event was not published; `results` runs alongside `entries`. */
+	@TestVisible
+	private static List<Error_Log__c> unpublished(List<Error_Log__c> entries, List<Database.SaveResult> results) {
+		List<Error_Log__c> result = new List<Error_Log__c>();
+		for (Integer i = 0; i < entries.size(); i++) {
+			if (results == null || i >= results.size() || !results[i].isSuccess()) {
+				result.add(entries[i]);
+			}
+		}
+		return result;
 	}
 
 	/**

@@ -155,9 +155,31 @@ public with sharing class BulkDeleteUndoBatch implements Database.Batchable<SObj
 			WITH SYSTEM_MODE
 			ALL ROWS
 		];
-		if (!binned.isEmpty()) {
-			Database.undelete(binned, false, AccessLevel.USER_MODE);
+		if (binned.isEmpty()) {
+			return;
 		}
+		// A household that does not come back is logged by its Id, so the people the undo
+		// could not put back into it are explained.
+		List<Database.UndeleteResult> results = Database.undelete(binned, false, AccessLevel.USER_MODE);
+		List<String> messages = new List<String>();
+		List<Id> notRestored = new List<Id>();
+		for (Integer i = 0; i < results.size(); i++) {
+			if (!results[i].isSuccess()) {
+				messages.add(
+					String.format(
+						BarnHelp.text('Core', 'Core_BulkDelete_UndoHouseholdNotRestored'),
+						new List<String>{ String.valueOf(binned[i].Id), results[i].getErrors()[0].getMessage() }
+					)
+				);
+				notRestored.add(binned[i].Id);
+			}
+		}
+		ErrorLogger.logMessages(
+			messages,
+			notRestored,
+			'BulkDeleteUndoBatch.restoreTidiedHouseholds',
+			ErrorLogger.SEVERITY_WARNING
+		);
 	}
 
 	private void restore(Schema.SObjectType type, List<Id> ids, List<Map<String, Object>> journal) {
