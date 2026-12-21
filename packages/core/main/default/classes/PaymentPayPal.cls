@@ -35,9 +35,10 @@ public with sharing class PaymentPayPal {
 
 	/** Creates the Order and sets its id and approve link on the payment. */
 	public static void startCheckout(Payment__c payment, String successUrl, String cancelUrl) {
-		String value = PaymentService.noDecimals(payment.Currency_Code__c)
-			? String.valueOf(payment.Amount__c.setScale(0))
-			: String.valueOf(payment.Amount__c.setScale(2));
+		// A decimal string, with no decimals where PayPal refuses them (HUF, JPY, TWD).
+		String value = String.valueOf(
+			payment.Amount__c.setScale(PaymentService.decimals(PaymentService.PAYPAL, payment.Currency_Code__c))
+		);
 		String ref = payment.Reference__c;
 		Map<String, Object> order = new Map<String, Object>{
 			'intent' => 'CAPTURE',

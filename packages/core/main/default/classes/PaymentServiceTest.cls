@@ -127,6 +127,63 @@ private class PaymentServiceTest {
 	}
 
 	@IsTest
+	static void aStripeCheckoutChargesEachCurrencyInStripesOwnUnits() {
+		System.runAs(PaymentsTestData.admin()) {
+			PaymentsTestData.connect(PaymentService.STRIPE);
+			PaymentsTestData.Processors mock = PaymentsTestData.processors()
+				.answer('checkout/sessions', 200, '{"id":"cs_test_1","url":"https://checkout.stripe.com/c/1"}');
+			Map<String, Object> dinars = checkout(5.125);
+			dinars.put('currency', 'kwd');
+			Map<String, Object> forints = checkout(500.25);
+			forints.put('currency', 'huf');
+
+			Test.startTest();
+			String refusal;
+			try {
+				PaymentService.startCheckout(dinars);
+			} catch (PaymentsApi.PaymentException e) {
+				refusal = e.getMessage();
+			}
+			Payment__c payment = PaymentService.startCheckout(forints);
+			Test.stopTest();
+
+			Assert.areEqual(
+				BarnHelp.text('Payments', 'Payments_Error_ThreeDecimals', new List<Object>{ 'KWD' }),
+				refusal,
+				'A three-decimal currency is refused, not charged a wrong amount'
+			);
+			Assert.areEqual(1, mock.requests.size(), 'Stripe was asked only for the forints: ' + mock.requests);
+			String body = mock.last('checkout/sessions').getBody();
+			Assert.isTrue(body.contains('unit_amount%5D=50025'), 'HUF in hundredths at Stripe: ' + body);
+			Assert.areEqual(500.25, payment.Amount__c, 'Recorded to the hundredth');
+		}
+	}
+
+	@IsTest
+	static void aPayPalCheckoutSendsWholeForintsAndTaiwanDollars() {
+		System.runAs(PaymentsTestData.admin()) {
+			PaymentsTestData.connect(PaymentService.PAYPAL);
+			PaymentsTestData.Processors mock = PaymentsTestData.processors()
+				.answer('oauth2/token', 200, '{"access_token":"tok"}')
+				.answer(
+					'/v2/checkout/orders',
+					201,
+					'{"id":"ORDER1","links":[{"rel":"payer-action","href":"https://www.sandbox.paypal.com/checkoutnow?token=ORDER1"}]}'
+				);
+			Map<String, Object> dollars = checkout(800.4);
+			dollars.put('currency', 'TWD');
+
+			Test.startTest();
+			Payment__c payment = PaymentService.startCheckout(dollars);
+			Test.stopTest();
+
+			String body = mock.last('/v2/checkout/orders').getBody();
+			Assert.isTrue(body.contains('"value":"800"'), 'No decimals, which PayPal refuses: ' + body);
+			Assert.areEqual(800, payment.Amount__c, 'Recorded as charged');
+		}
+	}
+
+	@IsTest
 	static void badRequestsAndProcessorErrorsAreRefusedPlainly() {
 		System.runAs(PaymentsTestData.admin()) {
 			PaymentsApi api = new PaymentsApi();
@@ -513,6 +570,18 @@ private class PaymentServiceTest {
 		Assert.areEqual(10.50, PaymentService.fromMinorUnits(1050, 'usd'), 'Back');
 		Assert.areEqual(500, PaymentService.fromMinorUnits(500, 'jpy'), 'Back, whole');
 		Assert.isNull(PaymentService.fromMinorUnits('x', 'usd'), 'Not a number');
+		Assert.areEqual(50000L, PaymentService.minorUnits(500, 'HUF'), 'Stripe takes HUF in hundredths');
+		Assert.areEqual(80045L, PaymentService.minorUnits(800.45, 'twd'), 'Stripe takes TWD in hundredths');
+		Assert.areEqual(500.00, PaymentService.fromMinorUnits(50000, 'huf'), 'Back from hundredths');
+		Assert.areEqual(500L, PaymentService.minorUnits(5, 'ISK'), 'ISK in hundredths, always 00');
+		Assert.areEqual(2, PaymentService.decimals(PaymentService.STRIPE, 'HUF'), 'Two decimals at Stripe');
+		Assert.areEqual(0, PaymentService.decimals(PaymentService.PAYPAL, 'huf'), 'Whole at PayPal');
+		Assert.areEqual(0, PaymentService.decimals(PaymentService.PAYPAL, 'TWD'), 'Whole at PayPal');
+		Assert.areEqual(0, PaymentService.decimals(PaymentService.STRIPE, 'ISK'), 'Whole ISK at Stripe');
+		Assert.areEqual(0, PaymentService.decimals(PaymentService.STRIPE, 'JPY'), 'No minor unit');
+		Assert.areEqual(2, PaymentService.decimals(PaymentService.PAYPAL, 'USD'), 'Cents');
+		Assert.isNull(PaymentService.decimals(PaymentService.STRIPE, 'KWD'), 'Three decimals: refused');
+		Assert.isNull(PaymentService.decimals(PaymentService.PAYPAL, 'bhd'), 'Three decimals: refused');
 		Assert.isTrue(PaymentService.canMove(PaymentService.FAILED, PaymentService.PAID), 'A retry succeeds');
 		Assert.isFalse(PaymentService.canMove(PaymentService.CANCELLED, PaymentService.FAILED), 'Not back');
 	}

@@ -351,6 +351,108 @@ private class PaymentSubscriptionTest {
 	}
 
 	@IsTest
+	static void aRenewalOnANewerApiVersionKeepsItsPaymentIntentSoItsRefundIsRecorded() {
+		System.runAs(PaymentsTestData.admin()) {
+			PaymentsTestData.connect(PaymentService.STRIPE);
+			Payment__c payment = first(PaymentService.STRIPE, 'sub_1');
+			payment.Processor_Payment_Id__c = 'pi_first';
+			payment.Status__c = PaymentService.PAID;
+			update as system payment;
+			PaymentsTestData.Processors mock = PaymentsTestData.processors()
+				.answer(
+					'invoice_payments',
+					200,
+					'{"object":"list","data":[{"status":"paid","payment":{"type":"payment_intent","payment_intent":"pi_2"}}]}'
+				);
+			// The newer API's invoice: no payment_intent field, its payments not included.
+			stripe('evt_r1', 'invoice.paid', invoice('in_2', payment.Reference__c, 2500));
+
+			Test.startTest();
+			new PaymentEventProcessor.Run().execute(null);
+			stripe(
+				'evt_r2',
+				'charge.refunded',
+				new Map<String, Object>{ 'payment_intent' => 'pi_2', 'amount_refunded' => 2500, 'currency' => 'usd' }
+			);
+			// Its own transaction, as each queued run is: no callout may follow the first run's writes.
+			System.enqueueJob(new PaymentEventProcessor.Run());
+			Test.stopTest();
+
+			List<Payment__c> all = payments();
+			Assert.areEqual(2, all.size(), 'The first payment and its renewal: ' + all);
+			Assert.areEqual('pi_2', all[1].Processor_Payment_Id__c, 'The renewal keeps the payment intent');
+			Assert.areEqual(PaymentService.REFUNDED, all[1].Status__c, 'The refund naming it is recorded');
+			Assert.areEqual(PaymentService.PAID, all[0].Status__c, 'The first payment is untouched');
+			Assert.isTrue(
+				mock.last('invoice_payments').getEndpoint().contains('invoice=in_2'),
+				'Asked Stripe for the invoice payments: ' + mock.last('invoice_payments').getEndpoint()
+			);
+			Assert.areEqual(
+				'Applied',
+				[SELECT Status__c FROM Payment_Event__c WHERE Event_Key__c = 'stripe:evt_r2' WITH SYSTEM_MODE]
+				.Status__c,
+				'The refund event found its payment'
+			);
+		}
+	}
+
+	@IsTest
+	static void anInvoiceThatNamesItsPaymentIntentNeedsNoLookup() {
+		System.runAs(PaymentsTestData.admin()) {
+			PaymentsTestData.connect(PaymentService.STRIPE);
+			PaymentsTestData.Processors mock = PaymentsTestData.processors()
+				.answer('invoice_payments', 503, '{"error":{"message":"down"}}');
+			Map<String, Object> older = new Map<String, Object>{
+				'id' => 'in_1',
+				'amount_paid' => 2000,
+				'payment_intent' => 'pi_1'
+			};
+			Map<String, Object> expanded = new Map<String, Object>{
+				'id' => 'in_2',
+				'amount_paid' => 2000,
+				'payments' => new Map<String, Object>{
+					'data' => new List<Object>{
+						new Map<String, Object>{
+							'status' => 'canceled',
+							'payment' => new Map<String, Object>{
+								'type' => 'payment_intent',
+								'payment_intent' => 'pi_x'
+							}
+						},
+						new Map<String, Object>{
+							'status' => 'paid',
+							'payment' => new Map<String, Object>{
+								'type' => 'payment_intent',
+								'payment_intent' => new Map<String, Object>{ 'id' => 'pi_3' }
+							}
+						}
+					}
+				}
+			};
+
+			Test.startTest();
+			String fromOlder = PaymentStripe.invoicePaymentIntent(older);
+			String fromExpanded = PaymentStripe.invoicePaymentIntent(expanded);
+			String nothingCharged = PaymentStripe.invoicePaymentIntent(
+				new Map<String, Object>{ 'id' => 'in_4', 'amount_paid' => 0 }
+			);
+			Boolean retried = false;
+			try {
+				PaymentStripe.invoicePaymentIntent(new Map<String, Object>{ 'id' => 'in_5', 'amount_paid' => 2000 });
+			} catch (CalloutException e) {
+				retried = true;
+			}
+			Test.stopTest();
+
+			Assert.areEqual('pi_1', fromOlder, 'An older API version names it on the invoice');
+			Assert.areEqual('pi_3', fromExpanded, 'The paid payment of an included list');
+			Assert.isNull(nothingCharged, 'Nothing charged: no payment intent');
+			Assert.isTrue(retried, 'Stripe down: the event is read again on the next run');
+			Assert.areEqual(1, mock.requests.size(), 'Only the invoice with no field and no list asked Stripe');
+		}
+	}
+
+	@IsTest
 	static void aRunOfRenewalsIsWrittenInOneInsert() {
 		System.runAs(PaymentsTestData.admin()) {
 			PaymentsTestData.connect(PaymentService.STRIPE);
