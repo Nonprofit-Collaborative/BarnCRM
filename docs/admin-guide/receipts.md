@@ -42,7 +42,8 @@ In the Receipts section:
 - **First receipt number each year.** Leave it at 1 unless you are moving from another system and want to
   carry on from where it stopped. Set it once, before you issue anything. This is the only
   place a receipt number is ever chosen by a person: BarnCRM issues every number itself,
-  from this counter, when it creates the receipt.
+  from this counter, when it creates the receipt. Gift receipts and year-end statements share
+  one counter per year, so no two documents ever carry the same number.
 - **Year-end statement tax year.** The tax year the year-end run covers. It starts at 0, which means last
   year, so a January run needs no change; type a year only to run a different one.
 - **Place of issue.** The city and region you issue from. Optional in the United States. Left
@@ -184,7 +185,7 @@ what makes the rest trustworthy.
 ## Common Mistakes
 
 **Changing the prefix or the counter after you have issued receipts.** The numbering
-sequence is created the first time a receipt of a given kind is issued in a given year, and
+sequence is created the first time a receipt or statement is issued in a given year, and
 it keeps the prefix and starting counter it was created with. Changing the settings later
 affects next year's series, not this one. If you have issued one test receipt with the wrong
 prefix, void it and say so in the reason, then fix the setting before you issue anything

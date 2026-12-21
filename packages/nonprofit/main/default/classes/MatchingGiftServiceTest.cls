@@ -336,6 +336,113 @@ private class MatchingGiftServiceTest {
 		}
 	}
 
+	/** The matched donor credit is the whole match, so it follows an edited employer gift amount. */
+	@IsTest
+	static void anEditedMatchAmountMovesTheCredit() {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			Setup data = setUp(true);
+			match(data.employeeGift.Id, data.employerGift.Id);
+
+			Test.startTest();
+			update new Gift__c(Id = data.employerGift.Id, Amount__c = 750);
+			Test.stopTest();
+
+			List<Soft_Credit__c> credits = RecognitionTestData.creditsFor(data.employerGift.Id);
+			System.assertEquals(1, credits.size(), 'Still one credit');
+			System.assertEquals(750, credits[0].Amount__c, 'The credit is the new amount of the match');
+			System.assertEquals(100, credits[0].Percent__c, 'And still the whole of it');
+		}
+	}
+
+	/** An undeleted employee gift gets its link and the employee's credit back, once. */
+	@IsTest
+	static void undeletingAMatchedGiftRestoresTheLinkAndTheCredit() {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			Setup data = setUp(true);
+			match(data.employeeGift.Id, data.employerGift.Id);
+			delete new Gift__c(Id = data.employeeGift.Id);
+			System.assertEquals(
+				0,
+				RecognitionTestData.creditsFor(data.employerGift.Id).size(),
+				'The delete took the credit away'
+			);
+
+			Test.startTest();
+			undelete new Gift__c(Id = data.employeeGift.Id);
+			Test.stopTest();
+
+			System.assertEquals(
+				data.employeeGift.Id,
+				[SELECT Matched_Gift__c FROM Gift__c WHERE Id = :data.employerGift.Id].Matched_Gift__c,
+				'The employer gift names the match again'
+			);
+			List<Soft_Credit__c> credits = RecognitionTestData.creditsFor(data.employerGift.Id);
+			System.assertEquals(1, credits.size(), 'The employee is recognized once');
+			System.assertEquals(data.ana.Id, credits[0].Contact__c, 'Ana is the credited person');
+			System.assertEquals(500, credits[0].Amount__c, 'For the whole match');
+		}
+	}
+
+	/** An undeleted employer gift carries its credit again, and only one. */
+	@IsTest
+	static void undeletingTheEmployerGiftCreditsTheEmployeeOnce() {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			Setup data = setUp(true);
+			match(data.employeeGift.Id, data.employerGift.Id);
+			delete new Gift__c(Id = data.employerGift.Id);
+
+			Test.startTest();
+			undelete new Gift__c(Id = data.employerGift.Id);
+			Test.stopTest();
+
+			System.assertEquals(
+				1,
+				RecognitionTestData.creditsFor(data.employerGift.Id).size(),
+				'One matched donor credit, whatever the undelete restored itself'
+			);
+			System.assertEquals(
+				data.employerGift.Id,
+				[SELECT Matched_Gift__c FROM Gift__c WHERE Id = :data.employeeGift.Id].Matched_Gift__c,
+				'The employee gift names the match again'
+			);
+		}
+	}
+
+	/**
+	 * A partner that was linked to another gift while this one was deleted keeps that link and
+	 * its credit. The undeleted gift's link is cleared rather than the undelete being refused.
+	 */
+	@IsTest
+	static void undeletingAGiftWhosePartnerMovedOnClearsItsLinkOnly() {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			Setup data = setUp(true);
+			match(data.employeeGift.Id, data.employerGift.Id);
+			delete new Gift__c(Id = data.employeeGift.Id);
+			Gift__c laterGift = RecognitionTestData.gift(data.ana.Id, null, 300);
+			match(data.employerGift.Id, laterGift.Id);
+
+			Test.startTest();
+			undelete new Gift__c(Id = data.employeeGift.Id);
+			Test.stopTest();
+
+			System.assertEquals(
+				null,
+				[SELECT Matched_Gift__c FROM Gift__c WHERE Id = :data.employeeGift.Id].Matched_Gift__c,
+				'The undeleted gift no longer claims a match'
+			);
+			System.assertEquals(
+				laterGift.Id,
+				[SELECT Matched_Gift__c FROM Gift__c WHERE Id = :data.employerGift.Id].Matched_Gift__c,
+				'The employer gift keeps the link it has now'
+			);
+			System.assertEquals(
+				1,
+				RecognitionTestData.creditsFor(data.employerGift.Id).size(),
+				'And the credit that link earned'
+			);
+		}
+	}
+
 	/**
 	 * Sets Matched Gift on one gift, as the record page does. The trigger writes the other side
 	 * and the credit. A null partner clears the link.

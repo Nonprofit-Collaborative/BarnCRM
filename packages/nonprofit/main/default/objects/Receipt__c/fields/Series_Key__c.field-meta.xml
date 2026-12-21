@@ -3,7 +3,7 @@
   <fullName>Series_Key__c</fullName>
   <externalId>false</externalId>
   <inlineHelpText>
-    The numbering series this number came from: receipt type plus statement year.
+    The numbering series this number came from: one per statement year, shared by receipts and statements.
   </inlineHelpText>
   <label>Series Key</label>
   <length>80</length>

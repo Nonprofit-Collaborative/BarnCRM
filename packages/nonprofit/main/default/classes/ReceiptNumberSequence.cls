@@ -13,11 +13,19 @@
  * the reason "Generation failed", so an auditor asking what happened to number N gets a record
  * rather than silence.
  *
- * **The two series are accounted for by different mechanisms, and only one of them is
- * `reconcile`.** The statement series is reconciled by `ReceiptStatementBatch.finish`, which is
- * the only caller of `reconcile` there is. The per gift series has no reconciliation pass at all:
- * it is accounted for by being all or nothing inside one transaction, which is an invariant its
- * callers have to keep. See `allocateOne` and `ReceiptService.issueForGift`.
+ * **One series per statement year, shared by both receipt types.** Per gift receipts and year end
+ * statements take their numbers from the same counter, so the two never hand out the same number
+ * (a receipt number is unique on both Receipt and Gift) and the admin guide's single format,
+ * prefix, year, counter, holds for both.
+ *
+ * **The two receipt types are accounted for by different mechanisms, and only one of them is
+ * `reconcile`.** Statement numbers are reconciled by `ReceiptStatementBatch.finish`, which is
+ * the only caller of `reconcile` there is. Per gift numbers have no reconciliation pass at all:
+ * they are accounted for by being all or nothing inside one transaction, which is an invariant
+ * their callers have to keep. See `allocateOne` and `ReceiptService.issueForGift`. Because of that
+ * invariant, a per gift number inside a statement run's range always has its receipt, so the
+ * statement pass reads every receipt of the series and writes Void records only for statement
+ * numbers.
  *
  * `without sharing` under The sequence is package owned data that no permission set
  * grants anyone write access to. See `ReceiptWriter` for the conditions this meets.
@@ -31,20 +39,22 @@ public without sharing class ReceiptNumberSequence {
 
 	private static final Integer COUNTER_DIGITS = 6;
 	private static final String DEFAULT_PREFIX = 'R';
+	private static final String SERIES_KEY_PREFIX = 'Receipts-';
 
 	public class ReceiptNumberSequenceException extends Exception {
 	}
 
 	/**
-	 * The series a receipt of this type and year is numbered from. A series is a receipt type
-	 * plus a statement year, so per gift receipts and year end statements never interleave and a
-	 * new year starts at the organization's chosen counter.
+	 * The series a receipt of this type and year is numbered from. A series is a statement year:
+	 * every receipt type in that year shares one counter, so a per gift receipt and a year end
+	 * statement never carry the same number, and a new year starts at the organization's chosen
+	 * counter. The receipt type is still required, so a caller always says what it is numbering.
 	 */
 	public static String seriesKeyFor(String receiptType, Integer statementYear) {
 		if (String.isBlank(receiptType) || statementYear == null) {
 			throw new ReceiptNumberSequenceException(BarnHelp.text('Giving', 'Giving_Receipt_SeriesIncomplete'));
 		}
-		return receiptType + '-' + String.valueOf(statementYear);
+		return SERIES_KEY_PREFIX + String.valueOf(statementYear);
 	}
 
 	/**
@@ -65,21 +75,21 @@ public without sharing class ReceiptNumberSequence {
 	 *
 	 * Allocating, committing, and only then rendering would remove the contention. It is a design
 	 * change, not a tuning knob: a committed allocation whose document then fails leaves a number
-	 * that only a reconciliation pass can account for, and the per gift series has no such pass
+	 * that only a reconciliation pass can account for, and per gift numbers have no such pass
 	 * (see `reconcile`). It is an open item for the performance baseline,
 	 * which is where the contention can actually be measured.
 	 */
 	public static List<String> allocate(String receiptType, Integer statementYear, Integer howMany) {
-		return allocate(receiptType, statementYear, howMany, seriesKeyFor(receiptType, statementYear));
+		return allocate(statementYear, howMany, seriesKeyFor(receiptType, statementYear));
 	}
 
-	private static List<String> allocate(String receiptType, Integer statementYear, Integer howMany, String key) {
+	private static List<String> allocate(Integer statementYear, Integer howMany, String key) {
 		if (howMany == null || howMany < 1) {
 			return new List<String>();
 		}
 		Receipt_Number_Sequence__c series = lockSeries(key);
 		if (series == null) {
-			createSeries(key, receiptType, statementYear);
+			createSeries(key, statementYear);
 			series = lockSeries(key);
 		}
 		if (series == null) {
@@ -100,8 +110,8 @@ public without sharing class ReceiptNumberSequence {
 	/**
 	 * One number, for a person issuing one receipt from a gift.
 	 *
-	 * **The caller must be all or nothing in one transaction.** Nothing reconciles the per gift
-	 * series: `reconcile` is called from `ReceiptStatementBatch.finish` for the statement series
+	 * **The caller must be all or nothing in one transaction.** Nothing reconciles per gift
+	 * numbers: `reconcile` is called from `ReceiptStatementBatch.finish` for statement numbers
 	 * and from nowhere else, and `ReceiptGenerationFailureSelector`, which Org Checkup reads,
 	 * counts only the records `reconcile` wrote. So a number taken here is accounted for by the
 	 * receipt insert happening in the same transaction and by the whole transaction rolling back
@@ -140,9 +150,12 @@ public without sharing class ReceiptNumberSequence {
 	 *
 	 * Returns how many numbers it had to account for, which is normally zero.
 	 *
-	 * It accounts for the series it is given and no other. `ReceiptStatementBatch.finish` is its
-	 * only caller, so today only the statement series is reconciled; the per gift series relies on
-	 * the transactional invariant `allocateOne` states.
+	 * A surviving receipt of either type counts as issued, because both types share the year's
+	 * counter: a per gift number taken while a statement run was going is in the run's range and
+	 * already has its receipt. The Void records it writes carry `receiptType`.
+	 * `ReceiptStatementBatch.finish` is its only caller, so only statement numbers are ever
+	 * written as Void here; per gift numbers rely on the transactional invariant `allocateOne`
+	 * states.
 	 */
 	public static Integer reconcile(String receiptType, Integer statementYear, Id runId) {
 		return reconcile(receiptType, statementYear, runId, null);
@@ -243,18 +256,30 @@ public without sharing class ReceiptNumberSequence {
 	 * counter the organization set. It keeps them afterwards: changing the setting later starts the
 	 * next year's series differently and leaves this one alone, which is what the admin guide says
 	 * and what stops a mid year settings edit renumbering documents donors already hold.
+	 *
+	 * It also starts past any number another series row for the same year has handed out, so it
+	 * never hands out a number a receipt already carries.
 	 */
-	private static void createSeries(String key, String receiptType, Integer statementYear) {
+	private static void createSeries(String key, Integer statementYear) {
 		String typedPrefix = ModuleSettings.text('Giving_Receipt_Number_Prefix');
 		String prefix = typedPrefix == null ? DEFAULT_PREFIX : typedPrefix;
 		Integer counter = ModuleSettings.integerValue('Giving_Receipt_Next_Counter');
 		Integer start = counter == null ? 1 : Math.max(1, counter);
+		for (Receipt_Number_Sequence__c earlier : [
+			SELECT Next_Counter__c
+			FROM Receipt_Number_Sequence__c
+			WHERE Statement_Year__c = :statementYear AND Series_Key__c != :key
+			WITH SYSTEM_MODE
+		]) {
+			if (earlier.Next_Counter__c != null) {
+				start = Math.max(start, earlier.Next_Counter__c.intValue());
+			}
+		}
 		try {
 			ReceiptWriter.insertSequence(
 				new Receipt_Number_Sequence__c(
 					Name = key,
 					Series_Key__c = key,
-					Receipt_Type__c = receiptType,
 					Statement_Year__c = statementYear,
 					Prefix__c = prefix,
 					First_Counter__c = start,

@@ -535,7 +535,7 @@ What each BarnCRM package does, grouped by module and category. Setup and use ar
 | Gift receipts | Major | Produces a numbered PDF receipt for a gift, stored on the receipt and the gift, never changed once issued. |
 | Year-end statements | Major | Consolidated statements listing a household's or organization's gifts for a year, generated in batch runs. |
 | Void and reissue | Minor | A wrong receipt is voided with a reason and a new one issued; both stay on record. |
-| Gap-free numbering | Minor | Numbers come only from a locked sequence per series; a number used by a failed document is recorded as void, so every gap is explained. |
+| Gap-free numbering | Minor | Numbers come only from a locked sequence per year, shared by receipts and statements so no two documents carry the same number; a number used by a failed document is recorded as void, so every gap is explained. |
 | Built-in tax wording | Minor | Required US tax language (IRS Publication 1771) is added by BarnCRM and cannot be deleted from a template. |
 | In-kind receipt wording | Minor | A receipt for goods describes what arrived and never states a value. |
 | Receipt templates | Minor | Two editable letters, single gift and consolidated statement, that upgrades never overwrite once edited. |

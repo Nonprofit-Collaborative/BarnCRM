@@ -28,8 +28,19 @@ public with sharing class GiftAllocationTriggerHandler extends TriggerHandler {
 		check((List<Gift_Allocation__c>) newRecords());
 	}
 
+	/** Only a row whose amount or gift moved can change what a gift adds up to. */
 	public override void afterUpdate() {
-		check((List<Gift_Allocation__c>) newRecords());
+		Map<Id, SObject> priorById = oldRecordsById();
+		List<Gift_Allocation__c> moved = new List<Gift_Allocation__c>();
+		for (Gift_Allocation__c allocation : (List<Gift_Allocation__c>) newRecords()) {
+			Gift_Allocation__c prior = priorById == null ? null : (Gift_Allocation__c) priorById.get(allocation.Id);
+			if (prior == null || prior.Amount__c != allocation.Amount__c || prior.Gift__c != allocation.Gift__c) {
+				moved.add(allocation);
+			}
+		}
+		if (!moved.isEmpty()) {
+			check(moved);
+		}
 	}
 
 	public override void afterDelete() {

@@ -85,6 +85,15 @@ Three things follow, and they surprise people the first time:
   still money you are holding, and the employee still caused it. Only a refund of the
   company's gift reverses the matched donor credit.
 
+## Changing or Restoring a Linked Gift
+
+- **Correcting the company's amount.** The matched donor credit is the whole match, so it
+  follows the company gift's amount when you change it. You do not edit the credit.
+- **Restoring a deleted gift.** Deleting either gift of a pair unlinks the other and removes
+  the matched donor credit. Bring the gift back from the Recycle Bin and the link and the
+  credit come back with it. If the other gift was linked to a different gift in the
+  meantime, that link stays and the restored gift comes back unlinked.
+
 ## Common Mistakes
 
 - **Linking two gifts that are both from people.** One gift of the pair has to come from an

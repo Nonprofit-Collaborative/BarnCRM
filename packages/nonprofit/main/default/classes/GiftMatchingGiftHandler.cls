@@ -30,9 +30,23 @@ public with sharing class GiftMatchingGiftHandler extends TriggerHandler {
 		List<Gift__c> gifts = asGifts(newRecords());
 		Map<Id, Gift__c> prior = priorById(oldRecordsById());
 		MatchingGiftService.applyLinkChanges(gifts, prior);
+		// A matched donor credit is the whole of the employer's gift, so it follows an edited
+		// amount.
+		MatchingGiftService.syncMatchedDonorAmounts(amountChanged(gifts, prior));
 		// An edited refund amount changes what the reversal took back, so the negative credit
 		// that mirrors it changes too. Nothing else about a reversal moves the credit.
 		MatchingGiftService.syncReversalCredits(reversedGiftIds(gifts, prior));
+	}
+
+	/**
+	 * The delete cleared the partner's side of the link and removed the matched donor credit,
+	 * and the undeleted gift still names its partner: the link is restored where the rules still
+	 * allow it. A refund brought back mirrors its gift's credit again, as on insert.
+	 */
+	public override void afterUndelete() {
+		List<Gift__c> gifts = asGifts(newRecords());
+		MatchingGiftService.restoreLinks(gifts);
+		MatchingGiftService.syncReversalCredits(reversedGiftIds(gifts, null));
 	}
 
 	public override void beforeDelete() {
@@ -63,6 +77,18 @@ public with sharing class GiftMatchingGiftHandler extends TriggerHandler {
 			reversed.add(gift.Original_Gift__c);
 		}
 		return reversed;
+	}
+
+	/** The gifts whose amount this update moved. */
+	private static List<Gift__c> amountChanged(List<Gift__c> gifts, Map<Id, Gift__c> prior) {
+		List<Gift__c> changed = new List<Gift__c>();
+		for (Gift__c gift : gifts) {
+			Gift__c before = prior.get(gift.Id);
+			if (before != null && before.Amount__c != gift.Amount__c) {
+				changed.add(gift);
+			}
+		}
+		return changed;
 	}
 
 	private static Map<Id, Gift__c> priorById(Map<Id, SObject> oldRecordsById) {

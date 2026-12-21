@@ -88,9 +88,13 @@ Garcia household: Harper Garcia, her spouse Luis Garcia, and their son Diego.
   moving them out of one, does recredit the household's gifts, including the ones already
   entered: a new spouse is credited on last year's gifts and a person who moves out stops
   being credited on gifts they no longer share. That work is queued rather than done while
-  you wait, so give it a moment and refresh. A household that has given more than 500
-  gifts has its most recent 500 recredited, and the rest follow the next time each of those
-  gifts is saved.
+  you wait, so give it a moment and refresh. A change that touches many households at
+  once, such as a data load, recredits every one of them, a batch at a time. A household
+  that has given more than 500 gifts has its most recent 500 recredited, the Error Log
+  notes it, and an older gift follows the next time its amount, donor or status changes.
+- **Worrying about credits when you restore a deleted gift.** A gift brought back from the
+  Recycle Bin gets its automatic credits back, worked out from the household as it is now,
+  alongside any credits entered by hand.
 - **Turning the setting off and expecting old credits to vanish that minute.** Turning off
   automatic household soft credits stops new ones at once. A credit already on a gift goes
   the next time that gift is saved, so your reporting history does not change under you

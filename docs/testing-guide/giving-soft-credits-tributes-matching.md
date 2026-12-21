@@ -169,3 +169,17 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 | 5 | **Remove Sample Data**, wait for **Not loaded**. | No sample gift is left, and the Error Log has no new error from the removal. |
 
 **Cleanup:** none.
+
+## T-CRED-12: Change and Restore Credited Gifts
+
+**Purpose:** confirm credits follow a changed match amount and come back, once, with a restored gift.
+**Prerequisites:** admin. Two new Received gifts linked as in T-CRED-07: one from **Harper Garcia**, `500`, and one from **Founders Consulting Group**, `500`, with **Matched Gift** set to Harper's gift.
+
+| Step | Action | Expected result |
+|---|---|---|
+| 1 | On the Founders Consulting Group gift, edit **Amount** to `600`, save. | **Soft Credits**: Harper Garcia, **Matched Donor**, 600.00. |
+| 2 | Open Harper's gift. Its **Soft Credits** show Luis and Diego Garcia, **Household Member**, 500.00. **Delete** the gift. | Deleted. The Founders Consulting Group gift no longer shows **Matched Gift** or Harper's credit. |
+| 3 | Open Salesforce's **Recycle Bin**, select Harper's gift, **Restore**. Open it. | **Matched Gift** names the Founders Consulting Group gift again. **Soft Credits** show Luis and Diego Garcia once each, **Automatic**. |
+| 4 | Open the Founders Consulting Group gift. | **Matched Gift** names Harper's gift; **Soft Credits**: Harper Garcia, **Matched Donor**, 600.00, once. |
+
+**Cleanup:** none.
