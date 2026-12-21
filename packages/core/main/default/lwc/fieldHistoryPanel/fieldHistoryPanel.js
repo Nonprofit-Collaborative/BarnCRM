@@ -1,4 +1,5 @@
 import { LightningElement, api } from 'lwc';
+import { messageFrom } from 'c/findCsv';
 import { notifyRecordUpdateAvailable } from 'lightning/uiRecordApi';
 import BarnConfirmModal from 'c/barnConfirmModal';
 import getHistory from '@salesforce/apex/FieldHistoryController.getHistory';
@@ -91,9 +92,7 @@ export default class FieldHistoryPanel extends LightningElement {
     try {
       await work();
     } catch (caught) {
-      this.error =
-        (caught && caught.body && caught.body.message) ||
-        helpText('Core', 'Core_Duplicates_ErrorUnexpected');
+      this.error = messageFrom(caught, helpText('Core', 'Core_Duplicates_ErrorUnexpected'));
     } finally {
       this.loading = false;
     }

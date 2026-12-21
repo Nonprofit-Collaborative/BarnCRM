@@ -275,7 +275,7 @@
                 <ul class="slds-list_dotted">
                     <template for:each={rowList} for:item="row">
                         <li key={row.recordId} data-id="preview-row">
-                            <a href={row.url} target="_blank">{row.name}</a>:
+                            <a href={row.url} target="_blank" rel="noopener noreferrer">{row.name}<span class="slds-assistive-text">{labels.newTab}</span></a>:
                             <span class={row.outcomeClass}> {row.reason}</span>
                         </li>
                     </template>

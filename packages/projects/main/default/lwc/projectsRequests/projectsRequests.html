@@ -44,7 +44,7 @@
                       <td data-label={labels.owner}>{row.owner}</td>
                       <td data-label={labels.due} class={row.rowClass}>
                         <lightning-formatted-date-time value={row.dueDate} time-zone="UTC"></lightning-formatted-date-time>
-                        <template lwc:if={row.overdue}><span class="slds-badge slds-var-m-left_x-small" data-id="overdue">{labels.overdue}</span></template>
+                        <template lwc:if={row.overdue}><c-barn-status-badge class="slds-var-m-left_x-small" status="overdue" label={labels.overdue} data-id="overdue"></c-barn-status-badge></template>
                       </td>
                     </tr>
                   </template>

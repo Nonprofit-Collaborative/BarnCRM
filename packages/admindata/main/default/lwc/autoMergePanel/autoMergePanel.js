@@ -1,4 +1,5 @@
 import { LightningElement } from 'lwc';
+import { messageFrom } from 'c/findCsv';
 import BarnConfirmModal from 'c/barnConfirmModal';
 import getView from '@salesforce/apex/AutoMergeController.getView';
 import preview from '@salesforce/apex/AutoMergeController.preview';
@@ -88,9 +89,7 @@ export default class AutoMergePanel extends LightningElement {
     try {
       await work();
     } catch (caught) {
-      this.error =
-        (caught && caught.body && caught.body.message) ||
-        helpText('Core', 'Core_Duplicates_ErrorUnexpected');
+      this.error = messageFrom(caught, helpText('Core', 'Core_Duplicates_ErrorUnexpected'));
     } finally {
       this.loading = false;
     }

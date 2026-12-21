@@ -100,6 +100,7 @@ export default class GrantOutcomes extends LightningElement {
       return {
         id: row.requirementId,
         heading: `${row.name} (${row.type})`,
+        chooseLabel: helpText('Funders', 'Funders_Outcomes_ChooseFor', row.name),
         options,
         value,
         canEdit: card.canEdit,
@@ -130,7 +131,8 @@ export default class GrantOutcomes extends LightningElement {
       this.dispatchEvent(
         new ShowToastEvent({
           title: messageOf(error, helpText('Funders', 'Funders_Outcomes_ErrorLoad')),
-          variant: 'error'
+          variant: 'error',
+          mode: 'sticky'
         })
       );
     } finally {

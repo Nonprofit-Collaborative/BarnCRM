@@ -1,4 +1,5 @@
 import { LightningElement } from 'lwc';
+import { messageFrom } from 'c/findCsv';
 import hasManageSettings from '@salesforce/customPermission/Manage_BarnCRM_Settings';
 import getOrganizationAddress from '@salesforce/apex/SettingsController.getOrganizationAddress';
 import saveSettings from '@salesforce/apex/SettingsController.saveSettings';
@@ -128,10 +129,7 @@ export default class OrganizationAddressSettings extends LightningElement {
       this.message = helpText('Core', 'Core_OrganizationAddress_Saved');
       this.dispatchEvent(new CustomEvent('settingssaved'));
     } catch (error) {
-      this.showError(
-        (error && error.body && error.body.message) ||
-          helpText('Core', 'Core_Settings_SaveErrorMessage')
-      );
+      this.showError(messageFrom(error, helpText('Core', 'Core_Settings_SaveErrorMessage')));
     }
   }
 

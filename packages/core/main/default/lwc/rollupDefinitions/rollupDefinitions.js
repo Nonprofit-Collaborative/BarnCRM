@@ -1,6 +1,6 @@
 import { LightningElement, api, wire } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';
-import LightningConfirm from 'lightning/confirm';
+import BarnConfirmModal from 'c/barnConfirmModal';
 import { refreshApex } from '@salesforce/apex';
 // Bare, and correctly so: a custom permission defined in the same package resolves without a
 // namespace prefix.
@@ -427,10 +427,12 @@ export default class RollupDefinitions extends NavigationMixin(LightningElement)
     const rollup = (this.page.rollups || []).find((item) => item.recordId === definitionId);
     // An active DLRS rollup fills the same field: turn on only on the admin's word.
     if (active && rollup && rollup.otherToolConflict) {
-      const confirmed = await LightningConfirm.open({
+      const confirmed = await BarnConfirmModal.open({
+        size: 'small',
         label: DLRS_CONFIRM_TITLE,
         message: `${rollup.otherToolConflict} ${helpText('Rollups', 'Core_RollupBuilder_DlrsConfirmQuestion')}`,
-        theme: 'warning'
+        confirmLabel: helpText('Rollups', 'Core_RollupBuilder_DlrsConfirmOk'),
+        cancelLabel: CANCEL
       });
       if (!confirmed) {
         revert();

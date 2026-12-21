@@ -6,6 +6,7 @@ import saveWeek from '@salesforce/apex/ProjectTimesheetController.saveWeek';
 import submitWeek from '@salesforce/apex/ProjectTimesheetController.submitWeek';
 import recallWeek from '@salesforce/apex/ProjectTimesheetController.recallWeek';
 import addExpense from '@salesforce/apex/ProjectTimesheetController.addExpense';
+import { setHelpTextForTest } from 'c/barnHelpText';
 import { jsonContaining } from 'barn/jsonText';
 import { localIsoDate } from 'c/findCsv';
 import { addDays, mondayOf } from 'c/projectsTimesheetModel';
@@ -86,6 +87,7 @@ describe('c-projects-timesheet', () => {
   });
 
   it('draws the week with totals, saves an edited cell and submits', async () => {
+    setHelpTextForTest({ Projects_Timesheet_HoursFor: 'Hours, {0}, {1}' });
     getWeek.mockResolvedValue(WEEK());
     saveWeek.mockResolvedValue(1);
     submitWeek.mockResolvedValue(2);
@@ -96,7 +98,11 @@ describe('c-projects-timesheet', () => {
     expect(find(element, 'save').disabled).toBe(true);
     expect(find(element, 'submit').disabled).toBe(false);
 
-    const cell = all(element, 'cell')[0];
+    const cells = Array.from(all(element, 'cell'));
+    const labels = cells.map((item) => item.label);
+    expect(new Set(labels).size).toBe(labels.length);
+    expect(labels[0]).toMatch(/^Hours, .+, Mon \d+$/);
+    const cell = cells[0];
     cell.value = '5';
     cell.dispatchEvent(new CustomEvent('change'));
     await flush();

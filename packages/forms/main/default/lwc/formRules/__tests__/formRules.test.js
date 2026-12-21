@@ -166,4 +166,43 @@ describe('c/formRules steps and answers', () => {
     const young = questionViews(oneStep, 0, { age: 10 }, null);
     expect(young.map((view) => view.key)).toContain('guardian');
   });
+
+  it('gives a question the browser autofill token of its standard target field', () => {
+    const field = (key, type, target) => ({ key, label: key, type, target });
+    const mapped = {
+      steps: [
+        {
+          fields: [
+            field('a', 'text', { record: 'p', field: 'FirstName' }),
+            field('b', 'text', { record: 'p', field: 'LastName' }),
+            field('c', 'email', { record: 'p', field: 'Email' }),
+            field('d', 'phone', { record: 'p', field: 'MobilePhone' }),
+            field('e', 'text', { record: 'p', field: 'MailingStreet' }),
+            field('f', 'text', { record: 'p', field: 'MailingCity' }),
+            field('g', 'text', { record: 'p', field: 'MailingState' }),
+            field('h', 'text', { record: 'p', field: 'MailingPostalCode' }),
+            field('i', 'text', { record: 'p', field: 'MailingCountry' }),
+            field('j', 'text', { record: 'p', field: 'Favorite_Color__c' }),
+            field('k', 'text', null),
+            field('l', 'textarea', { record: 'p', field: 'Email' })
+          ]
+        }
+      ]
+    };
+    const tokens = questionViews(mapped, 0, {}, null).map((view) => view.autocomplete);
+    expect(tokens).toEqual([
+      'given-name',
+      'family-name',
+      'email',
+      'tel',
+      'street-address',
+      'address-level2',
+      'address-level1',
+      'postal-code',
+      'country',
+      undefined,
+      undefined,
+      undefined
+    ]);
+  });
 });

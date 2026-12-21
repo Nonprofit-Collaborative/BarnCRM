@@ -172,7 +172,8 @@ export default class EventSurvey extends LightningElement {
       this.dispatchEvent(
         new ShowToastEvent({
           title: messageFrom(error, helpText('Events', 'Events_Survey_SaveFailed')),
-          variant: 'error'
+          variant: 'error',
+          mode: 'sticky'
         })
       );
     } finally {

@@ -1,7 +1,7 @@
 import { setHelpTextForTest } from 'c/barnHelpText';
 import { createElement } from 'lwc';
 import RollupDlrsImport from 'c/rollupDlrsImport';
-import LightningConfirm from 'lightning/confirm';
+import BarnConfirmModal from 'c/barnConfirmModal';
 import getCandidates from '@salesforce/apex/RollupDlrsImport.getCandidates';
 import importRollups from '@salesforce/apex/RollupDlrsImport.importRollups';
 import compare from '@salesforce/apex/RollupDlrsImport.compare';
@@ -221,9 +221,9 @@ describe('c-rollup-dlrs-import', () => {
     await click(element, 'next');
     expect($(element, 'finish').disabled).toBe(true);
 
-    LightningConfirm.open = jest.fn().mockResolvedValue(false);
+    BarnConfirmModal.open = jest.fn().mockResolvedValue(false);
     await click(element, 'turn-on');
-    expect(LightningConfirm.open).toHaveBeenCalledWith(
+    expect(BarnConfirmModal.open).toHaveBeenCalledWith(
       expect.objectContaining({
         message: 'The DLRS rollup Child Count also fills Account.Member_Count__c. Click OK.'
       })
@@ -231,7 +231,7 @@ describe('c-rollup-dlrs-import', () => {
     expect(turnOn).not.toHaveBeenCalled();
     expect($(element, 'finish').disabled).toBe(true);
 
-    LightningConfirm.open = jest.fn().mockResolvedValue(true);
+    BarnConfirmModal.open = jest.fn().mockResolvedValue(true);
     turnOn.mockResolvedValue({ outcome: 'active' });
     await click(element, 'turn-on');
     expect(turnOn).toHaveBeenCalledWith({
@@ -251,7 +251,7 @@ describe('c-rollup-dlrs-import', () => {
     const element = await build();
     await copied(element);
     await click(element, 'next');
-    LightningConfirm.open = jest.fn().mockResolvedValue(true);
+    BarnConfirmModal.open = jest.fn().mockResolvedValue(true);
     turnOn.mockRejectedValue({ body: { message: 'The field is not writable.' } });
 
     await click(element, 'turn-on');

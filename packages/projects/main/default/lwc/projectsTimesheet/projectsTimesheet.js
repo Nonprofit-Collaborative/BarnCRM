@@ -130,6 +130,12 @@ export default class ProjectsTimesheet extends LightningElement {
     return weekDays(this.monday);
   }
 
+  /** The column heading of a day, for example "Monday 15". */
+  dayName(iso) {
+    const day = this.days.find((candidate) => candidate.iso === iso);
+    return day ? `${day.name} ${day.day}` : iso;
+  }
+
   /** The saved rows, then the rows added this visit that hold no entry yet. */
   get grid() {
     const saved = buildGrid(this.week?.entries, this.days);
@@ -142,6 +148,12 @@ export default class ProjectsTimesheet extends LightningElement {
       cells: row.cells.map((cell) => ({
         ...cell,
         id: `${row.key}|${cell.iso}`,
+        cellLabel: helpText(
+          'Projects',
+          'Projects_Timesheet_HoursFor',
+          row.taskName ? `${row.projectName}: ${row.taskName}` : row.projectName,
+          this.dayName(cell.iso)
+        ),
         shown: this.edits[`${row.key}|${cell.iso}`] ?? cell.value,
         locked: !cell.editable,
         title: cell.reason || cell.status || '',

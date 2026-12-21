@@ -236,6 +236,7 @@ export default class EventSponsors extends LightningElement {
           text: [item.name, item.type, item.quantity ? `x ${item.quantity}` : null, item.dueDate]
             .filter(Boolean)
             .join(', '),
+          statusLabel: helpText('Events', 'Events_Sponsors_DeliverableStatusFor', item.name),
           removeLabel: `${REMOVE}: ${item.name}`
         }))
       };
@@ -421,7 +422,8 @@ export default class EventSponsors extends LightningElement {
       this.dispatchEvent(
         new ShowToastEvent({
           title: messageFrom(error, helpText('Events', 'Events_Shared_NotSaved')),
-          variant: 'error'
+          variant: 'error',
+          mode: 'sticky'
         })
       );
     } finally {

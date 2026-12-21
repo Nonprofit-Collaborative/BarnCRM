@@ -6,6 +6,23 @@ jest.mock('@salesforce/apex/GiftDonorPanelController.getPanel', () => ({ default
   virtual: true
 });
 
+const mockNavigate = jest.fn();
+jest.mock(
+  'lightning/navigation',
+  () => {
+    const Navigate = Symbol('Navigate');
+    const NavigationMixin = (Base) =>
+      class extends Base {
+        [Navigate](...args) {
+          mockNavigate(...args);
+        }
+      };
+    NavigationMixin.Navigate = Navigate;
+    return { NavigationMixin, CurrentPageReference: null, __esModule: true };
+  },
+  { virtual: true }
+);
+
 const PANEL = {
   householdId: '001000000000001AAA',
   householdName: 'Rivera Household',
@@ -83,6 +100,23 @@ describe('c-gift-donor-panel', () => {
     expect(commitment.textContent).toContain('C-0001');
     expect(commitment.textContent).toContain('Pledge');
     expect(root.querySelector('[data-id="no-gifts"]')).toBeNull();
+  });
+
+  it('opens a linked record as a console tab, not a browser tab', async () => {
+    getPanel.mockResolvedValue(PANEL);
+    const element = render('003000000000001AAA');
+    await flush();
+    const links = element.shadowRoot.querySelectorAll(
+      '[data-id="gifts"] a, [data-id="household"] a'
+    );
+    links.forEach((link) => expect(link.getAttribute('target')).toBeNull());
+    const click = new MouseEvent('click', { bubbles: true, cancelable: true });
+    element.shadowRoot.querySelector('[data-id="gifts"] a').dispatchEvent(click);
+    expect(click.defaultPrevented).toBe(true);
+    expect(mockNavigate).toHaveBeenCalledWith({
+      type: 'standard__recordPage',
+      attributes: { recordId: 'a01000000000001AAA', actionName: 'view' }
+    });
   });
 
   it('shows the empty notes for a donor with no history', async () => {

@@ -1,4 +1,5 @@
 import { LightningElement, api, wire } from 'lwc';
+import { messageFrom } from 'c/findCsv';
 import Toast from 'lightning/toast';
 import { CloseActionScreenEvent } from 'lightning/actions';
 import getStartable from '@salesforce/apex/StewardshipStartController.getStartable';
@@ -108,10 +109,7 @@ export default class StewardshipPlanStart extends LightningElement {
   }
 
   messageOf(error) {
-    if (error && error.body && error.body.message) {
-      return error.body.message;
-    }
-    return error && error.message ? error.message : String(error);
+    return messageFrom(error, String(error));
   }
 
   toast(message, variant) {

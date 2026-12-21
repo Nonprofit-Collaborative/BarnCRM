@@ -1,4 +1,5 @@
 import { LightningElement } from 'lwc';
+import { messageFrom } from 'c/findCsv';
 import getWhatsNew from '@salesforce/apex/WhatsNewController.getWhatsNew';
 import dismiss from '@salesforce/apex/WhatsNewController.dismiss';
 
@@ -53,10 +54,7 @@ export default class WhatsNew extends LightningElement {
         this.releases = [];
       })
       .catch((error) => {
-        this.errorMessage =
-          error && error.body && error.body.message
-            ? error.body.message
-            : helpText('Core', 'Core_WhatsNew_Failed');
+        this.errorMessage = messageFrom(error, helpText('Core', 'Core_WhatsNew_Failed'));
       })
       .finally(() => {
         this.busy = false;

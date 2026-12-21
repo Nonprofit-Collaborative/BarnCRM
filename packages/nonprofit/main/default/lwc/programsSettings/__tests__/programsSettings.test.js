@@ -96,7 +96,9 @@ describe('c-programs-settings', () => {
     expect(findAll(element, 'picklist')).toHaveLength(2);
     const link = findAll(element, 'setup-link')[0];
     expect(link.getAttribute('href')).toContain('FieldsAndRelationships/00N1/view');
-    expect(link.getAttribute('aria-label')).toBe('Change in Setup: Referral Source');
+    expect(link.getAttribute('aria-label')).toBe(
+      'Change in Setup: Referral Source c.Core_Kit_NewTab'
+    );
     expect(find(element, 'no-access')).toBeNull();
   });
 

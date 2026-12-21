@@ -1,4 +1,5 @@
 import { LightningElement, wire } from 'lwc';
+import { messageFrom } from 'c/findCsv';
 import { NavigationMixin } from 'lightning/navigation';
 import getHomeModel from '@salesforce/apex/HubController.getHomeModel';
 import createHousehold from '@salesforce/apex/HubController.createHousehold';
@@ -149,10 +150,10 @@ export default class HubWelcome extends NavigationMixin(LightningElement) {
         }
       });
     } catch (error) {
-      const message = error && error.body && error.body.message;
-      this.createError =
-        message ||
-        helpText('Core', 'Core_HubHomeActions_NewHouseholdFailed').replace('{0}', '').trim();
+      this.createError = messageFrom(
+        error,
+        helpText('Core', 'Core_HubHomeActions_NewHouseholdFailed').replace('{0}', '').trim()
+      );
     } finally {
       this.creating = false;
     }

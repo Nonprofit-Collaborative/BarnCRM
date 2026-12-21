@@ -198,7 +198,9 @@ export default class GrantLinkedRecord extends LightningElement {
       this.dispatchEvent(new ShowToastEvent({ title: this.labels.saved, variant: 'success' }));
       await this.load();
     } catch (error) {
-      this.dispatchEvent(new ShowToastEvent({ title: messageOf(error), variant: 'error' }));
+      this.dispatchEvent(
+        new ShowToastEvent({ title: messageOf(error), variant: 'error', mode: 'sticky' })
+      );
     } finally {
       this.isSaving = false;
     }

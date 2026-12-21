@@ -6,6 +6,7 @@ import buildSchedule from '@salesforce/apex/ScholarshipsController.buildSchedule
 import markPaid from '@salesforce/apex/ScholarshipsController.markPaid';
 import setRequirement from '@salesforce/apex/ScholarshipsController.setRequirement';
 import startRenewal from '@salesforce/apex/ScholarshipsController.startRenewal';
+import NEW_TAB from '@salesforce/label/c.Core_Kit_NewTab';
 import { localIsoDate, messageFrom } from 'c/findCsv';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
 
@@ -56,6 +57,7 @@ export default class AwardPanel extends LightningElement {
 
   get labels() {
     return {
+      newTab: NEW_TAB,
       title: helpText('Scholarships', 'Scholarships_Award_Title'),
       letter: helpText('Scholarships', 'Scholarships_Award_Letter'),
       accepted: helpText('Scholarships', 'Scholarships_Award_Accepted'),

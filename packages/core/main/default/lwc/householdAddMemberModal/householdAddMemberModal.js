@@ -1,4 +1,5 @@
 import LightningModal from 'lightning/modal';
+import { messageFrom } from 'c/findCsv';
 import { api } from 'lwc';
 import searchPeople from '@salesforce/apex/HouseholdOfPersonController.searchPeople';
 import addExistingPerson from '@salesforce/apex/HouseholdOfPersonController.addExistingPerson';
@@ -378,9 +379,6 @@ export default class HouseholdAddMemberModal extends LightningModal {
     if (!error) {
       return undefined;
     }
-    if (error.body && error.body.message) {
-      return error.body.message;
-    }
-    return error.message;
+    return messageFrom(error, error.message);
   }
 }

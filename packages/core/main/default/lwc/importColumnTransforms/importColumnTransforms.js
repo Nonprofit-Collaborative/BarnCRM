@@ -1,7 +1,7 @@
 import { LightningElement, api } from 'lwc';
 import previewChanges from '@salesforce/apex/ImportController.previewChanges';
 
-import UNEXPECTED_ERROR from '@salesforce/label/c.Core_UnexpectedError';
+import { messageFrom } from 'c/findCsv';
 import heading from '@salesforce/label/c.Core_Import_ChangesHeading';
 import addLabel from '@salesforce/label/c.Core_BulkUpdate_AddChange';
 import kindLabel from '@salesforce/label/c.Core_Import_ChangesKind';
@@ -494,9 +494,7 @@ export default class ImportColumnTransforms extends LightningElement {
       this.problems = (preview && preview.problems) || [];
     } catch (error) {
       this.samples = [];
-      this.problems = [
-        error && error.body && error.body.message ? error.body.message : UNEXPECTED_ERROR
-      ];
+      this.problems = [messageFrom(error)];
     }
   }
 

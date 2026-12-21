@@ -198,7 +198,8 @@ export default class EventVolunteers extends LightningElement {
       this.dispatchEvent(
         new ShowToastEvent({
           title: messageFrom(error, helpText('Events', 'Events_Volunteers_SaveFailed')),
-          variant: 'error'
+          variant: 'error',
+          mode: 'sticky'
         })
       );
     } finally {
