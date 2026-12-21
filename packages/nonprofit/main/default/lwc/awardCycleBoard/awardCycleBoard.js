@@ -1,5 +1,6 @@
 import { LightningElement, api } from 'lwc';
 import getBoard from '@salesforce/apex/ScholarshipsController.getBoard';
+import NEW_TAB from '@salesforce/label/c.Core_Kit_NewTab';
 import assignReviewers from '@salesforce/apex/ScholarshipsController.assignReviewers';
 import decide from '@salesforce/apex/ScholarshipsController.decide';
 import { messageFrom } from 'c/findCsv';
@@ -42,6 +43,7 @@ export default class AwardCycleBoard extends LightningElement {
 
   get labels() {
     return {
+      newTab: NEW_TAB,
       title: helpText('Scholarships', 'Scholarships_Board_Title'),
       assign: helpText('Scholarships', 'Scholarships_Board_Assign'),
       award: helpText('Scholarships', 'Scholarships_Board_Award'),

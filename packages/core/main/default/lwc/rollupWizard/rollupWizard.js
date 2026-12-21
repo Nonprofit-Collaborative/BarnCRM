@@ -1,4 +1,5 @@
 import { LightningElement, api } from 'lwc';
+import { messageFrom } from 'c/findCsv';
 import getTargetFields from '@salesforce/apex/RollupBuilderController.getTargetFields';
 import getSources from '@salesforce/apex/RollupBuilderController.getSources';
 import getSourceFields from '@salesforce/apex/RollupBuilderController.getSourceFields';
@@ -42,12 +43,13 @@ import BACK from '@salesforce/label/c.Core_Kit_Back';
 import NEXT from '@salesforce/label/c.Core_Import_NextButton';
 import CANCEL from '@salesforce/label/c.Core_CmdtManager_CancelButton';
 import SAVE from '@salesforce/label/c.Core_Kit_Save';
+import NEW_TAB from '@salesforce/label/c.Core_Kit_NewTab';
 import SAVE_AND_CALCULATE from '@salesforce/label/c.Rollups_RollupBuilder_SaveAndCalculate';
 import PREVIEW_RECORD from '@salesforce/label/c.Rollups_RollupBuilder_PreviewRecord';
 import TARGET_SEARCH from '@salesforce/label/c.Rollups_RollupBuilder_TargetSearch';
 import DLRS_CONFIRM_TITLE from '@salesforce/label/c.Rollups_RollupBuilder_DlrsConfirmTitle';
 import saveSwitchingOffDlrs from '@salesforce/apex/RollupBuilderController.saveSwitchingOffDlrs';
-import LightningConfirm from 'lightning/confirm';
+import BarnConfirmModal from 'c/barnConfirmModal';
 import NOT_CHOSEN from '@salesforce/label/c.Rollups_RollupEase_NotChosen';
 import EVERY_RECORD from '@salesforce/label/c.Rollups_RollupEase_EveryRecord';
 import SOME_RECORDS from '@salesforce/label/c.Rollups_RollupEase_SomeRecords';
@@ -147,6 +149,7 @@ export default class RollupWizard extends LightningElement {
   @api model;
 
   labels = {
+    newTab: NEW_TAB,
     targetObject: TARGET_OBJECT,
     targetField: TARGET_FIELD,
     get targetFieldHelp() {
@@ -1117,18 +1120,17 @@ export default class RollupWizard extends LightningElement {
    * admin says she will switch the DLRS rollup off, and stays on this step otherwise.
    */
   async askDlrs(conflict, draftJson, calculateNow) {
-    const confirmed = await LightningConfirm.open({
+    const confirmed = await BarnConfirmModal.open({
+      size: 'small',
       label: DLRS_CONFIRM_TITLE,
       message: `${conflict} ${helpText('Rollups', 'Core_RollupBuilder_DlrsConfirmQuestion')}`,
-      theme: 'warning'
+      confirmLabel: helpText('Rollups', 'Core_RollupBuilder_DlrsConfirmOk'),
+      cancelLabel: CANCEL
     });
     return confirmed ? saveSwitchingOffDlrs({ draftJson, calculateNow }) : undefined;
   }
 
   fail(error) {
-    this.error =
-      error && error.body && error.body.message
-        ? error.body.message
-        : helpText('Rollups', 'Core_Rollups_UnexpectedError');
+    this.error = messageFrom(error, helpText('Rollups', 'Core_Rollups_UnexpectedError'));
   }
 }

@@ -1,5 +1,7 @@
 import { LightningElement, api } from 'lwc';
-import LightningConfirm from 'lightning/confirm';
+import { messageFrom } from 'c/findCsv';
+import BarnConfirmModal from 'c/barnConfirmModal';
+import CANCEL from '@salesforce/label/c.Core_CmdtManager_CancelButton';
 import getCandidates from '@salesforce/apex/RollupDlrsImport.getCandidates';
 import importRollups from '@salesforce/apex/RollupDlrsImport.importRollups';
 import compare from '@salesforce/apex/RollupDlrsImport.compare';
@@ -321,13 +323,15 @@ export default class RollupDlrsImport extends LightningElement {
   async handleTurnOn(event) {
     const definitionId = event.target.dataset.record;
     const row = this.rows.find((r) => r.recordId === definitionId);
-    const confirmed = await LightningConfirm.open({
+    const confirmed = await BarnConfirmModal.open({
+      size: 'small',
       label: CONFIRM_TITLE,
       message:
         row && row.confirmation
           ? `${row.confirmation} ${helpText('Rollups', 'Core_RollupBuilder_DlrsConfirmQuestion')}`
           : helpText('Rollups', 'Core_RollupBuilder_DlrsConfirmQuestion'),
-      theme: 'warning'
+      confirmLabel: helpText('Rollups', 'Core_RollupBuilder_DlrsConfirmOk'),
+      cancelLabel: CANCEL
     });
     if (!confirmed) {
       return;
@@ -388,9 +392,6 @@ export default class RollupDlrsImport extends LightningElement {
   }
 
   fail(error) {
-    this.error =
-      error && error.body && error.body.message
-        ? error.body.message
-        : helpText('Rollups', 'Core_Rollups_UnexpectedError');
+    this.error = messageFrom(error, helpText('Rollups', 'Core_Rollups_UnexpectedError'));
   }
 }

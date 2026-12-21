@@ -248,7 +248,8 @@ export default class EventDashboard extends LightningElement {
       this.dispatchEvent(
         new ShowToastEvent({
           title: messageFrom(error, helpText('Events', 'Events_Dashboard_ApplyFailed')),
-          variant: 'error'
+          variant: 'error',
+          mode: 'sticky'
         })
       );
     } finally {

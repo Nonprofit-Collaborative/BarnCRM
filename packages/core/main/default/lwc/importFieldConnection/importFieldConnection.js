@@ -1,4 +1,5 @@
 import { LightningElement, api } from 'lwc';
+import { messageFrom } from 'c/findCsv';
 import getConnection from '@salesforce/apex/ImportNewFieldController.getConnection';
 import setUpConnection from '@salesforce/apex/ImportNewFieldController.setUpConnection';
 
@@ -101,6 +102,6 @@ export default class ImportFieldConnection extends LightningElement {
   }
 
   errorText(error) {
-    return (error && error.body && error.body.message) || UNEXPECTED;
+    return messageFrom(error, UNEXPECTED);
   }
 }

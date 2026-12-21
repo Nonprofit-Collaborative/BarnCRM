@@ -1,4 +1,5 @@
 import { LightningElement, api } from 'lwc';
+import { messageFrom } from 'c/findCsv';
 import getWebhook from '@salesforce/apex/ConnectorWebhooksController.getWebhook';
 import newWebhookToken from '@salesforce/apex/ConnectorWebhooksController.newWebhookToken';
 import saveWebhookCap from '@salesforce/apex/ConnectorWebhooksController.saveWebhookCap';
@@ -251,7 +252,7 @@ export default class ConnectorWebhookSetup extends LightningElement {
     try {
       await call();
     } catch (failure) {
-      this.error = (failure && failure.body && failure.body.message) || this.labels.unexpected;
+      this.error = messageFrom(failure, this.labels.unexpected);
     } finally {
       this.working = false;
     }

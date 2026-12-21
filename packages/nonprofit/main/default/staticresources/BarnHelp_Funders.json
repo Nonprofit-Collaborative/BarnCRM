@@ -103,6 +103,7 @@
     "Funders_Grant_BadProgram": "Choose the program in the Program card on the grant's page. This is not a program.",
     "Funders_HealthCheck_OverdueDetail": "These reports or deliverables are Not Started or In Progress and their due date has passed. Open each: mark it Submitted if it went in, Waived if the funder excused it, or move the due date if the funder agreed a new one.",
     "Funders_HealthCheck_PastDeadlineDetail": "These grants are still at Prospect, Letter of Inquiry or Invited to Apply, but their Application Deadline has passed. Move each to Applied if it went in, set it to Withdrawn if you did not apply, or change the deadline if the funder extended it. The first ones are linked below.",
+    "Funders_Outcomes_ChooseFor": "Outcome, {0}",
     "Funders_Outcomes_ErrorLoad": "The outcomes could not be loaded. Reload the page; if it happens again, tell your BarnCRM admin.",
     "Funders_Outcomes_Missing": "The outcome this requirement named cannot be found. Choose another.",
     "Funders_Outcomes_NoIndicators": "No indicator results for the award period yet.",

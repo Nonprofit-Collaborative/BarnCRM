@@ -83,7 +83,9 @@ describe('c-logic-model-evidence', () => {
     expect(qa(element, '[data-id="evidence-entry"]')).toHaveLength(1);
     expect(q(element, '[data-id="evidence-entry"]').textContent).toContain('Attendance doubled.');
     expect(q(element, '[data-id="evidence-toggle"]').label).toBe('Assumption Evidence (1)');
-    expect(q(element, '.slds-badge').textContent).toBe('Strong');
+    const badge = q(element, '[data-id="strength"]');
+    expect(badge.label).toBe('Strong');
+    expect(badge.status).toBe('success');
 
     const empty = await render('l2');
     expect(qa(empty.element, '[data-id="evidence-entry"]')).toHaveLength(0);

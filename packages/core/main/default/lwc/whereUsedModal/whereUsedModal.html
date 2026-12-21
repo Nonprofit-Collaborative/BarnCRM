@@ -10,7 +10,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 data-id="setup-link"
-                >{labels.openSetup}</a
+                >{labels.openSetup}<span class="slds-assistive-text">{labels.newTab}</span></a
             >
         </p>
 
@@ -68,7 +68,7 @@
                             <li key={item.key} class="slds-item" data-id="reference">
                                 <template lwc:if={item.url}>
                                     <a href={item.url} target="_blank" rel="noopener noreferrer" data-id="edit-link"
-                                        >{item.name}</a
+                                        >{item.name}<span class="slds-assistive-text">{labels.newTab}</span></a
                                     >
                                 </template>
                                 <template lwc:else>
@@ -104,7 +104,7 @@
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     data-id="step-link"
-                                    >{step.linkLabel}</a
+                                    >{step.linkLabel}<span class="slds-assistive-text">{labels.newTab}</span></a
                                 >
                             </template>
                         </li>

@@ -1,4 +1,5 @@
 import { LightningElement, api } from 'lwc';
+import { messageFrom } from 'c/findCsv';
 import createConnection from '@salesforce/apex/ConnectorConnectionsController.createConnection';
 import replaceKey from '@salesforce/apex/ConnectorConnectionsController.replaceKey';
 import saveFirstKey from '@salesforce/apex/ConnectorConnectionsController.saveFirstKey';
@@ -228,9 +229,7 @@ export default class ConnectorKeyForm extends LightningElement {
       this.dispatchEvent(
         new CustomEvent('failed', {
           detail: {
-            message:
-              (failure && failure.body && failure.body.message) ||
-              text('Connector_Error_Unexpected')
+            message: messageFrom(failure, text('Connector_Error_Unexpected'))
           }
         })
       );

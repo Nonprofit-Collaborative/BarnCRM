@@ -1,4 +1,5 @@
 import { LightningElement, api } from 'lwc';
+import { NavigationMixin } from 'lightning/navigation';
 import LOCALE from '@salesforce/i18n/locale';
 import CURRENCY from '@salesforce/i18n/currency';
 import getPanel from '@salesforce/apex/GiftDonorPanelController.getPanel';
@@ -40,7 +41,7 @@ function fill(text, ...args) {
  * gifts and open pledges and recurring gifts, so nobody leaves the form to look. Read only; a
  * failure to load leaves a quiet note and never blocks the gift.
  */
-export default class GiftDonorPanel extends LightningElement {
+export default class GiftDonorPanel extends NavigationMixin(LightningElement) {
   helpReady = isHelpLoaded('Giving');
   panel;
   failed = false;
@@ -172,5 +173,14 @@ export default class GiftDonorPanel extends LightningElement {
 
   get hasCommitments() {
     return this.commitments.length > 0;
+  }
+
+  /** Opens the record in the console as its own tab; the link's href stays for a new window. */
+  handleOpen(event) {
+    event.preventDefault();
+    this[NavigationMixin.Navigate]({
+      type: 'standard__recordPage',
+      attributes: { recordId: event.currentTarget.dataset.recordId, actionName: 'view' }
+    });
   }
 }

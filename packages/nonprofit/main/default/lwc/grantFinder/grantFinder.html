@@ -60,7 +60,7 @@
             <li key={row.key} data-id="listing" class="slds-item">
               <div class="slds-grid slds-wrap slds-grid_align-spread">
                 <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-4">
-                  <a href={row.url} target="_blank" rel="noopener noreferrer" class="slds-text-title_bold">{row.title}</a>
+                  <a href={row.url} target="_blank" rel="noopener noreferrer" class="slds-text-title_bold">{row.title}<span class="slds-assistive-text">{t.newTab}</span></a>
                   <p class="slds-text-body_small">{t.agency}: {row.agency}</p>
                   <p class="slds-text-body_small slds-text-color_weak">
                     {t.number}: {row.listingNumber}. {t.listing}: {row.assistanceListing}

@@ -1,4 +1,5 @@
 import { LightningElement } from 'lwc';
+import { messageFrom } from 'c/findCsv';
 import getClock from '@salesforce/apex/ConnectorRecipesController.getClock';
 import setRecipesPaused from '@salesforce/apex/ConnectorRecipesController.setRecipesPaused';
 import restartClock from '@salesforce/apex/ConnectorRecipesController.restartClock';
@@ -223,6 +224,6 @@ export default class ConnectorRecipeClock extends LightningElement {
   }
 
   messageOf(failure) {
-    return (failure && failure.body && failure.body.message) || text('Connector_Error_Unexpected');
+    return messageFrom(failure, text('Connector_Error_Unexpected'));
   }
 }

@@ -1,4 +1,5 @@
 import { LightningElement, api, wire } from 'lwc';
+import { messageFrom } from 'c/findCsv';
 import { NavigationMixin } from 'lightning/navigation';
 import Toast from 'lightning/toast';
 import { refreshApex } from '@salesforce/apex';
@@ -212,10 +213,7 @@ export default class ReceiptActions extends NavigationMixin(LightningElement) {
   }
 
   messageOf(error) {
-    if (error && error.body && error.body.message) {
-      return error.body.message;
-    }
-    return helpText('Giving', 'Giving_Receipt_UnexpectedError');
+    return messageFrom(error, helpText('Giving', 'Giving_Receipt_UnexpectedError'));
   }
 
   toast(title, message, variant) {

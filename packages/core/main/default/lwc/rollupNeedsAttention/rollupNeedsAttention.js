@@ -1,4 +1,5 @@
 import { LightningElement, api } from 'lwc';
+import { messageFrom } from 'c/findCsv';
 import getAttention from '@salesforce/apex/RollupAttentionController.getAttention';
 import retry from '@salesforce/apex/RollupAttentionController.retry';
 import processNow from '@salesforce/apex/RollupAttentionController.processNow';
@@ -199,9 +200,6 @@ export default class RollupNeedsAttention extends LightningElement {
   }
 
   fail(error) {
-    this.error =
-      error && error.body && error.body.message
-        ? error.body.message
-        : helpText('Rollups', 'Core_Rollups_UnexpectedError');
+    this.error = messageFrom(error, helpText('Rollups', 'Core_Rollups_UnexpectedError'));
   }
 }

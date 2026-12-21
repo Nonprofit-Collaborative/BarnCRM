@@ -84,6 +84,7 @@
     "CorporateHub_Meeting_Invited": "{0} people invited.",
     "CorporateHub_Meeting_NoAttendees": "Nobody is invited yet. Invite Board adds every current seat.",
     "CorporateHub_Meeting_Attendance": "Attendance",
+    "CorporateHub_Meeting_AttendanceFor": "Attendance, {0}",
     "CorporateHub_Meeting_QuorumMet": "Quorum met: {0} voting members present, {1} needed.",
     "CorporateHub_Meeting_QuorumNotMet": "No quorum yet: {0} voting members present, {1} needed.",
     "CorporateHub_Meeting_PortalCounts": "In the board portal: {0} approved the minutes.",

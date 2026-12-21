@@ -72,7 +72,7 @@
               <li key={row.id} class="slds-item">
                 <a href={row.href}>{row.name}</a> {row.recipient} <lightning-formatted-number value={row.amount} format-style="currency"></lightning-formatted-number>
                 <lightning-formatted-date-time value={row.scheduled} class="slds-var-m-left_x-small"></lightning-formatted-date-time>
-                <template lwc:if={row.held}><span class="slds-badge slds-var-m-left_x-small">{labels.held}</span></template>
+                <template lwc:if={row.held}><c-barn-status-badge class="slds-var-m-left_x-small" status="pending" label={labels.held} data-id="held"></c-barn-status-badge></template>
               </li>
             </template>
           </ul>

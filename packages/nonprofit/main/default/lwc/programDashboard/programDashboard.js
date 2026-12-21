@@ -1,4 +1,5 @@
 import { LightningElement, wire } from 'lwc';
+import { messageFrom } from 'c/findCsv';
 import { NavigationMixin } from 'lightning/navigation';
 import { getObjectInfos } from 'lightning/uiObjectInfoApi';
 import getDashboard from '@salesforce/apex/ProgramDashboardController.getDashboard';
@@ -172,10 +173,7 @@ export default class ProgramDashboard extends NavigationMixin(LightningElement) 
       })
       .catch((error) => {
         this.dashboard = undefined;
-        this.errorMessage =
-          error && error.body && error.body.message
-            ? error.body.message
-            : helpText('Programs', 'Programs_Fail_Dashboard');
+        this.errorMessage = messageFrom(error, helpText('Programs', 'Programs_Fail_Dashboard'));
       })
       .finally(() => {
         this.loading = false;

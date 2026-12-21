@@ -11,7 +11,7 @@
                     <template lwc:if={householdUrl}>
                         <dt class="slds-item_label slds-text-color_weak">{labels.household}</dt>
                         <dd class="slds-item_detail" data-id="household">
-                            <a href={householdUrl} target="_blank">{panel.householdName}</a>
+                            <a href={householdUrl} data-record-id={panel.householdId} onclick={handleOpen}>{panel.householdName}</a>
                         </dd>
                     </template>
                     <dt class="slds-item_label slds-text-color_weak">{labels.totalGiving}</dt>
@@ -27,7 +27,7 @@
                     <ul class="slds-text-body_small" data-id="gifts">
                         <template for:each={gifts} for:item="gift">
                             <li key={gift.key}>
-                                <a href={gift.url} target="_blank">{gift.line}</a>
+                                <a href={gift.url} data-record-id={gift.key} onclick={handleOpen}>{gift.line}</a>
                             </li>
                         </template>
                     </ul>
@@ -43,7 +43,7 @@
                     <ul class="slds-text-body_small" data-id="commitments">
                         <template for:each={commitments} for:item="commitment">
                             <li key={commitment.key}>
-                                <a href={commitment.url} target="_blank">{commitment.name}</a>:
+                                <a href={commitment.url} data-record-id={commitment.key} onclick={handleOpen}>{commitment.name}</a>:
                                 {commitment.line}
                                 <template lwc:if={commitment.next}>
                                     <span class="slds-show slds-text-color_weak">{commitment.next}</span>

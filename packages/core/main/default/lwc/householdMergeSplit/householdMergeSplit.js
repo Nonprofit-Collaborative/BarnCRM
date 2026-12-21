@@ -1,4 +1,5 @@
 import { LightningElement, api, wire, track } from 'lwc';
+import { messageFrom } from 'c/findCsv';
 import { NavigationMixin } from 'lightning/navigation';
 import { CloseActionScreenEvent } from 'lightning/actions';
 import { RefreshEvent } from 'lightning/refresh';
@@ -564,9 +565,6 @@ export default class HouseholdMergeSplit extends NavigationMixin(LightningElemen
     if (!error) {
       return undefined;
     }
-    if (error.body && error.body.message) {
-      return error.body.message;
-    }
-    return error.message;
+    return messageFrom(error, error.message);
   }
 }

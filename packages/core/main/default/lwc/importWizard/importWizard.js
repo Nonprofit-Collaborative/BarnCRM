@@ -7,7 +7,7 @@ import { toolIsOn } from 'c/toolOffPanel';
 import { dragMessages } from 'c/barnDragText';
 import { suggestFields } from 'c/importFieldPicker';
 import suggestedHeading from '@salesforce/label/c.Core_Import_SuggestedFields';
-import { toCsv, saveBlob } from 'c/findCsv';
+import { toCsv, saveBlob, messageFrom } from 'c/findCsv';
 import { isXlsx, XLSX_ERRORS } from './xlsx';
 import { readFileSheets } from './fileSource';
 import {
@@ -3018,9 +3018,6 @@ export default class ImportWizard extends LightningElement {
     if (!error) {
       return '';
     }
-    if (error.body && error.body.message) {
-      return error.body.message;
-    }
-    return error.message || String(error);
+    return messageFrom(error, String(error));
   }
 }

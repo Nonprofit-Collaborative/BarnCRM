@@ -1,4 +1,5 @@
 import { LightningElement, api, wire } from 'lwc';
+import { messageFrom } from 'c/findCsv';
 import { gql, graphql } from 'lightning/graphql';
 import TEMPLATE from '@salesforce/schema/Document_Template__c';
 import TEMPLATE_TYPE from '@salesforce/schema/Document_Template__c.Kind__c';
@@ -490,9 +491,6 @@ export default class ReceiptSettings extends LightningElement {
   }
 
   messageOf(error) {
-    if (error && error.body && error.body.message) {
-      return error.body.message;
-    }
-    return helpText('Giving', 'Giving_Receipt_UnexpectedError');
+    return messageFrom(error, helpText('Giving', 'Giving_Receipt_UnexpectedError'));
   }
 }

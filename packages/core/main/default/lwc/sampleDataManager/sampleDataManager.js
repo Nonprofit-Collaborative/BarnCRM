@@ -1,4 +1,5 @@
 import { LightningElement, api, wire } from 'lwc';
+import { messageFrom } from 'c/findCsv';
 import { CurrentPageReference } from 'lightning/navigation';
 import Toast from 'lightning/toast';
 import BarnConfirmModal from 'c/barnConfirmModal';
@@ -336,9 +337,6 @@ export default class SampleDataManager extends LightningElement {
   }
 
   reduceError(error) {
-    if (error && error.body && error.body.message) {
-      return error.body.message;
-    }
-    return error && error.message ? error.message : '';
+    return messageFrom(error, '');
   }
 }

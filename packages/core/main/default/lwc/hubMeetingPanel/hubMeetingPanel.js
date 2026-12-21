@@ -98,6 +98,7 @@ export default class HubMeetingPanel extends LightningElement {
   get attendees() {
     return ((this.view && this.view.attendees) || []).map((row) => ({
       ...row,
+      attendanceLabel: helpText('CorporateHub', 'CorporateHub_Meeting_AttendanceFor', row.name),
       portalNote: row.values.includes('minutes')
         ? helpText('CorporateHub', 'CorporateHub_Meeting_Approved')
         : ''

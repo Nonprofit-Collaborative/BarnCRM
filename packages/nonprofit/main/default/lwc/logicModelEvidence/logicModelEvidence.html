@@ -16,7 +16,7 @@
         <ul>
           <template for:each={entries} for:item="entry">
             <li key={entry.id} data-id="evidence-entry" class="slds-var-m-bottom_x-small">
-              <span class="slds-badge slds-var-m-right_x-small">{entry.strengthLabel}</span>
+              <c-barn-status-badge class="slds-var-m-right_x-small" status={entry.strengthStatus} label={entry.strengthLabel} data-id="strength"></c-barn-status-badge>
               <span>{entry.summary}</span>
               <template lwc:if={entry.source}>
                 <span class="slds-text-body_small slds-text-color_weak slds-var-m-left_x-small"

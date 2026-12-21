@@ -423,6 +423,6 @@ export default class EventAgenda extends LightningElement {
   }
 
   toast(message) {
-    this.dispatchEvent(new ShowToastEvent({ title: message, variant: 'error' }));
+    this.dispatchEvent(new ShowToastEvent({ title: message, variant: 'error', mode: 'sticky' }));
   }
 }

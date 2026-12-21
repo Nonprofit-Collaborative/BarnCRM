@@ -22,6 +22,7 @@
     "Core_RollupBuilder_DlrsCompareDiffer": "The values differ.",
     "Core_RollupBuilder_DlrsCompareNotCalculated": "BarnCRM could not calculate this record.",
     "Core_RollupBuilder_DlrsConfirmQuestion": "Click OK to turn this rollup on now and switch the other rollup off yourself in its own tool (DLRS or NPSP Customizable Rollups). BarnCRM records your answer in Recent Changes and does not change that tool.",
+    "Core_RollupBuilder_DlrsConfirmOk": "OK",
     "Core_RollupBuilder_DlrsHistoryConfirmed": "Turned on; the admin confirmed the other rollup will be switched off",
     "Core_RollupBuilder_DlrsImportBecomes": "Becomes a BarnCRM {0}, filling {1}, switched off.",
     "Core_RollupBuilder_DlrsImportCreated": "Copied, switched off.",
