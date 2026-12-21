@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Fails when a risky @AuraEnabled method calls no permission guard.
+"""Fails when a risky entry point (@AuraEnabled method and the like) calls no permission guard.
 
-An @AuraEnabled method relies on Apex class access (permission sets) plus user-mode SOQL and
+An entry point is a method a person or another system can call directly: @AuraEnabled,
+@InvocableMethod (a flow), a method of a @RestResource class (@HttpGet, @HttpPost and so on) and
+any `global` method. It relies on Apex class access (permission sets) plus user-mode SOQL and
 DML, which check-apex-access-modes.py enforces. A custom permission check is required only when
 the method itself does something riskier:
 
@@ -11,11 +13,13 @@ the method itself does something riskier:
     bulk delete      Database.delete*, `delete` of a collection (a name ending in s, List,
                      Records, Ids), a call into a BulkDelete* service (not its constants)
     settings change  SettingsService, SettingStore, SettingsWriter, ModuleSettings save calls
+    metadata deploy  Metadata.Operations.enqueueDeployment
 
-Email, callouts, system-mode writes and bulk deletes are also followed out of the method: through same-class helpers and `Class.method(` calls into any
+Email, callouts, metadata deploys, system-mode writes and bulk deletes are also followed out of
+the method: through same-class helpers and `Class.method(` calls into any
 other packaged class, up to four levels, stopping at a method that calls a guard itself. So a
 service that sends the email, makes the callout, writes in system mode or deletes in bulk counts
-against the @AuraEnabled method that reaches it. A system-mode write is DML `as system` or a
+against the entry point that reaches it. A system-mode write is DML `as system` or a
 `Database` DML method given AccessLevel.SYSTEM_MODE; a system-mode read and a settings change are
 still found in the method's own body only.
 
@@ -41,7 +45,9 @@ from apex_source import is_test_class, strip  # noqa: E402
 ALLOWLIST = "scripts/ci/auraenabled-guard-allowlist.txt"
 VENDORED = os.path.join("packages", "core", "main", "default", "classes", "vendor")
 CLASS_NAME = re.compile(r"\bclass\s+(\w+)", re.I)
-AURA = re.compile(r"@AuraEnabled\b[^\n]*", re.I)
+# The annotations that make a method an entry point; a `global` method is one too.
+AURA = re.compile(r"@(?:AuraEnabled|InvocableMethod|Http(?:Get|Post|Put|Patch|Delete))\b[^\n]*", re.I)
+GLOBAL = re.compile(r"^[ \t]*(?:@\w+(?:\([^)\n]*\))?[ \t]+)*(?:\w+[ \t]+)*?global\b", re.I)
 # A method declaration: modifiers and annotations, a return type, the name, the parameters, `{`.
 SIGNATURE = re.compile(
     r"^[ \t]*(?:@\w+(?:\([^)\n]*\))?[ \t]+)*(?:(?:private|public|global|protected|static|override|virtual)[ \t]+)+"
@@ -49,6 +55,7 @@ SIGNATURE = re.compile(
     re.M,
 )
 
+DEPLOY = re.compile(r"\bMetadata\s*\.\s*Operations\s*\.\s*enqueueDeployment\s*\(", re.I)
 RISKS = [
     ("system mode", re.compile(r"\bAccessLevel\s*\.\s*SYSTEM_MODE\b|\bWITH\s+SYSTEM_MODE\b|\bas\s+system\b", re.I)),
     ("email", re.compile(r"\bMessaging\s*\.", re.I)),
@@ -68,6 +75,7 @@ RISKS = [
             re.I,
         ),
     ),
+    ("metadata deploy", DEPLOY),
 ]
 GUARD = re.compile(
     r"\bcheckPermission\s*\(|\bBarnCRMPermissions\s*\.\s*\w+\s*\(|\bcanManage\w*\s*\(|"
@@ -80,7 +88,7 @@ HELPER_GUARD = re.compile(r"\b((?:require|assert)\w*)\s*\(", re.I)
 QUALIFIER = re.compile(r"\b([A-Za-z_]\w*)\s*\.\s*$")
 KEYWORDS = {"if", "for", "while", "switch", "catch", "return", "new", "else", "System", "Test"}
 # Risks followed into the methods an @AuraEnabled method calls, and how deep.
-FOLLOWED = ("email", "callout", "bulk delete")
+FOLLOWED = ("email", "callout", "bulk delete", "metadata deploy")
 SYSTEM_WRITE = re.compile(
     r"\b(?:insert|update|upsert|delete|undelete|merge)\s+as\s+system\b|"
     r"\bDatabase\s*\.\s*(?:insert|update|upsert|delete|undelete|merge)\w*\s*\([^;]*?\bAccessLevel\s*\.\s*SYSTEM_MODE\b",
@@ -129,7 +137,7 @@ def methods(text):
                 recent.append(line)
             else:
                 break
-        if AURA.search("\n".join(recent)) or AURA.search(match.group(0)):
+        if AURA.search("\n".join(recent)) or AURA.search(match.group(0)) or GLOBAL.match(match.group(0)):
             aura.add(name)
     return found, aura
 
@@ -181,6 +189,13 @@ def callees(index, cls, body):
     """The methods a body calls: same-class helpers, and `Class.method(` in another packaged class."""
     own = index[cls]
     found = {(cls, name) for name in own if re.search(r"(?<![.\w])" + re.escape(name) + r"\s*\(", body)}
+    # A metadata deploy sits behind a same-class seam (`deployer.deploy(...)`, an inner class
+    # that tests replace), so a call through a variable to a same-class method that deploys counts.
+    for name in own:
+        if re.search(r"(?<![\w])[a-z]\w*\s*\.\s*" + re.escape(name) + r"\s*\(", body) and any(
+            DEPLOY.search(b) for b in own[name]
+        ):
+            found.add((cls, name))
     for other, name in CALL.findall(body):
         if other in index and name in index[other]:
             found.add((other, name))
@@ -266,7 +281,7 @@ def main():
     for key, (path, found) in sorted(flagged.items()):
         if key not in allowed:
             problems.append(
-                f"{path}: @AuraEnabled {key} does something risky ({', '.join(found)}) and calls no "
+                f"{path}: entry point {key} does something risky ({', '.join(found)}) and calls no "
                 "permission guard (FeatureManagement.checkPermission, BarnCRMPermissions.*, canManage*, "
                 f"or a require* helper that reaches one). Add one, or list it in {ALLOWLIST} as "
                 "'Class.method | reason'."
@@ -275,7 +290,7 @@ def main():
         if not reason:
             problems.append(f"{ALLOWLIST}:{number}: {key} needs a reason after '|'.")
         elif key not in names:
-            problems.append(f"{ALLOWLIST}:{number}: {key} is not an @AuraEnabled method now; remove it.")
+            problems.append(f"{ALLOWLIST}:{number}: {key} is not an entry point now; remove it.")
         elif key not in flagged:
             problems.append(f"{ALLOWLIST}:{number}: {key} is no longer flagged (guarded or not risky); remove it.")
     if problems:
@@ -283,7 +298,7 @@ def main():
         print(f"check-auraenabled-guards.py: FAILED, {len(problems)} problem(s).")
         return 1
     print(
-        f"check-auraenabled-guards: {len(names)} @AuraEnabled methods, {risky_total} risky, "
+        f"check-auraenabled-guards: {len(names)} entry points, {risky_total} risky, "
         f"{risky_total - len(flagged)} guarded, {len(flagged)} allowlisted."
     )
     return 0

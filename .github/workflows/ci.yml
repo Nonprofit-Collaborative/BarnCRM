@@ -167,7 +167,7 @@ jobs:
       - name: Check every Apex class states its sharing and every query and DML its access mode
         run: python3 scripts/ci/check-apex-access-modes.py
 
-      - name: Check a risky @AuraEnabled method (system mode, email, callout, bulk delete, settings change) calls a permission guard
+      - name: Check a risky entry point (@AuraEnabled, invocable, REST or global; system mode, email, callout, bulk delete, settings change, metadata deploy) calls a permission guard
         run: python3 scripts/ci/check-auraenabled-guards.py
 
       - name: Check no @AuraEnabled field is also @NamespaceAccessible
@@ -175,6 +175,9 @@ jobs:
 
       - name: Check module Apex and its tests reach only @NamespaceAccessible Apex in other packages
         run: python3 scripts/ci/check-cross-package-visibility.py
+
+      - name: Check no module package names another module package (only Core)
+        run: python3 scripts/ci/check-module-isolation.py
 
       - name: Check every class built by name across packages is @NamespaceAccessible with a constructor
         run: python3 scripts/ci/check-dynamic-class-visibility.py

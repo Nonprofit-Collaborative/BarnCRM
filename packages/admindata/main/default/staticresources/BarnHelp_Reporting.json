@@ -11,7 +11,7 @@
     "Reporting_Dash_Filters": "Dashboard Filters",
     "Reporting_Dash_FindRecord": "Find {0}",
     "Reporting_Dash_Refresh": "Refresh",
-    "Reporting_Error_Definition": "This dashboard could not be read. Open it again, and check the Error Log if it still fails.",
+    "Reporting_Error_Definition": "This dashboard could not be read. Open it again. If it happens again, ask your BarnCRM admin to check the Error Log.",
     "Reporting_Error_Function": "That total ({0}) is not one Advanced Reporting offers.",
     "Reporting_Error_Generic": "Advanced Reporting could not do that. The details are in the Error Log.",
     "Reporting_Error_Group": "That field ({0}) cannot be used to group records.",

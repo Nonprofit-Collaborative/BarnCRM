@@ -276,6 +276,59 @@ private class ModuleSetupsTest {
 		}
 	}
 
+	/**
+	 * Payments ships no setup class of its own: Core's default steps mark it and give its sets,
+	 * at install (`runDefault`) and from Finish Setup, which finds it by its catalog row.
+	 */
+	@IsTest
+	static void anAreaWithNoSetupClassRunsTheDefaultSteps() {
+		System.runAs(TestUsers.admin()) {
+			noSetupRunYet();
+			Id fresh = TestDataFactory.createUser('Installer', new List<String>()).Id;
+			Id holding = TestDataFactory.createUser('Holder', new List<String>{ 'Payments_Admin' }).Id;
+			User reader = TestUsers.standardUser('Reader');
+			insert as system new PermissionSetAssignment(
+				AssigneeId = reader.Id,
+				PermissionSetGroupId = TestDataFactory.prepareRoleGroup('Read_Only').Id
+			);
+			Assert.isTrue(
+				ModuleSetups.isPending(FeatureSwitchService.PAYMENTS, ModuleSetups.ran()),
+				'An area with sets and no class of its own is offered Finish Setup'
+			);
+			Assert.isFalse(ModuleSetups.isPending('Nowhere', ModuleSetups.ran()), 'Not a catalog area');
+
+			Test.startTest();
+			ModuleSetups.runDefault(FeatureSwitchService.PAYMENTS, null);
+			System.enqueueJob(new ModuleAccessSyncs.Job(FeatureSwitchService.PAYMENTS, fresh));
+			System.enqueueJob(new ModuleAccessSyncs.Job(FeatureSwitchService.PAYMENTS, holding));
+			Test.stopTest();
+
+			Assert.isFalse(ModuleSetups.isPending(FeatureSwitchService.PAYMENTS, ModuleSetups.ran()), 'Marked as run');
+			for (Id userId : new List<Id>{ fresh, holding }) {
+				Assert.areEqual(
+					1,
+					[
+						SELECT COUNT()
+						FROM PermissionSetAssignment
+						WHERE AssigneeId = :userId AND PermissionSet.Name = 'Payments_Admin'
+						WITH SYSTEM_MODE
+					],
+					'The installer holds Payments Admin, never twice'
+				);
+			}
+			Assert.areEqual(
+				1,
+				[
+					SELECT COUNT()
+					FROM PermissionSetAssignment
+					WHERE AssigneeId = :reader.Id AND PermissionSet.Name = 'Payments_Read_Only'
+					WITH SYSTEM_MODE
+				],
+				'The Read Only role holds Payments Read Only'
+			);
+		}
+	}
+
 	@IsTest
 	static void aPackageThatIsNotHereIsRefusedBeforeAnythingRuns() {
 		System.runAs(TestUsers.admin()) {

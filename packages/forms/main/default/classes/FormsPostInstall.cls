@@ -1,6 +1,7 @@
 /**
  * What the BarnCRM Forms and Portals package does at install and at every upgrade: the Forms
- * module's steps, then Portal Builder's (`PortalPostInstall`), the package's other module.
+ * module's steps, then Portal Builder's, the package's other module, which are Core's default
+ * steps (`ModuleSetups.runDefault`).
  *
  * Each step is safe to run twice and none can abort an install, since every failure is written
  * to the Error Log instead:
@@ -11,7 +12,8 @@
  *    installer's job runs it after its own grant; with no installer it is queued alone.
  * 3. Seal any signing key stored before keys were sealed. Runs first, before the
  *    setup marker's save.
- * 4. Portal Builder's own steps, which mark its module as set up too.
+ * 4. Portal Builder's steps: mark its module as set up and queue its access sync, which gives
+ *    the installer Portal Builder Admin. Nothing is switched on: Portal Sign-In ships off.
  *
  * The steps are `runSetup`, which also adds the module to Core's setup marker and is what Finish
  * Setup runs for a module copied into an org by hand (`ModuleSetups`).
@@ -20,6 +22,8 @@
 public with sharing class FormsPostInstall implements InstallHandler, ModuleSetup {
 	/** The module's key in the module catalog and the setup marker. */
 	public static final String MODULE_KEY = 'Forms';
+	/** Portal Builder's key in the module catalog and the setup marker. */
+	public static final String PORTAL_KEY = 'Portal';
 
 	/** Called by the platform after the module is installed or upgraded. */
 	public void onInstall(InstallContext context) {
@@ -50,7 +54,7 @@ public with sharing class FormsPostInstall implements InstallHandler, ModuleSetu
 		ModuleSetups.markRan(MODULE_KEY);
 		ModuleAccessSyncs.setUp(MODULE_KEY, installerId);
 		try {
-			new PortalPostInstall().runSetup(installerId);
+			ModuleSetups.runDefault(PORTAL_KEY, installerId);
 		} catch (Exception e) {
 			ErrorLogger.log(e, 'FormsPostInstall.portalSetup');
 		}

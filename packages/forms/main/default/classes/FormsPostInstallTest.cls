@@ -89,13 +89,27 @@ private class FormsPostInstallTest {
 	@IsTest
 	static void theInstallSetsUpPortalBuilderToo() {
 		System.runAs(TestUsers.admin()) {
+			Id fresh = TestDataFactory.createUser('Installer', new List<String>()).Id;
+
 			Test.startTest();
 			new FormsPostInstall().runSetup(null);
+			System.enqueueJob(new ModuleAccessSyncs.Job(FormsPostInstall.PORTAL_KEY, fresh));
 			Test.stopTest();
 
 			Set<String> ran = ModuleSetups.ran();
 			Assert.isTrue(ran.contains('forms'), 'Forms is set up');
 			Assert.isTrue(ran.contains('portal'), 'Portal Builder is set up');
+			Assert.areEqual(
+				1,
+				[
+					SELECT COUNT()
+					FROM PermissionSetAssignment
+					WHERE AssigneeId = :fresh AND PermissionSet.Name = 'Portal_Builder_Admin'
+					WITH SYSTEM_MODE
+				],
+				'The installer holds Portal Builder Admin'
+			);
+			Assert.isFalse(ModuleSettings.flag('Portal_Enabled'), 'Portal Sign-In ships off');
 		}
 	}
 

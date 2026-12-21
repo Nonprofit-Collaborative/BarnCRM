@@ -284,11 +284,14 @@ exemption: a migration template test reads the headings from the shipped mapping
   `WITH SYSTEM_MODE`, DML with no `as user` or `as system`, or a `Database` or `Search` method with
   no `AccessLevel`. A query string that carries its own `WITH` clause is marked with an
   `// Access mode:` comment on the call's line or the line above.
-- `check-auraenabled-guards.py`: an `@AuraEnabled` method that does something risky and calls no
-  permission guard. Risky means its own body runs in system mode, sends email, makes a callout,
-  deletes in bulk or saves settings; email, callouts, system-mode writes and bulk deletes are also
-  followed into same-class helpers and other packaged classes, up to four levels, stopping at a
-  method that guards itself (`ErrorLogWriter` is not followed). A guard is
+- `check-auraenabled-guards.py`: an entry point (an `@AuraEnabled` or `@InvocableMethod` method, a
+  method of a `@RestResource` class, or any `global` method) that does something risky and calls
+  no permission guard. Risky means its own body runs in system mode, sends email, makes a callout,
+  deletes in bulk, saves settings or enqueues a metadata deployment
+  (`Metadata.Operations.enqueueDeployment`); email, callouts, metadata deployments, system-mode
+  writes and bulk deletes are also followed into same-class helpers (a deployment also through a
+  same-class seam called on a variable, `deployer.deploy(...)`) and other packaged classes, up to
+  four levels, stopping at a method that guards itself (`ErrorLogWriter` is not followed). A guard is
   `FeatureManagement.checkPermission`, `BarnCRMPermissions.*`, or a `require*`, `canManage*`,
   `canSave*`, `canRun*` or `assert*Permission*` call in the method or a same-class helper (up to
   three levels). A risky method that needs no gate goes in `auraenabled-guard-allowlist.txt` as
@@ -355,6 +358,12 @@ in one bucket, so these defects surface only at package build or in a namespaced
 - `check-cross-package-visibility.py`: Apex (tests included) reaching a class, member, inner type
   or constructor of a package it depends on that is not `@NamespaceAccessible`. `@TestVisible`
   does not cross a package boundary.
+- `check-module-isolation.py`: a module package naming something a sibling module owns (an Apex
+  class, custom object, field it adds, Lightning web component, Lightning page, tab or quick
+  action) in its Apex, tests included, its LWC or its metadata. A module depends on Core alone.
+  Comments, string literals (other than LWC import sources), Jest tests, custom metadata records
+  and static resources are not read, so a class built by name or an object read through describe,
+  which is how Core's seams reach a module, stays allowed.
 - `check-dynamic-class-visibility.py`: a class built by name across a package boundary (trigger
   handlers in `Automation_Registry__mdt`, extensions in `BarnCRM_Module__mdt.Extensions__c`,
   resolver string constants) that is not `public` and `@NamespaceAccessible` with an explicit
@@ -845,7 +854,9 @@ a separate build copy that sets the namespace. The rest of `sfdx-project.json` i
   install and every upgrade, never throws (failures go to the Error Log), is safe to run twice
   and never changes what an administrator chose. A package holding several areas runs each
   area's own `<Area>PostInstall` from its handler, one area's failure never stopping the others,
-  and each area records itself in Core's setup marker so Finish Setup can run it by name. Each
+  and each area records itself in Core's setup marker so Finish Setup can run it by name. An
+  area whose setup is only the marker and its access sync ships no class: its handler calls
+  `ModuleSetups.runDefault`, and Finish Setup runs the same for a catalog area with no class. Each
   package creates its own rollup definitions and Automation switch rows: Core installs first, so
   its handler skips rows whose objects are not in the org yet.
 - **`definitionFile`** gives every build org the Enterprise shape
