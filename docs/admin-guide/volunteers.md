@@ -56,7 +56,7 @@ finishes, BarnCRM does five things on its own:
    shipped template you do not have, and never changes one you edited.
 
 Open the **BarnCRM Volunteers** app from the App Launcher. It has the tabs **Volunteers Home**,
-**Volunteer Jobs**, **Volunteer Shifts**, **Volunteer Hours**, **Skills**, **Dashboards** and
+**Contacts**, **Volunteer Jobs**, **Volunteer Shifts**, **Volunteer Hours**, **Log Hours**, **Skills**, **Dashboards** and
 **Reports** for everyone with a Volunteers set, **Approve Hours** and **Volunteer Requirements**
 for coordinators and admins, and **Document Templates** for admins only. The module's
 settings are in the **Volunteers** section of **BarnCRM Settings**.

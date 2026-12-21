@@ -240,6 +240,34 @@ private class ModuleDetectionServiceTest {
 	}
 
 	@IsTest
+	static void anInstallVersionOnAnyRowOfAPackageLinksEveryAreaOfIt() {
+		System.runAs(TestUsers.admin()) {
+			SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>();
+			ModuleDetectionService.givingPresentOverride = false;
+			BarnCRM_Module__mdt giving = catalogRow('Giving', 'Nonprofit', null, 10);
+			BarnCRM_Module__mdt volunteers = catalogRow('Volunteers', 'Nonprofit', FakeIds.ofPrefix('04t', 2), 20);
+			BarnCRM_Module__mdt programs = catalogRow('Programs', 'Nonprofit', null, 30);
+			BarnCRM_Module__mdt events = catalogRow('Events', 'Nonprofit', null, 40);
+			giving.Package_Folder__c = 'nonprofit';
+			volunteers.Package_Folder__c = 'nonprofit';
+			programs.Package_Folder__c = 'nonprofit';
+			events.Package_Folder__c = 'events';
+			ModuleDetectionService.catalogOverride = new List<BarnCRM_Module__mdt>{ giving, volunteers, programs, events };
+			showNonprofit(true);
+
+			Test.startTest();
+			Map<String, ModuleDetectionService.ModuleInfo> byName = byName();
+			Test.stopTest();
+
+			String expected = '/packaging/installPackage.apexp?p0=04t000000000002AAA';
+			Assert.areEqual(expected, byName.get('Volunteers').installUrl, 'The row that holds the Id links');
+			Assert.areEqual(expected, byName.get('Giving').installUrl, 'A row of the same package with no Id shares it');
+			Assert.areEqual(expected, byName.get('Programs').installUrl, 'Every area of the package shares it');
+			Assert.isNull(byName.get('Events').installUrl, 'Another package with no Id still has no link');
+		}
+	}
+
+	@IsTest
 	static void offersNoInstallerForAModuleThatIsHere() {
 		System.runAs(TestUsers.admin()) {
 			SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>();

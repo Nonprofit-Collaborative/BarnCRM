@@ -30,7 +30,7 @@ app of the module you work in: **BarnCRM Fundraising** for gifts, **BarnCRM Volu
 volunteers, **BarnCRM Members and Partners** for members. **BarnCRM Admin Console** is for
 administrators only.
 
-**BarnCRM Console** has **Home**, **Contacts**, **Households**, **Organizations**,
+**BarnCRM Console** has **BarnCRM Home**, **Contacts**, **Households**, **Organizations**,
 **Addresses**, **Relationships**, **Affiliations**, **Household Members**, **Payments** and **Data
 Manager**. Your admin can add the pages of installed modules that have no app of their own,
 such as **Form Submissions**, and the Grantmaking (Scholarships and Awards) pages. If your admin chose
@@ -71,8 +71,8 @@ the first gift is saved, **Record Your First Gift** offers **Enter a Gift** and 
 File**. Below are two charts, **Giving by Month** and **Open Asks by Stage**; click a chart to
 open its report.
 
-The **BarnCRM Volunteers** app has **Volunteers Home**, **Volunteer Jobs**, **Volunteer
-Shifts**, **Volunteer Sign-Ups**, **Volunteer Hours**, **Approve Hours**, **Volunteer Letter
+The **BarnCRM Volunteers** app has **Volunteers Home**, **Contacts**, **Volunteer Jobs**, **Volunteer
+Shifts**, **Volunteer Sign-Ups**, **Volunteer Hours**, **Approve Hours**, **Log Hours**, **Volunteer Letter
 Templates**, **Skills**, **Volunteer Requirements**, **Reports** and **Dashboards**. It opens on **Volunteers Home**:
 approved hours this month, hours waiting for approval and shifts that still need people, each
 a figure you click to open its list, above a chart of this year's hours by job. Before the first
@@ -94,7 +94,7 @@ else who may view one of these pages opens it by typing its name in the App Laun
 2. Type `BarnCRM` (or `BarnCRM Fundraising`) and choose the app.
 3. Optional: click the star next to the app name to open it by default.
 
-You should see: the app's first tab. In **BarnCRM Console** that is **Home**; in a module app it
+You should see: the app's first tab. In **BarnCRM Console** that is **BarnCRM Home**; in a module app it
 is the module's home.
 
 ## To Work with Records in Console Tabs
@@ -115,7 +115,7 @@ On a phone, the Salesforce mobile app shows BarnCRM Console as an ordinary app w
 
 ## To Use the Home Page
 
-Open the **BarnCRM Console** app and choose **Home**. As a staff member you see:
+Open the **BarnCRM Console** app and choose **BarnCRM Home**. As a staff member you see:
 
 - **What's New in BarnCRM**: what changed in the latest upgrade, with a headline and a few
   lines for each change. Read it, then click **Dismiss**. It comes back only when a later

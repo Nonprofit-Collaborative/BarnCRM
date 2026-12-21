@@ -221,6 +221,17 @@ describe('c-module-manager', () => {
     expect(row(element, 'Programs').querySelector('[data-id="no-install-link"]')).not.toBeNull();
   });
 
+  it('points a module with no install link to the Versions page', async () => {
+    const element = await build();
+
+    const link = row(element, 'Programs').querySelector('[data-id="versions-link"]');
+    expect(link.getAttribute('href')).toBe(
+      'https://github.com/Nonprofit-Collaborative/BarnCRM/blob/main/docs/versions.md'
+    );
+    expect(link.target).toBe('_blank');
+    expect(row(element, 'Volunteers').querySelector('[data-id="versions-link"]')).toBeNull();
+  });
+
   it('says which modules to install first for one that needs them', async () => {
     const needing = state('NotInstalled');
     needing.modules[1].installFirst = 'BarnCRM Rollup Builder';
@@ -541,6 +552,10 @@ describe('c-module-manager', () => {
     );
     expect(row(element, 'Volunteers').querySelector('[data-id="staff-tabs"]')).toBeNull();
     expect(element.shadowRoot.querySelector('[data-id="tabs-how"]')).not.toBeNull();
+    const appManager = row(element, 'Giving').querySelector('[data-id="app-manager"]');
+    expect(appManager.getAttribute('href')).toBe('/lightning/setup/NavigationMenus/home');
+    expect(appManager.target).toBe('_blank');
+    expect(row(element, 'Volunteers').querySelector('[data-id="app-manager"]')).toBeNull();
   });
 
   it('says nothing about tabs when no installed module names any', async () => {

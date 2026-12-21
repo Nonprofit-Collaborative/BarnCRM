@@ -72,7 +72,7 @@ Do these in order.
 
 4. **Turn On BarnCRM and the household catch-up.** BarnCRM's automation is held until someone
    with **Manage BarnCRM Settings** clicks **Turn On BarnCRM**, step 1 of Getting Started on the
-   home page (T-GS-01). If Core was deployed to this sandbox before, open **Home** first: if
+   home page (T-GS-01). If Core was deployed to this sandbox before, open **BarnCRM Home** first: if
    step 1 shows **Done**, it was started and T-GS-01 is Skipped.
    **Warning:** turning **Households** on (in Turn On BarnCRM or with **Turn on households** on
    **People and Households**) queues a

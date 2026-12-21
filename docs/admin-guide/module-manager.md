@@ -71,7 +71,8 @@ Console: ...,** each followed by the pages' names; the admin line ends with "the
 back to the bottom of the list", because Error Log is always the last item of an app that has
 it. Under the list, a line says how: in App Manager, edit an app, add the pages to its
 Navigation Items and save. A package cannot add pages to an
-app it does not own, so this is the one step a module install leaves to you.
+app it does not own, so this is the one step a module install leaves to you. Beside the list,
+**Open App Manager** opens Setup, App Manager, in a new tab.
 
 No module is installed with Core or by Getting Started: a module is installed only when you
 install it from this section. An installed module's row links to its own app, where it has
@@ -105,9 +106,10 @@ cleans up her data, and check what removing a module would cost.
    BarnCRM permissions; see [Installing BarnCRM](installing.md#installing-a-barncrm-package)), click
    **Install**, and wait for Salesforce's email. Come back and click **Check again**: the row
    says **Installed**. If a row says "No install link is published for this module yet.", there is
-   no version to install; read about it with **What this module does**. Until BarnCRM
-   publishes package versions, every **Not installed** row says this and none has an **Install**
-   link; the link appears once a version exists. If it says "Install these
+   no version to install yet; click **See the Versions Page** beside it to see what is
+   published, and read about the module with **What this module does**. A package's areas share
+   one install link: a version Id set on any one area row of a package (the catalog's **Install
+   Version Id**) links every area of that package. If it says "Install these
    first: ... This module needs them.", install the modules it names first.
 3. On the **Fundraising** row, click **Turn Off**. A window asks first: "Turn off BarnCRM Fundraising?
    Its automation stops (for example totals stop updating), its public pages and webhooks stop

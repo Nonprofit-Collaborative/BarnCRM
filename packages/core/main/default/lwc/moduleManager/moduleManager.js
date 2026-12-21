@@ -19,6 +19,8 @@ import TURN_OFF from '@salesforce/label/c.Core_ModuleManager_TurnOffButton';
 import TURN_ON from '@salesforce/label/c.Core_ModuleManager_TurnOnButton';
 import REPORT from '@salesforce/label/c.Core_ModuleManager_ReportButton';
 import INSTALLED_PACKAGES from '@salesforce/label/c.Core_ModuleManager_InstalledPackagesLink';
+import APP_MANAGER from '@salesforce/label/c.Core_ModuleManager_AppManagerLink';
+import VERSIONS from '@salesforce/label/c.Core_ModuleManager_VersionsLink';
 import CHECK_AGAIN from '@salesforce/label/c.Core_SuiteChoice_CheckAgain';
 import OPEN_APP from '@salesforce/label/c.Core_ModuleManager_OpenApp';
 import NONPROFIT_TITLE from '@salesforce/label/c.Core_ModuleManager_NonprofitTitle';
@@ -33,6 +35,10 @@ import { iconFor } from 'c/barnIcons';
 
 const STATUS_TEXT = { On: STATUS_ON, Off: STATUS_OFF, NotInstalled: STATUS_NOT_INSTALLED };
 const INSTALLED_PACKAGES_URL = setupPath('installedPackages');
+const APP_MANAGER_URL = setupPath('appManager');
+/** Where the published versions of every package are listed, for a module with no install link. */
+const VERSIONS_URL =
+  'https://github.com/Nonprofit-Collaborative/BarnCRM/blob/main/docs/versions.md';
 
 // A module's logo is a content asset its own package ships, named on its catalog row (Logo), so
 // it shows only once the module is installed. Without one, or before it loads, the avatar shows
@@ -67,6 +73,8 @@ export default class ModuleManager extends LightningElement {
   reports = {};
   errorMessage;
   installedPackagesUrl = INSTALLED_PACKAGES_URL;
+  appManagerUrl = APP_MANAGER_URL;
+  versionsUrl = VERSIONS_URL;
 
   labels = {
     beta: BETA,
@@ -86,6 +94,8 @@ export default class ModuleManager extends LightningElement {
       return helpText('Core', 'Core_ModuleManager_ReportEmpty');
     },
     installedPackages: INSTALLED_PACKAGES,
+    appManager: APP_MANAGER,
+    versions: VERSIONS,
     get tabsNotice() {
       return helpText('Core', 'Core_ModuleManager_TabsNotice');
     },
@@ -177,6 +187,8 @@ export default class ModuleManager extends LightningElement {
           module.status !== 'NotInstalled' && module.adminTabs
             ? helpText('Core', 'Core_ModuleManager_AdminTabs').replace('{0}', module.adminTabs)
             : null,
+        showAppManager:
+          module.status !== 'NotInstalled' && Boolean(module.staffTabs || module.adminTabs),
         hasReport: Boolean(report),
         reportEmpty: Boolean(report) && report.length === 0,
         report: (report || []).map((line) => ({

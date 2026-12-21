@@ -172,18 +172,18 @@ Turn on **Approve timesheets before time counts**.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As staff A, open the **Timesheet** tab. Add a row for the project, enter 4 on Monday and 3 on Tuesday, Save. | Two entries, each Open. The project's Actual Hours has not changed (Open time does not count). Older entries with no status still count. |
+| 1 | As staff A, open the **My Timesheet** tab. Add a row for the project, enter 4 on Monday and 3 on Tuesday, Save. | Two entries, each Open. The project's Actual Hours has not changed (Open time does not count). Older entries with no status still count. |
 | 2 | Log Time on the project page. | "Time logged as Open." and the entry is in this week's grid. |
 | 3 | Empty a saved cell and Save. | Refused with the message that a cell cannot be emptied. |
 | 4 | **Submit Week**. Try to change Monday to 5. | Entries are Submitted; the cell is locked. **Recall Week** unlocks them; submit again. |
-| 5 | As staff B, open **Approvals**. Try to approve through the Time Entries list edit. | The queue is empty (not owner); the edit is refused: only the owner or a Projects admin approves. |
-| 6 | As the admin, open **Approvals**. | One group, staff A, this week. |
+| 5 | As staff B, open **Approve Time**. Try to approve through the Time Entries list edit. | The queue is empty (not owner); the edit is refused: only the owner or a Projects admin approves. |
+| 6 | As the admin, open **Approve Time**. | One group, staff A, this week. |
 | 7 | Reject the week with no reason. | Refused: a reason is needed. |
 | 8 | Reject with the reason "Wrong task". | Entries are Rejected with the reason. As staff A the Timesheet shows the reason; change Monday and submit again. |
 | 9 | As the admin, Approve the week. | Entries are Approved with Approved By. Actual Hours and Billable Hours now include them. |
 | 10 | As staff A, try to change an approved entry. As the admin, change its hours. | Staff A is refused (locked); the admin can. |
 | 11 | Projects Home, Export Billable Time. | Only approved billable entries, at the rate each was logged at. |
-| 12 | Turn **Approve timesheets before time counts** off and reload. | The Timesheet and Approvals pages say the setting is off; Log Time and totals behave as before 1.20 (approved and unstatused time counts). |
+| 12 | Turn **Approve timesheets before time counts** off and reload. | The My Timesheet and Approve Time pages say the setting is off; Log Time and totals behave as before 1.20 (approved and unstatused time counts). |
 
 **Cleanup:** keep the project for T-PM-11.
 
@@ -197,7 +197,7 @@ Turn on **Approve timesheets before time counts**.
 | 1 | As staff A, project page, **Add Expense**: Travel, 42.50, billable. | "Expense added." The expense is Open. |
 | 2 | On the Timesheet, add another expense and attach a receipt file when prompted. | The file is in the expense's Files list. |
 | 3 | An expense of 0. | Refused: Amount must be more than 0. |
-| 4 | **Submit Week**, then as the admin open **Approvals**. | The expenses are in staff A's week with the amount; approve. They are Approved and count in the project's Expense Amount. |
+| 4 | **Submit Week**, then as the admin open **Approve Time**. | The expenses are in staff A's week with the amount; approve. They are Approved and count in the project's Expense Amount. |
 | 5 | Run Expenses This Month, and Time Awaiting Approval (with some time Submitted). | Each lists the right rows grouped as described. |
 | 6 | Turn **Track expenses** off. | No Add Expense button and no expenses section on the Timesheet; existing expenses remain. |
 
@@ -298,14 +298,14 @@ and Track change requests are off.
 
 ## T-PM-30: Requests Off at Install, Then Staff Requests
 
-**Purpose:** confirm the switch and the Requests tab.
+**Purpose:** confirm the switch and the Project Requests tab.
 **Prerequisites:** T-PM-01. A Contact with an email address you can read (the requester).
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open the Requests tab. Try to save a new Request from the Request object. | The tab says requests are off; the save is refused ("Requests are turned off..."). |
+| 1 | Open the Project Requests tab. Try to save a new Request from the Request object. | The tab says requests are off; the save is refused ("Requests are turned off..."). |
 | 2 | Turn on Track requests and issues. As staff A, **New Request**: subject, priority High, the requester. Save. | Saved with a due date two weekdays from today, Requesting Organization the requester's account. |
-| 3 | On the Requests tab, **My Open**. | The request is listed with its number, status New and due date. |
+| 3 | On the Project Requests tab, **My Open**. | The request is listed with its number, status New and due date. |
 | 4 | Open it. Set Status Resolved with no resolution. Save. | Refused: "Enter a resolution before marking the request Resolved." |
 | 5 | Add an internal comment, then a comment with Share with requester checked. | Both in the thread, marked Internal and Shared; the requester gets one email, for the shared comment. |
 | 6 | Enter a Resolution, set Resolved, Save. | Resolved Date set; the requester is emailed the resolution; the request moves to Recently Closed. |
@@ -342,8 +342,8 @@ and issues on.
 | 1 | **BarnCRM Settings**, **Load Sample Data**, wait for it to finish. | The Sample Data card shows a **Projects** count of `4`. |
 | 2 | Open **Projects**. | Client Intake Implementation (Active), Volunteer Program Launch (Active, At Risk), Annual Report Website Refresh (Completed) and Data Migration Planning (Planned) beside your own project. |
 | 3 | Open Client Intake Implementation. | Three phases with six tasks, two of them milestones; hours logged against budget; two status updates. |
-| 4 | Open **Timesheet** and **Approvals**. | Your sample hours appear, Submitted ones in Approvals. |
-| 5 | Open **Requests**. | Three sample requests (New, In Progress, Resolved). |
+| 4 | Open **My Timesheet** and **Approve Time**. | Your sample hours appear, Submitted ones in Approve Time. |
+| 5 | Open **Project Requests**. | Three sample requests (New, In Progress, Resolved). |
 | 6 | **Remove Sample Data**. | All four sample projects, their tasks, hours and expenses, and the sample requests are gone; your own project stays. |
 
 **Cleanup:** None.

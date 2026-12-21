@@ -6,6 +6,7 @@
  * the step text says what to pick there.
  */
 const SETUP_PATHS = Object.freeze({
+  appManager: '/lightning/setup/NavigationMenus/home',
   apexSettings: '/lightning/setup/ApexSettings/home',
   companyInformation: '/lightning/setup/CompanyProfileInfo/home',
   deliverability: '/lightning/setup/OrgEmailSettings/home',

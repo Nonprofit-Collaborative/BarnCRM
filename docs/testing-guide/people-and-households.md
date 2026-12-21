@@ -15,7 +15,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | 1 | Open the **Contacts** tab, select **New**, enter Salutation `Ms.`, First Name `Ada`, Last Name `Testwell`, leave the account blank, and save. | The person saves. In the simple way the account field names **The Testwell Family**; in the flexible way it stays blank. |
 | 2 | Look at the **Household** panel on Ada's page. | It links to **The Testwell Family**, reads **1 member**, and shows **Formal greeting: Ms. Ada Testwell**. |
 | 3 | Select the household name in the panel. | The household page opens. The **Members** panel lists Ada Testwell with a **Primary** badge. **Name and Greetings** shows Formal Greeting **Ms. Ada Testwell**, Informal Greeting **Ada**, Member Count **1**, Primary Contact **Ada Testwell**. |
-| 4 | Open **Home**, then select **New Household**. | A household named **New Household** is created and its page opens, with no record type prompt. Delete it. |
+| 4 | Open **BarnCRM Home**, then select **New Household**. | A household named **New Household** is created and its page opens, with no record type prompt. Delete it. |
 
 **Cleanup:** keep Ada and The Testwell Family for T-HH-02 to T-HH-07.
 

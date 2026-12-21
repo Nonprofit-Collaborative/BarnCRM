@@ -2,6 +2,7 @@ import { SETUP_PATHS, setupPath, setupValuePath, fieldSetupPath } from 'c/setupL
 
 // One row per Setup page: a path Salesforce changes fails here, and is fixed in setupLinks once.
 const EXPECTED = [
+  ['appManager', '/lightning/setup/NavigationMenus/home'],
   ['apexSettings', '/lightning/setup/ApexSettings/home'],
   ['companyInformation', '/lightning/setup/CompanyProfileInfo/home'],
   ['deliverability', '/lightning/setup/OrgEmailSettings/home'],

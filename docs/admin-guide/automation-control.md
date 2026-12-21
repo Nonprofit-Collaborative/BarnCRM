@@ -59,7 +59,7 @@ the records in first and the automatic housekeeping to happen afterwards, so not
    automation is paused, and **Resume Automation** shows only in that bar, so only the button
    that does something is ever offered. Every switch in the list is still where you left it:
    pausing does not change anything you have chosen.
-4. Click **Home**. The same banner appears at the top of the home page, so anyone else working
+4. Click **BarnCRM Home**. The same banner appears at the top of the home page, so anyone else working
    today can see why records are not updating themselves.
 5. Load your spreadsheet. Nothing runs automatically while you do.
 6. Come back to **BarnCRM Settings**, then **Automation**, and click **Resume

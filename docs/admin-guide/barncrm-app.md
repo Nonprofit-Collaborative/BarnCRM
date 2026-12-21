@@ -47,7 +47,7 @@ is the answer to that question. You start in **BarnCRM Console**.
 |---|---|
 | People, households, organizations | **BarnCRM Console** |
 | Record Finder, Import and Bulk Editor | The **Data Manager** tab, in BarnCRM Console or BarnCRM Admin Console |
-| Getting Started, What's new | The **Home** tab of **BarnCRM Console** |
+| Getting Started, What's new | The **BarnCRM Home** tab of **BarnCRM Console** |
 | Org Checkup | The **Org Checkup** tab in **BarnCRM Admin Console** |
 | BarnCRM Settings, Access, Module Manager | **BarnCRM Settings** tab in **BarnCRM Admin Console** |
 | Org Optimizer, Duplicate Manager, Automation Control, Job History, Messages (the log of thank-yous and reminders sent), Sample Data, Error Log | **BarnCRM Admin Console** |

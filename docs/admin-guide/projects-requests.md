@@ -13,7 +13,7 @@ it on, and it does not need Track time and budgets.
 
 | Part | Needs |
 |---|---|
-| Staff requests: the Requests tab, triage, comments, Create Task and Create Change Request | Track requests and issues |
+| Staff requests: the Project Requests tab, triage, comments, Create Task and Create Change Request | Track requests and issues |
 
 ## Settings
 
@@ -22,7 +22,7 @@ box, which shows while **Track requests and issues** is on):
 
 | Setting | Default | What it does |
 |---|---|---|
-| Track requests and issues | Off | The Requests tab and request records. New requests are refused while it is off; saved ones can still be worked. |
+| Track requests and issues | Off | The Project Requests tab and request records. New requests are refused while it is off; saved ones can still be worked. |
 | Urgent requests due in (weekdays) | 1 | Weekdays from creation to the due date of an Urgent request (1 to 365). |
 | High requests due in (weekdays) | 2 | The same for High. |
 | Medium requests due in (weekdays) | 5 | The same for Medium. |
@@ -37,7 +37,7 @@ Do this as Maria, with the Projects module on and the sample data loaded.
 1. In BarnCRM Settings, **Projects**, turn on **Track requests and issues** and save. If the
    sample data was loaded before you turned the setting on, load it again so the sample
    requests appear.
-2. Open the **BarnCRM Projects** app and its **Requests** tab. The sample requests are listed.
+2. Open the **BarnCRM Projects** app and its **Project Requests** tab. The sample requests are listed.
    The **Unassigned** view lists the ones a queue owns.
 3. Open a request and set its **Status** to In Progress. Add a comment and leave **Shared With
    Requester** unchecked: it is internal and the requester is not emailed.
@@ -63,7 +63,7 @@ Setup, Sharing Settings, and share by owner or queue.
 **Assigning.** A request's owner is who works it: a person or a Salesforce queue. Installing
 Projects creates a queue named **Requests**; add your team to it in Setup, Queues. For another
 shared inbox, create a queue in Setup, Queues, add Request to its objects and add the team. The
-Unassigned view of the Requests tab lists requests a queue owns.
+Unassigned view of the Project Requests tab lists requests a queue owns.
 
 ## A Request's Life
 
@@ -98,7 +98,7 @@ Requests** and **Requests Resolved This Month** (with satisfaction).
 
 ## Common Mistakes
 
-- **Requests tab says requests are off.** Turn on Track requests and issues.
+- **Project Requests tab says requests are off.** Turn on Track requests and issues.
 - **Resolved will not save.** Enter a Resolution first: the requester is emailed it.
 
 ## Removing the Module

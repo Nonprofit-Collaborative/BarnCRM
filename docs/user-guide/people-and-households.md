@@ -23,7 +23,7 @@ from the **Household** card or the **Households** tab.
 
 ## To Start From a Household
 
-1. On the **Home** tab, click **New Household**.
+1. On the **BarnCRM Home** tab, click **New Household**.
 2. The household is created and opens. Add people with **Add Member** (below).
 
 You should see: a household with a placeholder name, renamed automatically once it has a
@@ -176,7 +176,7 @@ Erasing a person on request is admin work. See [Erase a person](../admin-guide/e
 - Problem: there is no **Households** tab. Your organization has not turned households on
   yet. Ask your admin.
 - Problem: **Household** is not offered when you click **New**. That is expected: use **New
-  household** on the **Home** tab.
+  household** on the **BarnCRM Home** tab.
 - Problem: there is no **Merge or Split** button. You are on an organization, or outside the
   **BarnCRM Console** app.
 - Problem: "This person is in a household, so Account Name must stay a household, not an
