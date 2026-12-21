@@ -125,6 +125,22 @@ private class FormPublicProcessorTest {
 		}
 	}
 
+	/** A run always takes the first five, more while under half its limits, never over 25. */
+	@IsTest
+	static void aRunTakesMoreThanFiveWhileUnderHalfItsLimitsUpToTwentyFive() {
+		System.runAs(admin()) {
+			for (Integer done = 0; done < FormPublicProcessor.PER_RUN; done++) {
+				Assert.isTrue(FormPublicProcessor.takeAnother(done, false), 'The first five even near the limits');
+			}
+			Assert.isTrue(FormPublicProcessor.takeAnother(5, true), 'A sixth while under half the limits');
+			Assert.isTrue(FormPublicProcessor.takeAnother(24, true), 'Up to 25');
+			Assert.isFalse(FormPublicProcessor.takeAnother(5, false), 'Past five, not once half a limit is used');
+			Assert.isFalse(FormPublicProcessor.takeAnother(25, true), 'Never more than 25');
+			Assert.areEqual(25, FormPublicProcessor.MAX_PER_RUN, 'The ceiling');
+			Assert.isTrue(FormPublicProcessor.underHalf(), 'A fresh transaction is under half of every limit');
+		}
+	}
+
 	@IsTest
 	static void aSubmissionThatCannotBeProcessedIsMarkedFailed() {
 		System.runAs(admin()) {

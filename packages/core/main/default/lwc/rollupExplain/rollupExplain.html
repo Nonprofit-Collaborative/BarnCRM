@@ -1,14 +1,23 @@
 <template>
     <template lwc:if={helpReady}>
     <lightning-card title={labels.title} icon-name="standard:formula">
-        <lightning-button
-            slot="actions"
-            data-id="refresh"
-            label={labels.refresh}
-            disabled={loading}
-            onclick={handleRefresh}
-        ></lightning-button>
+        <template lwc:if={requested}>
+            <lightning-button
+                slot="actions"
+                data-id="refresh"
+                label={labels.refresh}
+                disabled={loading}
+                onclick={handleRefresh}
+            ></lightning-button>
+        </template>
         <div class="slds-var-p-horizontal_medium">
+            <template lwc:if={notRequested}>
+                <lightning-button
+                    data-id="explain"
+                    label={labels.title}
+                    onclick={handleExplain}
+                ></lightning-button>
+            </template>
             <template lwc:if={loading}>
                 <lightning-spinner size="small" alternative-text={labels.title}></lightning-spinner>
             </template>
@@ -52,6 +61,15 @@
                     </div>
                 </template>
                 <p class="slds-text-body_small slds-text-color_weak" data-id="seen">{labels.seen}</p>
+                <template lwc:if={showCalculateNow}>
+                    <lightning-button
+                        class="slds-var-m-top_x-small"
+                        data-id="calculate-now"
+                        label={labels.calculateNow}
+                        disabled={loading}
+                        onclick={handleCalculateNow}
+                    ></lightning-button>
+                </template>
             </template>
             <template lwc:if={more}>
                 <c-barn-notice variant="info" message={more} data-id="more"></c-barn-notice>
