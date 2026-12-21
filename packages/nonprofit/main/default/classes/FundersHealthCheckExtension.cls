@@ -87,6 +87,14 @@ public with sharing class FundersHealthCheckExtension implements HealthCheckExte
 	}
 
 	private static HealthCheckService.Finding pastDeadline() {
+		// Read in user mode: an administrator who does not hold the Grants sets yet (Finish
+		// Setup not run) cannot read these fields, so there is nothing to check for them.
+		if (
+			!Schema.SObjectType.Grant__c.fields.Application_Deadline__c.isAccessible() ||
+			!Schema.SObjectType.Grant__c.fields.Stage__c.isAccessible()
+		) {
+			return null;
+		}
 		Date today = Date.today();
 		Integer cap = countCap + 1;
 		List<Grant__c> late = [

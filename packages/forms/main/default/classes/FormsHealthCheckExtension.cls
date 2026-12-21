@@ -54,7 +54,11 @@ public with sharing class FormsHealthCheckExtension implements HealthCheckExtens
 	}
 
 	private static Boolean publicFormPublished() {
+		// Read in user mode: an administrator who does not hold the Forms sets yet (Finish Setup
+		// not run) cannot read these fields, so there is nothing to check for them.
 		return Schema.SObjectType.Form__c.isAccessible() &&
+			Schema.SObjectType.Form__c.fields.Public__c.isAccessible() &&
+			Schema.SObjectType.Form__c.fields.Status__c.isAccessible() &&
 			[
 				SELECT COUNT()
 				FROM Form__c
