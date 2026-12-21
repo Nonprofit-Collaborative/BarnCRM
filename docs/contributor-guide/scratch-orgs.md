@@ -144,8 +144,10 @@ scripts/org/create-scratch-org.sh platform-only my-dev --days 14
 
 This creates the scratch org, deploys `packages/core` only (deploy the modules afterwards
 with `scripts/org/deploy-packages.sh <alias>`), assigns every Core permission set it
-finds, and (platform-only shape only) runs the license check described below. It then loads
-sample data unless `--no-sample-data` is passed, and prints an `sf org open` hint. Target: under
+finds, and (platform-only shape only) runs the license check described below. It then does
+Getting Started's **Turn On BarnCRM** (`scripts/org/turn-on-barncrm.apex`: nonprofit modules
+shown, every tool switch on, nightly run started), because BarnCRM's automation stays off until
+that step, loads sample data unless `--no-sample-data` is passed, and prints an `sf org open` hint. Target: under
 ten minutes from a clean checkout.
 
 To remove a scratch org:

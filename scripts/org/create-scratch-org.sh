@@ -197,6 +197,16 @@ if [[ "$SHAPE" == "platform-only" ]]; then
   scripts/org/check-platform-license.sh "$ALIAS"
 fi
 
+# Turn On BarnCRM, as an administrator does on Getting Started: until it runs, BarnCRM's
+# automation is off (no household for a new person) and the nonprofit modules stay hidden, so
+# their sample data (funds, gifts) would not load and the browser workflows would fail.
+echo "== Turning on BarnCRM (Getting Started, step one) =="
+if ! sf apex run --target-org "$ALIAS" --file scripts/org/turn-on-barncrm.apex >/dev/null; then
+  echo "Turn On BarnCRM failed; run scripts/org/turn-on-barncrm.apex by hand, or click it on Getting Started." >&2
+fi
+# The step saves settings as a metadata deployment; give it time to land before the load reads them.
+sleep 60
+
 if [[ "$LOAD_SAMPLE_DATA" -eq 1 ]]; then
   echo "== Seeding sample data =="
   scripts/org/seed-sample-data.sh "$ALIAS"
