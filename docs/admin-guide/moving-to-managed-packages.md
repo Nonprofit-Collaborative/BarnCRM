@@ -1,19 +1,26 @@
 # Moving a Pilot to the Managed Packages
 
-> **Not for production orgs:** BarnCRM is in Beta. We do not recommend installing Beta versions in a production Salesforce org. Use a sandbox, a free Developer Edition org or a scratch org. This page is for a pilot that is already installed.
+> **Not for production orgs:** BarnCRM is in Beta. We do not recommend installing Beta versions in a production Salesforce org. Use a sandbox, a free Developer Edition org or a scratch org. This page is for a test org that already has BarnCRM.
 
 ## 1. What It Does
 
-Organizations that piloted BarnCRM before its AppExchange listing run an early edition of
-the packages (unlocked packages). Salesforce has no way to switch an installed package to the
-listed edition (managed packages), so the move is: copy your BarnCRM records off the org,
-remove the early packages, install the listed ones, and load your records back. This page is
-that procedure, step by step, and the migration kit in the BarnCRM repository does the copying
-and the loading for you.
+BarnCRM's packages are second-generation managed packages, published as Beta versions for test
+orgs; BarnCRM is not listed on AppExchange yet. Each version and its install link are on the
+[Versions](../versions.md) page. Two kinds of org cannot simply install the version they want:
 
-You do this once. It takes an afternoon on a test copy of your org, then the same afternoon on
-the real one. People, households and organizations themselves are never removed: only what
-BarnCRM added to them, and BarnCRM's own records, are copied off and put back.
+- **An org with BarnCRM installed from source** ([Installing BarnCRM](installing.md)).
+  Salesforce has no way to turn installed source into a package.
+- **An org with a Beta version installed.** A Beta cannot be upgraded to a later Beta, and
+  uninstalling it deletes BarnCRM's records in that org.
+
+So the move is: copy your BarnCRM records off the org, remove the BarnCRM you have, install the
+packages you are moving to, and load your records back. This page is that procedure, step by
+step, and the migration kit in the BarnCRM repository does the copying and the loading for you.
+In the steps, the "pilot" is the BarnCRM you have now.
+
+It takes an afternoon on a test copy of your org, then the same afternoon on the org you are
+moving. People, households and organizations themselves are never removed: only what BarnCRM
+added to them, and BarnCRM's own records, are copied off and put back.
 
 ## 2. How to Turn It On
 
@@ -29,11 +36,11 @@ whole procedure. Whoever runs it needs:
    `git checkout` the release tag named in the release notes of the release you are moving to).
 3. A Salesforce user in your org with the System Administrator profile and the **BarnCRM Admin**
    role (from the **Access** page).
-4. From the same release notes: the installation identifiers (they start `04t`) of the managed
-   packages, and the namespace they use. If your pilot packages also used a namespace, its name
-   too; you can read it in Setup, **Installed Packages**.
+4. From the [Versions](../versions.md) page: the installation identifiers (they start `04t`) of
+   the packages you are moving to, and the namespace they use. If the BarnCRM you have now uses
+   a namespace, its name too; you can read it in Setup, **Installed Packages**.
 5. A full copy sandbox of your org (or a partial copy holding every BarnCRM record) for the
-   rehearsal. Do every step below there first. Do not run it on your real org until the
+   rehearsal. Do every step below there first. Do not run it on the org you are moving until the
    rehearsal's check step (step 12) reports no differences.
 
 ## 3. A Five-Minute Walkthrough
@@ -42,9 +49,9 @@ The steps below are the whole move. On a sandbox with the sample data, steps 6 t
 about five minutes; on a real org, the export and the reload take longer, a few minutes for
 every 10,000 records. The rehearsal tells you the real time.
 
-In the commands, `pilot` is the name you give your org when you log in, `<ns>` is the managed
-packages' namespace, and `<old-ns>` is the pilot packages' namespace (leave the flag out if they
-had none).
+In the commands, `pilot` is the name you give your org when you log in, `<ns>` is the namespace
+of the packages you are moving to, and `<old-ns>` is the namespace of the BarnCRM you have now
+(leave the flag out if it has none).
 
 1. **Tell everyone.** Pick a quiet day. From step 8 until step 15, nobody should create or
    change BarnCRM records: anything they do in between is lost.
@@ -72,13 +79,13 @@ had none).
    It writes one file per kind of record into the `pilot-export` folder and prints a count for
    each. The folder holds every person's details: keep it on an encrypted disk, never email it,
    and delete it at step 16.
-8. **Remove the pilot packages**, last installed first: any other module, then BarnCRM
+8. **Remove the BarnCRM packages you have**, last installed first: any other module, then BarnCRM
    Nonprofit, then Core. In Setup, **Installed Packages**, click **Uninstall** beside each one, or
    run `sf package uninstall --package <04t of that package> --target-org pilot --wait 30`
    (`sf package installed list --target-org pilot` shows the identifiers). If Salesforce refuses
    because one of your own reports, flows or fields uses a BarnCRM component, it lists them:
    note each one, delete it (after saving a copy if you need it), and try again.
-9. **Install the managed packages**, Core first, then BarnCRM Nonprofit, then any other
+9. **Install the packages you are moving to**, Core first, then BarnCRM Nonprofit, then any other
    module:
    `sf package install --package <04t> --target-org pilot --security-type AdminsOnly --wait 30`.
    `AdminsOnly` is **Install for Admins Only** on Salesforce's install screen; always choose it.
