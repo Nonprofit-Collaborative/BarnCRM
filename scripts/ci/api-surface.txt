@@ -14,8 +14,6 @@ admindata/FieldUtilizationCleanup.cls | public FieldUtilizationCleanup()
 admindata/FieldUtilizationCleanup.cls | public class FieldUtilizationCleanup
 admindata/FuzzyPairing.cls | public FuzzyPairing()
 admindata/FuzzyPairing.cls | public class FuzzyPairing
-admindata/MigrationPostInstall.cls | public MigrationPostInstall()
-admindata/MigrationPostInstall.cls | public class MigrationPostInstall
 admindata/NpcHouseholdSource.cls | public List<Map<String,Object>> rows(String,List<Map<String,Object>>)
 admindata/NpcHouseholdSource.cls | public MigrationCheck verify(String)
 admindata/NpcHouseholdSource.cls | public NpcHouseholdSource()
@@ -24,8 +22,6 @@ admindata/OrgOptimizerHealthCheckExtension.cls | public OrgOptimizerHealthCheckE
 admindata/OrgOptimizerHealthCheckExtension.cls | public class OrgOptimizerHealthCheckExtension
 admindata/OrgOptimizerPostInstall.cls | public OrgOptimizerPostInstall()
 admindata/OrgOptimizerPostInstall.cls | public class OrgOptimizerPostInstall
-admindata/ReportingPostInstall.cls | public ReportingPostInstall()
-admindata/ReportingPostInstall.cls | public class ReportingPostInstall
 connector/ConnectorApplyMapAction.cls | global Id recordId
 connector/ConnectorApplyMapAction.cls | global Id sourceRecordId
 connector/ConnectorApplyMapAction.cls | global Id targetRecordId
@@ -776,6 +772,7 @@ core/ModuleSetups.cls | public class ModuleSetups
 core/ModuleSetups.cls | public static Set<String> ran()
 core/ModuleSetups.cls | public static final String CORE
 core/ModuleSetups.cls | public static void markRan(String)
+core/ModuleSetups.cls | public static void runDefault(String,Id)
 core/NameSearch.cls | public class NameSearch
 core/NameSearch.cls | public static List<List<SObject>> find(String,String)
 core/NameSearch.cls | public static String prefixTerm(String)
@@ -1313,8 +1310,6 @@ forms/FormsPostInstall.cls | public class FormsPostInstall
 forms/PortalApi.cls | global class PortalApi
 forms/PortalApi.cls | global static void doGet()
 forms/PortalApi.cls | global static void doPost()
-forms/PortalPostInstall.cls | public PortalPostInstall()
-forms/PortalPostInstall.cls | public class PortalPostInstall
 forms/PortalSessionCleanup.cls | public PortalSessionCleanup()
 forms/PortalSessionCleanup.cls | public class PortalSessionCleanup
 memberships/EssentialsMigrationKit.cls | public EssentialsMigrationKit()
