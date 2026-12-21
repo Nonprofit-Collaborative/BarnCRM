@@ -97,7 +97,7 @@ Open **BarnCRM Settings**, **Payments**:
 |---|---|---|
 | Processor | Stripe | The processor used when a module does not choose one. |
 | Mode | Test | **Test** uses your processor's test keys and takes no real money. Switch to **Live** only after a test payment worked end to end. |
-| Default currency | USD | The three-letter currency used when a module does not name one. |
+| Default currency | USD | The three-letter currency used when a module does not name one. Amounts are charged in the processor's own units: whole amounts where it takes no decimals (JPY and KRW at both, ISK at Stripe, HUF and TWD at PayPal), cents elsewhere. A three-decimal currency (BHD, IQD, JOD, KWD, LYD, OMR, TND) is refused, and no checkout starts. |
 | Charge recurring payments automatically | Off | When on, a donor who pays a recurring gift online sets up automatic payments: the processor saves the card and charges it each period, and the donor can update the card from the donor portal. See [Automatic Recurring Payments](#automatic-recurring-payments). |
 | Days to keep processor messages | 365 | How many days a processed payment event is kept before the nightly Record Cleanup deletes it. Anything from 30 to 3650. See [Payment Events Kept](#payment-events-kept). |
 
@@ -336,6 +336,8 @@ How another module starts a checkout and hears about status changes is in the
   on the Access page.
 - **Processing not scheduled, or scheduled by a user who was then deactivated**: payments stay
   Pending. Org Checkup reports both.
+- **A three-decimal currency** (BHD, IQD, JOD, KWD, LYD, OMR, TND): the checkout is refused with
+  a message naming the currency, and nothing is recorded. Choose another currency.
 - **Refunding in BarnCRM**: there is no refund button; refund in the processor's dashboard.
   For a Fundraising gift, the refund is then recorded on the gift as a negative gift
   ([Refunds](refunds.md)).

@@ -23,26 +23,42 @@ public with sharing class PaymentService {
 	@TestVisible
 	private static final Integer ABANDONED_DAYS = 2;
 	private static final String CONTEXT = 'PaymentService';
-	/** Currencies with no minor unit, at both processors. */
+	/** Stripe's zero-decimal currencies: its amounts are whole units, with no minor unit. */
 	private static final Set<String> NO_DECIMALS = new Set<String>{
 		'BIF',
 		'CLP',
 		'DJF',
 		'GNF',
-		'HUF',
 		'JPY',
 		'KMF',
 		'KRW',
 		'MGA',
 		'PYG',
 		'RWF',
-		'TWD',
 		'UGX',
 		'VND',
 		'VUV',
 		'XAF',
 		'XOF',
 		'XPF'
+	};
+	/**
+	 * Charged in whole units only, though the processor's format has two decimals: at Stripe ISK
+	 * (sent in hundredths, always 00), at PayPal HUF and TWD (PayPal refuses their decimals).
+	 */
+	private static final Map<String, Set<String>> WHOLE_ONLY = new Map<String, Set<String>>{
+		STRIPE => new Set<String>{ 'ISK' },
+		PAYPAL => new Set<String>{ 'HUF', 'TWD' }
+	};
+	/** Three-decimal currencies: refused, since the amounts here carry at most two decimals. */
+	private static final Set<String> THREE_DECIMALS = new Set<String>{
+		'BHD',
+		'IQD',
+		'JOD',
+		'KWD',
+		'LYD',
+		'OMR',
+		'TND'
 	};
 
 	/** What a processor said about one payment; a null field means no news about it. */
@@ -245,6 +261,10 @@ public with sharing class PaymentService {
 		if (!Pattern.matches('[A-Z]{3}', currencyCode)) {
 			throw problem(BarnHelp.text('Payments', 'Payments_Error_BadCurrency'));
 		}
+		Integer places = decimals(processor, currencyCode);
+		if (places == null) {
+			throw problem(BarnHelp.text('Payments', 'Payments_Error_ThreeDecimals', new List<Object>{ currencyCode }));
+		}
 		if (!isReady(processor)) {
 			throw problem(BarnHelp.text('Payments', 'Payments_Error_NotReady', new List<Object>{ processor }));
 		}
@@ -252,7 +272,7 @@ public with sharing class PaymentService {
 			Status__c = PENDING,
 			Processor__c = processor,
 			Mode__c = mode(),
-			Amount__c = amount.setScale(NO_DECIMALS.contains(currencyCode) ? 0 : 2),
+			Amount__c = amount.setScale(places),
 			Amount_Refunded__c = 0,
 			Currency_Code__c = currencyCode,
 			Description__c = description.abbreviate(255),
@@ -309,9 +329,22 @@ public with sharing class PaymentService {
 		}
 	}
 
-	/** The amount in the processor's smallest unit (cents), and back. */
+	/**
+	 * The decimal places a payment in the currency is charged with at the processor: 0 or 2, or
+	 * null for a three-decimal currency, which is refused.
+	 */
+	public static Integer decimals(String processor, String currencyCode) {
+		String code = currencyCode?.toUpperCase() ?? '';
+		if (THREE_DECIMALS.contains(code)) {
+			return null;
+		}
+		Set<String> wholeOnly = WHOLE_ONLY.get(processor) ?? new Set<String>();
+		return NO_DECIMALS.contains(code) || wholeOnly.contains(code) ? 0 : 2;
+	}
+
+	/** The amount in Stripe's smallest unit (cents; whole units for a zero-decimal currency), and back. */
 	public static Long minorUnits(Decimal amount, String currencyCode) {
-		return (amount * (NO_DECIMALS.contains(currencyCode) ? 1 : 100)).setScale(0).longValue();
+		return (amount * (NO_DECIMALS.contains(currencyCode?.toUpperCase()) ? 1 : 100)).setScale(0).longValue();
 	}
 
 	public static Decimal fromMinorUnits(Object units, String currencyCode) {
@@ -319,13 +352,7 @@ public with sharing class PaymentService {
 			return null;
 		}
 		Decimal value = Decimal.valueOf(String.valueOf(units));
-		return NO_DECIMALS.contains(currencyCode == null ? '' : currencyCode.toUpperCase())
-			? value
-			: value.divide(100, 2);
-	}
-
-	public static Boolean noDecimals(String currencyCode) {
-		return NO_DECIMALS.contains(currencyCode);
+		return NO_DECIMALS.contains(currencyCode?.toUpperCase()) ? value : value.divide(100, 2);
 	}
 
 	// ---- Applying processor events ----

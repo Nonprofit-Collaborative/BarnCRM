@@ -229,8 +229,9 @@ public with sharing class PaymentStripe {
 		}
 		switch on type {
 			when 'invoice.paid' {
-				// Newer API versions put no payment intent on the invoice: its own id stands in.
-				change.processorPaymentId = text(obj.get('payment_intent')) ?? text(obj.get('id'));
+				// The payment intent, which a refund (charge.refunded) names; the invoice's own id
+				// stands in when nothing was charged through Stripe.
+				change.processorPaymentId = invoicePaymentIntent(obj) ?? text(obj.get('id'));
 				change.amount = PaymentService.fromMinorUnits(obj.get('amount_paid'), text(obj.get('currency')));
 				change.status = PaymentService.PAID;
 				change.paidAt = eventTime;
@@ -279,6 +280,58 @@ public with sharing class PaymentStripe {
 		}
 		outcome.change = change;
 		return outcome;
+	}
+
+	/**
+	 * The payment intent that paid an invoice, or null when none did (nothing charged, or paid
+	 * outside Stripe). Older API versions name it on the invoice (`payment_intent`). Newer ones
+	 * drop that field and list the invoice's payments instead, a property events do not include,
+	 * so it is read with `GET /v1/invoice_payments` (one callout, before any write). Stripe busy or
+	 * down (429, 5xx) throws a CalloutException, so the event is read again on the next run.
+	 */
+	@TestVisible
+	private static String invoicePaymentIntent(Map<String, Object> invoice) {
+		if (invoice.containsKey('payment_intent')) {
+			return idOf(invoice.get('payment_intent'));
+		}
+		Object paid = invoice.get('amount_paid');
+		String invoiceId = text(invoice.get('id'));
+		if (
+			invoiceId == null ||
+			!(paid instanceof Integer || paid instanceof Long) ||
+			Long.valueOf(String.valueOf(paid)) <= 0
+		) {
+			return null;
+		}
+		Map<String, Object> payments = mapOf(invoice.get('payments'));
+		if (!(payments.get('data') instanceof List<Object>)) {
+			HttpResponse response = new Http()
+				.send(
+					request('GET', 'invoice_payments?status=paid&invoice=' + EncodingUtil.urlEncode(invoiceId, 'UTF-8'))
+				);
+			Integer code = response.getStatusCode();
+			payments = parse(response.getBody());
+			if (code == 429 || code >= 500) {
+				throw new CalloutException('Stripe answered ' + code + ': ' + errorOf(payments));
+			}
+		}
+		for (
+			Object item : payments.get('data') instanceof List<Object>
+				? (List<Object>) payments.get('data')
+				: new List<Object>()
+		) {
+			Map<String, Object> one = mapOf(item);
+			Map<String, Object> payment = mapOf(one.get('payment'));
+			if (one.get('status') == 'paid' && payment.get('type') == 'payment_intent') {
+				return idOf(payment.get('payment_intent'));
+			}
+		}
+		return null;
+	}
+
+	/** An id given as itself or as its expanded object. */
+	private static String idOf(Object value) {
+		return value instanceof Map<String, Object> ? text(mapOf(value).get('id')) : text(value);
 	}
 
 	/**
