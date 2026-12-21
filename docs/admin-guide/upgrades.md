@@ -9,6 +9,11 @@ install is upgraded a different way, described in
 
 ## How Versions Are Delivered
 
+> **A Beta cannot be upgraded to a later Beta.** Salesforce does not allow it. To take a newer
+> Beta, uninstall the package, which deletes BarnCRM's records, and install the newer Beta. Use
+> Betas only in test orgs (a sandbox, a scratch org or a Developer Edition org) whose data you
+> can lose. The rest of this page describes upgrades between released versions.
+
 - **You install upgrades yourself.** Each version is installed from its install link, listed on
   the [Versions](../versions.md) page. Install it in a sandbox first, look around, then install
   it in production when you are ready. Choose **Install for Admins Only**, as for the first

@@ -77,8 +77,7 @@ Create a meeting from the **Board Meetings** tab, then on its page:
    the motion is marked "Closed without quorum".
 
 Open action items from earlier meetings are listed on each later meeting until someone marks
-them Done. To find a time before scheduling, leave Start blank, fill in up to three Poll Times
-and press **Send Poll**; then press **Choose This Time** on the time that suits most people.
+them Done.
 
 ## Data Protection
 

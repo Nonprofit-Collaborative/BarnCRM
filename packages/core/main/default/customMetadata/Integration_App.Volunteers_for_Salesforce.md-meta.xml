@@ -8,6 +8,6 @@
   </values>
   <values>
     <field>Related_Module__c</field>
-    <value xsi:type="xsd:string">BarnCRM Volunteers</value>
+    <value xsi:type="xsd:string">BarnCRM Nonprofit (Volunteers)</value>
   </values>
 </CustomMetadata>

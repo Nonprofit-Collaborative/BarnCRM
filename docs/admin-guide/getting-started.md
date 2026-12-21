@@ -229,8 +229,8 @@ This is the form the "before you start" list was for. Core asks for two things:
 With the Fundraising module installed, the same form also asks for what your receipts print:
 
 - **Tax identification number** (EIN in the United States).
-- **Logo**: click **Upload logo** and choose the file. The logo appears under the button once it
-  has uploaded, so you can see what your receipts will carry.
+- **Logo**: under **Logo**, click **Upload Files** and choose the file. The logo appears under the
+  button once it has uploaded, so you can see what your receipts will carry.
 - **Signature image**: the same, for the scanned signature on receipt letters.
 - **Signer name and title**, for example `Ana Ruiz` and `Executive Director`.
 

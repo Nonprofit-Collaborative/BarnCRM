@@ -7,8 +7,7 @@ handful of people. If your organization adds staff often, or you have many users
 can let Salesforce do it for you with a **user access policy**: a rule in Salesforce Setup that
 says "every user who matches these criteria gets these permissions".
 
-BarnCRM does not ship these policies inside its packages. Salesforce can package them only in
-managed packages, BarnCRM installs as unlocked packages today, and an org's own policies can
+BarnCRM does not ship these policies inside its packages, because an org's own policies can
 be silently displaced by a shipped one (see "Things to know" below). So this page gives you
 the exact definitions instead: you create each one in Setup in a few minutes, and you choose
 when it runs.

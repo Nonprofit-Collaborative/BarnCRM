@@ -16,7 +16,7 @@
     "CorporateHub_Policy_NotAskable": "Only an Active document with Needs Acknowledgment checked can be sent for acknowledgment.",
     "CorporateHub_Policy_NotOpen": "This request is no longer open.",
     "CorporateHub_Policy_NoPermission": "You need the Manage Governance Hub permission (in Governance Hub Admin) to do this.",
-    "CorporateHub_Error_Generic": "Governance Hub could not do that. The details are in the Error Log.",
+    "CorporateHub_Error_Generic": "Governance Hub could not do that. Try again. If it happens again, ask your BarnCRM admin to check the Error Log.",
     "CorporateHub_Home_Title": "Governance Hub Home",
     "CorporateHub_Home_FirstRunHeading": "Set Up Your Board",
     "CorporateHub_Home_FirstRunMessage": "No board or committee yet. Add your board of directors, then its members' seats and its meetings. Turn on the compliance obligations you file under Compliance Obligations.",

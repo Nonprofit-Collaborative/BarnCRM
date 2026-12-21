@@ -28,7 +28,7 @@ and downloads as a spreadsheet or a page to print for a funder.
 
 ### Installing
 
-Install it from **Module Manager** (see [Module Manager](module-manager.md)). When the install
+Install it from **BarnCRM Settings**, **Modules** (see [Module Manager](module-manager.md)). When the install
 finishes, BarnCRM does four things on its own:
 
 1. Creates the switch row for the module's automation on the **Automation** page.

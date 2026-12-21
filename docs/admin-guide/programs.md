@@ -38,7 +38,7 @@ everyone with a Programs permission set (the default), or only the people who ne
 
 ## Installing
 
-Install it from **Module Manager** (see [Module Manager](module-manager.md)). When the install
+Install it from **BarnCRM Settings**, **Modules** (see [Module Manager](module-manager.md)). When the install
 finishes, BarnCRM does four things on its own:
 
 1. Creates the switch rows for the module's automations on the **Automation** page.
@@ -751,7 +751,7 @@ case note. See
 
 ## Turning It Off
 
-Turning Programs off in Module Manager stops its automations; the records stay. No Programs set
+Turning Programs off in BarnCRM Settings, Modules stops its automations; the records stay. No Programs set
 is given while it is off.
 
 ## A Five-Minute Walkthrough
