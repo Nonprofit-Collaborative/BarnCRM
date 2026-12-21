@@ -4,9 +4,14 @@
 
 ## 1. What It Does
 
-Until BarnCRM is on AppExchange, you install it from its source code with the Salesforce
-command line. This page says which Salesforce orgs it runs in, how to check yours first, how
-to install, and how to take a newer version.
+BarnCRM is published as Beta versions of second-generation managed packages, installed from
+install links ([Versions](../versions.md)). Contributors can also deploy the repository's source
+with the Salesforce command line. This page says which Salesforce orgs it runs in, how much room
+each package takes, how to install from a Beta package, how to install from source, and how to
+take a newer version.
+
+> **A Beta cannot be upgraded to a later Beta.** To take a newer Beta, uninstall the old one
+> (which deletes BarnCRM's records) and install the new one. See [Upgrades](upgrades.md).
 
 ### Supported Editions
 
@@ -22,19 +27,30 @@ to install, and how to take a newer version.
 
 ### How Much Room It Takes
 
-BarnCRM installed from source counts toward your org's limits, beside your own work.
-Salesforce does not count an AppExchange (managed) package this way, so the numbers below
-stop mattering once BarnCRM is on AppExchange.
+BarnCRM installed from source counts toward your org's limits, beside your own work. An
+installed managed package's Apex code does not count toward the org's Apex limit. The table
+lists every package's Apex code, custom labels and custom objects, so you can check which mix
+fits your org.
 
 | Package | Apex code (characters) | Custom labels | Custom objects and settings |
 |---|---|---|---|
-| Core (with Rollup Builder and Payments) | 2,332,262 | 1,419 | 39 |
-| Nonprofit (Fundraising, Volunteers, Programs, Logic Model Builder, Grants and Grantmaking) | 1,373,878 | 727 | 67 |
-| **These two** | **3,706,140** | **2,146** | **106** |
+| Core (with Rollup Builder and Payments) | 2,344,947 | 1,223 | 39 |
+| Nonprofit (Fundraising, Volunteers, Programs, Logic Model Builder, Grants and Grantmaking) | 1,333,661 | 722 | 61 |
+| Forms and Portals | 137,768 | 29 | 7 |
+| Events | 178,760 | 43 | 20 |
+| Memberships | 38,664 | 0 | 2 |
+| Projects | 113,100 | 0 | 16 |
+| Integration Builder | 271,463 | 0 | 3 |
+| Admin and Data Management | 363,820 | 179 | 3 |
+| **All eight** | **4,782,183** | **2,196** | **151** |
 | **Org limit** | 6,000,000 (can be raised) | 5,000 | 200 Enterprise, 2,000 Unlimited, 400 Developer |
 
+A Lightning Platform Plus license allows 110 custom objects per user (per Salesforce's public
+pricing page). Add up the objects of the packages you plan to install, from the table, to see
+which mix fits the licenses your staff hold.
+
 BarnCRM Nonprofit is one package and installs every area in it together. Apex is counted as the
-org counts it (comments and tests left out). Measured 2026-12-06. The install pre-check below
+org counts it (comments and tests left out). Measured 2026-12-21. The install pre-check below
 measures the release you are installing, against your org.
 
 **BarnCRM Admin and Data Management** is optional and needs Core only: the Org Optimizer page
@@ -42,8 +58,7 @@ and every section on it (Data Quality, Field Usage, Access Explorer and the rest
 Archive and Backup tab (Backup Sets, Archive Rules, Archived Records), the
 Advanced Duplicates tab (similar-name pairing, Auto-Merge, Merge Records), Advanced Reporting,
 and the Migration Assistant with the NPSP and Nonprofit Cloud household
-tools. It is about 340,000 characters of Apex (comments left out), 63 custom labels and two
-custom objects (the saved field usage counts and the archive big object). Without it there is
+tools. Without it there is
 no Org Optimizer tab, no Archive and Backup tab, no Advanced Duplicates tab,
 no Advanced Reporting and no Migration Assistant; the rest of BarnCRM
 works as before (see [Org Optimizer](org-optimizer.md#2-where-it-comes-from)).
@@ -56,7 +71,60 @@ look.
 
 ## 2. How to Turn It On
 
-This is done from a computer's command line. You need:
+There are two ways: from a Beta package (for administrators trying BarnCRM) and from the
+repository's source (for contributors).
+
+### From a Beta Package
+
+Each BarnCRM package is published as a Beta version of a second-generation managed package. Its
+install link is on [Versions](../versions.md).
+
+> **A Beta cannot be upgraded to a later Beta.** Salesforce does not allow it. To move to a newer
+> Beta, uninstall the package, which deletes BarnCRM's records, and install the newer Beta. Use a
+> sandbox, a scratch org or a Developer Edition org, and treat the data in it as disposable.
+
+1. **Turn on the Apex setting first.** In Setup, search for **Apex Settings**, check **Deploy
+   Metadata from Non-Certified Package Versions via Apex** and save. BarnCRM saves every setting
+   as a small metadata deployment, and Salesforce accepts those from a Beta only after you allow
+   them once. If you install first, BarnCRM runs on its defaults and every save on BarnCRM
+   Settings says it was refused; turn the setting on, then choose **Finish Setup** on Org
+   Checkup's **Setup never ran for** finding.
+2. **Install Core first.** Open the Core install link on [Versions](../versions.md). Every other
+   package depends on Core, so Core goes in before any of them; the rest can follow in any order
+   (BarnCRM Nonprofit, Forms and Portals, Events, Memberships, Projects, Integration Builder,
+   Admin and Data Management). Install only the ones you will use.
+3. **Choose Install for Admins Only** on each install (see
+   [Installing a BarnCRM Package](#installing-a-barncrm-package)).
+4. **Finish setup.** Open the BarnCRM app and follow [Getting Started](getting-started.md); its
+   first step, **Turn On BarnCRM**, also schedules BarnCRM's nightly run. If anything did not
+   finish, **Org Checkup** names it and **Finish Setup** runs it
+   ([Org Checkup](health-check.md)).
+
+The footprint table above lists what each package adds, so you can check that the mix you want
+fits your org before you install.
+
+### Installing a BarnCRM Package
+
+When you install any BarnCRM package (Core or a module) from its install link, Salesforce asks
+who to install it for. **Choose Install for Admins Only.** **Install for All Users** gives every
+profile, Standard User included, every BarnCRM custom permission the package ships, such as
+Manage BarnCRM Settings, Erase People and Bulk Delete Records, which would make every user a
+BarnCRM administrator. BarnCRM gives people access through its roles and permission sets, on
+the **Access** page of BarnCRM Settings, never through profiles.
+
+As a safety net, **Finish Setup** takes BarnCRM's custom permissions off every profile except
+System Administrator (an install cannot, because it runs as the install user). Org Checkup
+reports any profile that holds one later, such as after a module installed for all users
+(**BarnCRM Permissions on Profiles**, with a **Remove From Profiles** fix; see
+[Org Checkup](health-check.md)). So if you have put a BarnCRM permission on another profile
+yourself, Finish Setup or that fix removes it: give it through a BarnCRM role or a permission set
+instead.
+
+### From Source (for Contributors)
+
+Contributors can instead deploy the repository's source to a scratch org or sandbox. This is done
+from a computer's command line. A source install counts toward your org's limits as described
+above, and cannot be upgraded in place to a package install. You need:
 
 1. The Salesforce CLI (`sf`, version 2) and Python 3.9 or later.
 2. The BarnCRM repository at the release you are installing (`git clone`, then `git checkout`
@@ -186,30 +254,12 @@ BarnCRM's jobs in Setup, **Scheduled Jobs**, and deploy again. Then run Core's s
 and use the fix on Org Checkup's **Nightly Jobs Are Not Scheduled** finding (see
 [Org Checkup](health-check.md)) to schedule them again. `deploy-packages.sh` does this for you.
 
-### Moving to AppExchange Later
+### Moving to the Managed Packages Later
 
-A source install cannot be upgraded in place to BarnCRM's AppExchange (managed) packages when
-they exist: Salesforce has no way to turn installed source into a package. The move is the one
+A source install cannot be upgraded in place to BarnCRM's managed packages: Salesforce has no way to turn installed source into a package. The move is the one
 on [Moving a Pilot to the Managed Packages](moving-to-managed-packages.md): copy BarnCRM's
 records off, remove the source install, install the packages and load the records back. Plan
 for it before you put real data in.
-
-### Installing a BarnCRM Package
-
-When you install any BarnCRM package (Core or a module) from its install link, Salesforce asks
-who to install it for. **Choose Install for Admins Only.** **Install for All Users** gives every
-profile, Standard User included, every BarnCRM custom permission the package ships, such as
-Manage BarnCRM Settings, Erase People and Bulk Delete Records, which would make every user a
-BarnCRM administrator. BarnCRM gives people access through its roles and permission sets, on
-the **Access** page of BarnCRM Settings, never through profiles.
-
-As a safety net, **Finish Setup** takes BarnCRM's custom permissions off every profile except
-System Administrator (an install cannot, because it runs as the install user). Org Checkup
-reports any profile that holds one later, such as after a module installed for all users
-(**BarnCRM Permissions on Profiles**, with a **Remove From Profiles** fix; see
-[Org Checkup](health-check.md)). So if you have put a BarnCRM permission on another profile
-yourself, Finish Setup or that fix removes it: give it through a BarnCRM role or a permission set
-instead.
 
 ## 3. A Five-Minute Walkthrough
 

@@ -44,7 +44,7 @@
     "Volunteers_Nudges_Subject": "Can you help? Volunteers still needed: {0}",
     "Volunteers_Schedule_Preview": "{0} shifts will be created through {1}.",
     "Volunteers_Schedule_PreviewOne": "1 shift will be created through {0}.",
-    "Volunteers_Schedule_TurnedOff": "Volunteers is turned off in Module Manager, so no shifts are created.",
+    "Volunteers_Schedule_TurnedOff": "Volunteers is turned off in BarnCRM Settings, Modules, so no shifts are created.",
     "Volunteers_ScheduleForm_BadDates": "Choose a start date, and an end date on or after it, to see how many shifts this schedule makes.",
     "Volunteers_ScheduleForm_Holds": "With these settings the schedule has {0} shifts from today through {1}.",
     "Volunteers_ScheduleForm_HoldsOne": "With these settings the schedule has 1 shift from today through {0}.",

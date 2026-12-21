@@ -831,9 +831,9 @@ administrators to clone a shipped component rather than edit it.
 
 ### Creating Package Versions
 
-BarnCRM ships as 2GP managed packages under the namespace `barn`, registered in a Partner
-Developer Edition org linked to the Dev Hub. Until it is set, `namespace` stays empty in
-`sfdx-project.json` and no package or version is created. The rest of `sfdx-project.json` is ready:
+BarnCRM ships as 2GP managed packages. This public repository keeps `namespace` empty in
+`sfdx-project.json`, so it never creates a package version itself; package versions are built from
+a separate build copy that sets the namespace. The rest of `sfdx-project.json` is shared by both:
 
 - **Version numbers.** Every package starts at `1.0.0.NEXT` (`versionName` `v1.0`); a package moves
   to its own number once it ships a change the others do not.

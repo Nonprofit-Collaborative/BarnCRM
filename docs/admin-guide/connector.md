@@ -262,7 +262,7 @@ or key.
 recipe never published (404, nothing kept); a body over 131,072 characters (413); a body that is
 neither JSON nor form fields (415, or 400 when unreadable); a post past the hourly cap (429). A
 Paused recipe still keeps posts, up to its cap, and runs them when you select **Resume**. While
-BarnCRM Integration Builder is turned off in the Module Manager, every post is answered 404 and
+BarnCRM Integration Builder is turned off in BarnCRM Settings, Modules, every post is answered 404 and
 nothing is kept; the app's own retries decide whether it is sent again.
 
 **Keep a stolen token from doing harm.** Anyone with the token can post data, so a post is

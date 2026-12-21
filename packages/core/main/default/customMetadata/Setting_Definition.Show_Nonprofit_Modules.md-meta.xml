@@ -24,7 +24,7 @@
   </values>
   <values>
     <field>Description__c</field>
-    <value xsi:type="xsd:string">Whether the modules only the Nonprofit Edition offers are listed while they are not installed in the Module Manager. Asked in Getting Started and changed with the Module Manager's Show Nonprofit Modules checkbox. It installs, removes and turns off nothing.</value>
+    <value xsi:type="xsd:string">Whether the modules only the Nonprofit Edition offers are listed while they are not installed in BarnCRM Settings, Modules. Asked in Getting Started and changed with the Show Nonprofit Modules checkbox under Modules. It installs, removes and turns off nothing.</value>
   </values>
   <values>
     <field>Sort_Order__c</field>

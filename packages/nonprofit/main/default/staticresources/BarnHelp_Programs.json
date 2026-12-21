@@ -125,7 +125,7 @@
     "Programs_SessionSchedule_PreviewOne": "1 session will be created through {0}.",
     "Programs_SessionSchedule_RemoveConfirm": "Remove this schedule's sessions after today that are still Scheduled and have no attendance? Held, cancelled and attended sessions stay. An active schedule then creates the removed days again from its current days and times.",
     "Programs_SessionSchedule_Removed": "Sessions removed: {0}.",
-    "Programs_SessionSchedule_TurnedOff": "Programs is turned off in Module Manager, so no sessions are created.",
+    "Programs_SessionSchedule_TurnedOff": "Programs is turned off in BarnCRM Settings, Modules, so no sessions are created.",
     "Programs_SessionSchedule_UpToDate": "Every session is created through {0}. BarnCRM adds more each night.",
     "Programs_Session_CancelledNoAttendance": "This session was cancelled, so it takes no attendance. Change its status first if it did take place.",
     "Programs_Session_NotFound": "This session can't be found, or you don't have access to it.",
