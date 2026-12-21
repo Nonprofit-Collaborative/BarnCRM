@@ -178,6 +178,10 @@ if [[ "$SHAPE" == "person-accounts" || "$SHAPE" == "nonprofit-cloud" ]]; then
   scripts/org/grant-person-record-type.sh "$ALIAS"
 fi
 
+# The browser workflow tests and the scale test create households through the API, which
+# needs the Household record type that no BarnCRM permission set gives (test orgs only).
+scripts/org/grant-household-record-type.sh "$ALIAS"
+
 # PLATFORM-ONLY VERIFICATION
 #
 # Scratch orgs always provision Sales Cloud objects regardless of the requested edition or
