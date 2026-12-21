@@ -88,7 +88,7 @@ For every script on this page:
 | 1 | In **BarnCRM Settings**, **Fundraising**, select **Open Fundraising Settings**, then on the **Receipts and Letters** tab the **Year End Statements** tab. | **Year-end statement tax year** shows last year. The runs table, or the **No Statement Runs Yet** empty state. |
 | 2 | Select **Generate**. | A success notice above the tabs: "Year end statements are being generated. Click Refresh to see the run's progress below." |
 | 3 | Select **Refresh** until the run's **Status** badge stops changing (Queued, then Running, then Completed in green). | One row for last year with **Donors** and **Issued** above zero and **Errors** 0. |
-| 4 | Open the **Receipts** tab in the BarnCRM Fundraising app, list view **Year End Statements**. Open one record. | **Type** Consolidated statement, **Statement Year** last year, **Status** Issued, a **Total Amount**, and no **Gift**. |
+| 4 | Open the **Receipts** tab in the BarnCRM Fundraising app, list view **Year End Statements**. Open one record. | **Type** Consolidated statement, **Statement Year** last year, **Status** Issued, a **Total Amount**, and no **Gift**. Its **Receipt Number** is not the number of any gift receipt from that year: receipts and statements share one counter. |
 | 5 | Open the record's file. | One line per gift in that year; the total at the bottom equals the sum of the lines. |
 | 6 | Back on **Year End Statements**, select **Generate** again, then **Refresh** until it finishes. | A second row with **Issued** 0: donors who already hold a statement for the year are skipped. |
 

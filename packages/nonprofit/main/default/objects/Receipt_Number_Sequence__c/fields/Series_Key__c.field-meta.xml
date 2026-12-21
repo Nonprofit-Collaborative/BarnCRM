@@ -3,7 +3,7 @@
   <fullName>Series_Key__c</fullName>
   <externalId>true</externalId>
   <inlineHelpText>
-    Receipt type plus statement year.
+    The statement year this series numbers. Receipts and statements share it.
   </inlineHelpText>
   <label>Series Key</label>
   <length>80</length>

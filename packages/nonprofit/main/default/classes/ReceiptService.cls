@@ -33,8 +33,8 @@ public with sharing class ReceiptService {
 	 * the gift becomes locked.
 	 *
 	 * **A caller must let a failure here propagate all the way out, so the transaction rolls
-	 * back.** That is not style, it is the only thing accounting for the per gift number series:
-	 * nothing reconciles it. `ReceiptNumberSequence.reconcile` runs for the statement series from
+	 * back.** That is not style, it is the only thing accounting for per gift numbers: nothing
+	 * reconciles them. `ReceiptNumberSequence.reconcile` runs for statement numbers from
 	 * `ReceiptStatementBatch.finish` and for nothing else, and the Org Checkup finding counts
 	 * only what that pass wrote. `ReceiptController.issue` rethrows, so today the
 	 * number and the receipt stand or fall together. A future caller that catches this exception
