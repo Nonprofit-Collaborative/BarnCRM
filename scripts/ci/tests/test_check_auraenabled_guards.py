@@ -104,6 +104,25 @@ class FollowedRisks(unittest.TestCase):
         self.assertIn("bulk delete", cag.risks_of("BulkDeleteService.start(ids);"))
         self.assertEqual(cag.risks_of("String s = BulkDeleteService.OPERATION_DELETE;"), [])
 
+    def test_a_metadata_deploy_behind_a_seam_is_followed(self):
+        seam = (
+            " private static Deployer deployer = new PlatformDeployer();\n"
+            " private class PlatformDeployer implements Deployer {\n"
+            "  public Id deploy(Metadata.DeployContainer c, Metadata.DeployCallback cb) {\n"
+            "   return Metadata.Operations.enqueueDeployment(c, cb);\n  }\n }\n"
+        )
+        self.assertEqual(reached(service("deployer.deploy(container, null);", seam)), {"metadata deploy": "Svc.deploy"})
+
+    def test_invocable_rest_and_global_methods_are_entry_points(self):
+        source = (
+            "global with sharing class Api {\n"
+            " @InvocableMethod(label='Go')\n public static void act(List<Id> ids) { }\n"
+            " @HttpPost\n global static void receive() { }\n"
+            " global static void recalculate(Set<Id> ids) { }\n"
+            " public static void helper() { }\n}"
+        )
+        self.assertEqual(cag.methods(cag.strip(source))[1], {"act", "receive", "recalculate"})
+
 
 if __name__ == "__main__":
     unittest.main()
