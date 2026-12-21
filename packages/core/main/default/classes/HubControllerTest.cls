@@ -215,8 +215,8 @@ private class HubControllerTest {
 			);
 			Assert.isTrue(
 				String.isNotBlank(BarnHelp.text('Core', 'Core_HubHome_QuickLinkLogHoursLine')) &&
-				String.isNotBlank(BarnHelp.text('Core', 'Core_HubHome_QuickLinkEnrollLine')) &&
-				String.isNotBlank(BarnHelp.text('Core', 'Core_HubHome_QuickLinkLogServiceLine')),
+					String.isNotBlank(BarnHelp.text('Core', 'Core_HubHome_QuickLinkEnrollLine')) &&
+					String.isNotBlank(BarnHelp.text('Core', 'Core_HubHome_QuickLinkLogServiceLine')),
 				'The other keys have words too'
 			);
 

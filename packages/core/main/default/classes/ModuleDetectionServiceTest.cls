@@ -252,7 +252,12 @@ private class ModuleDetectionServiceTest {
 			volunteers.Package_Folder__c = 'nonprofit';
 			programs.Package_Folder__c = 'nonprofit';
 			events.Package_Folder__c = 'events';
-			ModuleDetectionService.catalogOverride = new List<BarnCRM_Module__mdt>{ giving, volunteers, programs, events };
+			ModuleDetectionService.catalogOverride = new List<BarnCRM_Module__mdt>{
+				giving,
+				volunteers,
+				programs,
+				events
+			};
 			showNonprofit(true);
 
 			Test.startTest();
@@ -261,7 +266,11 @@ private class ModuleDetectionServiceTest {
 
 			String expected = '/packaging/installPackage.apexp?p0=04t000000000002AAA';
 			Assert.areEqual(expected, byName.get('Volunteers').installUrl, 'The row that holds the Id links');
-			Assert.areEqual(expected, byName.get('Giving').installUrl, 'A row of the same package with no Id shares it');
+			Assert.areEqual(
+				expected,
+				byName.get('Giving').installUrl,
+				'A row of the same package with no Id shares it'
+			);
 			Assert.areEqual(expected, byName.get('Programs').installUrl, 'Every area of the package shares it');
 			Assert.isNull(byName.get('Events').installUrl, 'Another package with no Id still has no link');
 		}
