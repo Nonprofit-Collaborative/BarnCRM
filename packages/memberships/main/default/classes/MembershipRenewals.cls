@@ -350,17 +350,21 @@ public with sharing class MembershipRenewals implements Schedulable {
 				renewals.add(renewal);
 				continue;
 			}
-			Decimal grace = term.Level__r.Grace_Days__c == null ? 0 : term.Level__r.Grace_Days__c;
-			String status = term.End_Date__c.addDays(grace.intValue()) >= today
-				? MembershipService.GRACE
-				: MembershipService.LAPSED;
+			String status = MembershipService.statusByDates(term.End_Date__c, term.Level__r.Grace_Days__c);
 			if (status != term.Status__c) {
 				moved.add(new Membership_Term__c(Id = term.Id, Status__c = status));
 			}
 		}
-		update as system moved;
-		MembershipService.renew(renewals, true);
-		return moved.size() + renewals.size();
+		// Each term on its own: one that cannot be saved is logged with its id and the rest go on.
+		List<Database.SaveResult> saved = Database.update(moved, false, AccessLevel.SYSTEM_MODE);
+		List<Id> movedIds = new List<Id>();
+		Integer movedCount = 0;
+		for (Integer i = 0; i < saved.size(); i++) {
+			movedIds.add(moved[i].Id);
+			movedCount += saved[i].isSuccess() ? 1 : 0;
+		}
+		ErrorLogger.logFailures(saved, movedIds, CONTEXT + '.lapse', ErrorLogger.SEVERITY_ERROR);
+		return movedCount + MembershipService.renewEach(renewals, CONTEXT + '.lapse');
 	}
 
 	private static Set<String> activeCommitments(List<Membership_Term__c> terms) {

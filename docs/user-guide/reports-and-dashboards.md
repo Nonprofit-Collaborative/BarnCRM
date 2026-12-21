@@ -119,7 +119,8 @@ year.
 If your admin shows you **Explain These Totals** on the record page (it starts out shown to
 admins only):
 
-1. Open the person, household or organization and find the **Explain These Totals** card.
+1. Open the person, household or organization, find the **Explain These Totals** card and click
+   its **Explain These Totals** button.
 2. Each total is listed with its value, for example "Total Giving: 4,250", and one sentence
    saying what it counts.
 3. Read the line under it, for example "12 of the 15 records read count; 3 are left out.", and

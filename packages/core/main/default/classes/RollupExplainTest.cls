@@ -75,8 +75,9 @@ private class RollupExplainTest {
 			System.runAs(maria()) {
 				Account org = parent();
 				insert rollup;
-				RollupExplainController.Panel panel = RollupExplainController.explain(org.Id);
+				RollupExplainController.Panel panel = RollupExplainController.explain(org.Id, true);
 				System.Assert.isNull(panel.note, 'Every rollup is explained');
+				System.Assert.isTrue(panel.canCalculateNow, 'An administrator may ask for the recalculation');
 				explained = panel.totals;
 			}
 
@@ -116,11 +117,11 @@ private class RollupExplainTest {
 				Account org = parent();
 				Rollup_Definition__c betaOnly = kidCount(nameStartsWith('Beta'), true);
 				insert betaOnly;
-				filtered = RollupExplainController.explain(org.Id).totals;
+				filtered = RollupExplainController.explain(org.Id, false).totals;
 				betaOnly.Active__c = false;
 				betaOnly.Target_Filter_JSON__c = null;
 				update betaOnly;
-				off = RollupExplainController.explain(org.Id).totals;
+				off = RollupExplainController.explain(org.Id, false).totals;
 			}
 
 			System.Assert.isTrue(filtered.isEmpty(), 'Parent Org does not start with Beta');
@@ -141,11 +142,13 @@ private class RollupExplainTest {
 				org = parent(reader.Id);
 				insert kidCount(null, true);
 			}
-			List<RollupExplainController.Explanation> explained;
+			RollupExplainController.Panel panel;
 			System.runAs(reader) {
-				explained = RollupExplainController.explain(org.Id).totals;
+				panel = RollupExplainController.explain(org.Id, true);
 			}
+			List<RollupExplainController.Explanation> explained = panel.totals;
 
+			System.Assert.isFalse(panel.canCalculateNow, 'Rhea is not offered the recalculation');
 			System.Assert.areEqual(1, explained.size(), 'Rhea sees the total explained');
 			System.Assert.areEqual((2).format(), explained[0].value);
 			System.Assert.isNull(explained[0].calculatedNow, 'Only an administrator sees it');
@@ -162,7 +165,7 @@ private class RollupExplainTest {
 				Account gone = TestDataFactory.organization(new Account(Name = 'Gone Org'));
 				insert gone;
 				delete gone;
-				explained = RollupExplainController.explain(gone.Id).totals;
+				explained = RollupExplainController.explain(gone.Id, false).totals;
 			}
 
 			System.Assert.isTrue(explained.isEmpty(), 'Nothing to explain, and no error');
@@ -172,7 +175,25 @@ private class RollupExplainTest {
 	@IsTest
 	static void noRecordExplainsNothing() {
 		System.runAs(TestUsers.adminWith('Rollup_Builder_Admin')) {
-			System.Assert.isTrue(RollupExplainController.explain(null).totals.isEmpty());
+			System.Assert.isTrue(RollupExplainController.explain(null, false).totals.isEmpty());
+		}
+	}
+
+	/** Explaining without asking for the recalculation leaves out its queries and its line. */
+	@IsTest
+	static void anAdministratorGetsTheRecalculationOnlyWhenAsked() {
+		System.runAs(TestUsers.adminWith('Rollup_Builder_Admin')) {
+			RollupExplainController.Panel panel;
+			System.runAs(maria()) {
+				Account org = parent();
+				insert kidCount(null, true);
+				panel = RollupExplainController.explain(org.Id, false);
+			}
+
+			System.Assert.areEqual(1, panel.totals.size(), 'The total is explained');
+			System.Assert.areEqual((2).format(), panel.totals[0].value);
+			System.Assert.isNull(panel.totals[0].calculatedNow, 'No recalculation until asked');
+			System.Assert.isTrue(panel.canCalculateNow, 'It can still be asked for');
 		}
 	}
 
@@ -199,7 +220,7 @@ private class RollupExplainTest {
 				Account org = parent();
 				insert kidCounts(32, true);
 				Test.startTest();
-				panel = RollupExplainController.explain(org.Id);
+				panel = RollupExplainController.explain(org.Id, true);
 				used = Limits.getQueries();
 				Test.stopTest();
 			}
@@ -236,7 +257,7 @@ private class RollupExplainTest {
 				Account org = parent();
 				insert kidCounts(60, false);
 				Test.startTest();
-				panel = RollupExplainController.explain(org.Id);
+				panel = RollupExplainController.explain(org.Id, true);
 				used = Limits.getQueries();
 				Test.stopTest();
 			}

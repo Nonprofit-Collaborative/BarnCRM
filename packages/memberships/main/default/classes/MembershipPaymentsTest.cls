@@ -275,6 +275,127 @@ private class MembershipPaymentsTest {
 		}
 	}
 
+	private static Map<String, Object> paidFor(Id termId, String paymentId) {
+		return new Map<String, Object>{
+			'paymentId' => paymentId,
+			'sourceRecordId' => String.valueOf(termId),
+			'status' => 'Paid',
+			'amount' => 50,
+			'paidAt' => Datetime.now()
+		};
+	}
+
+	private static String statusOf(Id termId) {
+		return [SELECT Status__c FROM Membership_Term__c WHERE Id = :termId WITH USER_MODE].Status__c;
+	}
+
+	@IsTest
+	static void aRefundedRenewalGivesBackTheTermItRenewed() {
+		System.runAs(TestUsers.adminWith(ADMIN)) {
+			Membership_Term__c current = term('Current', 'payer@example.org');
+			Map<String, Object> payment = paidFor(current.Id, 'pay-r1');
+			MembershipPaymentListener listener = new MembershipPaymentListener();
+			listener.call('paymentChanged', payment);
+			Assert.areEqual('Renewed', statusOf(current.Id), 'The payment renewed the term');
+			payment.put('status', 'Refunded');
+			listener.call('paymentChanged', payment);
+			listener.call('paymentChanged', payment);
+			Assert.areEqual(
+				'Cancelled',
+				[SELECT Status__c FROM Membership_Term__c WHERE Payment_Id__c = 'pay-r1' WITH USER_MODE].Status__c,
+				'The refunded renewal is cancelled'
+			);
+			Assert.areEqual(
+				'Current',
+				statusOf(current.Id),
+				'Its dates have not ended, so the renewed term is current again and the member keeps a term'
+			);
+		}
+	}
+
+	@IsTest
+	static void aRefundedRenewalOfAnEndedTermLeavesItAsItsDatesGive() {
+		System.runAs(TestUsers.adminWith(ADMIN)) {
+			Membership_Term__c current = term('Current', 'payer@example.org');
+			// Ended two months ago; the level has no grace days.
+			update as user new Membership_Term__c(
+				Id = current.Id,
+				Start_Date__c = Date.today().addMonths(-14),
+				End_Date__c = Date.today().addMonths(-2)
+			);
+			Map<String, Object> payment = paidFor(current.Id, 'pay-r2');
+			MembershipPaymentListener listener = new MembershipPaymentListener();
+			listener.call('paymentChanged', payment);
+			payment.put('status', 'Refunded');
+			listener.call('paymentChanged', payment);
+			Assert.areEqual('Lapsed', statusOf(current.Id), 'Past its end and grace, the term is lapsed');
+		}
+	}
+
+	@IsTest
+	static void twoHundredPaymentsInOneNoticeRenewAndRefundInBulk() {
+		System.runAs(TestUsers.adminWith(ADMIN)) {
+			Membership_Level__c level = new Membership_Level__c(Name = 'Individual', Dues__c = 50, Term_Months__c = 12);
+			insert as user level;
+			List<Contact> members = new List<Contact>();
+			for (Integer i = 0; i < 200; i++) {
+				members.add(TestDataFactory.person(new Contact(LastName = 'Zzmem Bulk ' + i)));
+			}
+			insert as user members;
+			List<Membership_Term__c> terms = new List<Membership_Term__c>();
+			for (Contact member : members) {
+				terms.add(
+					new Membership_Term__c(
+						Level__c = level.Id,
+						Contact__c = member.Id,
+						Status__c = 'Current',
+						Start_Date__c = Date.today().addMonths(-11)
+					)
+				);
+			}
+			insert as user terms;
+			List<Object> payments = new List<Object>();
+			for (Integer i = 0; i < terms.size(); i++) {
+				payments.add(paidFor(terms[i].Id, 'bulk-' + i));
+			}
+			MembershipPaymentListener listener = new MembershipPaymentListener();
+			// Fundraising's own work is not what is counted here.
+			MembershipIncomeGifts.giftsForTest = new FakeGifts();
+
+			Test.startTest();
+			Object answered = listener.call('paymentsChanged', new Map<String, Object>{ 'payments' => payments });
+			Integer queries = Limits.getQueries();
+			Test.stopTest();
+
+			Assert.areEqual(true, answered, 'The bulk form is handled');
+			Assert.isTrue(queries < 20, 'One set of reads for every payment, not one per payment: ' + queries);
+			Assert.areEqual(
+				200,
+				[SELECT COUNT() FROM Membership_Term__c WHERE Payment_Id__c LIKE 'bulk-%' WITH USER_MODE],
+				'Each payment renewed its term'
+			);
+			for (Object one : payments) {
+				((Map<String, Object>) one).put('status', 'Refunded');
+			}
+			listener.call('paymentsChanged', new Map<String, Object>{ 'payments' => payments });
+			Assert.areEqual(
+				200,
+				[
+					SELECT COUNT()
+					FROM Membership_Term__c
+					WHERE Payment_Id__c LIKE 'bulk-%' AND Status__c = 'Cancelled'
+					WITH USER_MODE
+				],
+				'Each refund cancelled its renewal'
+			);
+			Assert.areEqual(
+				200,
+				[SELECT COUNT() FROM Membership_Term__c WHERE Id IN :terms AND Status__c = 'Current' WITH USER_MODE],
+				'Each renewed term is current again'
+			);
+		}
+	}
+
 	/** Fundraising's IncomeGifts as a test sees it: answers one gift per key. */
 	private class FakeGifts implements Callable {
 		List<Map<String, Object>> told = new List<Map<String, Object>>();

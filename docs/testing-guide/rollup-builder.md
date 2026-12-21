@@ -598,15 +598,16 @@ The **Records to count** option in step 2 is named from your org's object and fi
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | With Fundraising deployed, open **The Garcia Family** as admin. (Without Fundraising: click the gear, **Edit Page**, drag **Explain These Totals** onto the page and save.) | The **Explain These Totals** card shows in the sidebar. |
+| 1 | With Fundraising deployed, open **The Garcia Family** as admin. (Without Fundraising: click the gear, **Edit Page**, drag **Explain These Totals** onto the page and save.) | The **Explain These Totals** card shows in the sidebar with only an **Explain These Totals** button: nothing is read yet. |
+| 1a | Click **Explain These Totals** on the card. | The totals load and the button is replaced by the entries below. |
 | 2 | Read the entry for **Test Children Count**. | "Test Children Count: 1", the sentence "Number of Contacts ... shown in Test Children Count on each Account." (with its condition note), "1 of the 3 records read count; 2 are left out.", and "Last calculated ..." or "Not calculated yet." |
 | 3 | Read **Records Read for This Record**. | Harper, Luis and Diego linked: Diego **Counted**, Harper and Luis "Left out: does not meet condition 1". |
-| 4 | Read the admin line. | "For admins, recalculated now without saving: Calculated: 1. On the record now: 1." |
+| 4 | No admin line shows yet. Click **Recalculate Without Saving** under the totals, then read the admin line. | "For admins, recalculated now without saving: Calculated: 1. On the record now: 1." The button is gone. |
 | 5 | Change Luis's **Household Role** to **Child** and save, then click **Refresh** on the card. | The counts read 2 of 3 (after the instant update), and Luis is **Counted**. Change him back. |
 | 6 | Log in as the staff user and open **The Garcia Family**. | No card: it shows only to people with Manage BarnCRM Settings until you change its visibility. As admin, edit the page, remove the card's visibility filter and save; as the staff user, reload. | 
-| 6a | Read the card as the staff user. | The same entry without the admin line. |
+| 6a | Click **Explain These Totals** and read the card as the staff user. | The same entry without the admin line and with no **Recalculate Without Saving** button. |
 | 7 | Open an account no rollup fills (or switch the test rollup off and click **Refresh**). | "No BarnCRM rollup you can see fills a field on this record." |
-| 8 | As admin, open a household or organization with Fundraising's totals (and Volunteers', if installed). | The card loads with no error. Every total is explained, or the ones that fit are explained in full and a note at the end says how many more rollups are not explained. |
+| 8 | As admin, open a household or organization with Fundraising's totals (and Volunteers', if installed), and click **Explain These Totals**. | The card loads with no error. Every total is explained, or the ones that fit are explained in full and a note at the end says how many more rollups are not explained. |
 
 **Cleanup:** switch the test rollup back on if you switched it off; put the card's visibility filter back (Manage BarnCRM Settings is true), or remove the component if you added it only for this script.
 

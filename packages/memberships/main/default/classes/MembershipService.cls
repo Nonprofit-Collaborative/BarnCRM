@@ -104,11 +104,89 @@ public with sharing class MembershipService {
 	}
 
 	/**
+	 * A term's status by its dates under the lapse rules: Current through its end date (always,
+	 * when it has none), then Grace for the level's grace days, then Lapsed.
+	 */
+	public static String statusByDates(Date endDate, Decimal graceDays) {
+		Date today = today();
+		if (endDate == null || endDate >= today) {
+			return CURRENT;
+		}
+		Integer grace = graceDays == null ? 0 : graceDays.intValue();
+		return endDate.addDays(grace) >= today ? GRACE : LAPSED;
+	}
+
+	/**
 	 * A new term for each renewal, the renewed term marked Renewed. `asSystem` is true
 	 * for the nightly run and the payment listener, which act for the organization; staff renew
 	 * in user mode. Returns the new terms in the order asked.
 	 */
 	public static List<Membership_Term__c> renew(List<Renewal> requests, Boolean asSystem) {
+		List<Membership_Term__c> made = new List<Membership_Term__c>();
+		List<Membership_Term__c> closed = new List<Membership_Term__c>();
+		plan(requests, asSystem, made, closed, null, null);
+		if (asSystem) {
+			insert as system made;
+			update as system closed;
+		} else {
+			insert as user made;
+			update as user closed;
+		}
+		return made;
+	}
+
+	/**
+	 * The nightly form of `renew`, in system mode: each renewal stands alone. One that cannot be
+	 * made, or whose terms cannot be saved, is logged under `context` with its term and the rest
+	 * go on. Returns how many were made.
+	 */
+	public static Integer renewEach(List<Renewal> requests, String context) {
+		List<Membership_Term__c> made = new List<Membership_Term__c>();
+		List<Membership_Term__c> closed = new List<Membership_Term__c>();
+		List<String> messages = new List<String>();
+		List<Id> failedIds = new List<Id>();
+		plan(requests, true, made, closed, messages, failedIds);
+		List<Database.SaveResult> inserted = Database.insert(made, false, AccessLevel.SYSTEM_MODE);
+		List<Membership_Term__c> closing = new List<Membership_Term__c>();
+		List<Membership_Term__c> closingMade = new List<Membership_Term__c>();
+		for (Integer i = 0; i < inserted.size(); i++) {
+			if (inserted[i].isSuccess()) {
+				closing.add(closed[i]);
+				closingMade.add(made[i]);
+			} else {
+				messages.add(inserted[i].getErrors()[0].getMessage());
+				failedIds.add(closed[i].Id);
+			}
+		}
+		List<Database.SaveResult> updated = Database.update(closing, false, AccessLevel.SYSTEM_MODE);
+		// A renewed term that cannot be marked Renewed keeps its status, so its new term is taken
+		// back: the member never holds two current terms, and the next run tries again.
+		List<Membership_Term__c> undo = new List<Membership_Term__c>();
+		for (Integer i = 0; i < updated.size(); i++) {
+			if (!updated[i].isSuccess()) {
+				messages.add(updated[i].getErrors()[0].getMessage());
+				failedIds.add(closing[i].Id);
+				undo.add(new Membership_Term__c(Id = closingMade[i].Id));
+			}
+		}
+		Database.delete(undo, false, AccessLevel.SYSTEM_MODE);
+		ErrorLogger.logMessages(messages, failedIds, context, ErrorLogger.SEVERITY_ERROR);
+		return closing.size() - undo.size();
+	}
+
+	/**
+	 * The new term and the closed renewed term of each request, in order. With `refusals` null a
+	 * request that cannot be made throws; otherwise its message and term are added there and it
+	 * is left out.
+	 */
+	private static void plan(
+		List<Renewal> requests,
+		Boolean asSystem,
+		List<Membership_Term__c> made,
+		List<Membership_Term__c> closed,
+		List<String> refusals,
+		List<Id> refusedIds
+	) {
 		Set<Id> termIds = new Set<Id>();
 		Set<Id> levelIds = new Set<Id>();
 		for (Renewal request : requests) {
@@ -128,19 +206,20 @@ public with sharing class MembershipService {
 			levelIds.add(old.Level__c);
 		}
 		Map<Id, Membership_Level__c> levels = levels(levelIds);
-		List<Membership_Term__c> made = new List<Membership_Term__c>();
-		List<Membership_Term__c> closed = new List<Membership_Term__c>();
 		for (Renewal request : requests) {
 			Membership_Term__c old = olds.get(request.termId);
-			if (old == null) {
-				throw new MembershipException(BarnHelp.text('Memberships', 'Memberships_Error_NotFound'));
-			}
-			if (old.Status__c != CURRENT && old.Status__c != GRACE && old.Status__c != LAPSED) {
-				throw new MembershipException(BarnHelp.text('Memberships', 'Memberships_Error_CannotRenew'));
-			}
-			Membership_Level__c level = levels.get(request.levelId != null ? request.levelId : old.Level__c);
-			if (level == null) {
-				throw new MembershipException(BarnHelp.text('Memberships', 'Memberships_Error_NoLevel'));
+			Membership_Level__c level = old == null
+				? null
+				: levels.get(request.levelId != null ? request.levelId : old.Level__c);
+			String refusal = refusalOf(old, level);
+			if (refusal != null) {
+				String message = BarnHelp.text('Memberships', refusal);
+				if (refusals == null) {
+					throw new MembershipException(message);
+				}
+				refusals.add(message);
+				refusedIds.add(request.termId);
+				continue;
 			}
 			Boolean continues = old.Status__c != LAPSED && old.End_Date__c != null;
 			Date starts = continues ? old.End_Date__c.addDays(1) : (request.onDate != null ? request.onDate : today());
@@ -168,14 +247,17 @@ public with sharing class MembershipService {
 			);
 			closed.add(new Membership_Term__c(Id = old.Id, Status__c = RENEWED));
 		}
-		if (asSystem) {
-			insert as system made;
-			update as system closed;
-		} else {
-			insert as user made;
-			update as user closed;
+	}
+
+	/** The help key saying why a term cannot be renewed, or null when it can. */
+	private static String refusalOf(Membership_Term__c old, Membership_Level__c level) {
+		if (old == null) {
+			return 'Memberships_Error_NotFound';
 		}
-		return made;
+		if (old.Status__c != CURRENT && old.Status__c != GRACE && old.Status__c != LAPSED) {
+			return 'Memberships_Error_CannotRenew';
+		}
+		return level == null ? 'Memberships_Error_NoLevel' : null;
 	}
 
 	/** Levels by id, read in system mode: levels are reference data every member's term names. */

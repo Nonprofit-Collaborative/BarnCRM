@@ -597,12 +597,21 @@ private class RollupEngineTest {
 			for (Integer i = 0; i < 5000; i++) {
 				people.add(TestDataFactory.person(new Contact(LastName = 'Donor' + i, AccountId = anonymous.Id)));
 			}
-			// Household upkeep runs once per 200 people saved, 25 times in one test transaction,
-			// which is the platform's limit being tested rather than the engine's. Contact Point
-			// Sync, where installed, stays on: each 200 queues its copies.
-			AutomationControl.bypass('ContactTriggerHandler');
+			// Every automation registered on Contact would run once per 200 people saved, 25 times
+			// in one test transaction, which tests the platform's limits rather than the engine's
+			// aggregate: all of them are held while the children are saved.
+			List<String> held = new List<String>();
+			for (Automation_Registry__mdt entry : AutomationRegistrySelector.selectForObject('Contact')) {
+				held.add(entry.DeveloperName);
+			}
+			Assert.isTrue(held.contains('ContactTriggerHandler'), 'The registry names the Contact automations');
+			for (String name : held) {
+				AutomationControl.bypass(name);
+			}
 			insert people;
-			AutomationControl.clearBypass('ContactTriggerHandler');
+			for (String name : held) {
+				AutomationControl.clearBypass(name);
+			}
 			Rollup_Definition__c count = definition(
 				'Contact',
 				'AccountId',

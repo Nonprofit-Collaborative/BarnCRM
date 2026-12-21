@@ -7,7 +7,8 @@
  * Everything is read in user mode, as the person looking: the rollups (Rollup Builder User or
  * Admin gives read access), the record's fields (a total whose field they cannot read is not
  * listed), and the records counted (they see the ones they can open; the counts say so).
- * Nothing is written.
+ * Nothing is written. The card loads nothing until the person asks (Explain These Totals), and
+ * an administrator's recalculation runs only when asked for separately.
  *
  * A household or organization can have dozens of totals, so the totals share their reads:
  * rollups with the same target conditions share one answer, an administrator's recalculation
@@ -28,6 +29,9 @@ public with sharing class RollupExplainController {
 		/** How many more rollups were not explained, in plain words, or null when none. */
 		@AuraEnabled
 		public String note { get; set; }
+		/** Whether the person may ask what each total would calculate now (an administrator). */
+		@AuraEnabled
+		public Boolean canCalculateNow { get; set; }
 	}
 
 	/** One total on the record, explained. */
@@ -52,15 +56,20 @@ public with sharing class RollupExplainController {
 	}
 
 	/**
-	 * Each active rollup that fills a field of this record, explained.
+	 * Each active rollup that fills a field of this record, explained. The card asks only when
+	 * the person clicks, and asks for the recalculation (the costliest part) only on a second
+	 * click.
 	 *
 	 * @param recordId the record the page shows
+	 * @param calculateNow for an administrator, also what each rollup would calculate now
 	 */
 	@AuraEnabled
-	public static Panel explain(Id recordId) {
+	public static Panel explain(Id recordId, Boolean calculateNow) {
 		try {
 			Panel explained = new Panel();
 			explained.totals = new List<Explanation>();
+			Boolean administrator = FeatureManagement.checkPermission('Manage_BarnCRM_Settings');
+			explained.canCalculateNow = administrator;
 			if (recordId == null) {
 				return explained;
 			}
@@ -118,7 +127,7 @@ public with sharing class RollupExplainController {
 				}
 			}
 			Map<Id, RollupEngine.Preview> previews;
-			if (FeatureManagement.checkPermission('Manage_BarnCRM_Settings')) {
+			if (administrator && calculateNow == true) {
 				Integer before = filling.size();
 				previews = previewsOf(recordType, filling, recordId, (queriesLeft() - QUERY_RESERVE) / 2);
 				unexplained += before - filling.size();
