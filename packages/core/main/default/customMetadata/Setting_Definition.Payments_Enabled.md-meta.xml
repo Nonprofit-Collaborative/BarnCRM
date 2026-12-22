@@ -46,6 +46,6 @@
   </values>
   <values>
     <field>Group__c</field>
-    <value xsi:type="xsd:string">Fundraising</value>
+    <value xsi:type="xsd:string">Organization</value>
   </values>
 </CustomMetadata>

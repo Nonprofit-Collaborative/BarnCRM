@@ -54,7 +54,7 @@ through `SettingDefinitionSelector.getAllShortFields()`, which cuts long text to
 | Field | Meaning |
 |---|---|
 | `Section__c` | The page (section) on BarnCRM Settings, in title case. Any name: a new name is a new page. |
-| `Group__c` | The navigation group the page is listed under: Organization, People, Data, Fundraising, Programs or System. Blank means More. Rows of one page that set it agree. |
+| `Group__c` | The navigation group the page is listed under: Organization, People, Data, Fundraising, Programs, Activities or System. Blank means More. Rows of one page that set it agree. |
 | `Box__c` | The box (sub-section) on the page, in title case. Blank means the box titled with the page. On a page where any row names a box other than a closed box (Limits and Retention, Thresholds and Retention, Request Due Dates, Limits), every row names one. |
 | `Section_Icon__c` | The page's icon in the navigation (`utility:moneybag`). Set on one row of the page, normally its first. |
 | `Section_Order__c` | The page's place in its group, lowest first (10, 20, 30). Set on the same row as the icon. |
