@@ -306,4 +306,78 @@ private class EventApplicationsControllerTest {
 			Assert.isFalse(saved.isSuccess(), 'A new application names a person');
 		}
 	}
+
+	@IsTest
+	static void staffWhoAreNoAdministratorsReviewAndAccept() {
+		User reviewer = TestDataFactory.createUser('ReviewStaff', new List<String>{ 'BarnCRM_Staff', 'Events_Staff' });
+		System.runAs(reviewer) {
+			Event__c event = conference();
+			Speaker_Application__c talk = application(event, 'Talk', 'a@example.org');
+
+			Test.startTest();
+			EventApplicationsController.saveReview(talk.Id, 4, 'Clear', null);
+			EventApplicationsController.Applications result = EventApplicationsController.getApplications(event.Id);
+			EventApplicationsController.Decision decision = EventApplicationsController.decide(
+				talk.Id,
+				EventApplicationsController.ACCEPTED,
+				false
+			);
+			Test.stopTest();
+
+			Assert.areEqual(4, result.applications[0].myScore, 'Their score is kept');
+			Assert.isTrue(result.canReview && result.canDecide, 'Events Staff is enough');
+			Assert.areEqual(
+				decision.speakerId,
+				[SELECT Id FROM Event_Speaker__c WHERE Event__c = :event.Id WITH USER_MODE].Id,
+				'And the person becomes a speaker'
+			);
+		}
+	}
+
+	@IsTest
+	static void aReaderSeesApplicationsAndNeitherReviewsNorDecides() {
+		Event__c event;
+		Speaker_Application__c talk;
+		System.runAs(staff()) {
+			event = conference();
+			talk = application(event, 'Talk', 'a@example.org');
+		}
+		User reader = TestDataFactory.createUser(
+			'ReviewReader',
+			new List<String>{ 'BarnCRM_Read_Only', 'Events_Read_Only' }
+		);
+		EventApplicationsController.Applications result;
+		String noReview;
+		String noDecision;
+
+		Test.startTest();
+		System.runAs(reader) {
+			result = EventApplicationsController.getApplications(event.Id);
+			try {
+				EventApplicationsController.saveReview(talk.Id, 5, 'Great', null);
+			} catch (AuraHandledException refused) {
+				noReview = refused.getMessage();
+			}
+			try {
+				EventApplicationsController.decide(talk.Id, EventApplicationsController.ACCEPTED, false);
+			} catch (AuraHandledException refused) {
+				noDecision = refused.getMessage();
+			}
+		}
+		Test.stopTest();
+
+		Assert.areEqual(1, result.applications.size(), 'A reader sees the application');
+		Assert.isFalse(result.canReview || result.canDecide || result.canAdd, 'And is offered no action');
+		Assert.isTrue(String.isNotBlank(noReview), 'A review is refused in words');
+		Assert.isTrue(String.isNotBlank(noDecision), 'And so is a decision');
+		System.runAs(staff()) {
+			Assert.areEqual(
+				'Submitted',
+				[SELECT Status__c FROM Speaker_Application__c WHERE Id = :talk.Id WITH USER_MODE].Status__c,
+				'The application is as it was'
+			);
+			Assert.areEqual(0, [SELECT COUNT() FROM Speaker_Review__c WITH USER_MODE], 'No review is stored');
+			Assert.areEqual(0, [SELECT COUNT() FROM Event_Speaker__c WITH USER_MODE], 'And no speaker');
+		}
+	}
 }

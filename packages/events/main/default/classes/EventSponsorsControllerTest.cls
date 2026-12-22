@@ -192,4 +192,60 @@ private class EventSponsorsControllerTest {
 			Assert.areEqual(1, [SELECT COUNT() FROM Sponsorship_Level__c], 'The level stays');
 		}
 	}
+
+	@IsTest
+	static void staffWhoAreNoAdministratorsAddASponsor() {
+		User seller = TestDataFactory.createUser('SponsorStaff', new List<String>{ 'BarnCRM_Staff', 'Events_Staff' });
+		System.runAs(seller) {
+			Event__c event = conference('Community Dreamin');
+			Sponsorship_Level__c level = gold(event);
+			Account acme = organization('Acme Software');
+
+			Test.startTest();
+			EventSponsorsController.addSponsor(event.Id, acme.Id, level.Id);
+			EventSponsorsController.Sponsors result = EventSponsorsController.getSponsors(event.Id);
+			Test.stopTest();
+
+			Assert.isTrue(result.canAddSponsor && result.canAddLevel && result.canEdit, 'Events Staff is enough');
+			Assert.areEqual(5000, result.sponsors[0].amount, 'At the level amount');
+			Assert.areEqual(4, result.sponsors[0].deliverables.size(), 'With the level checklist');
+		}
+	}
+
+	@IsTest
+	static void aReaderSeesTheLevelsAndAddsNoSponsor() {
+		Event__c event;
+		Sponsorship_Level__c level;
+		Account acme;
+		System.runAs(staff()) {
+			event = conference('Community Dreamin');
+			level = gold(event);
+			acme = organization('Acme Software');
+		}
+		User reader = TestUsers.standardUserWith(
+			'SponsorReader',
+			new List<String>{ 'BarnCRM_Read_Only', 'Events_Read_Only' }
+		);
+		EventSponsorsController.Sponsors shown;
+		String message;
+
+		Test.startTest();
+		System.runAs(reader) {
+			shown = EventSponsorsController.getSponsors(event.Id);
+			try {
+				EventSponsorsController.addSponsor(event.Id, acme.Id, level.Id);
+			} catch (AuraHandledException refused) {
+				message = refused.getMessage();
+			}
+		}
+		Test.stopTest();
+
+		Assert.areEqual(1, shown.levels.size(), 'A reader sees the level');
+		Assert.isFalse(shown.canAddSponsor || shown.canAddLevel || shown.canEdit, 'And is offered no change');
+		Assert.isTrue(String.isNotBlank(message), 'Adding is refused in words');
+		System.runAs(staff()) {
+			Assert.areEqual(0, [SELECT COUNT() FROM Event_Sponsor__c WITH USER_MODE], 'No sponsor is stored');
+			Assert.areEqual(0, [SELECT COUNT() FROM Sponsor_Deliverable__c WITH USER_MODE], 'And no checklist');
+		}
+	}
 }

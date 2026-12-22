@@ -89,4 +89,49 @@ private class EventVolunteersControllerTest {
 			}
 		}
 	}
+
+	@IsTest
+	static void staffWhoAreNoAdministratorsPlanVolunteers() {
+		if (!EventVolunteerExtensions.isAvailable()) {
+			return;
+		}
+		User planner = TestUsers.standardUserWith(
+			'VolunteerPlanner',
+			new List<String>{ 'BarnCRM_Staff', 'Events_Staff', 'Volunteers_Staff' }
+		);
+		System.runAs(planner) {
+			Event__c event = conference();
+
+			Test.startTest();
+			String jobId = EventVolunteersController.addJob(event.Id, 'Registration Desk', 'Greet');
+			EventVolunteersController.addShift(event.Id, jobId, event.Start__c, event.End__c, 2);
+			EventVolunteersController.Volunteers result = EventVolunteersController.getVolunteers(event.Id);
+			Test.stopTest();
+
+			Assert.areEqual('Registration Desk', result.jobs[0].name, 'The job is saved');
+			Assert.areEqual(2, result.jobs[0].shifts[0].needed, 'With its shift');
+		}
+	}
+
+	@IsTest
+	static void eventsStaffWithoutVolunteersAccessAddNoJob() {
+		User staff = TestUsers.standardUserWith('EventsOnly', new List<String>{ 'BarnCRM_Staff', 'Events_Staff' });
+		System.runAs(staff) {
+			Event__c event = conference();
+			String message;
+
+			Test.startTest();
+			try {
+				EventVolunteersController.addJob(event.Id, 'Registration Desk', 'Greet');
+			} catch (AuraHandledException refused) {
+				message = refused.getMessage();
+			}
+			Integer jobs = EventVolunteersController.getVolunteers(event.Id).jobs.size();
+			Test.stopTest();
+
+			// The same answer with the Volunteers module (no access to its jobs) and without it.
+			Assert.isTrue(String.isNotBlank(message), 'Refused in words');
+			Assert.areEqual(0, jobs, 'And no job is listed');
+		}
+	}
 }

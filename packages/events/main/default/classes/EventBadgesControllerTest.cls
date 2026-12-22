@@ -111,4 +111,56 @@ private class EventBadgesControllerTest {
 			Assert.isNull(cleared.attendees[0].title, 'Cleared: no title');
 		}
 	}
+
+	private static Id galaWithOneGuest() {
+		Event__c event;
+		System.runAs(staff()) {
+			event = new Event__c(
+				Name = 'Spring Gala',
+				Status__c = 'Open',
+				Format__c = 'In Person',
+				Start__c = Datetime.now().addDays(10),
+				End__c = Datetime.now().addDays(11)
+			);
+			insert as user event;
+			EventRegistrationService.Request request = new EventRegistrationService.Request();
+			request.eventId = event.Id;
+			request.registrant = new EventPersonMatcher.PersonInput();
+			request.registrant.firstName = 'Jane';
+			request.registrant.lastName = 'Doe';
+			EventRegistrationService.register(request);
+		}
+		return event.Id;
+	}
+
+	@IsTest
+	static void anEventsReaderPrintsTheBadges() {
+		Id eventId = galaWithOneGuest();
+		User reader = TestDataFactory.createUser(
+			'BadgeReader',
+			new List<String>{ 'BarnCRM_Read_Only', 'Events_Read_Only' }
+		);
+		System.runAs(reader) {
+			Test.startTest();
+			EventBadgesController.Badges result = EventBadgesController.getBadges(eventId);
+			Test.stopTest();
+
+			Assert.areEqual(1, result.attendees.size(), 'Printing needs only read access');
+			Assert.areEqual('Jane Doe', result.attendees[0].name, 'With the name to print');
+		}
+	}
+
+	@IsTest
+	static void someoneWithoutEventsIsShownNoGuestNames() {
+		Id eventId = galaWithOneGuest();
+		System.runAs(TestUsers.standardUserWith('BadgeOutsider', new List<String>{ 'BarnCRM_Read_Only' })) {
+			String message;
+			try {
+				EventBadgesController.getBadges(eventId);
+			} catch (AuraHandledException refused) {
+				message = refused.getMessage();
+			}
+			Assert.areEqual(BarnHelp.text('Events', 'Events_Badges_LoadFailed'), message, 'Refused in plain words');
+		}
+	}
 }
