@@ -182,7 +182,7 @@ person what they can act on:
 | **New Person** button (opens the standard new contact form; the household is made automatically) | People who can create contacts |
 | **New Household** button | People who can create and edit accounts (BarnCRM makes the household for them; nobody needs the Household record type) |
 | **Getting Started** (or the **Getting Started Complete** tile once it is finished) | Administrators |
-| **Quick Links**: People, Households, Organizations and Record Finder | Everyone |
+| **Quick Links**: Contacts, Households, Organizations and Record Finder | Everyone |
 | **Import a File** quick link | Anyone who can run an import (create Import Batches) |
 | Module quick links: **Enter a Gift** (Fundraising), **Log Hours** (Volunteers), **Enroll** (Programs, for someone who can create enrollments) | Everyone, while that module is installed and turned on in the Module Manager |
 | **BarnCRM Settings** quick link | Administrators |
@@ -269,7 +269,7 @@ Admin role.
    no **Skip for Now**, because nothing runs until it is done). Skipping
    does not mark a step done: it moves the step out of the way and offers it to you again
    next time. The full walkthrough of every step is in [getting-started.md](getting-started.md).
-6. Use **Quick Links**, icon tiles, to open People, Households, Organizations, Record Finder, Import a
+6. Use **Quick Links**, icon tiles, to open Contacts, Households, Organizations, Record Finder, Import a
    File, each installed module's links (Enter a Gift, Log Hours, Enroll) or BarnCRM Settings
    without going back to the app launcher. A module link to a tab shows only to someone who
    can see that tab.

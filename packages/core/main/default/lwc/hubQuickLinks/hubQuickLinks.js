@@ -5,7 +5,7 @@ import { iconFor } from 'c/barnIcons';
 import { tabPageReference } from 'c/barnTabs';
 import HEADING from '@salesforce/label/c.Core_HubHome_QuickLinksHeading';
 import SETTINGS from '@salesforce/label/c.Core_Settings_Title';
-import PEOPLE from '@salesforce/label/c.Core_SettingsGroup_People';
+import CONTACTS from '@salesforce/label/c.Core_HubHome_QuickLinkContacts';
 import HOUSEHOLDS from '@salesforce/label/c.Core_SettingsGroup_Households';
 import ORGANIZATIONS from '@salesforce/label/c.Core_HubHome_QuickLinkOrganizations';
 import FIND from '@salesforce/label/c.Core_Find_Title';
@@ -43,7 +43,7 @@ function lineText(value) {
 
 /**
  * The places people go most from the BarnCRM home page, as icon tiles (c-barn-tool-tile),
- * opened by page reference rather than by URL: People, Households, Organizations and Find for
+ * opened by page reference rather than by URL: Contacts, Households, Organizations and Find for
  * everyone; Import a File for someone who may import; then each installed, turned-on module's
  * own links from the module catalog (Enter a Gift, Log Hours, Enroll), so Core names
  * no module; BarnCRM Settings only for people with Manage BarnCRM Settings.
@@ -72,7 +72,7 @@ export default class HubQuickLinks extends NavigationMixin(LightningElement) {
     const links = [
       {
         tab: PEOPLE_LINK,
-        label: PEOPLE,
+        label: CONTACTS,
         line: helpText('Core', 'Core_HubHome_QuickLinkPeopleLine'),
         iconName: iconFor('Contact')
       },

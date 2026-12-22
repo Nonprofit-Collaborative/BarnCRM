@@ -129,7 +129,7 @@ Open the **BarnCRM Console** app and choose **BarnCRM Home**. As a staff member 
 - **New Household**: creates a household with a placeholder name and opens it. The name is
   replaced automatically once you add a member. You see this button only if you can create
   and edit accounts.
-- **Quick Links**: icon tiles for **People**, **Households**, **Organizations** and **Record Finder**,
+- **Quick Links**: icon tiles for **Contacts**, **Households**, **Organizations** and **Record Finder**,
   plus **Import a File** if you can import, the links of each module your organization uses
   (**Enter a Gift**, **Log Hours**, **Enroll**), and **BarnCRM Settings** for administrators. Each has a one-line description and the same icon as its tab, and opens
   without going back to the App Launcher.
