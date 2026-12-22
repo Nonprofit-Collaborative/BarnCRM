@@ -45,7 +45,7 @@ takes the apps in a queued job: wait a minute and reload before checking the App
 |---|---|---|
 | 1 | Read the deploy output. | A stage "Module tabs in the BarnCRM apps" ran and succeeded. |
 | 2 | As admin, open **BarnCRM Admin Console**. | Before **Error Log**, which stays the last tab: **Rollup Builder**, **Payments Setup**, **Payment Events**, **Fundraising Settings**, then **Form Builder Home** and **Forms** and the other module admin pages. |
-| 3 | Open **BarnCRM Console**. | After **Data Manager**: **Scholarships Home**, **Award Programs**, **Award Applications**, **Awards** (they are in **BarnCRM Grants** too), then **Forms**, **Form Submissions**. No **Gifts** or **Memberships** tab: those are in their own apps. |
+| 3 | Open **BarnCRM Console**. | After **Data Manager**: **Grantmaking Home**, **Award Programs**, **Award Applications**, **Awards** (they are in **BarnCRM Grants** too), then **Forms**, **Form Submissions**. No **Gifts** or **Memberships** tab: those are in their own apps. |
 | 4 | Open **BarnCRM Console**, **Contacts**, a contact with gifts, then a gift from its related list. | The gift opens on the same record page as in **BarnCRM Fundraising**. |
 | 5 | From the App Launcher, search for "Rollup Builder". | No app is listed; the **Rollup Builder** tab is. |
 | 6 | Open **BarnCRM Settings**, **Modules**. | On the **BarnCRM Memberships** row: "Add to the module's app if they are not there, or to BarnCRM Console for a module with no app: Memberships Home, Memberships" and "Add to BarnCRM Admin Console: Membership Levels", then the App Manager steps. A module not installed lists no pages. |
@@ -225,19 +225,19 @@ a Platform-only scratch org).
 | 5 | On BarnCRM Home, find Memberships under **Modules**. | Its **Open the App** link opens **BarnCRM Members and Partners**. |
 | 6 | As staff, open the App Launcher and type `Members`. | **BarnCRM Members and Partners** is listed. |
 
-## T-APP-15: Scholarships in BarnCRM Grants
+## T-APP-15: Grantmaking in BarnCRM Grants
 
-**Purpose:** confirm Grantmaking (Scholarships and Awards) joins the Grants app after the grant pages and stays in BarnCRM Console, so Scholarships-only staff keep an app.
+**Purpose:** confirm Grantmaking (Scholarships and Awards) joins the Grants app after the grant pages and stays in BarnCRM Console, so Grantmaking-only staff keep an app.
 **Prerequisites:** admin user; staff user with Grantmaking Staff and no Grants permission set; an org with Grants and Grantmaking (Scholarships and Awards).
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As admin, open **BarnCRM Grants** and its navigation menu. | It opens on **Grants Home**, then **Contacts** and **Organizations**. After the grant pages: **Scholarships Home**, **Award Programs**, **Award Applications**, **Awards**, then **Reports**, **Dashboards** (last). No **Error Log** tab. |
+| 1 | As admin, open **BarnCRM Grants** and its navigation menu. | It opens on **Grants Home**, then **Contacts** and **Organizations**. After the grant pages: **Grantmaking Home**, **Award Programs**, **Award Applications**, **Awards**, then **Reports**, **Dashboards** (last). No **Error Log** tab. |
 | 2 | Open an award application. | It opens as a workspace tab on the application record page. |
 | 3 | Open **Dashboards**. | The Scholarships and Awards dashboard is listed. |
 | 4 | On BarnCRM Home, find Grantmaking (Scholarships and Awards) under **Modules**. | Its **Open the App** link opens **BarnCRM Grants**. |
-| 5 | Open **BarnCRM Console**. | **Scholarships Home**, **Award Programs**, **Award Applications** and **Awards** are there, after **Data Manager**. |
-| 6 | As the staff user, open the App Launcher and type `BarnCRM`. | **BarnCRM Console** is listed and has the Scholarships pages; **BarnCRM Grants** is not listed. |
+| 5 | Open **BarnCRM Console**. | **Grantmaking Home**, **Award Programs**, **Award Applications** and **Awards** are there, after **Data Manager**. |
+| 6 | As the staff user, open the App Launcher and type `BarnCRM`. | **BarnCRM Console** is listed and has the Grantmaking pages; **BarnCRM Grants** is not listed. |
 
 ## T-APP-16: Module Quick Links Keep Their Words
 

@@ -282,7 +282,7 @@ public with sharing class ScholarshipAwards {
 		return out;
 	}
 
-	/** Scheduled disbursements due in the next days, for the Scholarships Home page. */
+	/** Scheduled disbursements due in the next days, for the Grantmaking Home page. */
 	public static List<Payment> due(Integer days) {
 		return toPayments(
 			paymentRows(

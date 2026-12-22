@@ -81,7 +81,7 @@ a File**) instead; after that, **New Volunteer Job** is in its header. The modul
 
 **BarnCRM Members and Partners** opens on **Governance Hub Home** (or **Memberships Home** when
 Governance Hub is off) and holds every Governance Hub and Memberships page. **BarnCRM
-Grants** opens on **Grants Home**; with Grantmaking (Scholarships and Awards) installed, **Scholarships
+Grants** opens on **Grants Home**; with Grantmaking (Scholarships and Awards) installed, **Grantmaking
 Home**, **Award Programs**, **Award Applications** and **Awards** follow the grant pages (your admin
 can add them to **BarnCRM Console** too).
 Your admin adds **Forms** and **Form Submissions** to **BarnCRM Console**, and building forms, portals and

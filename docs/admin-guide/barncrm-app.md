@@ -13,7 +13,7 @@ Five serve every organization, nonprofit or for-profit; four are for nonprofits.
 | **BarnCRM Events** | Universal | Events role holders | Events Home, Event Calendar, Events, Event Speakers, Venues, Reports |
 | **BarnCRM Projects** | Universal | Projects role holders | Projects Home, Timesheet, Approvals, Requests, Projects, Time Entries, Project Expenses, Project Resources, Staffing, Project Rates, Project Invoices, Reports |
 | **BarnCRM Fundraising** | Nonprofit | Fundraising role holders | Fundraising Home, Quick Gift Entry, Contacts, Households, Organizations, Gifts, Commitments, Ask Pipeline, Gift Batches, Receipts, Stewardship Plans, Thank-Yous and Reminders, Job History, Reports, Fundraising Settings, with its utility bar |
-| **BarnCRM Grants** | Nonprofit | Grants role holders | Grants Home, Grant Pipeline, Grant Calendar, Grant Finder, Grants (the four setup lists open from Grants Home tiles), then Scholarships Home, Award Programs, Award Applications and Awards (with Grantmaking (Scholarships and Awards)), Reports, Dashboards |
+| **BarnCRM Grants** | Nonprofit | Grants role holders | Grants Home, Grant Pipeline, Grant Calendar, Grant Finder, Grants (the four setup lists open from Grants Home tiles), then Grantmaking Home, Award Programs, Award Applications and Awards (with Grantmaking (Scholarships and Awards)), Reports, Dashboards |
 | **BarnCRM Programs** | Nonprofit | Programs role holders | Programs Home, Programs, Cohorts, Sessions, Enrollments, Service Deliveries, Case Notes, Referrals, Service Counts, Goals, Reports |
 | **BarnCRM Volunteers** | Nonprofit | Volunteers role holders | Volunteers Home, Volunteer Jobs, Shifts, Sign-Ups, Hours, Approve Hours, Document Templates, Skills, Requirements, Reports, Dashboards |
 
@@ -105,7 +105,7 @@ Governance Hub is turned on or Memberships is installed.
 Every module app opens on its home, the first tab, named for the module: Events Home,
 Fundraising Home, Grants Home, Programs Home, Projects Home and Volunteers Home. **BarnCRM Members
 and Partners** opens on **Governance Hub Home**, or on **Memberships Home** when Governance Hub is
-off; **BarnCRM Grants** keeps **Grants Home** first, with **Scholarships Home** after the
+off; **BarnCRM Grants** keeps **Grants Home** first, with **Grantmaking Home** after the
 grant pages. Form Builder Home and Portal Builder Home are in **BarnCRM Admin Console**. Each home has
 the same layout, so people know where to look in any module:
 
@@ -135,7 +135,7 @@ BarnCRM Grants like this:
 | Memberships | **BarnCRM Members and Partners**: Memberships Home, Memberships | **BarnCRM Members and Partners** and **BarnCRM Admin Console**: Membership Levels |
 | Governance Hub (Core) | **BarnCRM Members and Partners**: Governance Hub Home, Boards and Committees, Board Meetings | Library Documents, Compliance Obligations and Agreements open from Governance Hub Home tiles; Processing Activities, Data Subject Requests and Data Breaches too, with Track data protection (GDPR) records on |
 | Projects | (its own app) | **BarnCRM Admin Console**: Project Rates, Project Invoices |
-| Grantmaking (Scholarships and Awards) | **BarnCRM Grants** and **BarnCRM Console**: Scholarships Home, Award Programs, Award Applications, Awards | |
+| Grantmaking (Scholarships and Awards) | **BarnCRM Grants** and **BarnCRM Console**: Grantmaking Home, Award Programs, Award Applications, Awards | |
 | Logic Model Builder, Advanced Reporting | **BarnCRM Console** | **BarnCRM Admin Console**: their setup pages |
 
 Salesforce does not let one package add its pages to another package's app, so in a package

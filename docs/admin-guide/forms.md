@@ -232,14 +232,14 @@ Closing the form (Status **Closed**) stops its public link at once.
 
 Some links open a person's own record: the post-event survey link in a follow-up email, a
 volunteer's personal page in their shift reminder, and an applicant's or award recipient's form
-link in Scholarships. Each such link carries a signed code with the time it was made, so the
+link in Grantmaking. Each such link carries a signed code with the time it was made, so the
 record's ID alone never opens it, and it works for **Days a personal form link works** (default 30).
 After that, the page shows a kind note that the link has expired and asks the person to use the
 link in your most recent email or to ask you for a new one; nothing is shown or saved. A link
 that is changed by hand opens nothing.
 
 Fresh links go out without any work on your part: every shift reminder and follow-up email
-carries a new link, Scholarships' nightly run renews each kept link on a Draft application or an
+carries a new link, Grantmaking's nightly run renews each kept link on a Draft application or an
 open requirement once it is a week old, and its report reminders carry a new one. A survey link
 copied from an attendee record, or forwarded, stops working after the days set. Links for
 everyone, such as an event's page, carry no personal code and do not expire.

@@ -252,7 +252,7 @@ marked `edit` can be changed. The portal's API user needs no access to any of th
 | Volunteer Portal | `volunteer.json`, Volunteers | Open Shifts (Sign Up), My Shifts (Cancel Sign-Up), My Hours (view and log), My Profile |
 | Donor Portal | `donor.json`, Fundraising | My Fundraising, Gift History, Pledges and Recurring Gifts, Receipts, My Contact Details |
 | Board Portal | `board.json`, Governance Hub | My Meetings, Minutes (Approve Minutes), My Votes (Vote For, Vote Against, Abstain), Disclosures and Policies (edit, I Have Read and Acknowledge), My Board Seats, My Details |
-| Applicant Portal | `applicant.json`, Scholarships | Open Cycles (Apply), My Applications (Withdraw), My Awards (Accept Award), My Reports and Conditions, My Details |
+| Applicant Portal | `applicant.json`, Grantmaking | Open Cycles (Apply), My Applications (Withdraw), My Awards (Accept Award), My Reports and Conditions, My Details |
 | Member Portal | `member.json`, Memberships | My Membership (Pay Dues), My Directory Listing (edit: show me to other members, where I am, about me), Member Directory (searchable) |
 
 **Member.** Pay Dues emails the member a payment link for the membership's dues, once Payments
@@ -304,10 +304,10 @@ from the board and meeting pages; see [Governance Hub](governance-hub.md#board-g
 per person per cycle (a withdrawn one does not count) while the cycle is open and its close date
 has not passed. The person fills in the application through its form link on My Applications,
 which opens the cycle's application form; if the link cannot be made at once, the nightly
-Scholarships run adds it. Withdraw works until the application is decided. Accept Award accepts
+Grantmaking run adds it. Withdraw works until the application is decided. Accept Award accepts
 an Offered award. My Reports and Conditions lists the open requirements on the person's awards,
 with a report form link where one is set. Read only otherwise; payments are not shown. See
-[Scholarships and Awards](scholarships.md).
+[Grantmaking](scholarships.md).
 
 If your org has state and country picklists turned on, a changed State or Country must be a value
 in those lists.

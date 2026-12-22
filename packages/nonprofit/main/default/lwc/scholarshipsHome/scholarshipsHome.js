@@ -21,7 +21,7 @@ function listHref(schema) {
 }
 
 /**
- * Scholarships Home: New Award Program for whoever may create one, the
+ * Grantmaking Home: New Award Program for whoever may create one, the
  * figures row (active award programs, my reviews to do, applications in review, awards this
  * year), my reviews to do, cycles open or in review, disbursements due in 30 days with any held
  * back, and, for a holder of Manage Scholarships, Export Disbursements as a CSV built here

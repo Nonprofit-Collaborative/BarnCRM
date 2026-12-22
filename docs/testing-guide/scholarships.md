@@ -17,8 +17,8 @@ two users with the Team Member role (reviewer A and reviewer B), and a public gr
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open the BarnCRM app. | Scholarships Home, Award Programs, Award Applications and Awards tabs, at the end of the app (in a package install, add them in App Manager first). |
-| 1a | Before any award program exists, open **Scholarships Home** as admin. | **Set Up Your First Award Program** shows. **New Award Program** opens the new program form. After the first program is saved and the page reloaded, the panel is gone. |
+| 1 | Open the BarnCRM app. | Grantmaking Home, Award Programs, Award Applications and Awards tabs, at the end of the app (in a package install, add them in App Manager first). |
+| 1a | Before any award program exists, open **Grantmaking Home** as admin. | **Set Up Your First Award Program** shows. **New Award Program** opens the new program form. After the first program is saved and the page reloaded, the panel is gone. |
 | 2 | Open Setup, reviewer A's permission set assignments. | Grantmaking Staff is assigned (after the nightly Role Access Check, or after Finish Setup). |
 | 3 | Open BarnCRM Settings, Grantmaking (Scholarships and Awards). | Notify program owners before deadlines on, Days before a deadline to remind 14, Also email award recipients off. Change Days before a deadline to remind to 21 and save: **Saving**, then **Saved**; reload and it reads 21. Set it back to 14. |
 
@@ -96,7 +96,7 @@ two users with the Team Member role (reviewer A and reviewer B), and a public gr
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | On the Scholarships Home tab, **Export Disbursements** for this year. | A CSV downloads with both payments, their payee, amount, status, dates, method and reference. |
+| 1 | On the Grantmaking Home tab, **Export Disbursements** for this year. | A CSV downloads with both payments, their payee, amount, status, dates, method and reference. |
 | 2 | Open the paid disbursement. | Exported Date today. |
 
 **Cleanup:** None.
@@ -139,8 +139,8 @@ two users with the Team Member role (reviewer A and reviewer B), and a public gr
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | **BarnCRM Settings**, **Load Sample Data**, wait for it to finish. | The Sample Data card shows a **Scholarships** count of `2`. |
-| 2 | Open **Scholarships Home**, **Award Programs**. | Harvest Community Scholarship and Neighborhood Small Awards beside your own program. |
+| 1 | **BarnCRM Settings**, **Load Sample Data**, wait for it to finish. | The Sample Data card shows a **Programs** count of `2` for Grantmaking. |
+| 2 | Open **Grantmaking Home**, **Award Programs**. | Harvest Community Scholarship and Neighborhood Small Awards beside your own program. |
 | 3 | Open the Harvest Community Scholarship. | Cycles Last Spring (Decided) and This Fall (Open). |
 | 4 | Open **This Fall** applications. | Five applications: Draft, Submitted, Eligible, In Review (one scored, one assigned) and Ineligible with its eligibility note. |
 | 5 | Open **Last Spring** awards. | Three awards (Active, Completed, Accepted) with five disbursements (two Paid) and requirements; the Accepted award has an open Proof of Enrollment condition holding its first disbursement. |
@@ -165,14 +165,14 @@ two users with the Team Member role (reviewer A and reviewer B), and a public gr
 
 **Cleanup:** undo the six steps in reverse order; switch reminders back on if they were on.
 
-## T-SG-11: Scholarships Home New Award Program and Figures
+## T-SG-11: Grantmaking Home New Award Program and Figures
 
-**Purpose:** confirm the New Award Program button and the figures row on Scholarships Home (Module Home pattern).
+**Purpose:** confirm the New Award Program button and the figures row on Grantmaking Home (Module Home pattern).
 **Prerequisites:** admin and a Grantmaking Read Only user; Scholarships sample data loaded; one application in review assigned to you.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As admin, open **Scholarships Home**. | **New Award Program** in the page header; four figures: **Active Award Programs**, **My Reviews to Do**, **Applications in Review** and **Awards This Year**, matching the active programs, your open reviews, the applications In Review and this year's awards not declined or cancelled. |
+| 1 | As admin, open **Grantmaking Home**. | **New Award Program** in the page header; four figures: **Active Award Programs**, **My Reviews to Do**, **Applications in Review** and **Awards This Year**, matching the active programs, your open reviews, the applications In Review and this year's awards not declined or cancelled. |
 | 2 | Click each figure. | It opens the matching list. |
 | 3 | Click **New Award Program**. | The new Award Program form opens. |
 | 4 | As the Read Only user, open the page. | No **New Award Program** button; the figures show. |
@@ -181,14 +181,14 @@ two users with the Team Member role (reviewer A and reviewer B), and a public gr
 
 **Cleanup:** None.
 
-## T-SG-12: Scholarships at a Glance
+## T-SG-12: Grantmaking at a Glance
 
 **Purpose:** confirm a recipient's page shows their awards in the BarnCRM Console app.
 **Prerequisites:** Scholarships sample data loaded; a Grantmaking Staff user; a sample recipient with an Accepted or Active award; a person whose only award is Declined; a Read Only user without Grantmaking.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | In **BarnCRM Console**, open the recipient. | **Scholarships at a Glance**: **Awards Held**, **Amount Awarded** and **Amount Paid** matching the awards on the person's related list (declined and cancelled left out). |
+| 1 | In **BarnCRM Console**, open the recipient. | **Grantmaking at a Glance**: **Awards Held**, **Amount Awarded** and **Amount Paid** matching the awards on the person's related list (declined and cancelled left out). |
 | 2 | Open the person whose only award is Declined. | No card. |
 | 3 | As the user without Grantmaking, open the recipient. | No card. |
 

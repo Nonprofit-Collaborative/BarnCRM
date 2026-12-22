@@ -201,7 +201,7 @@ module installed and turned on, and records the same figures as the runs table.
 | Portal | 500 portal logins and 2,000 portal reads in an hour | No limit errors; each read under 2 seconds |
 | Projects | 200 projects, 20,000 timesheet rows, 2,000 requests | Billing export and At Risk views open in under 5 seconds; request triage list pages without `Too many query rows` |
 | Memberships | 10,000 memberships with renewals due across a year | Renewal batch finishes with no failed batches; rollups match |
-| Scholarships | 3,000 applications, 5 reviewers each | Review board opens in under 5 seconds; award totals match |
+| Grantmaking | 3,000 applications, 5 reviewers each | Review board opens in under 5 seconds; award totals match |
 
 These are not run yet; the release notes of the version that runs them will carry the figures.
 
