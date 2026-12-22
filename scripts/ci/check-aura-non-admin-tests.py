@@ -17,7 +17,8 @@ keep the running user's (administrator's) profile, so they do not count.
 
 A controller only an administrator ever calls (a setup console, a settings page behind
 Manage BarnCRM Settings) is listed in scripts/ci/aura-non-admin-allowlist.txt as
-`ClassName # admin only: reason`. Controllers not yet covered are listed there as
+`ClassName # admin only: reason`. A class that only shapes values for a controller, and reads and
+saves no record, is listed as `ClassName # data only: reason`. Controllers not yet covered are listed as
 `ClassName # not yet` (the ratchet): that list only shrinks, so an entry fails once the class
 has a non-admin test (take the line out), and a new controller is never added to it.
 """
@@ -111,7 +112,7 @@ def main():
     pending = sum(1 for reason, _ in allowed.values() if reason.startswith("not yet"))
     print(
         f"check-aura-non-admin-tests: {len(found)} of {len(controllers)} controllers have a "
-        f"non-admin test; {len(allowed) - pending} admin only, {pending} not yet."
+        f"non-admin test; {len(allowed) - pending} admin or data only, {pending} not yet."
     )
     return 0
 

@@ -1,72 +1,22 @@
 # @AuraEnabled classes with no test running as a non-admin user.
-# "admin only: reason" when only an administrator reaches the class; "not yet" is the ratchet,
-# which only shrinks. Checked by scripts/ci/check-aura-non-admin-tests.py.
+# "admin only: reason" when only an administrator reaches the class; "data only: reason" when the
+# class only shapes values, reads and saves no record, and its controller has the non-admin test;
+# "not yet" is the ratchet, which only shrinks. Checked by scripts/ci/check-aura-non-admin-tests.py.
 ArchiveDestinations # admin only: Archive Rules panel, needs Manage BarnCRM Settings and Bulk Delete Records
 ArchiveRules # admin only: Archive Rules panel, needs Manage BarnCRM Settings and Bulk Delete Records
 ArchiveStore # admin only: Archived Record big object, granted only by BarnCRM Admin
-CampaignSyncController # not yet
-CommitmentEntryController # not yet
 ConnectorIdentity # admin only: Recipe Access, needs Manage BarnCRM Integration Builder and the Integration Builder Admin set
 CustomMetadataManagerController # admin only: Custom Metadata Manager, needs Manage BarnCRM Metadata
 CustomMetadataManagerService # admin only: called only by CustomMetadataManagerController
-DonorLevelController # not yet
-DonorSegmentController # not yet
-DonorSegmentService # not yet
-DonorSegmentTemplates # not yet
-EligibilityRules # not yet
-EventAgendaController # not yet
-EventApplicationsController # not yet
-EventBadgesController # not yet
-EventCalendarController # not yet
-EventCheckInController # not yet
-EventProposalReview # not yet
-EventSeatingController # not yet
-EventSpeakersController # not yet
-EventSponsorsController # not yet
-EventVolunteersController # not yet
-FindRelatedRecords # not yet
-FormBuilderController # not yet
-FormIntakeService # not yet
-FormPublicController # not yet
-FormRunnerController # not yet
-FundersBoardController # not yet
-FundersUndoState # not yet
-GenericMergeController # not yet
-GenericMergeService # not yet
-GiftTransactionMirrorController # not yet
-GiftTransactionMirrorReconciliation # not yet
-GivingEmailTemplates # not yet
-GrantOutcomeController # not yet
-GrantReportController # not yet
+EligibilityRules # data only: works out a result from rules and answers it is given; EligibilityControllerTest has the non-admin test
+FundersUndoState # data only: three values the browser sends back to undo a change; it has no method to call
 HealthCheckLastRun # admin only: Org Checkup, an admin console
-HouseholdMergeController # not yet
-ImportRowCorrectionController # not yet
 IntegrationAppService # admin only: its kit references are read by the Migration Assistant, an admin tool
-MembershipController # not yet
 NpspHouseholdAdoptionController # admin only: NPSP household adoption, a one-time admin migration tool
 NpspHouseholdAdoptionService # admin only: called only by the NPSP household adoption tool
-OpportunityMirrorReconciliation # not yet
 OrgLimitReader # admin only: read by the admin digest and Org Checkup storage, both admin only
-PersonErasureController # not yet
-PersonSameNameController # not yet
-PledgeReminderController # not yet
-ProjectApprovalsController # not yet
-ProjectBillingController # not yet
-ProjectReporting # not yet
-ProjectStaffingController # not yet
-ProjectTemplates # not yet
-ProjectTimesheetController # not yet
-ProjectViews # not yet
-ProjectsController # not yet
-QueryFieldCatalog # not yet
-ReceiptController # not yet
-RecurringHealthController # not yet
+ProjectViews # data only: the rows the Projects pages draw, built from records a controller has read; the controller tests have the non-admin tests
 SampleDataLoader # admin only: Sample Data page, an admin tool
 SampleDataModules # admin only: Sample Data page counts, an admin tool
-ScholarshipAwards # not yet
-ScholarshipReviews # not yet
-ScholarshipsController # not yet
 SetupAssistantController # admin only: Getting Started, needs Manage BarnCRM Settings
 SetupAssistantService # admin only: called only by Getting Started
-ShiftScheduleController # not yet
-StewardshipPlanController # not yet
