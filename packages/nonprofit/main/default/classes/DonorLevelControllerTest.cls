@@ -164,4 +164,36 @@ private class DonorLevelControllerTest {
 			);
 		}
 	}
+
+	@IsTest
+	static void staffReadTheLadderButCannotRecalculateIt() {
+		User staff = TestUsers.standardUserWith('LevelStaff', new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff' });
+		DonorLevelController.LadderModel model;
+		String message;
+
+		Test.startTest();
+		System.runAs(staff) {
+			model = DonorLevelController.getLadder();
+			try {
+				DonorLevelController.recalculate();
+			} catch (AuraHandledException refused) {
+				message = refused.getMessage();
+			}
+		}
+		Test.stopTest();
+
+		Assert.areEqual(3, model.rungs.size(), 'Staff see every rung.');
+		Assert.areEqual('Friend', model.rungs[0].name, 'Lowest first.');
+		Assert.isFalse(model.canRecalculate, 'And no Recalculate button.');
+		Assert.areEqual(
+			BarnHelp.text('Giving', 'Giving_DonorLevels_NotPermitted'),
+			message,
+			'A crafted call is refused.'
+		);
+		Assert.areEqual(
+			0,
+			[SELECT COUNT() FROM AsyncApexJob WHERE CreatedById = :staff.Id WITH SYSTEM_MODE],
+			'No recalculation started.'
+		);
+	}
 }

@@ -100,4 +100,41 @@ private class PersonSameNameControllerTest {
 			Assert.isNull(matches[0].householdName, 'Someone in no household shows none');
 		}
 	}
+
+	@IsTest
+	static void staffAddingAPersonAreShownTheOneTheyAlreadyHave() {
+		User staff = TestDataFactory.createUser('SameNameStaff', new List<String>{ 'BarnCRM_Staff' });
+		System.runAs(staff) {
+			HouseholdTestDataFactory.settings(HouseholdTestDataFactory.MODE_CONTACT);
+			Contact ana = HouseholdTestDataFactory.newContact('Ana', 'Garcia');
+			ana.MailingCity = 'Tampa';
+			insert ana;
+
+			Test.startTest();
+			List<PersonSameNameController.Match> matches = PersonSameNameController.findSameName('Ana', 'Garcia', null);
+			Test.stopTest();
+
+			Assert.areEqual(1, matches.size(), 'Staff are warned before adding Ana twice');
+			Assert.areEqual(ana.Id, matches[0].id, 'It is Ana');
+			Assert.areEqual('Tampa', matches[0].city, 'With her city to tell her apart');
+		}
+	}
+
+	@IsTest
+	static void someoneWhoCannotReadPeopleIsToldNothingAboutThem() {
+		User outsider = TestUsers.minimumAccessUserWith('SameNameOutsider', new List<String>());
+		System.runAs(TestUsers.admin()) {
+			HouseholdTestDataFactory.settings(HouseholdTestDataFactory.MODE_CONTACT);
+			insert HouseholdTestDataFactory.newContact('Ana', 'Garcia');
+		}
+		List<PersonSameNameController.Match> matches;
+
+		Test.startTest();
+		System.runAs(outsider) {
+			matches = PersonSameNameController.findSameName('Ana', 'Garcia', null);
+		}
+		Test.stopTest();
+
+		Assert.areEqual(0, matches.size(), 'No name, city or household reaches a person without access to people');
+	}
 }

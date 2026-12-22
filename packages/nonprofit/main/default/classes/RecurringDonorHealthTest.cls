@@ -223,4 +223,69 @@ private without sharing class RecurringDonorHealthTest {
 			Assert.areEqual(fundraiser.Id, followUp.OwnerId, 'The task is the person\'s own.');
 		}
 	}
+
+	/** Task access comes from the person's profile, so the test grants it. */
+	@IsTest
+	static void staffSeeTheirFailingGiftAndMakeAFollowUp() {
+		User staff = TestUsers.grantAccess(
+			TestDataFactory.createUser('HealthStaff', new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff' }),
+			new List<String>{
+				'object:Task:RCE',
+				'user:EditTask',
+				'field:Task.WhoId:RE',
+				'field:Task.WhatId:RE',
+				'field:Task.Subject:RE',
+				'field:Task.Status:RE',
+				'field:Task.Priority:RE',
+				'field:Task.ActivityDate:RE'
+			}
+		);
+		System.runAs(staff) {
+			Commitment__c failing = recurring(donor('staff@example.org').Id, 'sub_staff');
+			insert new Recurring_Gift_Event__c(Event_Type__c = 'Charge Failed', Subscription_Id__c = 'sub_staff');
+
+			Test.startTest();
+			RecurringHealthController.HealthPage page = RecurringHealthController.getPage();
+			Id taskId = RecurringHealthController.createFollowUp(failing.Id);
+			Test.stopTest();
+
+			Assert.areEqual(1, page.rows.size(), 'Their failing gift is listed.');
+			Assert.areEqual(failing.Id, page.rows[0].id);
+			Assert.areEqual(
+				failing.Id,
+				[SELECT WhatId FROM Task WHERE Id = :taskId WITH SYSTEM_MODE].WhatId,
+				'The task is about the gift.'
+			);
+		}
+	}
+
+	@IsTest
+	static void aReaderIsShownNoGiftSharingHidesAndMakesNoTaskOnIt() {
+		User reader = TestUsers.standardUserWith(
+			'HealthReader',
+			new List<String>{ 'BarnCRM_Read_Only', 'Fundraising_Read_Only' }
+		);
+		Id giftId;
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			giftId = recurring(donor('hidden@example.org').Id, 'sub_hidden').Id;
+			insert new Recurring_Gift_Event__c(Event_Type__c = 'Charge Failed', Subscription_Id__c = 'sub_hidden');
+		}
+		RecurringHealthController.HealthPage page;
+		String message;
+
+		Test.startTest();
+		System.runAs(reader) {
+			page = RecurringHealthController.getPage();
+			try {
+				RecurringHealthController.createFollowUp(giftId);
+			} catch (AuraHandledException refused) {
+				message = refused.getMessage();
+			}
+		}
+		Test.stopTest();
+
+		Assert.areEqual(0, page.rows.size(), 'A gift not shared with the reader is not listed.');
+		Assert.areEqual(BarnHelp.text('Giving', 'Giving_RecurringHealth_Unexpected'), message, 'Nor followed up.');
+		Assert.areEqual(0, [SELECT COUNT() FROM Task WHERE WhatId = :giftId WITH SYSTEM_MODE], 'No task was made.');
+	}
 }

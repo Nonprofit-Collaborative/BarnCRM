@@ -289,4 +289,43 @@ private class GiftTransactionMirrorRunTest {
 			Assert.areEqual(expected, refused.getMessage());
 		}
 	}
+
+	@IsTest
+	static void staffWithTheSyncSetCompareTheirOwnGift() {
+		User staff = TestUsers.standardUserWith(
+			'CompareStaff',
+			new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff', 'Salesforce_Records_Sync' }
+		);
+		System.runAs(staff) {
+			GiftTransactionMirrorSchema.useStandIns();
+			Contact donor = GivingTestDataFactory.insertHouseholdContact('The Lee Household', 'Wei', 'Lee');
+			Gift__c gift = GivingTestDataFactory.buildGift(donor.Id, 40);
+			gift.Gift_Date__c = GIFT_DATE;
+			insert as user gift;
+
+			Test.startTest();
+			GiftTransactionMirrorReconciliation.Comparison result = GiftTransactionMirrorReconciliation.compare(
+				GIFT_DATE,
+				GIFT_DATE
+			);
+			Test.stopTest();
+
+			Assert.areEqual(1, result.giftCount, 'The gift is counted.');
+			Assert.areEqual(40, result.giftTotal);
+			Assert.areEqual(1, result.differenceCount, 'It has no Gift Transaction.');
+			Assert.areEqual(gift.Id, result.differences[0].giftId);
+		}
+	}
+
+	@IsTest
+	static void staffWithoutTheSyncSetAreRefusedTheComparison() {
+		User staff = TestUsers.standardUserWith(
+			'CompareNoSync',
+			new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff' }
+		);
+		System.runAs(staff) {
+			GiftTransactionMirrorSchema.useStandIns();
+			assertRefused(GIFT_DATE, GIFT_DATE, BarnHelp.text('Giving', 'Mirror_GiftTransactionMirror_NoLinkAccess'));
+		}
+	}
 }

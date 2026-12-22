@@ -191,4 +191,86 @@ private class MembershipServiceTest {
 			);
 		}
 	}
+
+	@IsTest
+	static void staffWhoAreNoAdministratorsRenewFromThePanel() {
+		Membership_Level__c individual;
+		System.runAs(TestUsers.adminWith(ADMIN)) {
+			individual = level('Individual', 50, 12);
+		}
+		User staff = TestDataFactory.createUser(
+			'MemberStaff',
+			new List<String>{ 'BarnCRM_Staff', 'Memberships_Staff' }
+		);
+		System.runAs(staff) {
+			MembershipPayments.apiOverride = new NotReady();
+			Membership_Term__c current = term(individual.Id, person().Id, 'Current', null);
+			// Only BarnCRM itself sets this link: staff can read it.
+			String commitmentId = FakeIds.of(Membership_Level__c.SObjectType, 1);
+			update as system new Membership_Term__c(Id = current.Id, Commitment_Id__c = commitmentId);
+
+			Test.startTest();
+			MembershipController.Panel panel = MembershipController.panel(current.Id);
+			Id nextId = MembershipController.renew(current.Id, null);
+			Test.stopTest();
+
+			Assert.isTrue(panel.canRenew, 'staff are offered the renewal');
+			Membership_Term__c next = [
+				SELECT Previous_Term__c, Commitment_Id__c
+				FROM Membership_Term__c
+				WHERE Id = :nextId
+				WITH USER_MODE
+			];
+			Assert.areEqual(current.Id, next.Previous_Term__c, 'and the next term follows this one');
+			Assert.areEqual(commitmentId, next.Commitment_Id__c, 'and keeps the recurring gift that pays for it');
+		}
+	}
+
+	@IsTest
+	static void aReaderSeesATermAndNeitherRenewsNorEmailsIt() {
+		User reader = TestDataFactory.createUser(
+			'MemberReader',
+			new List<String>{ 'BarnCRM_Read_Only', 'Memberships_Read_Only' }
+		);
+		Membership_Term__c current;
+		System.runAs(TestUsers.adminWith(ADMIN)) {
+			current = term(level('Individual', 50, 12).Id, person().Id, 'Current', null);
+			// Terms are private, so the reader is given this one: only their permissions stop them.
+			update as system new Membership_Term__c(Id = current.Id, OwnerId = reader.Id);
+		}
+		MembershipController.Panel panel;
+		String notRenewed;
+		String notEmailed;
+
+		Test.startTest();
+		System.runAs(reader) {
+			MembershipPayments.apiOverride = new NotReady();
+			panel = MembershipController.panel(current.Id);
+			try {
+				MembershipController.renew(current.Id, null);
+			} catch (AuraHandledException refused) {
+				notRenewed = refused.getMessage();
+			}
+			try {
+				MembershipController.emailPaymentLink(current.Id);
+			} catch (AuraHandledException refused) {
+				notEmailed = refused.getMessage();
+			}
+		}
+		Test.stopTest();
+
+		Assert.areEqual('Current', panel.status, 'a reader sees the term');
+		Assert.isFalse(panel.canRenew, 'and is offered no renewal');
+		Assert.isTrue(String.isNotBlank(notRenewed), 'renewing is refused in words');
+		Assert.areEqual(
+			BarnHelp.text('Memberships', 'Memberships_Error_NotFound'),
+			notEmailed,
+			'and so is the payment link, before Payments is asked'
+		);
+		System.runAs(TestUsers.adminWith(ADMIN)) {
+			List<Membership_Term__c> terms = [SELECT Status__c FROM Membership_Term__c WITH USER_MODE];
+			Assert.areEqual(1, terms.size(), 'no new term is stored');
+			Assert.areEqual('Current', terms[0].Status__c, 'and this one stays open');
+		}
+	}
 }

@@ -139,4 +139,37 @@ private class ProjectTemplatesTest {
 			Assert.areEqual(0, [SELECT COUNT() FROM Project__c WITH SYSTEM_MODE], 'Nothing was made');
 		}
 	}
+
+	@IsTest
+	static void staffStartAProjectFromATemplateAndAReaderDoesNot() {
+		User staff = TestUsers.standardUserWith('TemplateStaff', new List<String>{ 'BarnCRM_Staff', 'Projects_Staff' });
+		User reader = TestUsers.standardUserWith(
+			'TemplateReader',
+			new List<String>{ 'BarnCRM_Read_Only', 'Projects_Read_Only' }
+		);
+		Id made;
+		Boolean refused = false;
+
+		Test.startTest();
+		System.runAs(staff) {
+			made = ProjectTemplates.create('salesforce_implementation', 'Our Rollout', Date.today(), null, null);
+		}
+		System.runAs(reader) {
+			try {
+				ProjectTemplates.create('salesforce_implementation', 'Not Ours', Date.today(), null, null);
+			} catch (Exception expected) {
+				// The platform's own refusal: its type depends on which right is missing.
+				refused = true;
+			}
+		}
+		Test.stopTest();
+
+		Assert.isTrue(refused, 'A reader may not start a project');
+		System.runAs(ProjectsTestData.admin()) {
+			List<Project__c> projects = [SELECT Id, (SELECT Id FROM Phases__r) FROM Project__c];
+			Assert.areEqual(1, projects.size(), 'Only the staff project is stored');
+			Assert.areEqual(made, projects[0].Id, 'The one they started');
+			Assert.areEqual(7, projects[0].Phases__r.size(), 'With its phases');
+		}
+	}
 }

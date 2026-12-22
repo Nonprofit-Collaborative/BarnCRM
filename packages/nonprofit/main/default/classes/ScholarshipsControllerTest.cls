@@ -274,4 +274,78 @@ private class ScholarshipsControllerTest {
 			}
 		}
 	}
+
+	private static Award_Application__c applicationInReview() {
+		Award_Application__c application;
+		System.runAs(ScholarshipsTestData.admin()) {
+			Award_Cycle__c cycle = ScholarshipsTestData.cycle(null, null);
+			application = ScholarshipsTestData.application(
+				cycle.Id,
+				ScholarshipsTestData.person('Lee').Id,
+				'In Review'
+			);
+		}
+		return application;
+	}
+
+	@IsTest
+	static void staffScoreAnApplicationAndCannotDecideIt() {
+		Award_Application__c application = applicationInReview();
+		User staff = TestUsers.standardUserWith('AwardStaff', new List<String>{ 'BarnCRM_Staff', 'Grantmaking_Staff' });
+		ScholarshipsController.MyReview saved;
+		ScholarshipsController.Board board;
+		String message;
+
+		Test.startTest();
+		System.runAs(staff) {
+			saved = ScholarshipsController.saveReview(application.Id, '{"overall":7}', 'Good', 'submit', null);
+			board = ScholarshipsController.getBoard(application.Cycle__c);
+			try {
+				ScholarshipsController.decide(application.Id, true, 800);
+			} catch (AuraHandledException refused) {
+				message = refused.getMessage();
+			}
+		}
+		Test.stopTest();
+
+		Assert.areEqual(7, saved.score, 'A reviewer needs no Manage Scholarships');
+		Assert.areEqual(7, board.rows[0].average, 'And the score counts on the board');
+		Assert.isFalse(board.canManage, 'Which offers no decision');
+		Assert.areEqual(BarnHelp.text('Scholarships', 'Scholarships_Error_NoPermission'), message, 'Refused in words');
+		System.runAs(ScholarshipsTestData.admin()) {
+			Assert.areEqual(0, [SELECT COUNT() FROM Award__c WHERE Application__c = :application.Id], 'No award');
+		}
+	}
+
+	@IsTest
+	static void aReaderSeesTheBoardAndSavesNoReview() {
+		Award_Application__c application = applicationInReview();
+		User reader = TestUsers.standardUserWith(
+			'AwardReader',
+			new List<String>{ 'BarnCRM_Read_Only', 'Grantmaking_Read_Only' }
+		);
+		ScholarshipsController.Board board;
+		String message;
+
+		Test.startTest();
+		System.runAs(reader) {
+			board = ScholarshipsController.getBoard(application.Cycle__c);
+			try {
+				ScholarshipsController.saveReview(application.Id, '{"overall":7}', 'Good', 'submit', null);
+			} catch (AuraHandledException refused) {
+				message = refused.getMessage();
+			}
+		}
+		Test.stopTest();
+
+		Assert.areEqual(1, board.rows.size(), 'A reader sees the application');
+		Assert.isTrue(String.isNotBlank(message), 'The review is refused in words');
+		System.runAs(ScholarshipsTestData.admin()) {
+			Assert.areEqual(
+				0,
+				[SELECT COUNT() FROM Application_Review__c WHERE Application__c = :application.Id],
+				'And not stored'
+			);
+		}
+	}
 }

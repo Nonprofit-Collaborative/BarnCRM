@@ -578,4 +578,73 @@ private class ProjectBillingTest {
 			);
 		}
 	}
+
+	@IsTest
+	static void aBillingManagerWhoIsNoAdministratorInvoicesAndIsPaid() {
+		User manager = TestUsers.standardUserWith(
+			'BillingManager',
+			new List<String>{ 'BarnCRM_Staff', ProjectsTestData.ADMIN_SET }
+		);
+		System.runAs(manager) {
+			billing(true);
+			Project__c project = project('Time and Materials');
+			insert entry(project.Id, 3, 100, Date.today());
+
+			Test.startTest();
+			Id invoiceId = ProjectBillingController.buildInvoice(project.Id, Date.today(), Date.today());
+			ProjectBillingController.sendInvoice(invoiceId);
+			ProjectBillingController.markPaid(invoiceId, Date.today());
+			Map<String, Object> actions = ProjectBillingController.getInvoiceActions(invoiceId);
+			Test.stopTest();
+
+			Assert.isTrue((Boolean) actions.get('canManage'), 'Manage Projects is enough');
+			Assert.areEqual('Paid', actions.get('status'), 'Built, sent and paid');
+			Assert.areEqual(0, actions.get('balance'), 'With nothing left to pay');
+		}
+	}
+
+	@IsTest
+	static void staffSeeAnInvoiceAndChangeNothingAboutIt() {
+		Id projectId;
+		Id invoiceId;
+		System.runAs(ProjectsTestData.admin()) {
+			billing(true);
+			projectId = project('Time and Materials').Id;
+			insert entry(projectId, 3, 100, Date.today());
+			invoiceId = ProjectBilling.build(projectId, Date.today(), Date.today());
+		}
+		User staff = TestUsers.standardUserWith('InvoiceStaff', new List<String>{ 'BarnCRM_Staff', 'Projects_Staff' });
+		Map<String, Object> actions;
+		List<String> messages = new List<String>();
+
+		Test.startTest();
+		System.runAs(staff) {
+			actions = ProjectBillingController.getInvoiceActions(invoiceId);
+			try {
+				ProjectBillingController.buildInvoice(projectId, Date.today(), Date.today());
+			} catch (AuraHandledException refused) {
+				messages.add(refused.getMessage());
+			}
+			try {
+				ProjectBillingController.sendInvoice(invoiceId);
+			} catch (AuraHandledException refused) {
+				messages.add(refused.getMessage());
+			}
+			try {
+				ProjectBillingController.markPaid(invoiceId, Date.today());
+			} catch (AuraHandledException refused) {
+				messages.add(refused.getMessage());
+			}
+		}
+		Test.stopTest();
+
+		String refusal = BarnHelp.text('Projects', 'Projects_Error_NoPermission');
+		Assert.areEqual(new List<String>{ refusal, refusal, refusal }, messages, 'Each step is refused in words');
+		Assert.isFalse((Boolean) actions.get('canManage'), 'And staff are offered none of them');
+		System.runAs(ProjectsTestData.admin()) {
+			List<Project_Invoice__c> invoices = [SELECT Status__c FROM Project_Invoice__c];
+			Assert.areEqual(1, invoices.size(), 'No second invoice');
+			Assert.areEqual('Draft', invoices[0].Status__c, 'And this one is as it was');
+		}
+	}
 }

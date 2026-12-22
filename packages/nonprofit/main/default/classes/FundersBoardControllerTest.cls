@@ -127,4 +127,36 @@ private class FundersBoardControllerTest {
 			Assert.isTrue(board.firstRun, 'No grant yet, and a Grants admin may create one');
 		}
 	}
+
+	@IsTest
+	static void aGrantsReaderSeesTheGrantsAndNoGivingTotals() {
+		User reader = TestUsers.standardUserWith(
+			'BoardReader',
+			new List<String>{ 'BarnCRM_Read_Only', 'Grants_Read_Only' }
+		);
+		System.runAs(reader) {
+			Test.startTest();
+			FundersBoardController.Board board = FundersBoardController.getBoard();
+			Test.stopTest();
+
+			Assert.areEqual(2, board.grantsByFunder.size(), 'Each funder');
+			Assert.areEqual(30000, board.grantsByFunder[0].amount, 'With what it awarded');
+			Assert.isFalse(board.givingAvailable, 'Gift totals need a Fundraising set');
+			Assert.isTrue(board.givingByAccount.isEmpty(), 'No giving by organization');
+		}
+	}
+
+	@IsTest
+	static void someoneWithoutGrantsIsRefusedInPlainWords() {
+		User outsider = TestUsers.standardUserWith('BoardOutsider', new List<String>{ 'BarnCRM_Read_Only' });
+		System.runAs(outsider) {
+			String message;
+			try {
+				FundersBoardController.getBoard();
+			} catch (AuraHandledException refused) {
+				message = refused.getMessage();
+			}
+			Assert.areEqual(BarnHelp.text('Funders', 'Funders_Board_LoadFailed'), message, 'No amount is shown');
+		}
+	}
 }

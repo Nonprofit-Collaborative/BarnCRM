@@ -156,4 +156,94 @@ private class HouseholdMergeControllerTest {
 			);
 		}
 	}
+
+	/** Two households, owned by this person, so that sharing never decides the outcome. */
+	private static List<Account> householdsOwnedBy(User owner) {
+		HouseholdTestDataFactory.settings(HouseholdTestDataFactory.MODE_CONTACT);
+		List<Account> households = new List<Account>{
+			HouseholdTestDataFactory.newHousehold('The Garcia Family'),
+			HouseholdTestDataFactory.newHousehold('Garcia Household')
+		};
+		for (Account household : households) {
+			household.OwnerId = owner.Id;
+		}
+		Database.insert(households, AccessLevel.SYSTEM_MODE);
+		return households;
+	}
+
+	@IsTest
+	static void staffMergeTwoHouseholdsFromTheScreen() {
+		System.runAs(TestUsers.admin()) {
+			User staff = TestUsers.minimumAccessUserWith('HmcStaff', new List<String>{ 'BarnCRM_Staff' });
+			List<Account> households = householdsOwnedBy(staff);
+			Boolean canEdit;
+			HouseholdMergeService.MergeResult result;
+
+			Test.startTest();
+			System.runAs(staff) {
+				canEdit = HouseholdMergeController.canEdit(households[0].Id);
+				result = HouseholdMergeController.mergeHouseholds(
+					households[0].Id,
+					households[1].Id,
+					new Map<String, String>()
+				);
+			}
+			Test.stopTest();
+
+			Assert.isTrue(canEdit, 'Staff are offered the merge on a household they may edit');
+			Assert.areEqual(households[0].Id, result.survivorId, 'The screen is sent to the survivor');
+			Assert.areEqual(
+				0,
+				[SELECT COUNT() FROM Account WHERE Id = :households[1].Id AND IsDeleted = FALSE],
+				'The other household was merged away'
+			);
+		}
+	}
+
+	@IsTest
+	static void aReaderCanNeitherMergeNorSplit() {
+		System.runAs(TestUsers.admin()) {
+			User reader = TestUsers.peopleReaderWith('HmcReader', new List<String>{ 'BarnCRM_Read_Only' });
+			List<Account> households = householdsOwnedBy(TestUsers.admin());
+			Contact maria = HouseholdTestDataFactory.newContact('Ms.', 'Maria', 'Garcia');
+			maria.AccountId = households[0].Id;
+			insert maria;
+			Boolean canEdit;
+			List<String> refusals = new List<String>();
+
+			Test.startTest();
+			System.runAs(reader) {
+				canEdit = HouseholdMergeController.canEdit(households[0].Id);
+				try {
+					HouseholdMergeController.mergeHouseholds(
+						households[0].Id,
+						households[1].Id,
+						new Map<String, String>()
+					);
+				} catch (AuraHandledException refused) {
+					refusals.add(refused.getMessage());
+				}
+				try {
+					HouseholdMergeController.splitHousehold(households[0].Id, new List<Id>{ maria.Id }, null);
+				} catch (AuraHandledException refused) {
+					refusals.add(refused.getMessage());
+				}
+			}
+			Test.stopTest();
+
+			String noEdit = BarnHelp.text('Core', 'Core_HouseholdMerge_ErrorNoEditAccess');
+			Assert.isFalse(canEdit, 'The screen offers a reader nothing');
+			Assert.areEqual(new List<String>{ noEdit, noEdit }, refusals, 'Both are refused in plain words');
+			Assert.areEqual(
+				2,
+				[SELECT COUNT() FROM Account WHERE Id IN :households AND IsDeleted = FALSE],
+				'Both households are still there'
+			);
+			Assert.areEqual(
+				households[0].Id,
+				[SELECT AccountId FROM Contact WHERE Id = :maria.Id].AccountId,
+				'Nobody was moved'
+			);
+		}
+	}
 }

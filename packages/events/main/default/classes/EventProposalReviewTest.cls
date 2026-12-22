@@ -205,4 +205,85 @@ private class EventProposalReviewTest {
 			);
 		}
 	}
+
+	@IsTest
+	static void staffWhoAreNoAdministratorsSetUpTheReview() {
+		User organizer = TestDataFactory.createUser(
+			'ProposalStaff',
+			new List<String>{ 'BarnCRM_Staff', 'Events_Staff' }
+		);
+		System.runAs(organizer) {
+			Speaker_Application__c application = proposal();
+			Id coPresenter = person('Lee').Id;
+
+			Test.startTest();
+			EventProposalReview.saveCriteria(application.Event__c, CRITERIA);
+			EventProposalReview.addPresenter(application.Id, coPresenter, null);
+			Integer assigned = EventProposalReview.assignReviewers(new List<Id>{ application.Id }, organizer.Id);
+			Test.stopTest();
+
+			Assert.areEqual(1, assigned, 'One review to do');
+			Assert.areEqual(
+				new List<Id>{ coPresenter },
+				EventProposalReview.presenterContacts(application.Id),
+				'The second presenter is kept'
+			);
+			Assert.areEqual(
+				2,
+				EventProposalReview.criteriaOf(
+						[SELECT Review_Criteria__c FROM Event__c WITH USER_MODE LIMIT 1].Review_Criteria__c
+					)
+					.size(),
+				'And both criteria'
+			);
+		}
+	}
+
+	@IsTest
+	static void aReaderChangesNothingAboutTheReview() {
+		Speaker_Application__c application;
+		Id coPresenter;
+		System.runAs(staff()) {
+			application = proposal();
+			coPresenter = person('Lee').Id;
+		}
+		User reader = TestUsers.standardUserWith(
+			'ProposalReader',
+			new List<String>{ 'BarnCRM_Read_Only', 'Events_Read_Only' }
+		);
+		List<String> messages = new List<String>();
+
+		Test.startTest();
+		System.runAs(reader) {
+			try {
+				EventProposalReview.saveCriteria(application.Event__c, CRITERIA);
+			} catch (AuraHandledException refused) {
+				messages.add(refused.getMessage());
+			}
+			try {
+				EventProposalReview.addPresenter(application.Id, coPresenter, null);
+			} catch (AuraHandledException refused) {
+				messages.add(refused.getMessage());
+			}
+			try {
+				EventProposalReview.assignReviewers(new List<Id>{ application.Id }, reader.Id);
+			} catch (AuraHandledException refused) {
+				messages.add(refused.getMessage());
+			}
+		}
+		Test.stopTest();
+
+		Assert.areEqual(3, messages.size(), 'Each change is refused');
+		for (String message : messages) {
+			Assert.isTrue(String.isNotBlank(message), 'In words');
+		}
+		System.runAs(staff()) {
+			Assert.isNull(
+				[SELECT Review_Criteria__c FROM Event__c WITH USER_MODE LIMIT 1].Review_Criteria__c,
+				'No criteria are stored'
+			);
+			Assert.areEqual(0, [SELECT COUNT() FROM Proposal_Presenter__c WITH USER_MODE], 'No presenter');
+			Assert.areEqual(0, [SELECT COUNT() FROM Speaker_Review__c WITH USER_MODE], 'And no review');
+		}
+	}
 }

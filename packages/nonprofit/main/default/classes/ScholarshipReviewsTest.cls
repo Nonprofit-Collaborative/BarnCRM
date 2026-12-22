@@ -166,4 +166,54 @@ private class ScholarshipReviewsTest {
 			}
 		}
 	}
+
+	@IsTest
+	static void staffKeepTheirOwnReviewAndAReaderKeepsNone() {
+		Award_Application__c application;
+		System.runAs(ScholarshipsTestData.admin()) {
+			Award_Cycle__c cycle = ScholarshipsTestData.cycle(RUBRIC, null);
+			application = ScholarshipsTestData.application(cycle.Id, null, 'Eligible');
+		}
+		User staff = TestUsers.standardUserWith(
+			'ReviewStaff',
+			new List<String>{ 'BarnCRM_Staff', 'Grantmaking_Staff' }
+		);
+		User reader = TestUsers.standardUserWith(
+			'ReviewReader',
+			new List<String>{ 'BarnCRM_Read_Only', 'Grantmaking_Read_Only' }
+		);
+		Boolean refused = false;
+
+		Test.startTest();
+		System.runAs(staff) {
+			ScholarshipReviews.saveOwn(
+				application.Id,
+				new Map<String, Object>{ 'need' => 8, 'essay' => 6 },
+				'Strong',
+				'submit',
+				null
+			);
+		}
+		System.runAs(reader) {
+			try {
+				ScholarshipReviews.saveOwn(application.Id, null, null, 'recuse', 'My niece');
+			} catch (Exception expected) {
+				// The platform's own refusal: its type depends on which right is missing.
+				refused = true;
+			}
+		}
+		Test.stopTest();
+
+		Assert.isTrue(refused, 'A reader may not review');
+		System.runAs(ScholarshipsTestData.admin()) {
+			List<Application_Review__c> reviews = [
+				SELECT Reviewer__c, Score__c
+				FROM Application_Review__c
+				WHERE Application__c = :application.Id
+			];
+			Assert.areEqual(1, reviews.size(), 'Only the staff review is stored');
+			Assert.areEqual(staff.Id, reviews[0].Reviewer__c, 'In their own name');
+			Assert.areEqual(22, reviews[0].Score__c, 'With its weighted score');
+		}
+	}
 }

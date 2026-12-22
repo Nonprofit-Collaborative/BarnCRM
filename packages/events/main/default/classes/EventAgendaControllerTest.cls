@@ -152,4 +152,51 @@ private class EventAgendaControllerTest {
 			Assert.isNull(saved.Track__c, 'The session stays, with no track');
 		}
 	}
+
+	@IsTest
+	static void staffMayBuildTheAgendaAReaderOnlySeesIt() {
+		Event__c event;
+		System.runAs(staff()) {
+			event = conference(Datetime.now().addDays(30));
+			insert as user session(event, 'Keynote', event.Start__c);
+		}
+		User builder = TestUsers.standardUserWith('AgendaStaff', new List<String>{ 'BarnCRM_Staff', 'Events_Staff' });
+		User reader = TestUsers.standardUserWith(
+			'AgendaReader',
+			new List<String>{ 'BarnCRM_Read_Only', 'Events_Read_Only' }
+		);
+		EventAgendaController.Agenda forStaff;
+		EventAgendaController.Agenda forReader;
+
+		Test.startTest();
+		System.runAs(builder) {
+			forStaff = EventAgendaController.getAgenda(event.Id);
+		}
+		System.runAs(reader) {
+			forReader = EventAgendaController.getAgenda(event.Id);
+		}
+		Test.stopTest();
+
+		Assert.areEqual(1, forStaff.sessions.size(), 'Staff see the session');
+		Assert.isTrue(forStaff.canMove && forStaff.canAddSession && forStaff.canAddTrack, 'And may build with it');
+		Assert.areEqual(1, forReader.sessions.size(), 'A reader sees it too');
+		Assert.isFalse(forReader.canMove || forReader.canAddSession || forReader.canAddTrack, 'And changes nothing');
+	}
+
+	@IsTest
+	static void someoneWithoutEventsIsShownNoAgenda() {
+		Event__c event;
+		System.runAs(staff()) {
+			event = conference(Datetime.now().addDays(30));
+		}
+		System.runAs(TestUsers.standardUserWith('AgendaOutsider', new List<String>{ 'BarnCRM_Read_Only' })) {
+			String message;
+			try {
+				EventAgendaController.getAgenda(event.Id);
+			} catch (AuraHandledException refused) {
+				message = refused.getMessage();
+			}
+			Assert.areEqual(BarnHelp.text('Events', 'Events_Agenda_LoadFailed'), message, 'Refused in plain words');
+		}
+	}
 }

@@ -398,4 +398,51 @@ private class ImportRowCorrectionTest {
 			);
 		}
 	}
+
+	@IsTest
+	static void staffReadARejectedRowButCannotCorrectOrRetryIt() {
+		User staff = TestUsers.standardUserWith('RowStaff', new List<String>{ 'BarnCRM_Staff' });
+		Id rowId;
+		System.runAs(TestUsers.admin()) {
+			rowId = rejectedRows()[0].Id;
+		}
+		ImportRowCorrectionController.RowView view;
+		List<String> said = new List<String>();
+
+		Test.startTest();
+		System.runAs(staff) {
+			view = ImportRowCorrectionController.getRow(rowId);
+			try {
+				ImportRowCorrectionController.saveCorrections(rowId, lastNameFix('X'));
+			} catch (AuraHandledException e) {
+				said.add(refusalOf(e));
+			}
+			try {
+				ImportRowCorrectionController.retryRow(rowId);
+			} catch (AuraHandledException e) {
+				said.add(refusalOf(e));
+			}
+			try {
+				ImportRowCorrectionController.retryAllFixed(rowId);
+			} catch (AuraHandledException e) {
+				said.add(refusalOf(e));
+			}
+		}
+		Test.stopTest();
+
+		String noPermission = BarnHelp.text('Core', 'Core_Import_ErrorNoPermission');
+		Assert.isFalse(view.columns.isEmpty(), 'Staff see what the file said.');
+		Assert.isFalse(view.canCorrect, 'And are offered no correction.');
+		Assert.areEqual(noPermission, view.refusal, 'With the reason.');
+		Assert.areEqual(new List<String>{ noPermission, noPermission, noPermission }, said, 'Each action is refused.');
+		System.runAs(TestUsers.admin()) {
+			Import_Row__c after = [
+				SELECT Status__c, Corrected_Values_JSON__c
+				FROM Import_Row__c
+				WHERE Id = :rowId
+			];
+			Assert.isNull(after.Corrected_Values_JSON__c, 'Nothing was saved.');
+			Assert.areEqual(ImportRowProcessor.STATUS_REJECTED, after.Status__c, 'And nothing was retried.');
+		}
+	}
 }

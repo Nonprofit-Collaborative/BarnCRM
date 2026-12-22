@@ -200,6 +200,42 @@ private class QueryFieldCatalogTest {
 		}
 	}
 
+	@IsTest
+	static void aReaderIsDescribedTheObjectsTheyMayRead() {
+		User reader = TestUsers.standardUserWith('CatalogReader', new List<String>{ 'BarnCRM_Read_Only' });
+		System.runAs(reader) {
+			QueryFieldCatalog.ObjectInfo info = QueryFieldCatalog.getObjectInfo('Affiliation__c');
+
+			System.Assert.areEqual(
+				'picklist',
+				field(info, 'Status__c').dataType,
+				'The fields the read only set grants are offered'
+			);
+		}
+	}
+
+	@IsTest
+	static void anObjectTheUserCannotReadIsRefusedAsIfItDidNotExist() {
+		User outsider = TestUsers.standardUser('CatalogOutsider');
+		System.runAs(outsider) {
+			String message;
+			try {
+				QueryFieldCatalog.getObjectInfo('Affiliation__c');
+			} catch (AuraHandledException refused) {
+				message = refused.getMessage();
+			}
+
+			System.Assert.areEqual(
+				String.format(
+					BarnHelp.text('Core', 'Core_Filter_ErrorUnknownObject'),
+					new List<Object>{ 'Affiliation__c' }
+				),
+				message,
+				'No label or field of the object is given away'
+			);
+		}
+	}
+
 	private static QueryFieldCatalog.FieldInfo field(QueryFieldCatalog.ObjectInfo info, String apiNameSuffix) {
 		for (QueryFieldCatalog.FieldInfo candidate : info.fields) {
 			if (candidate.apiName.endsWith(apiNameSuffix)) {

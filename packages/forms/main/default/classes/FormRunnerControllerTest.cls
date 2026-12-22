@@ -60,4 +60,74 @@ private class FormRunnerControllerTest {
 			}
 		}
 	}
+
+	private static Form__c madeByTheAdministrator() {
+		Form__c form;
+		System.runAs(TestUsers.adminWith(FormsTestData.ADMIN)) {
+			form = FormsTestData.volunteerInterest();
+		}
+		return form;
+	}
+
+	@IsTest
+	static void formsStaffSendAnswersThatBecomeAPerson() {
+		Form__c form = madeByTheAdministrator();
+		User staff = TestDataFactory.createUser(
+			'RunnerStaff',
+			new List<String>{ 'BarnCRM_Staff', 'Form_Builder_Staff' }
+		);
+		System.runAs(staff) {
+			Test.startTest();
+			FormRunnerController.FormView view = FormRunnerController.getForm(form.Id, null);
+			FormSubmitService.Result result = FormRunnerController.submit(
+				form.Id,
+				'{"last":"Zzstaffsent","email":"zz.staffsent@example.org"}',
+				null,
+				null
+			);
+			Test.stopTest();
+
+			Assert.isTrue(view.canSubmit, 'Staff may send answers');
+			Assert.areEqual(FormSubmitService.PROCESSED, result.status, 'Processed: ' + result.message);
+			Assert.areEqual(
+				1,
+				[SELECT COUNT() FROM Contact WHERE LastName = 'Zzstaffsent' WITH USER_MODE],
+				'The person was added'
+			);
+		}
+	}
+
+	@IsTest
+	static void aFormsReaderOpensAFormAndSendsNothing() {
+		Form__c form = madeByTheAdministrator();
+		User reader = TestUsers.standardUserWith(
+			'RunnerReader',
+			new List<String>{ 'BarnCRM_Read_Only', 'Form_Builder_Read_Only' }
+		);
+		FormRunnerController.FormView view;
+		String message;
+
+		Test.startTest();
+		System.runAs(reader) {
+			view = FormRunnerController.getForm(form.Id, null);
+			try {
+				FormRunnerController.submit(form.Id, '{"last":"Zzreadersent"}', null, null);
+			} catch (AuraHandledException refused) {
+				message = refused.getMessage();
+			}
+		}
+		Test.stopTest();
+
+		Assert.areEqual(1, view.version, 'A reader sees the published form');
+		Assert.isFalse(view.canSubmit, 'And is offered no Send button');
+		Assert.isTrue(String.isNotBlank(message), 'Sending is refused in words');
+		System.runAs(TestUsers.adminWith(FormsTestData.ADMIN)) {
+			Assert.areEqual(0, [SELECT COUNT() FROM Form_Submission__c WITH USER_MODE], 'No submission is stored');
+			Assert.areEqual(
+				0,
+				[SELECT COUNT() FROM Contact WHERE LastName = 'Zzreadersent' WITH USER_MODE],
+				'And no person'
+			);
+		}
+	}
 }
