@@ -8,7 +8,7 @@ BarnCRM is a set of free apps that install into your organization's Salesforce a
 
 BarnCRM is one suite of tools that comes in two editions. Both editions have the full core suite of tools: people, households, relationships, addresses, imports with undo, Record Finder and bulk update, duplicate review, Org Checkup, settings and the rest of Core. The **Standard Edition** is that core suite for any Salesforce org. The **Nonprofit Edition** is the Standard Edition plus the nonprofit tools: Fundraising and the other nonprofit modules.
 
-BarnCRM handles the everyday work of a development office: households and the people in them, gifts and the funds they are given to, receipts and year-end statements, importing the spreadsheet you have been keeping, and settings you change on a page in the app rather than in Salesforce Setup. Beyond that core, it is modular: volunteers, programs, funder and grant tracking, and connections to other systems are separate packages that you install only if you use them, so a module you do not turn on leaves nothing behind in your org. It runs on whatever Salesforce licenses you already have, including plain Platform licenses, Sales and Service Cloud, an org with NPSP already installed, and an org on Agentforce Nonprofit. It requires no paid add-ons.
+BarnCRM handles the everyday work of a development office: households and the people in them, gifts and the funds they are given to, receipts and year-end statements, importing the spreadsheet you have been keeping, and settings you change on a page in the app rather than in Salesforce Setup. Beyond that core, it is modular, so you turn on only what you use: the nonprofit modules (fundraising, volunteers, programs, grants and more), events, memberships, projects, forms and portals, and connections to other systems come in separate packages. A module that is off does nothing and gives no one access; a package that is not installed leaves nothing behind. It runs on whatever Salesforce licenses you already have, including plain Platform licenses, Sales and Service Cloud, an org with NPSP already installed, and an org on Nonprofit Cloud. It requires no paid add-ons.
 
 Three things matter more to us than shipping features fast. First, the numbers have to be right: giving totals, receipts, and fund balances are the product's reputation, so every rollup shows you when it was last calculated instead of quietly going stale. Second, upgrades must be safe: nothing you configure is overwritten when a new version arrives, and nothing we ship is something you have to clone to use. Third, it is genuinely open: the source is public, the software is free, and no data leaves your Salesforce org (there are no external callouts by default).
 
@@ -47,7 +47,7 @@ Supported org shapes. Each is tested from the [Testing Guide](docs/testing-guide
 - Platform only (Salesforce Platform or Lightning Platform Plus licenses, no Opportunity, Campaign, Case, or Lead objects). This is the floor: Core and Nonprofit (Fundraising, Volunteers, Programs, Grants and the rest) all work here.
 - Sales and Service Cloud (Enterprise Edition via Power of Us).
 - An org with NPSP installed (adopt existing NPSP household accounts, optionally mirror gifts to Opportunities).
-- Agentforce Nonprofit (Person Accounts likely enabled; household junction mode).
+- Nonprofit Cloud (Person Accounts likely enabled; household junction mode).
 
 ## Install
 
@@ -102,6 +102,6 @@ BarnCRM is the project name. The name and any associated logo are the project's 
 
 - Not a standalone product. BarnCRM runs on Salesforce.
 - Not an online giving platform, payment processor, email marketing tool, or donor portal. We integrate with those; we do not replace them.
-- Not a replacement for Agentforce Nonprofit's Industries features. Orgs that want them keep them, and BarnCRM coexists.
+- Not a replacement for Nonprofit Cloud's Industries features. Orgs that want them keep them, and BarnCRM coexists.
 - Not a consulting accelerator or partner migration tool. A nonprofit can migrate itself with our importer.
 - Not a general CRM. No sales pipeline and no B2B features beyond organizational donors and funders.

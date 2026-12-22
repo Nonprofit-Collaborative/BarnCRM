@@ -1,6 +1,6 @@
 # BarnCRM Overview
 
-Applies to: BarnCRM main at ce531d0a. BarnCRM is in Beta.
+Applies to: BarnCRM main at dd40af2a. BarnCRM is in Beta.
 
 ## What BarnCRM Is
 
@@ -27,7 +27,7 @@ Both editions include the full core suite of tools: people, households, relation
 | **Standard Edition** | Any organization on Salesforce, including businesses and clubs | BarnCRM Core, plus any module marked for both editions below. |
 | **Nonprofit Edition** | Nonprofits (any organization may choose it) | Core plus the nonprofit modules: Fundraising first, then the others as you turn them on. |
 
-One choice, **Show Nonprofit Modules**, decides whether the nonprofit modules are offered on Home and in the Module Manager. It is asked in the first step of Getting Started and changed in the Module Manager at any time; it installs and removes nothing. See [Getting Started](admin-guide/getting-started.md). A module you never install leaves nothing behind in your org.
+One choice, **Show Nonprofit Modules**, decides whether the nonprofit modules are offered on Home and in the Module Manager. It is asked in the first step of Getting Started and changed in the Module Manager at any time; it installs and removes nothing. See [Getting Started](admin-guide/getting-started.md). A module that is off does nothing and gives no one access; a package that is not installed leaves nothing behind.
 
 Every module is in Beta: a **Beta** badge shows beside each module's name in the Module Manager. Core is not marked. Every module app opens on its home, named for the module (Events Home, Grants Home, Programs Home and so on), with the module's quick actions, a row of figures that open their lists, the lists its daily work needs, and a setup panel before the first record.
 
@@ -61,7 +61,7 @@ Add the Admin and Data Management package to check what needs attention in Org O
 
 Add Fundraising and you can also record and receipt gifts, run appeals and stewardship, import gifts from NPSP or Nonprofit Cloud exports or from DonorPerfect, Bloomerang, Little Green Light, Neon, CiviCRM or Raiser's Edge NXT, and watch the Fundraising dashboard. Add Volunteers and you can schedule shifts and approve hours.
 
-BarnCRM runs on Platform-only licenses, Sales and Service Cloud, an org with NPSP installed, and an org on Agentforce Nonprofit. In an org with NPSP, BarnCRM can adopt NPSP's existing households in place, with a preview and an undo (this tool is in the Admin and Data Management package), and BarnCRM's own Households feature waits until NPSP has stopped making households, so the two never both make one for the same person. When another app you are moving from is in the same org, the [Migration Assistant](admin-guide/migration-assistant.md) moves its records and setup into BarnCRM step by step, with a preview, a check that the numbers match, undo, and a checklist of the old app's automations to switch off. It never changes the old app.
+BarnCRM runs on Platform-only licenses, Sales and Service Cloud, an org with NPSP installed, and an org on Nonprofit Cloud. In an org with NPSP, BarnCRM can adopt NPSP's existing households in place, with a preview and an undo (this tool is in the Admin and Data Management package), and BarnCRM's own Households feature waits until NPSP has stopped making households, so the two never both make one for the same person. When another app you are moving from is in the same org, the [Migration Assistant](admin-guide/migration-assistant.md) moves its records and setup into BarnCRM step by step, with a preview, a check that the numbers match, undo, and a checklist of the old app's automations to switch off. It never changes the old app.
 
 ## Where to Read Next
 
