@@ -421,6 +421,9 @@ where they are:
 - the gifts the kept person already had;
 - everything, when the kept person has no household to move it to.
 
+Gifts that have a receipt, are posted to accounting or fall in a closed period move as well: only
+the household they count in changes, so nothing in your books does.
+
 A receipt or statement already issued keeps its number, its wording and the household it was
 sent to. So if the other household already has its statement for a year and the kept person's
 does not, the statement you generate next for the kept person's household lists those gifts
