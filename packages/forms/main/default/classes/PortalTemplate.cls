@@ -125,21 +125,12 @@ public with sharing class PortalTemplate {
 		public Schema.DisplayType fieldType;
 	}
 
-	/** Parses and checks a template, or throws TemplateException saying what is wrong. */
-	public static PortalTemplate parse(String source) {
-		return parse(source, false);
-	}
-
 	/**
-	 * The same for a template being saved, except that a field marked `edit` which only the
-	 * running user's own access stops them editing is kept, so `accessGaps` can name it with
-	 * everything else they lack.
+	 * Parses and checks a template, or throws TemplateException saying what is wrong. The running
+	 * user's own access is not part of it: a portal runs as the integration user, who has none.
+	 * `accessGaps` says what a person saving the template lacks.
 	 */
-	public static PortalTemplate parseForSaving(String source) {
-		return parse(source, true);
-	}
-
-	private static PortalTemplate parse(String source, Boolean saving) {
+	public static PortalTemplate parse(String source) {
 		if (String.isBlank(source)) {
 			throw new TemplateException('The portal has no template');
 		}
@@ -164,7 +155,7 @@ public with sharing class PortalTemplate {
 		}
 		Set<String> keys = new Set<String>();
 		for (Object raw : pages) {
-			PageSpec page = parsePage(asMap(raw, 'page'), saving);
+			PageSpec page = parsePage(asMap(raw, 'page'));
 			if (!keys.add(page.key)) {
 				throw new TemplateException('Two pages have the key ' + page.key);
 			}
@@ -279,7 +270,7 @@ public with sharing class PortalTemplate {
 		return new List<Object>{ field.getLabel(), objectType.getDescribe().getLabelPlural() };
 	}
 
-	private static PageSpec parsePage(Map<String, Object> raw, Boolean saving) {
+	private static PageSpec parsePage(Map<String, Object> raw) {
 		PageSpec page = new PageSpec();
 		page.key = asText(raw.get('key'));
 		page.title = asText(raw.get('title'));
@@ -308,7 +299,7 @@ public with sharing class PortalTemplate {
 			throw new TemplateException(at + 'list 1 to ' + MAX_FIELDS + ' fields');
 		}
 		for (Object rawField : fields) {
-			page.fields.add(parseField(asMap(rawField, 'field'), page, fieldMap, at, saving));
+			page.fields.add(parseField(asMap(rawField, 'field'), page, fieldMap, at));
 		}
 		for (Object rawCondition : asList(raw.get('where'))) {
 			page.conditions.add(parseCondition(asMap(rawCondition, 'where test'), fieldMap, at));
@@ -449,8 +440,7 @@ public with sharing class PortalTemplate {
 		Map<String, Object> raw,
 		PageSpec page,
 		Map<String, Schema.SObjectField> fieldMap,
-		String at,
-		Boolean saving
+		String at
 	) {
 		FieldSpec spec = new FieldSpec();
 		spec.path = asText(raw.get('field'));
@@ -465,10 +455,9 @@ public with sharing class PortalTemplate {
 		}
 		spec.label = String.isBlank(asText(raw.get('label'))) ? spec.describe.getLabel() : asText(raw.get('label'));
 		if (spec.edit) {
-			// While saving, a field that more access would open is left to `accessGaps`; a system
-			// field, which nobody can be given, is refused here either way.
-			Boolean accessCouldOpen =
-				saving && (spec.describe.isPermissionable() || !page.objectType.getDescribe().isUpdateable());
+			// A field that only the running user's access closes is fine here. A system field, which
+			// nobody can be given, is refused for anyone who may edit the object.
+			Boolean accessCouldOpen = spec.describe.isPermissionable() || !page.objectType.getDescribe().isUpdateable();
 			Boolean editable =
 				page.kind != KIND_CATALOG &&
 				!page.personViaParent &&

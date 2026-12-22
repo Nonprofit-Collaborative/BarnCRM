@@ -53,7 +53,7 @@ public with sharing class PortalTemplateGuard extends TriggerHandler {
 	/** Why the running user may not save this portal's template, or null when they may. */
 	private static String refusalFor(Portal__c portal) {
 		try {
-			List<String> gaps = PortalTemplate.parseForSaving(portal.Template__c).accessGaps();
+			List<String> gaps = PortalTemplate.parse(portal.Template__c).accessGaps();
 			return gaps.isEmpty()
 				? null
 				: BarnHelp.text('Portal', 'Portal_Save_NoAccess', new List<Object>{ String.join(gaps, '; ') });
