@@ -12,12 +12,21 @@
  * values with the save the user already authorized, so it needs no elevation and no second DML.
  */
 public without sharing class DonorLevelWriter {
-	/** Saves records a recalculation moved between levels. */
+	/**
+	 * Saves records a recalculation moved between levels. Written as a rollup's totals are: no
+	 * packaged automation on people or organizations reads a level or a score except those that
+	 * run on rollup writes, so the rest would only make the nightly pass slower.
+	 */
 	public static void save(List<SObject> moved) {
 		if (moved == null || moved.isEmpty()) {
 			return;
 		}
-		update as system moved;
+		TriggerDispatcher.startRollupWrite();
+		try {
+			update as system moved;
+		} finally {
+			TriggerDispatcher.endRollupWrite();
+		}
 	}
 
 	/**

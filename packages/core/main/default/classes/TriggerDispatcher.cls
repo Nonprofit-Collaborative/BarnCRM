@@ -74,16 +74,20 @@ public with sharing class TriggerDispatcher {
 	private static Integer rollupWrites = 0;
 
 	/**
-	 * The rollup engine is about to update records' totals. Until `endRollupWrite`,
-	 * an update of a person or organization runs only the registry rows marked
-	 * `Runs_On_Rollup_Writes__c` or `Always_Runs__c`: the others react to edits a person makes,
-	 * and a total changing gives them nothing to do. Field history is kept as for any update.
+	 * The rollup engine is about to update records' totals, or a module the values it works out
+	 * from them (donor levels and scores). Until `endRollupWrite`, an update of a person or
+	 * organization runs only the registry rows marked `Runs_On_Rollup_Writes__c` or
+	 * `Always_Runs__c`: the others react to edits a person makes, and a total changing gives them
+	 * nothing to do. Field history is kept as for any update, and the org's own flows and triggers
+	 * run as ever. Always paired with `endRollupWrite` in a finally block.
 	 */
+	@NamespaceAccessible
 	public static void startRollupWrite() {
 		rollupWrites++;
 	}
 
 	/** The rollup write `startRollupWrite` began is over. */
+	@NamespaceAccessible
 	public static void endRollupWrite() {
 		rollupWrites = Math.max(0, rollupWrites - 1);
 	}

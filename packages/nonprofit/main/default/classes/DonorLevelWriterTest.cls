@@ -40,4 +40,53 @@ private class DonorLevelWriterTest {
 			Assert.areEqual(1, written, 'One record written.');
 		}
 	}
+
+	private static String phoneOf(Id contactId) {
+		return [SELECT Phone FROM Contact WHERE Id = :contactId].Phone;
+	}
+
+	/**
+	 * The preferred phone copy stands for every automation that reacts to a person's edits: it
+	 * corrects a stale Phone on any save it runs on, so a Phone still stale says it did not run.
+	 */
+	@IsTest
+	static void aLevelWriteRunsOnlyTheAutomationsThatReadTotals() {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			Contact donor = TestDataFactory.person(
+				new Contact(
+					FirstName = 'Ada',
+					LastName = 'Okafor',
+					MobilePhone = '503-555-0102',
+					Preferred_Phone__c = 'Mobile'
+				)
+			);
+			insert donor;
+			TriggerDispatcher.startRollupWrite();
+			update as system new Contact(Id = donor.Id, Phone = '503-555-0199');
+			TriggerDispatcher.endRollupWrite();
+			Assert.areEqual('503-555-0199', phoneOf(donor.Id), 'The Phone starts out stale.');
+
+			Test.startTest();
+			DonorLevelWriter.save(new List<SObject>{ new Contact(Id = donor.Id, RFM_Score__c = 5) });
+			String afterLevelWrite = phoneOf(donor.Id);
+			Boolean threw = false;
+			try {
+				DonorLevelWriter.save(
+					new List<SObject>{ TestDataFactory.person(new Contact(LastName = 'Unsaved', RFM_Score__c = 5)) }
+				);
+			} catch (DmlException noId) {
+				threw = true;
+			}
+			update as system new Contact(Id = donor.Id, Title = 'Trustee');
+			Test.stopTest();
+
+			Assert.areEqual('503-555-0199', afterLevelWrite, 'The level write left the phone copy alone.');
+			Assert.isTrue(threw, 'A write that fails still says so.');
+			Assert.areEqual(
+				'503-555-0102',
+				phoneOf(donor.Id),
+				'An edit after it, and after a failed one, runs every automation again.'
+			);
+		}
+	}
 }

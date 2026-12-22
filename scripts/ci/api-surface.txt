@@ -1212,9 +1212,11 @@ core/TriggerDispatcher.cls | public Context(System.TriggerOperation,List<SObject
 core/TriggerDispatcher.cls | public class Context
 core/TriggerDispatcher.cls | public class TriggerDispatcher
 core/TriggerDispatcher.cls | public interface Deferred
+core/TriggerDispatcher.cls | public static void endRollupWrite()
 core/TriggerDispatcher.cls | public static void run(String)
 core/TriggerDispatcher.cls | public static void run(String,Context)
 core/TriggerDispatcher.cls | public static void run(TriggerHandler,Context)
+core/TriggerDispatcher.cls | public static void startRollupWrite()
 core/TriggerHandler.cls | public List<SObject> newRecords()
 core/TriggerHandler.cls | public List<SObject> oldRecords()
 core/TriggerHandler.cls | public Map<Id,SObject> oldRecordsById()
