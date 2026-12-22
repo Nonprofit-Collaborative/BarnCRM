@@ -57,4 +57,47 @@ private class GenericMergeControllerTest {
 			Test.stopTest();
 		}
 	}
+
+	@IsTest
+	static void staffNeitherMergeNorUndo() {
+		String objectName = Import_Template__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).getName();
+		Import_Template__c keep;
+		Import_Template__c other;
+		Id journalId;
+		System.runAs(TestUsers.admin()) {
+			TestDataFactory.putSetting('Generic_Merge_Enabled__c', true);
+			keep = mapping('Gifts 2025');
+			other = mapping('Gifts 2025 copy');
+			Import_Template__c merged = mapping('Gifts 2025 old');
+			GenericMergeController.mergeRecords(objectName, keep.Id, merged.Id, new List<String>());
+			journalId = GenericMergeController.getView().merges[0].journalId;
+		}
+		User staff = TestUsers.standardUserWith('MergeStaff', new List<String>{ 'BarnCRM_Staff' });
+		List<String> messages = new List<String>();
+
+		Test.startTest();
+		System.runAs(staff) {
+			try {
+				GenericMergeController.mergeRecords(objectName, keep.Id, other.Id, new List<String>());
+			} catch (AuraHandledException refused) {
+				messages.add(refused.getMessage());
+			}
+			try {
+				GenericMergeController.undo(journalId);
+			} catch (AuraHandledException refused) {
+				messages.add(refused.getMessage());
+			}
+		}
+		Test.stopTest();
+
+		String refusal = BarnHelp.text('Core', 'Core_Duplicates_ErrorPermissionRequired');
+		Assert.areEqual(new List<String>{ refusal, refusal }, messages, 'Both are refused in words');
+		System.runAs(TestUsers.admin()) {
+			Assert.areEqual(
+				2,
+				[SELECT COUNT() FROM Import_Template__c WHERE Name LIKE 'Gifts 2025%' WITH USER_MODE],
+				'Both records stay, and the merged one is not brought back'
+			);
+		}
+	}
 }
