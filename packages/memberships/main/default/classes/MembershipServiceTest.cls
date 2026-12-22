@@ -205,18 +205,24 @@ private class MembershipServiceTest {
 		System.runAs(staff) {
 			MembershipPayments.apiOverride = new NotReady();
 			Membership_Term__c current = term(individual.Id, person().Id, 'Current', null);
+			// Only BarnCRM itself sets this link: staff can read it.
+			String commitmentId = FakeIds.of(Membership_Level__c.SObjectType, 1);
+			update as system new Membership_Term__c(Id = current.Id, Commitment_Id__c = commitmentId);
 
 			Test.startTest();
 			MembershipController.Panel panel = MembershipController.panel(current.Id);
-			Id next = MembershipController.renew(current.Id, null);
+			Id nextId = MembershipController.renew(current.Id, null);
 			Test.stopTest();
 
 			Assert.isTrue(panel.canRenew, 'staff are offered the renewal');
-			Assert.areEqual(
-				current.Id,
-				[SELECT Previous_Term__c FROM Membership_Term__c WHERE Id = :next WITH USER_MODE].Previous_Term__c,
-				'and the next term follows this one'
-			);
+			Membership_Term__c next = [
+				SELECT Previous_Term__c, Commitment_Id__c
+				FROM Membership_Term__c
+				WHERE Id = :nextId
+				WITH USER_MODE
+			];
+			Assert.areEqual(current.Id, next.Previous_Term__c, 'and the next term follows this one');
+			Assert.areEqual(commitmentId, next.Commitment_Id__c, 'and keeps the recurring gift that pays for it');
 		}
 	}
 
