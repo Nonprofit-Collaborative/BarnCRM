@@ -88,6 +88,15 @@ public with sharing class ProjectBillingController {
 	}
 
 	@AuraEnabled
+	public static void undoPaid(Id invoiceId) {
+		try {
+			ProjectBilling.undoPaid(invoiceId);
+		} catch (Exception e) {
+			throw ERRORS.wrap(e);
+		}
+	}
+
+	@AuraEnabled
 	public static void voidInvoice(Id invoiceId) {
 		try {
 			ProjectBilling.voidInvoice(invoiceId);

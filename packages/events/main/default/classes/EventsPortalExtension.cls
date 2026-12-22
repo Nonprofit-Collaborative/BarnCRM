@@ -39,7 +39,7 @@ public without sharing class EventsPortalExtension implements PortalActionExtens
 	 */
 	private static String sendLink(Id personId, Id registrationId) {
 		List<Event_Registration__c> found = [
-			SELECT Id, Contact__c, Contact__r.Email, Payment_Status__c, Payment_Link__c, Status__c
+			SELECT Id, Contact__c, Contact__r.Email, Payment_Status__c, Amount_Paid__c, Payment_Link__c, Status__c
 			FROM Event_Registration__c
 			WHERE Id = :registrationId AND Contact__c = :personId
 			WITH SYSTEM_MODE
@@ -51,6 +51,7 @@ public without sharing class EventsPortalExtension implements PortalActionExtens
 		if (
 			String.isBlank(registration.Payment_Link__c) ||
 			registration.Payment_Status__c == EventPayments.PAID ||
+			registration.Amount_Paid__c > 0 ||
 			registration.Status__c == EventRegistrationService.STATUS_CANCELLED
 		) {
 			return BarnHelp.text('Events', 'Events_Portal_NoPaymentLink');

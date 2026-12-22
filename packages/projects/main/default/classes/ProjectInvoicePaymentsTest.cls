@@ -12,8 +12,17 @@ private class ProjectInvoicePaymentsTest {
 	private class FakePayments implements Callable {
 		String refuseWith;
 		List<Map<String, Object>> started = new List<Map<String, Object>>();
+		/** What `getPayment` answers: null as for a payment not found. */
+		Map<String, Object> payment;
+		Boolean paymentsHidden = false;
 
 		public Object call(String action, Map<String, Object> args) {
+			if (action == 'getPayment') {
+				if (paymentsHidden) {
+					throw new QueryException('No access to Payment__c');
+				}
+				return payment;
+			}
 			if (refuseWith != null) {
 				throw new IllegalArgumentException(refuseWith);
 			}
@@ -191,6 +200,54 @@ private class ProjectInvoicePaymentsTest {
 
 			Assert.areEqual('Sent', afterOlder.Status__c, 'Not the current key');
 			Assert.areEqual('Void', reload(invoice.Id).Status__c, 'Void is never changed');
+		}
+	}
+
+	private static String undoRefusal(Id invoiceId) {
+		try {
+			ProjectBilling.undoPaid(invoiceId);
+			return null;
+		} catch (Projects.ProjectsException refused) {
+			return refused.getMessage();
+		}
+	}
+
+	@IsTest
+	static void undoMarkPaidNeverTakesBackMoneyThatCameInOnline() {
+		System.runAs(ProjectsTestData.admin()) {
+			FakePayments fake = online(true);
+			Project_Invoice__c invoice = sentInvoice();
+			ProjectInvoicePayments.sendLink(invoice.Id);
+			ProjectInvoicePaymentListener listener = new ProjectInvoicePaymentListener();
+			fake.payment = report(invoice.Id, 'Paid', 300, 0);
+			listener.call('paymentChanged', fake.payment);
+
+			Test.startTest();
+			String paidOnline = undoRefusal(invoice.Id);
+			fake.paymentsHidden = true;
+			String unseen = undoRefusal(invoice.Id);
+			fake.paymentsHidden = false;
+			Project_Invoice__c refused = reload(invoice.Id);
+			// 100 is refunded, the client pays it by check, and Mark Paid was a mistake.
+			fake.payment = report(invoice.Id, 'Paid', 300, 100);
+			listener.call('paymentChanged', fake.payment);
+			ProjectBilling.markPaid(invoice.Id, Date.today());
+			ProjectBilling.undoPaid(invoice.Id);
+			Project_Invoice__c partly = reload(invoice.Id);
+			// The same, with a second link for the 100 still due that was never paid.
+			fake.payment = report(invoice.Id, 'Pending', 100, 0);
+			ProjectBilling.markPaid(invoice.Id, Date.today());
+			ProjectBilling.undoPaid(invoice.Id);
+			Project_Invoice__c secondLink = reload(invoice.Id);
+			Test.stopTest();
+
+			Assert.areEqual(BarnHelp.text('Projects', 'Projects_Invoice_PaidOnline'), paidOnline, 'Says to refund it');
+			Assert.areEqual(BarnHelp.text('Projects', 'Projects_Invoice_PaymentUnseen'), unseen, 'Never guesses');
+			Assert.areEqual('Paid', refused.Status__c, 'A payment made online stands');
+			Assert.areEqual(300, refused.Amount_Paid__c, 'And so does its amount');
+			Assert.areEqual('Sent', partly.Status__c, 'Only the part marked paid is undone');
+			Assert.areEqual(200, partly.Amount_Paid__c, 'What was paid online still counts');
+			Assert.areEqual(200, secondLink.Amount_Paid__c, 'Whatever the latest link asked for');
 		}
 	}
 

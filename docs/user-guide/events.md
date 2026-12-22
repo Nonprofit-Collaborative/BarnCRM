@@ -167,9 +167,10 @@ If your organization uses Summit Events, its registrations appear here each morn
 that owes money shows **Pending Payment** until the person pays on the secure Stripe or PayPal page
 emailed to them; it then shows **Registered** and its **Payment Status** shows **Paid**. A booking
 whose payment is abandoned is cancelled after two days. **Send Payment Link** in a registration's
-menu emails a link to anyone who still owes; if the person pays an earlier link instead, that
-payment counts and the booking stays **Registered**. Refunds are made in Stripe or PayPal by your
-admin and show here on their own.
+menu emails a link to anyone who still owes and has paid nothing; if the person pays an earlier
+link instead, that payment counts and the booking stays **Registered**. Refunds are made in Stripe
+or PayPal by your admin and show here on their own; after a partial refund no new link is offered,
+because it would charge the full amount again.
 
 **Badge details.** **Edit Badge** in an attendee's menu sets the name, title and company printed
 on their badge, when they differ from their record.

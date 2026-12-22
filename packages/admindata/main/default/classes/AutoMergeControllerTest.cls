@@ -176,6 +176,42 @@ private class AutoMergeControllerTest {
 		}
 	}
 
+	/** Records the people a run kept, as a module that finishes its upkeep once would be told. */
+	private class RecordingUpkeep implements PersonMergeExtension {
+		private final List<Set<Id>> calls = new List<Set<Id>>();
+
+		public void afterMergeRun(Set<Id> survivorIds) {
+			calls.add(survivorIds);
+		}
+	}
+
+	@IsTest
+	static void theEndOfARunTellsTheModulesOnceWhomItKept() {
+		System.runAs(reviewer()) {
+			twins('Kept', 2);
+			RecordingUpkeep upkeep = new RecordingUpkeep();
+			ModuleExtensions.stubForTest(PersonMergeExtension.class, 'Giving', upkeep, true);
+			Set<Id> kept = new Set<Id>();
+			List<String> refs = new List<String>();
+			for (AutoMergeService.Candidate pair : AutoMergeService.candidates()) {
+				kept.add(pair.survivorId);
+				refs.add(pair.ref);
+			}
+			AutoMergeJob job = new AutoMergeJob(false, refs, 'run');
+
+			Test.startTest();
+			job.execute(null, new List<String>{ refs[0] });
+			job.execute(null, new List<String>{ refs[1] });
+			Assert.isTrue(upkeep.calls.isEmpty(), 'Nothing is asked for while the run goes on');
+			Assert.isFalse(PersonMergeRun.isUnderWay(), 'Each part of the run ends what it started');
+			job.finish(null);
+			new AutoMergeJob(true, new List<String>(), 'run').finish(null);
+			Test.stopTest();
+
+			Assert.areEqual(new List<Set<Id>>{ kept }, upkeep.calls, 'Once, with everyone kept, and not for an undo');
+		}
+	}
+
 	/** A run the platform stopped part way says so, in the bell and in the Error Log. */
 	@IsTest
 	static void aRunThePlatformStoppedPartWaySaysSo() {
