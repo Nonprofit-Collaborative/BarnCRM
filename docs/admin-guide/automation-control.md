@@ -122,11 +122,14 @@ the line "This automation enforces a rule, so it always runs. It cannot be switc
 here and a pause does not suspend it." Clicking the switch does nothing, and if a change
 somehow reaches the server it is refused with the same explanation.
 
-Core ships one, which keeps something correct rather than refusing anything:
+Two of Core's are worth knowing. The first keeps something correct rather than refusing anything:
 
 - **Address: fill the match key** keeps each address's Match Key in step with its street and postal
   code, so duplicate matching finds addresses through an index. A key a pause left stale
   would hide a duplicate, so it always runs. See [Duplicates](duplicates.md).
+- **Saved Query: who schedules a backup** refuses scheduling a Backup Set, or changing what a
+  scheduled one includes, without the Manage BarnCRM Settings permission. See
+  [Backup Sets](backup-sets.md#who-can-schedule-a-set).
 
 Three more ship with the Fundraising module:
 

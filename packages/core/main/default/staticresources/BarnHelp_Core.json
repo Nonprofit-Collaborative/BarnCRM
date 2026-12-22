@@ -455,6 +455,7 @@
     "Core_Find_ErrorRelated": "\"{0}\" is not a kind of related record you can use here. Choose one from the list.",
     "Core_Find_ErrorRelatedCount": "A query can have at most two related records conditions and two related record columns.",
     "Core_Find_ErrorRowLimit": "Rows to show must be a whole number from 1 to 2000.",
+    "Core_Find_ErrorScheduledSet": "This Backup Set runs on a schedule, so scheduling it or changing what it includes needs the Manage BarnCRM Settings permission. Use Save as to keep your own copy without the schedule, or ask your BarnCRM admin.",
     "Core_Find_ErrorSortField": "This field cannot be used to sort: {0}. Choose another.",
     "Core_Find_ErrorSummary": "Choose what to summarize: count of records, total, lowest or highest.",
     "Core_Find_ErrorSummaryField": "{0} cannot be measured this way. Totals take a number field; lowest and highest take a number or date field.",

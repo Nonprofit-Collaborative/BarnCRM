@@ -35,4 +35,32 @@ private class SavedQueryMarksTest {
 		Map<String, Object> backup = SavedQueryMarks.backupOf(new Map<String, Object>{ 'backup' => 'not a map' });
 		Assert.areEqual(new Map<String, Object>{ 'version' => 1 }, backup);
 	}
+
+	@IsTest
+	static void schedulingASetAndChangingAScheduledOneAreToldFromEverythingElse() {
+		String fields = '{"version":1,"object":"Contact","fields":["LastName"]';
+		String onDemand = fields + ',"backup":{"version":1}}';
+		String daily = fields + ',"backup":{"version":1,"schedule":{"frequency":"daily"}}}';
+		String weekly = daily.replace('"daily"', '"weekly","weekday":1');
+		String wider = daily.replace('"LastName"', '"LastName","Email"');
+		String archived = daily.removeEnd('}') + ',"archive":{"frequency":"daily"}}';
+
+		Assert.isTrue(SavedQueryMarks.changesSchedule(null, daily), 'A new scheduled set');
+		Assert.isTrue(SavedQueryMarks.changesSchedule(QUERY, daily), 'A query made one');
+		Assert.isTrue(SavedQueryMarks.changesSchedule(onDemand, daily), 'A schedule turned on');
+		Assert.isTrue(SavedQueryMarks.changesSchedule(daily, weekly), 'Other days');
+		Assert.isTrue(SavedQueryMarks.changesSchedule(daily, wider), 'Another query under the schedule');
+		Assert.isTrue(
+			SavedQueryMarks.changesSchedule(daily, daily.replace('LastName', 'lastname')),
+			'Letter case counts'
+		);
+
+		Assert.isFalse(SavedQueryMarks.changesSchedule(daily, daily), 'Nothing changed');
+		Assert.isFalse(SavedQueryMarks.changesSchedule(daily, archived), 'An archive rule added');
+		Assert.isFalse(SavedQueryMarks.changesSchedule(daily, onDemand), 'A schedule taken off');
+		Assert.isFalse(SavedQueryMarks.changesSchedule(daily, null), 'A document emptied');
+		Assert.isFalse(SavedQueryMarks.changesSchedule(null, onDemand), 'A set run by hand');
+		Assert.isFalse(SavedQueryMarks.changesSchedule(null, QUERY), 'A plain query');
+		Assert.isFalse(SavedQueryMarks.changesSchedule(null, 'not json'), 'Text that is not JSON never runs');
+	}
 }
