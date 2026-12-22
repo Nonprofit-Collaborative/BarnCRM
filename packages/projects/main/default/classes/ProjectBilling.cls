@@ -1,6 +1,6 @@
 /**
  * Project invoices: New Invoice builds a Draft from the project's unbilled work, then Send, Mark Paid
- * and Void. Every step needs Manage Projects and Create invoices on, and runs in user mode.
+ * (and its undo) and Void. Every step needs Manage Projects and Create invoices on, and runs in user mode.
  * BarnCRM takes no payment here: Paid is a status the admin sets, or Payments reports.
  */
 public with sharing class ProjectBilling {
@@ -154,11 +154,37 @@ public with sharing class ProjectBilling {
 		);
 	}
 
-	/** Void: final, keeps the lines, and frees the work on them to be billed again. */
+	/**
+	 * Undo Mark Paid: a Paid invoice goes back to Sent, owing again what Mark Paid recorded. Money
+	 * that came in online is not undone here: the invoice keeps any part paid online, and one paid
+	 * online in full is refused, as only a refund returns that money.
+	 */
+	public static void undoPaid(Id invoiceId) {
+		Project_Invoice__c invoice = load(invoiceId, PAID);
+		Decimal online = ProjectInvoicePayments.paidOnline(invoice);
+		if (online > 0 && online >= invoice.Total__c) {
+			throw Projects.refuse(BarnHelp.text('Projects', 'Projects_Invoice_PaidOnline'));
+		}
+		update as user new Project_Invoice__c(
+			Id = invoiceId,
+			Status__c = SENT,
+			Amount_Paid__c = online > 0 ? online : null,
+			Paid_Date__c = null
+		);
+	}
+
+	/**
+	 * Void: final, keeps the lines, and frees the work on them to be billed again. A Paid invoice is
+	 * refused (the validation rule Paid_Is_Not_Voided holds the same line for a direct edit): the
+	 * payment would stay recorded on a void invoice while its work is billed a second time.
+	 */
 	public static void voidInvoice(Id invoiceId) {
 		Project_Invoice__c invoice = load(invoiceId, null);
 		if (invoice.Status__c == VOIDED) {
 			throw Projects.refuse(BarnHelp.text('Projects', 'Projects_Invoice_AlreadyVoid'));
+		}
+		if (invoice.Status__c == PAID) {
+			throw Projects.refuse(BarnHelp.text('Projects', 'Projects_Invoice_VoidPaid'));
 		}
 		Set<Id> lineIds = new Map<Id, Project_Invoice_Line__c>(invoice.Lines__r).keySet();
 		List<SObject> freed = new List<SObject>();
@@ -213,7 +239,14 @@ public with sharing class ProjectBilling {
 	private static Project_Invoice__c load(Id invoiceId, String status) {
 		requireBilling();
 		Project_Invoice__c invoice = [
-			SELECT Id, Status__c, Total__c, Invoice_Date__c, Due_Date__c, (SELECT Id FROM Lines__r LIMIT 2000)
+			SELECT
+				Id,
+				Status__c,
+				Total__c,
+				Invoice_Date__c,
+				Due_Date__c,
+				Payment_Key__c,
+				(SELECT Id FROM Lines__r LIMIT 2000)
 			FROM Project_Invoice__c
 			WHERE Id = :invoiceId
 			WITH USER_MODE

@@ -131,4 +131,50 @@ private class GrantReportTest {
 			Assert.isTrue(data.grant.isEmpty(), 'No grant');
 		}
 	}
+
+	/** One grant with its amount, made by the administrator, and the shipped template. */
+	private static Id grantToReport() {
+		Id grantId;
+		System.runAs(TestUsers.adminWith(GrantTestData.ADMIN)) {
+			DocumentTemplates.installDefaultsDuringInstall(null);
+			Account funder = GrantTestData.funder('Lakeside Foundation');
+			Grant__c grant = GrantTestData.grant('Reading', funder.Id, GrantService.STAGE_AWARDED);
+			grant.Amount_Awarded__c = 25000;
+			insert as user grant;
+			grantId = grant.Id;
+		}
+		return grantId;
+	}
+
+	@IsTest
+	static void aGrantsReaderPrintsTheReport() {
+		Id grantId = grantToReport();
+		User reader = TestUsers.standardUserWith(
+			'ReportReader',
+			new List<String>{ 'BarnCRM_Read_Only', 'Grants_Read_Only' }
+		);
+		System.runAs(reader) {
+			Test.startTest();
+			GrantReportController.ReportData data = GrantReportController.getReportData(grantId);
+			Test.stopTest();
+
+			Assert.areEqual(1, data.templates.size(), 'The report template is offered');
+			Assert.areEqual(25000, (Decimal) data.grant.get('AmountAwarded'), 'With the grant to fill it');
+		}
+	}
+
+	@IsTest
+	static void someoneWithoutGrantsGetsNoGrantData() {
+		Id grantId = grantToReport();
+		User outsider = TestUsers.standardUserWith('ReportOutsider', new List<String>{ 'BarnCRM_Read_Only' });
+		System.runAs(outsider) {
+			String message;
+			try {
+				GrantReportController.getReportData(grantId);
+			} catch (AuraHandledException refused) {
+				message = refused.getMessage();
+			}
+			Assert.areEqual(BarnHelp.text('Funders', 'Funders_Report_LoadFailed'), message, 'Refused in plain words');
+		}
+	}
 }

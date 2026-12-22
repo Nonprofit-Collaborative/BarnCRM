@@ -387,6 +387,7 @@ public with sharing class FindController {
 				Shared__c = shared == true
 			);
 			if (String.isBlank(recordId)) {
+				requireMaySchedule(null, query.Query_JSON__c);
 				Database.insert(query, AccessLevel.USER_MODE);
 			} else {
 				Saved_Query__c stored = requireOwn(recordId);
@@ -395,6 +396,7 @@ public with sharing class FindController {
 				if (SavedQueryMarks.isBackupSet(stored.Query_JSON__c)) {
 					query.Query_JSON__c = SavedQueryMarks.marked(queryJson, stored.Query_JSON__c);
 				}
+				requireMaySchedule(stored.Query_JSON__c, query.Query_JSON__c);
 				Database.update(query, AccessLevel.USER_MODE);
 			}
 			SavedQuerySharingWriter.setShared(new Map<Id, Boolean>{ query.Id => shared == true });
@@ -494,6 +496,14 @@ public with sharing class FindController {
 			throw new FindException(BarnHelp.text('Core', 'Core_Find_ErrorNotYours'));
 		}
 		return found[0];
+	}
+
+	/** The trigger refuses this too; asked here first, so the person reads why. */
+	private static void requireMaySchedule(String storedJson, String queryJson) {
+		String refusal = BackupScheduleGuard.refusal(storedJson, queryJson);
+		if (refusal != null) {
+			throw new FindException(refusal);
+		}
 	}
 
 	/** Whether an object is offered for querying; field usage offers objects by it too. */

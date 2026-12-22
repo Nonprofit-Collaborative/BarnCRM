@@ -102,4 +102,71 @@ private class FormBuilderControllerTest {
 			Assert.isFalse(fieldNames.contains('Id'), 'A field nobody writes is not');
 		}
 	}
+
+	@IsTest
+	static void aFormBuilderWhoIsNoAdministratorSavesAndPublishes() {
+		User builder = TestUsers.standardUserWith(
+			'FormBuilder',
+			new List<String>{ 'BarnCRM_Staff', 'Form_Builder_Admin' }
+		);
+		String draft = JSON.serialize(FormsTestData.definition());
+		System.runAs(builder) {
+			Form__c form = new Form__c(Name = 'Zzbuild Team', Status__c = 'Draft');
+			insert as user form;
+
+			Test.startTest();
+			FormBuilderController.BuilderView saved = FormBuilderController.saveDraft(form.Id, draft);
+			FormBuilderController.BuilderView published = FormBuilderController.publish(form.Id, draft);
+			Test.stopTest();
+
+			Assert.areEqual(draft, saved.definition, 'The draft is kept');
+			Assert.isTrue(saved.canEdit, 'The set is enough to change it');
+			Assert.areEqual(1, published.publishedVersion, 'And to publish it');
+		}
+	}
+
+	@IsTest
+	static void formsStaffOpenAFormAndCannotChangeOrPublishIt() {
+		Form__c form;
+		System.runAs(TestUsers.adminWith(FormsTestData.ADMIN)) {
+			form = new Form__c(Name = 'Zzbuild Locked', Status__c = 'Draft');
+			insert as user form;
+		}
+		User staff = TestUsers.standardUserWith('FormStaff', new List<String>{ 'BarnCRM_Staff', 'Form_Builder_Staff' });
+		String draft = JSON.serialize(FormsTestData.definition());
+		FormBuilderController.BuilderView opened;
+		String notSaved;
+		String notPublished;
+
+		Test.startTest();
+		System.runAs(staff) {
+			opened = FormBuilderController.getBuilder(form.Id);
+			try {
+				FormBuilderController.saveDraft(form.Id, draft);
+			} catch (AuraHandledException refused) {
+				notSaved = refused.getMessage();
+			}
+			try {
+				FormBuilderController.publish(form.Id, draft);
+			} catch (AuraHandledException refused) {
+				notPublished = refused.getMessage();
+			}
+		}
+		Test.stopTest();
+
+		Assert.areEqual('Zzbuild Locked', opened.name, 'Staff may look');
+		Assert.isFalse(opened.canEdit, 'And are offered no change');
+		Assert.isTrue(String.isNotBlank(notSaved), 'Saving is refused in words');
+		Assert.isTrue(String.isNotBlank(notPublished), 'And so is publishing');
+		System.runAs(TestUsers.adminWith(FormsTestData.ADMIN)) {
+			Form__c kept = [SELECT Status__c, Definition__c FROM Form__c WHERE Id = :form.Id WITH USER_MODE];
+			Assert.areEqual('Draft', kept.Status__c, 'Still a draft');
+			Assert.isNull(kept.Definition__c, 'With nothing written to it');
+			Assert.areEqual(
+				0,
+				[SELECT COUNT() FROM Form_Version__c WHERE Form__c = :form.Id WITH USER_MODE],
+				'And no version'
+			);
+		}
+	}
 }

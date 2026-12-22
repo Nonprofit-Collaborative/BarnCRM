@@ -303,4 +303,86 @@ private class ReceiptControllerTest {
 			}
 		}
 	}
+
+	/** Receipting set up by an administrator, with the permission checks left to the user. */
+	private static void setUpWithoutOverrides() {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			ReceiptTestDataFactory.setUpReceipting();
+		}
+		ReceiptService.issuePermission = null;
+		ReceiptTemplateService.managePermission = null;
+	}
+
+	@IsTest
+	static void staffIssueAReceiptForAGiftTheyEntered() {
+		User staff = TestUsers.standardUserWith(
+			'ReceiptStaff',
+			new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff' }
+		);
+		setUpWithoutOverrides();
+		System.runAs(staff) {
+			Gift__c gift = insertGift('Okoye', 120);
+
+			Test.startTest();
+			ReceiptController.ReceiptView issued = ReceiptController.issue(gift.Id);
+			ReceiptController.GiftReceiptState state = ReceiptController.getGiftReceiptState(gift.Id);
+			Test.stopTest();
+
+			Assert.areEqual(ReceiptService.STATUS_ISSUED, issued.status, 'Staff issue receipts');
+			Assert.isNotNull(issued.contentDocumentId, 'With the letter to send');
+			Assert.isTrue(state.canIssue && state.alreadyReceipted, 'And the gift page shows it');
+			Assert.isFalse(ReceiptController.getCanManageTemplates(), 'The letters stay with the administrator');
+		}
+	}
+
+	@IsTest
+	static void aReaderIssuesNothingAndChangesNoLetter() {
+		User reader = TestUsers.standardUserWith(
+			'ReceiptReader',
+			new List<String>{ 'BarnCRM_Read_Only', 'Fundraising_Read_Only' }
+		);
+		setUpWithoutOverrides();
+		Id giftId;
+		Document_Template__c letter;
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			giftId = insertGift('Okoye', 60).Id;
+			letter = [SELECT Id, Body__c FROM Document_Template__c LIMIT 1];
+		}
+		String issueRefusal;
+		String runRefusal;
+		String letterRefusal;
+
+		Test.startTest();
+		System.runAs(reader) {
+			issueRefusal = refusalOf(new Issue(giftId));
+			try {
+				ReceiptController.startStatementRun(2025);
+			} catch (AuraHandledException refused) {
+				runRefusal = refused.getMessage();
+			}
+			try {
+				ReceiptController.saveTemplate(letter.Id, '<p>Changed</p>');
+			} catch (AuraHandledException refused) {
+				letterRefusal = refused.getMessage();
+			}
+		}
+		Test.stopTest();
+
+		Assert.areEqual(BarnHelp.text('Giving', 'Giving_Receipt_NoPermission'), issueRefusal, 'No receipt');
+		Assert.areEqual(BarnHelp.text('Giving', 'Giving_Receipt_NoPermission'), runRefusal, 'No statement run');
+		Assert.areEqual(BarnHelp.text('Giving', 'Giving_Receipt_NoTemplatePermission'), letterRefusal, 'No edit');
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			Assert.areEqual(0, [SELECT COUNT() FROM Receipt__c WITH SYSTEM_MODE], 'No receipt exists');
+			Assert.areEqual(
+				0,
+				[SELECT COUNT() FROM Job_Run__c WHERE Kind__c = :ReceiptRunService.KIND WITH SYSTEM_MODE],
+				'No run was recorded'
+			);
+			Assert.areEqual(
+				letter.Body__c,
+				[SELECT Body__c FROM Document_Template__c WHERE Id = :letter.Id].Body__c,
+				'The letter is as it was'
+			);
+		}
+	}
 }

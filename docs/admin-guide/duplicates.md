@@ -387,7 +387,10 @@ choose to save anyway.
    [Household merge and split](household-merge-split.md)). This is Salesforce's own merge, and it keeps
    the activities and files of both (and, with Fundraising, their gifts). BarnCRM then adds the
    kept person to any household the other one belonged to, and recalculates their totals
-   straight away. A household the other person leaves empty is kept, not deleted, because
+   straight away. With Fundraising, the other person's gifts, pledges and recurring gifts then
+   count in the kept person's household (see
+   [Which household the giving counts in](#which-household-the-giving-counts-in)). A household
+   the other person leaves empty is kept, not deleted, because
    records can still point at it: merge it into the kept person's household with **Merge Households** (step 6).
    Within a minute or so BarnCRM also tidies the kept person in the background: one default
    address stays (see [Addresses](addresses.md)), a relationship the two records had with each
@@ -404,6 +407,32 @@ choose to save anyway.
    A suggestion that names three or more records (one a duplicate rule wrote as someone saved)
    is dismissed as a whole: every pair in it is noted. If two of them are in fact the same
    person, merge those first, then dismiss the rest.
+
+### Which Household the Giving Counts In
+
+With Fundraising, a gift counts in the household its donor belonged to when it was entered.
+When two people are merged, with Salesforce's merge or with Auto-Merge, the merged-away
+person's gifts, pledges and recurring gifts move to the kept person's household. The totals of
+both households, the automatic soft credits and the next year-end statement follow. These stay
+where they are:
+
+- a gift credited to a household that was not the merged-away person's own;
+- a gift given by an organization or by a household;
+- the gifts the kept person already had;
+- everything, when the kept person has no household to move it to.
+
+Gifts that have a receipt, are posted to accounting or fall in a closed period move as well: only
+the household they count in changes, so nothing in your books does.
+
+A receipt or statement already issued keeps its number, its wording and the household it was
+sent to. So if the other household already has its statement for a year and the kept person's
+does not, the statement you generate next for the kept person's household lists those gifts
+again. Void the first one if the family should hold only one.
+
+More than 200 gifts and pledges are moved by a background job, a minute or so after the merge.
+At most the 1,000 most recent gifts and the 1,000 most recent pledges and recurring gifts of a
+merged-away person move. For more, the **Error Log** gets a Warning under the context
+"Household of giving after a merge": merge the two households to bring the older ones together.
 
 ### Pairs Found Through Related Records
 
@@ -449,8 +478,8 @@ not start that part of the scan.
 **A pair of person accounts never appears either.** If your org stores people as person
 accounts, merge two of them with Salesforce's own account merge. BarnCRM handles it as it
 does a merge of two contacts: the kept person joins every household the other one belonged
-to, each household keeps its primary member, an emptied household is kept, and the kept
-person's totals are recalculated straight away.
+to, each household keeps its primary member, an emptied household is kept, the kept
+person's totals are recalculated straight away, and the giving follows them in the same way.
 
 **A Nonprofit Cloud household never appears.** In an org that also uses Salesforce Nonprofit
 Cloud households, a household that is one of those is not suggested and cannot be merged here
@@ -504,7 +533,8 @@ suggestions. The details are in the **Error Log**, under the context "Duplicate 
 cause and scan again: pairs already found are not suggested twice.
 
 **After merging two people, an empty household is left.** That is on purpose. Records made
-while the other person lived there (with Fundraising, their gifts) still name that household. Until you merge it, Org Checkup
+while the other person lived there (with Fundraising, a gift the household itself gave, or a
+receipt it was sent) still name that household. Until you merge it, Org Checkup
 lists it under **Households have nobody in them**. Merge it into the kept person's household
 from this panel or with **Merge or Split** on the household's page.
 

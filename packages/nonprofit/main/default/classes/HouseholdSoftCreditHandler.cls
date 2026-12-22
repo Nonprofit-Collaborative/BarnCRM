@@ -79,7 +79,25 @@ public with sharing class HouseholdSoftCreditHandler extends TriggerHandler {
 		return households;
 	}
 
+	/**
+	 * Asked for once every handler has run, because only households with gifts are queued and a
+	 * merge moves gifts between households after its handlers have run (`MergedDonorHouseholds`).
+	 */
 	private static void enqueue(Set<Id> householdIds) {
-		HouseholdSoftCreditRecompute.enqueue(householdIds);
+		if (!householdIds.isEmpty()) {
+			TriggerDispatcher.afterHandlers(new Recompute(householdIds));
+		}
+	}
+
+	private with sharing class Recompute implements TriggerDispatcher.Deferred {
+		private final Set<Id> householdIds;
+
+		private Recompute(Set<Id> householdIds) {
+			this.householdIds = householdIds;
+		}
+
+		public void run() {
+			HouseholdSoftCreditRecompute.enqueue(householdIds);
+		}
 	}
 }

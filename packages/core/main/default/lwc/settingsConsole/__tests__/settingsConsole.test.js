@@ -1797,6 +1797,33 @@ describe('c-settings-console', () => {
       expect(items[1].iconName).toBe('utility:upload');
     });
 
+    it('lists Activities after Programs, with its pages under it', async () => {
+      getConsoleModel.mockResolvedValue({
+        canEdit: true,
+        sections: [
+          section('Programs', 'Programs', 'utility:education'),
+          section('Events', 'Activities', 'utility:event'),
+          section('Projects', 'Activities', 'utility:work_order_type'),
+          section('Error Log', 'System', 'utility:warning')
+        ]
+      });
+      const element = build();
+      await settle();
+
+      const groups = Array.from(
+        element.shadowRoot.querySelectorAll('lightning-vertical-navigation-section')
+      );
+      expect(groups.map((one) => one.label)).toEqual([
+        'c.Core_Settings_NavGroup_Programs',
+        'c.Core_Settings_NavGroup_Activities',
+        'c.Core_Settings_NavGroup_System'
+      ]);
+      const activities = Array.from(
+        groups[1].querySelectorAll('lightning-vertical-navigation-item-icon')
+      ).map((item) => item.name);
+      expect(activities).toEqual(['Events', 'Projects']);
+    });
+
     it('leaves out a group no section in this org names', async () => {
       getConsoleModel.mockResolvedValue({
         canEdit: true,

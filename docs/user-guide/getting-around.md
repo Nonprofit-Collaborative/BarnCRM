@@ -81,7 +81,7 @@ a File**) instead; after that, **New Volunteer Job** is in its header. The modul
 
 **BarnCRM Members and Partners** opens on **Governance Hub Home** (or **Memberships Home** when
 Governance Hub is off) and holds every Governance Hub and Memberships page. **BarnCRM
-Grants** opens on **Grants Home**; with Grantmaking (Scholarships and Awards) installed, **Scholarships
+Grants** opens on **Grants Home**; with Grantmaking (Scholarships and Awards) installed, **Grantmaking
 Home**, **Award Programs**, **Award Applications** and **Awards** follow the grant pages (your admin
 can add them to **BarnCRM Console** too).
 Your admin adds **Forms** and **Form Submissions** to **BarnCRM Console**, and building forms, portals and
@@ -129,7 +129,7 @@ Open the **BarnCRM Console** app and choose **BarnCRM Home**. As a staff member 
 - **New Household**: creates a household with a placeholder name and opens it. The name is
   replaced automatically once you add a member. You see this button only if you can create
   and edit accounts.
-- **Quick Links**: icon tiles for **People**, **Households**, **Organizations** and **Record Finder**,
+- **Quick Links**: icon tiles for **Contacts**, **Households**, **Organizations** and **Record Finder**,
   plus **Import a File** if you can import, the links of each module your organization uses
   (**Enter a Gift**, **Log Hours**, **Enroll**), and **BarnCRM Settings** for administrators. Each has a one-line description and the same icon as its tab, and opens
   without going back to the App Launcher.

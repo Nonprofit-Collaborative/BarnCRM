@@ -245,4 +245,29 @@ private class FindRelatedRecordsTest {
 
 		}
 	}
+
+	/** Staff read import rows but not import journals, so Find offers one and refuses the other. */
+	@IsTest
+	static void staffAreOfferedOnlyRelatedRecordsTheyMayRead() {
+		User staff = TestUsers.standardUserWith(
+			'RelatedStaff',
+			new List<String>{ 'BarnCRM_Staff', 'BarnCRM_Record_Finder_And_Export' }
+		);
+		System.runAs(staff) {
+			Set<String> offered = new Set<String>();
+
+			Test.startTest();
+			for (FindRelatedRecords.ChildOption option : FindRelatedRecords.childOptions('Data_Job__c')) {
+				offered.add(option.objectName);
+			}
+			Test.stopTest();
+
+			System.Assert.isTrue(offered.contains(NamespaceUtil.qualify('Import_Row__c')), 'Rows are offered');
+			System.Assert.isFalse(offered.contains(NamespaceUtil.qualify('Import_Journal__c')), 'Journals are not');
+			expectRefusal(
+				query(new List<Object>{ journals(true, null) }, null),
+				String.format(BarnHelp.text('Core', 'Core_Find_ErrorRelated'), new List<Object>{ 'Import_Journal__c' })
+			);
+		}
+	}
 }

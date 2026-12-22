@@ -69,6 +69,7 @@ describe('eventRegistrationsModel', () => {
     expect(offers({ amountOwed: 25, paymentStatus: 'Unpaid' }, can)).toBe(true);
     expect(offers({ amountOwed: 25, paymentStatus: 'Failed' }, can)).toBe(true);
     expect(offers({ amountOwed: 25, paymentStatus: 'Paid' }, can)).toBe(false);
+    expect(offers({ amountOwed: 25, paymentStatus: 'Partly Refunded' }, can)).toBe(false);
     expect(offers({ amountOwed: 0 }, can)).toBe(false);
     expect(offers({ amountOwed: 25, registrationStatus: 'Cancelled' }, can)).toBe(false);
     expect(offers({ amountOwed: 25 }, { canSendPaymentLink: false })).toBe(false);

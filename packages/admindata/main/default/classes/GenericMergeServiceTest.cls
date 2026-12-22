@@ -357,4 +357,37 @@ private class GenericMergeServiceTest {
 			Test.stopTest();
 		}
 	}
+
+	@IsTest
+	static void staffMergeNoRecordTheyMayNotDelete() {
+		Import_Template__c keep;
+		Import_Template__c other;
+		System.runAs(TestUsers.admin()) {
+			turnOn(true);
+			keep = mapping('Gifts 2025', null);
+			other = mapping('Gifts 2025 copy', null);
+		}
+		User staff = TestUsers.standardUserWith('MergeServiceStaff', new List<String>{ 'BarnCRM_Staff' });
+		String message;
+
+		Test.startTest();
+		System.runAs(staff) {
+			try {
+				GenericMergeService.mergeRecords(MAPPING, keep.Id, other.Id, new List<String>());
+			} catch (DuplicateService.DuplicateException refused) {
+				message = refused.getMessage();
+			}
+		}
+		Test.stopTest();
+
+		Assert.isTrue(String.isNotBlank(message), 'The service refuses on its own, in words');
+		System.runAs(TestUsers.admin()) {
+			Assert.isFalse(isDeleted(other.Id), 'The other record stays');
+			Assert.areEqual(
+				0,
+				[SELECT COUNT() FROM Job_Run__c WHERE Merged_Id__c = :other.Id],
+				'And nothing is logged'
+			);
+		}
+	}
 }

@@ -42,8 +42,10 @@ deployed from its source is not affected: there the roles carry this access them
 **How to fix it.** Give the person the standard access their role needs through your org's own
 profile or permission set:
 
-1. Open [the standard access each role needs](access.md#standard-salesforce-access-each-role-needs)
-   and find the person's role and any extra permissions they hold.
+1. On the **Access** page, give the person the role they already have. Nothing changes, and
+   BarnCRM lists the standard access they lack with the Setup steps that give it
+   ([BarnCRM tells you what is missing](access.md#barncrm-tells-you-what-is-missing)). The full
+   list is under [the standard access each role needs](access.md#standard-salesforce-access-each-role-needs).
 2. In Setup, Permission Sets, create one permission set per role (for example "Team Member
    Standard Access") with exactly that access, or add it to the profile your staff share.
 3. Assign the permission set to the person, alongside the role. An

@@ -183,4 +183,53 @@ private class ProjectApprovalsControllerTest {
 			}
 		}
 	}
+
+	@IsTest
+	static void aProjectOwnerApprovesAndAReaderDecidesNothing() {
+		User owner = TestUsers.standardUserWith('ApprovalOwner', new List<String>{ 'BarnCRM_Staff', 'Projects_Staff' });
+		User reader = TestUsers.standardUserWith(
+			'ApprovalReader',
+			new List<String>{ 'BarnCRM_Read_Only', 'Projects_Read_Only' }
+		);
+		System.runAs(ProjectsTestData.admin()) {
+			turnOn();
+		}
+		List<Time_Entry__c> entries = new List<Time_Entry__c>();
+		System.runAs(owner) {
+			Project__c project = ProjectsTestData.project('Active', null);
+			entries.add(submitted(project.Id, owner.Id, 1));
+			entries.add(submitted(project.Id, owner.Id, 2));
+			insert entries;
+		}
+		Integer approved;
+		String message;
+
+		Test.startTest();
+		System.runAs(reader) {
+			try {
+				ProjectApprovalsController.decide(new List<Id>{ entries[1].Id }, true, null);
+			} catch (AuraHandledException refused) {
+				message = refused.getMessage();
+			}
+		}
+		System.runAs(owner) {
+			approved = ProjectApprovalsController.decide(new List<Id>{ entries[0].Id }, true, null);
+		}
+		Test.stopTest();
+
+		Assert.areEqual(1, approved, 'The owner approves');
+		Assert.isTrue(String.isNotBlank(message), 'A reader is refused in words');
+		System.runAs(ProjectsTestData.admin()) {
+			Assert.areEqual(
+				'Approved',
+				[SELECT Status__c FROM Time_Entry__c WHERE Id = :entries[0].Id].Status__c,
+				'The decision is saved'
+			);
+			Assert.areEqual(
+				'Submitted',
+				[SELECT Status__c FROM Time_Entry__c WHERE Id = :entries[1].Id].Status__c,
+				'The other still waits'
+			);
+		}
+	}
 }

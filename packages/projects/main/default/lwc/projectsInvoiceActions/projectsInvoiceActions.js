@@ -3,6 +3,7 @@ import { notifyRecordUpdateAvailable } from 'lightning/uiRecordApi';
 import getInvoiceActions from '@salesforce/apex/ProjectBillingController.getInvoiceActions';
 import sendInvoice from '@salesforce/apex/ProjectBillingController.sendInvoice';
 import markPaid from '@salesforce/apex/ProjectBillingController.markPaid';
+import undoPaid from '@salesforce/apex/ProjectBillingController.undoPaid';
 import voidInvoice from '@salesforce/apex/ProjectBillingController.voidInvoice';
 import printInvoice from '@salesforce/apex/ProjectBillingController.printInvoice';
 import sendPaymentLink from '@salesforce/apex/ProjectBillingController.sendPaymentLink';
@@ -14,8 +15,8 @@ const PKG = 'Projects';
 
 /**
  * The invoice page's actions: Send on a Draft; Mark Paid with a date and,
- * with BarnCRM Payments, Send Payment Link on a Sent invoice; Print (a PDF to Files) and Void on
- * any that is not Void. Shown with Create invoices on, to Manage Projects holders.
+ * with BarnCRM Payments, Send Payment Link on a Sent invoice; Undo Mark Paid on a Paid one; Print
+ * (a PDF to Files) on any that is not Void, and Void on a Draft or Sent one. Shown with Create invoices on, to Manage Projects holders.
  */
 export default class ProjectsInvoiceActions extends LightningElement {
   @api recordId;
@@ -42,6 +43,7 @@ export default class ProjectsInvoiceActions extends LightningElement {
       title: helpText('Projects', 'Projects_Invoice_ActionsTitle'),
       send: helpText('Projects', 'Projects_Invoice_Send'),
       markPaid: helpText('Projects', 'Projects_Invoice_MarkPaid'),
+      undoPaid: helpText('Projects', 'Projects_Invoice_UndoPaid'),
       paidDate: helpText('Projects', 'Projects_Invoice_PaidDate'),
       print: helpText('Projects', 'Projects_Invoice_Print'),
       voidInvoice: helpText('Projects', 'Projects_Invoice_Void'),
@@ -63,6 +65,10 @@ export default class ProjectsInvoiceActions extends LightningElement {
 
   get isSent() {
     return this.actions?.status === 'Sent';
+  }
+
+  get isPaid() {
+    return this.actions?.status === 'Paid';
   }
 
   get isOpen() {
@@ -99,6 +105,10 @@ export default class ProjectsInvoiceActions extends LightningElement {
 
   handleMarkPaid() {
     this.run(() => markPaid({ invoiceId: this.recordId, paidDate: this.paidDate }));
+  }
+
+  handleUndoPaid() {
+    this.run(() => undoPaid({ invoiceId: this.recordId }));
   }
 
   handleVoid() {

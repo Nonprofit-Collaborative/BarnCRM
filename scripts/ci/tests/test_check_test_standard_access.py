@@ -79,7 +79,7 @@ class CheckTestStandardAccessTest(unittest.TestCase):
 
     def test_render_lists_each_set_on_one_line_when_it_fits(self):
         rendered = check.render({"A_Set": ["object:Account:R", "user:ViewSetup"], "B_Set": ["user:RunReports"]})
-        self.assertIn("public class TestStandardAccess {", rendered)
+        self.assertIn("public with sharing class StandardAccessNeeds {", rendered)
         self.assertIn("\t\t'A_Set' => new List<String>{ 'object:Account:R', 'user:ViewSetup' },\n", rendered)
         self.assertIn("\t\t'B_Set' => new List<String>{ 'user:RunReports' }\n\t};", rendered)
         self.assertNotIn(chr(0x2014), rendered)

@@ -208,6 +208,13 @@
                                         >
                                             {labels.accessGranted}
                                         </p>
+                                        <template lwc:if={checkedUserId}>
+                                            <c-standard-access-check
+                                                class="slds-show"
+                                                user-id={checkedUserId}
+                                                data-id="standard-access"
+                                            ></c-standard-access-check>
+                                        </template>
                                     </template>
                                     <p class="slds-var-m-top_x-small">
                                         <a href={createUserUrl} target="_blank" rel="noopener noreferrer" data-id="create-user-link"

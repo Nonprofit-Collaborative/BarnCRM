@@ -213,4 +213,54 @@ private class CommitmentEntryTest {
 		Assert.isNotNull(CommitmentEntry.recurringProblem(null, 'Monthly', first), 'A recurring gift needs an amount.');
 		Assert.isNotNull(CommitmentEntry.recurringProblem(10, null, first), 'A recurring gift needs a frequency.');
 	}
+
+	@IsTest
+	static void staffWithoutBarnCrmAdminSaveAPledgeWithItsSchedule() {
+		User staffOnly = TestUsers.standardUserWith(
+			'PledgeStaff',
+			new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff' }
+		);
+		System.runAs(staffOnly) {
+			Contact person = donor();
+
+			Test.startTest();
+			CommitmentEntryController.SaveResult result = save(pledgeInput(person.Id));
+			Test.stopTest();
+
+			Assert.isTrue(result.success, 'The pledge saves: ' + result.error);
+			Assert.areEqual(
+				3,
+				[SELECT COUNT() FROM Scheduled_Payment__c WHERE Commitment__c = :result.commitmentId],
+				'With its three payments.'
+			);
+		}
+	}
+
+	@IsTest
+	static void aReaderIsOfferedNoCommitmentAndSavesNone() {
+		Id donorId;
+		System.runAs(staff()) {
+			donorId = donor().Id;
+		}
+		User reader = TestUsers.standardUserWith(
+			'PledgeReader',
+			new List<String>{ 'BarnCRM_Read_Only', 'Fundraising_Read_Only' }
+		);
+		CommitmentEntryController.Defaults defaults;
+		CommitmentEntryController.SaveResult result;
+
+		Test.startTest();
+		System.runAs(reader) {
+			defaults = CommitmentEntryController.getDefaults(null);
+			result = save(pledgeInput(donorId));
+		}
+		Test.stopTest();
+
+		Assert.isFalse(defaults.canCreate, 'The dialog is not offered.');
+		Assert.isFalse(result.success, 'A crafted call saves nothing.');
+		Assert.areEqual(BarnHelp.text('Giving', 'Giving_Commitment_NoPermission'), result.error, 'And says why.');
+		System.runAs(staff()) {
+			Assert.areEqual(0, [SELECT COUNT() FROM Commitment__c WITH SYSTEM_MODE], 'No commitment exists.');
+		}
+	}
 }

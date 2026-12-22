@@ -1,7 +1,7 @@
 /**
- * Scholarships at a Glance: the card Scholarships adds to Core's Contact and Account record
+ * Grantmaking at a Glance: the card Grantmaking adds to Core's Contact and Account record
  * pages through the record glance seam, so staff see a recipient's awards without opening
- * BarnCRM Scholarships: how many they hold (Accepted or Active), the amount awarded and the
+ * BarnCRM Grantmaking: how many they hold (Accepted or Active), the amount awarded and the
  * amount paid on awards not declined or cancelled.
  *
  * A contact is matched as the award's recipient and an account as its Recipient Organization.

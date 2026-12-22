@@ -209,6 +209,14 @@
         <value>Programs</value>
     </labels>
     <labels>
+        <fullName>Core_Settings_NavGroup_Activities</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Settings console: section list group heading</shortDescription>
+        <value>Activities</value>
+    </labels>
+    <labels>
         <fullName>Core_Settings_NavGroup_More</fullName>
         <categories>Core</categories>
         <language>en_US</language>

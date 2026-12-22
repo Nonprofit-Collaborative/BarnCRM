@@ -13,7 +13,7 @@
     <values><field>Default_Value__c</field><value xsi:type="xsd:string">false</value></values>
   <values>
     <field>Group__c</field>
-    <value xsi:type="xsd:string">Programs</value>
+    <value xsi:type="xsd:string">Activities</value>
   </values>
   <values>
     <field>Help_Line__c</field>

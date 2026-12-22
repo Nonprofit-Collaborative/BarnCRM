@@ -2,8 +2,9 @@
  * What a merge of two people does to their giving. The platform's merge moves
  * every gift and soft credit that named the merged-away person onto the survivor without
  * saving them, so no gift trigger runs. The real-time totals that target people are
- * recalculated at once (RollupService.runAfterMerge), and the household each gift was
- * credited to is kept, because the merge never tidies a household away.
+ * recalculated at once (RollupService.runAfterMerge), and the gifts follow the survivor into
+ * their household (MergedDonorHouseholdsTest covers that). The household left behind is kept,
+ * because the merge never tidies a household away.
  *
  * It runs the real engine over the real shipped definitions, because the thing under test is
  * that the survivor's total includes what the merge moved onto it.
@@ -41,9 +42,9 @@ private class GivingContactMergeTest {
 			];
 			Assert.areEqual(ana.Id, moved.Donor_Contact__c, 'Bea\'s gift is now Ana\'s.');
 			Assert.areEqual(
-				bea.AccountId,
+				ana.AccountId,
 				moved.Household__c,
-				'It keeps the household it was credited to: the merge tidied nothing away.'
+				'It counts in Ana\'s household, so her household\'s statement lists it.'
 			);
 			Assert.areEqual(
 				1,

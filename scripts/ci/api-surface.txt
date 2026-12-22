@@ -932,8 +932,15 @@ core/PersonMatcher.cls | public class AmbiguousException
 core/PersonMatcher.cls | public class Person
 core/PersonMatcher.cls | public class PersonMatcher
 core/PersonMatcher.cls | public static Id find(Person)
+core/PersonMergeExtension.cls | public interface PersonMergeExtension
+core/PersonMergeRun.cls | public class PersonMergeRun
+core/PersonMergeRun.cls | public static Boolean isUnderWay()
+core/PersonMergeRun.cls | public static void finish(Set<Id>)
+core/PersonMergeRun.cls | public static void start()
+core/PersonMergeRun.cls | public static void stop()
 core/PersonRecordSelector.cls | public class PersonRecordSelector
 core/PersonRecordSelector.cls | public static Map<Id,Id> getAccountsBehindPersonContacts(Set<Id>)
+core/PersonRecordSelector.cls | public static Map<Id,Id> getPersonContactIds(Set<Id>)
 core/PortalActionExtension.cls | public interface PortalActionExtension
 core/PortalActionExtensions.cls | public class PortalActionExtensions
 core/PortalActionExtensions.cls | public static PortalActionExtension forAction(String)
@@ -1212,9 +1219,12 @@ core/TriggerDispatcher.cls | public Context(System.TriggerOperation,List<SObject
 core/TriggerDispatcher.cls | public class Context
 core/TriggerDispatcher.cls | public class TriggerDispatcher
 core/TriggerDispatcher.cls | public interface Deferred
+core/TriggerDispatcher.cls | public static void afterHandlers(Deferred)
+core/TriggerDispatcher.cls | public static void endRollupWrite()
 core/TriggerDispatcher.cls | public static void run(String)
 core/TriggerDispatcher.cls | public static void run(String,Context)
 core/TriggerDispatcher.cls | public static void run(TriggerHandler,Context)
+core/TriggerDispatcher.cls | public static void startRollupWrite()
 core/TriggerHandler.cls | public List<SObject> newRecords()
 core/TriggerHandler.cls | public List<SObject> oldRecords()
 core/TriggerHandler.cls | public Map<Id,SObject> oldRecordsById()
@@ -1312,6 +1322,8 @@ forms/PortalApi.cls | global static void doGet()
 forms/PortalApi.cls | global static void doPost()
 forms/PortalSessionCleanup.cls | public PortalSessionCleanup()
 forms/PortalSessionCleanup.cls | public class PortalSessionCleanup
+forms/PortalTemplateGuard.cls | public PortalTemplateGuard()
+forms/PortalTemplateGuard.cls | public class PortalTemplateGuard
 memberships/EssentialsMigrationKit.cls | public EssentialsMigrationKit()
 memberships/EssentialsMigrationKit.cls | public List<Map<String,Object>> rows(String,List<Map<String,Object>>)
 memberships/EssentialsMigrationKit.cls | public MigrationCheck verify(String)
@@ -1406,6 +1418,8 @@ nonprofit/GivingNightlyJobProvider.cls | public GivingNightlyJobProvider()
 nonprofit/GivingNightlyJobProvider.cls | public class GivingNightlyJobProvider
 nonprofit/GivingPersonErasureExtension.cls | public GivingPersonErasureExtension()
 nonprofit/GivingPersonErasureExtension.cls | public class GivingPersonErasureExtension
+nonprofit/GivingPersonMergeExtension.cls | public GivingPersonMergeExtension()
+nonprofit/GivingPersonMergeExtension.cls | public class GivingPersonMergeExtension
 nonprofit/GivingPortalPayments.cls | public GivingPortalPayments()
 nonprofit/GivingPortalPayments.cls | public class GivingPortalPayments
 nonprofit/GivingPostInstall.cls | public GivingPostInstall()
@@ -1467,6 +1481,8 @@ nonprofit/LogicModelsPostInstall.cls | public LogicModelsPostInstall()
 nonprofit/LogicModelsPostInstall.cls | public class LogicModelsPostInstall
 nonprofit/LogicModelsWhereUsedExtension.cls | public LogicModelsWhereUsedExtension()
 nonprofit/LogicModelsWhereUsedExtension.cls | public class LogicModelsWhereUsedExtension
+nonprofit/MergedDonorHouseholdHandler.cls | public MergedDonorHouseholdHandler()
+nonprofit/MergedDonorHouseholdHandler.cls | public class MergedDonorHouseholdHandler
 nonprofit/NpcGiftsKit.cls | public List<Map<String,Object>> rows(String,List<Map<String,Object>>)
 nonprofit/NpcGiftsKit.cls | public MigrationCheck verify(String)
 nonprofit/NpcGiftsKit.cls | public NpcGiftsKit()

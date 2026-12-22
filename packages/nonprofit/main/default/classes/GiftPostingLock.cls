@@ -404,18 +404,25 @@ public with sharing class GiftPostingLock {
 	/**
 	 * Each field that differs, with what it was and what it became. Text is compared exactly:
 	 * Apex compares strings without regard to case, and a reference whose case changed is a
-	 * different reference in the books.
+	 * different reference in the books. A donor merged into the donor now named is no change.
 	 */
 	private static List<String> changesTo(List<Schema.SObjectField> fields, SObject previous, SObject current) {
 		List<String> changes = new List<String>();
 		for (Schema.SObjectField field : fields) {
 			Object before = previous.get(field);
 			Object after = current.get(field);
-			if (differs(before, after)) {
+			if (
+				differs(before, after) &&
+				!(isDonor(field) && MergedDonorHouseholds.isSameDonor((Id) before, (Id) after))
+			) {
 				changes.add(GiftService.change(field, before, after));
 			}
 		}
 		return changes;
+	}
+
+	private static Boolean isDonor(Schema.SObjectField field) {
+		return field == Gift__c.Donor_Contact__c || field == Gift__c.Donor_Account__c;
 	}
 
 	private static Boolean differs(Object before, Object after) {

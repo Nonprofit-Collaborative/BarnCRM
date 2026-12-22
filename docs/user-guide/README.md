@@ -92,7 +92,7 @@ BarnCRM is in Beta, and every module shows a **Beta** badge in the Module Manage
 
 ### Grantmaking (Scholarships and Awards)
 
-- [Scholarships and Awards](scholarships.md): reviewing applications with a rubric, recusing, the review board and decisions, award letters and acceptance, disbursements and conditions, recipient reports, renewals and the disbursement export.
+- [Grantmaking](scholarships.md): reviewing applications with a rubric, recusing, the review board and decisions, award letters and acceptance, disbursements and conditions, recipient reports, renewals and the disbursement export.
 
 ### Memberships
 

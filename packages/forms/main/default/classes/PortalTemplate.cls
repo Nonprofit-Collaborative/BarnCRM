@@ -125,7 +125,11 @@ public with sharing class PortalTemplate {
 		public Schema.DisplayType fieldType;
 	}
 
-	/** Parses and checks a template, or throws TemplateException saying what is wrong. */
+	/**
+	 * Parses and checks a template, or throws TemplateException saying what is wrong. The running
+	 * user's own access is not part of it: a portal runs as the integration user, who has none.
+	 * `accessGaps` says what a person saving the template lacks.
+	 */
 	public static PortalTemplate parse(String source) {
 		if (String.isBlank(source)) {
 			throw new TemplateException('The portal has no template');
@@ -168,6 +172,102 @@ public with sharing class PortalTemplate {
 			}
 		}
 		return null;
+	}
+
+	/**
+	 * What the running user cannot do themselves that these pages do: read each object and each
+	 * field shown, filtered or sorted on, edit each field marked `edit`, edit the object where a
+	 * page updates it and create it where a page creates. Each is a phrase naming the object and
+	 * field by label, listed once; empty when nothing is missing.
+	 */
+	public List<String> accessGaps() {
+		Set<String> gaps = new Set<String>();
+		for (PageSpec page : pages) {
+			List<String> read = new List<String>{ page.personField };
+			for (FieldSpec spec : page.fields) {
+				read.add(spec.path);
+			}
+			if (page.orderBy != null) {
+				read.add(page.orderBy.substringBefore(' '));
+			}
+			if (page.scope != null) {
+				read.add(page.scope.field);
+				addReadGaps(
+					page.scope.objectType,
+					new List<String>{ page.scope.personField, page.scope.valueField },
+					page.scope.conditions,
+					gaps
+				);
+			}
+			addReadGaps(page.objectType, read, page.conditions, gaps);
+			addWriteGaps(page, gaps);
+		}
+		return new List<String>(gaps);
+	}
+
+	private static void addReadGaps(
+		Schema.SObjectType objectType,
+		List<String> paths,
+		List<Condition> conditions,
+		Set<String> gaps
+	) {
+		List<String> read = new List<String>(paths);
+		for (Condition condition : conditions) {
+			read.add(condition.field);
+		}
+		addObjectReadGap(objectType, gaps);
+		Map<String, Schema.SObjectField> fieldMap = objectType.getDescribe().fields.getMap();
+		for (String path : read) {
+			if (String.isBlank(path)) {
+				continue;
+			}
+			if (path.contains('.')) {
+				// The value comes through the lookup, from the parent.
+				Schema.DescribeFieldResult link = lookupOf(objectType, fieldMap, path);
+				Schema.SObjectType parentType = link.getReferenceTo()[0];
+				addFieldReadGap(link, objectType, gaps);
+				addObjectReadGap(parentType, gaps);
+				addFieldReadGap(parentFieldOf(objectType, fieldMap, path), parentType, gaps);
+			} else {
+				addFieldReadGap(describePath(path, objectType, fieldMap), objectType, gaps);
+			}
+		}
+	}
+
+	private static void addWriteGaps(PageSpec page, Set<String> gaps) {
+		Schema.DescribeSObjectResult described = page.objectType.getDescribe();
+		if (page.canUpdate && !described.isUpdateable()) {
+			gaps.add(BarnHelp.text('Portal', 'Portal_Save_GapEdit', new List<Object>{ described.getLabelPlural() }));
+		}
+		if (page.canCreate && !described.isCreateable()) {
+			gaps.add(BarnHelp.text('Portal', 'Portal_Save_GapCreate', new List<Object>{ described.getLabelPlural() }));
+		}
+		for (FieldSpec spec : page.fields) {
+			if (spec.edit && !spec.describe.isUpdateable()) {
+				gaps.add(BarnHelp.text('Portal', 'Portal_Save_GapEditField', labelsOf(spec.describe, page.objectType)));
+			}
+		}
+	}
+
+	private static void addObjectReadGap(Schema.SObjectType objectType, Set<String> gaps) {
+		Schema.DescribeSObjectResult described = objectType.getDescribe();
+		if (!described.isAccessible()) {
+			gaps.add(BarnHelp.text('Portal', 'Portal_Save_GapRead', new List<Object>{ described.getLabelPlural() }));
+		}
+	}
+
+	private static void addFieldReadGap(
+		Schema.DescribeFieldResult field,
+		Schema.SObjectType objectType,
+		Set<String> gaps
+	) {
+		if (!field.isAccessible()) {
+			gaps.add(BarnHelp.text('Portal', 'Portal_Save_GapReadField', labelsOf(field, objectType)));
+		}
+	}
+
+	private static List<Object> labelsOf(Schema.DescribeFieldResult field, Schema.SObjectType objectType) {
+		return new List<Object>{ field.getLabel(), objectType.getDescribe().getLabelPlural() };
 	}
 
 	private static PageSpec parsePage(Map<String, Object> raw) {
@@ -355,11 +455,15 @@ public with sharing class PortalTemplate {
 		}
 		spec.label = String.isBlank(asText(raw.get('label'))) ? spec.describe.getLabel() : asText(raw.get('label'));
 		if (spec.edit) {
+			// A field that only the running user's access closes is fine here. A system field, which
+			// nobody can be given, is refused for anyone who may edit the object.
+			Boolean accessCouldOpen = spec.describe.isPermissionable() || !page.objectType.getDescribe().isUpdateable();
 			Boolean editable =
 				page.kind != KIND_CATALOG &&
 				!page.personViaParent &&
 				!spec.path.contains('.') &&
-				spec.describe.isUpdateable() &&
+				(spec.describe.isUpdateable() || accessCouldOpen) &&
+				!spec.describe.isAutoNumber() &&
 				!spec.describe.isCalculated() &&
 				EDITABLE_TYPES.contains(spec.describe.getType()) &&
 				!spec.path.equalsIgnoreCase(page.personField);
@@ -402,9 +506,20 @@ public with sharing class PortalTemplate {
 		String path
 	) {
 		String parentField = path.substringAfter('.');
-		if (parentField.contains('.')) {
+		Schema.DescribeFieldResult link = parentField.contains('.') ? null : lookupOf(objectType, fieldMap, path);
+		if (link == null) {
 			return null;
 		}
+		Schema.SObjectField target = NamespaceUtil.field(link.getReferenceTo()[0], parentField);
+		return target == null ? null : target.getDescribe();
+	}
+
+	/** The single-target lookup a one-hop path goes through (`Parent__r` of `Parent__r.Name`), or null. */
+	private static Schema.DescribeFieldResult lookupOf(
+		Schema.SObjectType objectType,
+		Map<String, Schema.SObjectField> fieldMap,
+		String path
+	) {
 		if (!LOOKUPS.containsKey(objectType)) {
 			Map<String, Schema.DescribeFieldResult> byName = new Map<String, Schema.DescribeFieldResult>();
 			for (Schema.SObjectField field : fieldMap.values()) {
@@ -420,14 +535,7 @@ public with sharing class PortalTemplate {
 		String relationship = path.substringBefore('.');
 		Map<String, Schema.DescribeFieldResult> lookups = LOOKUPS.get(objectType);
 		Schema.DescribeFieldResult link = lookups.get(NamespaceUtil.qualify(relationship).toLowerCase());
-		if (link == null) {
-			link = lookups.get(relationship.toLowerCase());
-		}
-		if (link == null) {
-			return null;
-		}
-		Schema.SObjectField target = NamespaceUtil.field(link.getReferenceTo()[0], parentField);
-		return target == null ? null : target.getDescribe();
+		return link == null ? lookups.get(relationship.toLowerCase()) : link;
 	}
 
 	private static Condition parseCondition(

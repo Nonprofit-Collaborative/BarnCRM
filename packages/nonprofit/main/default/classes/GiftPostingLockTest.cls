@@ -355,15 +355,30 @@ private class GiftPostingLockTest {
 	@IsTest
 	static void theDonorOfALockedGiftCanStillBeMerged() {
 		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			markPosted(giftOf(40).Id);
 			GivingTestDataFactory.closeBooksThrough(lastClosedDay());
-			Contact ben = ben();
+			Contact ben = [SELECT Id, AccountId FROM Contact WHERE LastName = 'Okafor' LIMIT 1];
 
 			Test.startTest();
 			Database.MergeResult result = Database.merge(ben, ana().Id, false);
+			String givenAway = refusalOf(
+				new Gift__c(Id = giftOf(250).Id, Donor_Contact__c = null, Donor_Account__c = ben.AccountId)
+			);
 			Test.stopTest();
 
 			Assert.isTrue(result.isSuccess(), 'A merge is not a delete: ' + result.getErrors());
 			Assert.areEqual(ben.Id, giftOf(250).Donor_Contact__c, 'The gift moved to Ben.');
+			Assert.areEqual(
+				2,
+				[
+					SELECT COUNT()
+					FROM Gift__c
+					WHERE Household__c = :ben.AccountId AND Amount__c IN (250, 40)
+					WITH SYSTEM_MODE
+				],
+				'The gift in the closed period and the posted one count in the household Ben is in.'
+			);
+			Assert.areEqual(closedGiftMessage(), givenAway, 'Any other change of donor is still refused.');
 		}
 	}
 

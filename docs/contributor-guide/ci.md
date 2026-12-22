@@ -244,8 +244,8 @@ exemption: a migration template test reads the headings from the shipped mapping
 - `check-aura-class-access.py`: an Apex class with an `@AuraEnabled` method a component imports
   that no permission set of the class's or the component's package grants. A deliberate
   exception goes in `aura-class-access-allowlist.txt` as `Class  reason`.
-- `check-test-standard-access.py`: `TestStandardAccess` out of step with the standard access the
-  permission sets declare (see [Tests Run as a User They Create](#tests-run-as-a-user-they-create)).
+- `check-test-standard-access.py`: `StandardAccessNeeds` out of step with the standard access the
+  permission sets declare. The Access page checks people against it, and tests grant from it (see [Tests Run as a User They Create](#tests-run-as-a-user-they-create)).
   `--print` writes the class to copy in.
 
 ### Settings, Help and Automations
@@ -693,7 +693,7 @@ where that person holds the BarnCRM permission sets. So every test is self-conta
   its own user with `TestDataFactory.createUser` on the Standard User profile, inside the outer
   `runAs`.
 - A packaged permission set loses its standard object, standard field and user permissions.
-  `TestStandardAccess` (generated, test only) mirrors them per set, and every `TestUsers` builder
+  `StandardAccessNeeds` (generated) mirrors them per set, and every `TestUsers` builder
   grants them from a permission set built in the test. `TestUsers.grantStandardAccess(user, sets)`
   and `grantRoleStandardAccess(user, role)` do the same for a user assigned sets by hand;
   `grantAccess(user, entries)` gives access no set declares; `withCopyWithoutFields(name, set, fields)`

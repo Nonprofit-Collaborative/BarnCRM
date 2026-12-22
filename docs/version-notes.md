@@ -35,8 +35,8 @@ Version 1.0 is the first version of every package, so these notes describe what 
 - Volunteers: jobs, shifts, sign-ups and hours ([Volunteers](admin-guide/volunteers.md)).
 - Programs and Logic Models: services, enrollments, attendance, outcomes and logic models
   ([Programs](admin-guide/programs.md), [Logic Models](admin-guide/logic-models.md)).
-- Grants and Scholarships: funders, requirements, deadlines, restricted funds, and scholarships
-  and awards ([Funders](admin-guide/funders.md), [Scholarships](admin-guide/scholarships.md)).
+- Grants and Grantmaking: funders, requirements, deadlines, restricted funds, and scholarships
+  and awards ([Funders](admin-guide/funders.md), [Grantmaking](admin-guide/scholarships.md)).
 - Migration kits for NPSP and Nonprofit Cloud
   ([Migrating from NPSP](admin-guide/migrating-from-npsp.md)).
 

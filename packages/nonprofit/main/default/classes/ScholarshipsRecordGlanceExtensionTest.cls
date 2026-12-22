@@ -1,5 +1,5 @@
 /**
- * Scholarships at a Glance: a recipient with an accepted award sees it held with its amount; a
+ * Grantmaking at a Glance: a recipient with an accepted award sees it held with its amount; a
  * person with only a declined award, or a viewer without Scholarships, gets no card.
  */
 @IsTest(testFor='ApexClass:ScholarshipsRecordGlanceExtension')

@@ -25,6 +25,14 @@
         <value>Import a File</value>
     </labels>
     <labels>
+        <fullName>Core_HubHome_QuickLinkContacts</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Home page quick link that opens the Contacts list</shortDescription>
+        <value>Contacts</value>
+    </labels>
+    <labels>
         <fullName>Core_HubHome_QuickLinkOrganizations</fullName>
         <categories>Core</categories>
         <language>en_US</language>

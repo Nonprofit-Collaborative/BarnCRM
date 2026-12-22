@@ -102,6 +102,7 @@ or empty lists: see [Troubleshooting](troubleshooting.md#a-person-with-a-barncrm
 | Volunteers Admin, Volunteers Coordinator, Volunteers Staff, Volunteers Read Only | User permissions: Run Reports, View Reports in Public Folders, View Dashboards in Public Folders. |
 | Accounting Export (with Fundraising) | Accounts and Contacts: Read. |
 | Inbound Gifts (with Fundraising) | Accounts and Contacts: Read. Read on the contact field Email. |
+| Portal Builder Admin (with Portal Builder) | On top of what the BarnCRM Admin role needs: Read and Edit on the contact field Description, which the My Account portal template lets people change. |
 | Portal Builder Integration (with Portal Builder) | User permissions: API Enabled, Apex REST Services. |
 
 Every other BarnCRM permission set needs no standard access. Tasks, files, Opportunities,
@@ -111,6 +112,33 @@ org uses it, someone who erases people (BarnCRM Erase People) needs Read and Edi
 and its Forget this Individual field, or the erasure stops with "You can't change 1
 Individuals". The standard fields your own page layouts show beyond the ones
 above need Read, and Edit where people change them, from the profile as well.
+
+### BarnCRM Tells You What Is Missing
+
+You do not have to compare the table yourself. When you give a role or an extra permission on the
+Access page, or a role in Getting Started, BarnCRM checks that person against the table for
+everything they now hold, and shows one of these:
+
+- **Nothing is missing**, in one line.
+- **Standard Access Still Needed**, with what they lack in plain words, for example "Contacts:
+  Create, Edit", and the Setup steps that give it:
+  1. In Setup, open **Permission Sets** and select **New**. Name it for the role, for example
+     `Team Member Standard Access`, leave **License** empty and save. If your org already has one
+     for this role, open that instead.
+  2. For objects and fields: select **Object Settings**, choose the object, select **Edit**, tick
+     the access and the fields listed, and save.
+  3. For user permissions: type each name in **Find Settings**, open it, select **Edit**, tick it
+     and save.
+  4. Select **Manage Assignments**, then **Add Assignment**, choose the person and select
+     **Assign**. The next person with this role needs only this step.
+  5. Back in BarnCRM, select **Check Again**.
+
+The check counts access from the person's profile, permission sets and permission set groups. It
+only reads: BarnCRM never creates or assigns a permission set of your org's own. Installed modules
+add their own permission sets within a minute of a role, so select **Check Again** then to include
+what those need. To check someone who already has a role, give them the same role again: nothing
+changes, and the check runs. It does not cover the tasks, files and other access described above
+that always comes from the profile.
 
 ## Who Can Create Organizations
 
@@ -207,9 +235,11 @@ Here is how she gives him access, checks it, and takes it away again.
    to confirm the person and the role. Click **Give Access** again.
 6. A message says "David Okafor now has the Team Member role." David's name appears
    on the Team Member card, and the number in brackets beside the role name goes up
-   by one.
-7. David can now sign in and see households and contacts. He does not see BarnCRM
-   Settings, because that belongs to the BarnCRM Admin role. If your org has Fundraising, he
+   by one. Under the buttons, BarnCRM says whether David also has the
+   [standard access](#barncrm-tells-you-what-is-missing) the role needs, and how to give what is
+   missing.
+7. Once nothing is missing, David can sign in and see households and contacts. He does not see
+   BarnCRM Settings, because that belongs to the BarnCRM Admin role. If your org has Fundraising, he
    does not see gifts yet either: for that he also needs **Fundraising Staff Access**, which you give him
    on this page under "Extra Permissions" below (or give him the Fundraising Staff role,
    which includes it).

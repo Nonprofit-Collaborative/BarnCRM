@@ -28,6 +28,11 @@ jest.mock('@salesforce/apex/AccessController.searchUsers', () => ({ default: jes
 jest.mock('@salesforce/apex/AccessController.assignRole', () => ({ default: jest.fn() }), {
   virtual: true
 });
+jest.mock(
+  '@salesforce/apex/AccessController.getMissingStandardAccess',
+  () => ({ default: jest.fn(() => Promise.resolve({ success: true, missingStandardAccess: [] })) }),
+  { virtual: true }
+);
 jest.mock('@salesforce/apex/AccessController.removeRole', () => ({ default: jest.fn() }), {
   virtual: true
 });
@@ -212,6 +217,27 @@ describe('c-access-manager', () => {
       expect.objectContaining({ variant: 'success' }),
       expect.anything()
     );
+
+    // The person who was just given the role is checked for the access BarnCRM cannot give.
+    await flush();
+    const check = element.shadowRoot.querySelector('[data-id="standard-access"]');
+    expect(check.userId).toBe(DAVID_ID);
+  });
+
+  it('checks no standard access when a role is taken away', async () => {
+    removeRole.mockResolvedValue({ success: true });
+    const element = createComponent();
+    getAccessOverview.emit(OVERVIEW);
+    await flush();
+
+    element.shadowRoot.querySelector('[data-id="remove-button"]').click();
+    for (let turn = 0; turn < 5; turn++) {
+      // eslint-disable-next-line no-await-in-loop
+      await flush();
+    }
+
+    expect(removeRole).toHaveBeenCalled();
+    expect(element.shadowRoot.querySelector('[data-id="standard-access"]')).toBeNull();
   });
 
   it('names each Remove button for its person from one label', async () => {

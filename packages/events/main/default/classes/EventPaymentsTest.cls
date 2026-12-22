@@ -494,6 +494,48 @@ private class EventPaymentsTest {
 	}
 
 	@IsTest
+	static void noNewLinkWhileAPaymentStandsAfterAPartialRefund() {
+		makeTemplate();
+		EventPayments.emailSender = new RecordingEmailSender();
+		System.runAs(staff()) {
+			FakePayments payments = online(true);
+			Id waiting = register(EventRegistrationService.SOURCE_FORM, 25);
+			linkSent(waiting, OLDER);
+			new EventPaymentListener().call('paymentChanged', report(waiting, OLDER, 'Paid', 10));
+
+			Test.startTest();
+			String refusal;
+			try {
+				EventPayments.sendLink(waiting);
+			} catch (EventPayments.PaymentLinkException refused) {
+				refusal = refused.getMessage();
+			}
+			Test.stopTest();
+
+			Assert.areEqual(
+				BarnHelp.text('Events', 'Events_Payment_PaymentStands'),
+				refusal,
+				'The full amount is never asked for again'
+			);
+			Assert.areEqual(0, payments.started.size(), 'No checkout was started');
+			Event_Registration__c after = reload(waiting);
+			Assert.areEqual(EventPayments.PARTLY_REFUNDED, after.Payment_Status__c, 'The payment status stands');
+			Assert.areEqual(15, after.Amount_Paid__c, 'What was kept stands');
+			Assert.areEqual(OLDER, Id.valueOf(after.Payment_Key__c), 'The payment stays the current one');
+			Assert.areEqual(
+				BarnHelp.text('Events', 'Events_Portal_NoPaymentLink'),
+				new EventsPortalExtension()
+					.run(
+						EventsPortalExtension.SEND_LINK,
+						[SELECT Contact__c FROM Event_Registration__c WHERE Id = :waiting].Contact__c,
+						waiting
+					),
+				'The portal sends no link that is already paid'
+			);
+		}
+	}
+
+	@IsTest
 	static void thePortalResendsOnlyThePersonsOwnLink() {
 		makeTemplate();
 		EventPayments.emailSender = new RecordingEmailSender();

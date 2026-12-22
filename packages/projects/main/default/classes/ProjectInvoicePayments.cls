@@ -191,6 +191,37 @@ public with sharing class ProjectInvoicePayments {
 		update as system changes.values();
 	}
 
+	/**
+	 * How much of an invoice was paid online, whatever Mark Paid recorded since. A link is always for
+	 * the balance then due, so everything but the link's own amount was already paid online before
+	 * it; the link adds what it brought in, less refunds. Zero when no link was ever sent.
+	 *
+	 * @param invoice with its Total and Payment Key
+	 * @throws Projects.ProjectsException when a link was sent and this person cannot see its payment:
+	 * guessing could ask the client to pay twice
+	 */
+	public static Decimal paidOnline(Project_Invoice__c invoice) {
+		if (String.isBlank(invoice.Payment_Key__c)) {
+			return 0;
+		}
+		Map<String, Object> payment;
+		try {
+			payment = (Map<String, Object>) api()
+				?.call('getPayment', new Map<String, Object>{ 'paymentId' => invoice.Payment_Key__c });
+		} catch (Exception noAccess) {
+			// Payments reads the payment as this person, who may hold no Payments permission set.
+			payment = null;
+		}
+		if (payment == null) {
+			throw Projects.refuse(BarnHelp.text('Projects', 'Projects_Invoice_PaymentUnseen'));
+		}
+		Decimal before = (invoice.Total__c == null ? 0 : invoice.Total__c) - number(payment.get('amount'));
+		Decimal linked = payment.get('status') == ProjectBilling.PAID
+			? number(payment.get('amount')) - number(payment.get('amountRefunded'))
+			: 0;
+		return Math.max(before + linked, 0);
+	}
+
 	/** Total less Amount Paid. */
 	public static Decimal balance(Project_Invoice__c invoice) {
 		return (invoice.Total__c == null ? 0 : invoice.Total__c) -

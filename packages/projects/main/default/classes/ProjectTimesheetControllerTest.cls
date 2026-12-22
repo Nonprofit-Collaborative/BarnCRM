@@ -170,4 +170,50 @@ private class ProjectTimesheetControllerTest {
 			);
 		}
 	}
+
+	@IsTest
+	static void staffKeepTheirOwnWeekAndAReaderSavesNothing() {
+		Project__c project;
+		System.runAs(ProjectsTestData.admin()) {
+			turnOn();
+			project = ProjectsTestData.project('Active', null);
+		}
+		User staff = TestUsers.standardUserWith('WeekStaff', new List<String>{ 'BarnCRM_Staff', 'Projects_Staff' });
+		User reader = TestUsers.standardUserWith(
+			'WeekReader',
+			new List<String>{ 'BarnCRM_Read_Only', 'Projects_Read_Only' }
+		);
+		Integer submitted;
+		String noTime;
+		String noExpense;
+
+		Test.startTest();
+		System.runAs(staff) {
+			saveWeek(new List<ProjectTimesheetController.Cell>{ cell(project.Id, Date.today(), 3) });
+			submitted = ProjectTimesheetController.submitWeek(Date.today());
+		}
+		System.runAs(reader) {
+			try {
+				saveWeek(new List<ProjectTimesheetController.Cell>{ cell(project.Id, Date.today(), 5) });
+			} catch (AuraHandledException refused) {
+				noTime = refused.getMessage();
+			}
+			try {
+				ProjectTimesheetController.addExpense(project.Id, Date.today(), 'Meals', 20, false, 'Lunch');
+			} catch (AuraHandledException refused) {
+				noExpense = refused.getMessage();
+			}
+		}
+		Test.stopTest();
+
+		Assert.areEqual(1, submitted, 'Staff submit what they saved');
+		Assert.isTrue(String.isNotBlank(noTime), 'A reader is refused in words');
+		Assert.isTrue(String.isNotBlank(noExpense), 'For an expense too');
+		System.runAs(ProjectsTestData.admin()) {
+			List<Time_Entry__c> entries = [SELECT User__c, Hours__c FROM Time_Entry__c];
+			Assert.areEqual(1, entries.size(), 'Only the staff time is stored');
+			Assert.areEqual(staff.Id, entries[0].User__c, 'In their own name');
+			Assert.areEqual(0, [SELECT COUNT() FROM Project_Expense__c], 'And no expense');
+		}
+	}
 }

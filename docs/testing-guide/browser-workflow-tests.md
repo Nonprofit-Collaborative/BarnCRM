@@ -95,7 +95,7 @@ Only point it at a scratch or test org: the tests create, change and delete reco
 | | Service delivery log | A program with a service and two enrolled people. Attendance tab: one Present for 2, one Excused Absence, Save; then a session's page: Mark All Present, Save; the deliveries, and the session Held. |
 | `funders.spec.js` | Move a grant | Grant Pipeline card menu, Move to Applied; the grant is Applied. |
 | `memberships.spec.js` | Renew | Renew on a current membership; a new term from the day after the old one ends, opened on the page. |
-| `scholarships.spec.js` | New award program | New Award Program on Scholarships Home; the program saved as a Scholarship. |
+| `scholarships.spec.js` | New award program | New Award Program on Grantmaking Home; the program saved as a Scholarship. |
 | `projects.spec.js` | Project from a template | Projects Home, the Salesforce Implementation template, a name, Create; a Planned project with its phases. |
 | | Timesheet | Approve timesheets before time counts on (put back after); Timesheet, Add Row for the test's project, hours typed on two days, Save; two time entries. |
 | `governance-hub.spec.js` | Publish a policy | Publish on a draft policy; Active, version 1, an effective date. |
@@ -169,7 +169,7 @@ whose name or last name holds the marker. The things a test can leave behind:
 | Timesheet | The project and its time entries; Approve timesheets before time counts left on |
 | Funders | The grant and the funder organization `<marker> Foundation` |
 | Memberships | The level, both terms |
-| Scholarships, Portal Builder | The award program or portal, named with the marker |
+| Grantmaking, Portal Builder | The award program or portal, named with the marker |
 | Logic Model Builder | The part named with the marker on the org's logic model (and the model, when the test made it) |
 | Projects | The project, its phases and tasks |
 | Governance Hub | The policy document |

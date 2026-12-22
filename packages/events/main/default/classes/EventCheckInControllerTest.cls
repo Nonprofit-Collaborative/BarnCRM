@@ -109,4 +109,68 @@ private class EventCheckInControllerTest {
 			Assert.isTrue(badJson, 'Unreadable request refused');
 		}
 	}
+
+	@IsTest
+	static void staffWhoAreNoAdministratorsRunTheDoor() {
+		User door = TestDataFactory.createUser('DoorStaff', new List<String>{ 'BarnCRM_Staff', 'Events_Staff' });
+		System.runAs(door) {
+			Event__c event = gala();
+
+			Test.startTest();
+			EventCheckInController.walkIn(requestJson(event.Id, 'Walt', 'Door'));
+			EventCheckInController.CheckIn arrived = EventCheckInController.getCheckIn(event.Id);
+			String undone = EventCheckInController.checkIn(arrived.attendees[0].id, true);
+			Test.stopTest();
+
+			Assert.isTrue(arrived.canCheckIn && arrived.canWalkIn, 'Events Staff is enough');
+			Assert.areEqual('Attended', arrived.attendees[0].status, 'The walk-in is in');
+			Assert.areEqual('Registered', undone, 'And can be taken back');
+		}
+	}
+
+	@IsTest
+	static void aReaderSeesTheDoorListAndLetsNobodyIn() {
+		Event__c event;
+		System.runAs(staff()) {
+			event = gala();
+			EventRegistrationService.Request request = new EventRegistrationService.Request();
+			request.eventId = event.Id;
+			request.registrant = new EventPersonMatcher.PersonInput();
+			request.registrant.firstName = 'Jane';
+			request.registrant.lastName = 'Doe';
+			EventRegistrationService.register(request);
+		}
+		User reader = TestDataFactory.createUser(
+			'DoorReader',
+			new List<String>{ 'BarnCRM_Read_Only', 'Events_Read_Only' }
+		);
+		EventCheckInController.CheckIn listed;
+		String noCheckIn;
+		String noWalkIn;
+
+		Test.startTest();
+		System.runAs(reader) {
+			listed = EventCheckInController.getCheckIn(event.Id);
+			try {
+				EventCheckInController.checkIn(listed.attendees[0].id, false);
+			} catch (AuraHandledException refused) {
+				noCheckIn = refused.getMessage();
+			}
+			try {
+				EventCheckInController.walkIn(requestJson(event.Id, 'Walt', 'Door'));
+			} catch (AuraHandledException refused) {
+				noWalkIn = refused.getMessage();
+			}
+		}
+		Test.stopTest();
+
+		Assert.isFalse(listed.canCheckIn || listed.canWalkIn, 'A reader is offered no action');
+		Assert.isTrue(String.isNotBlank(noCheckIn), 'Checking in is refused in words');
+		Assert.isTrue(String.isNotBlank(noWalkIn), 'And so is a walk-in');
+		System.runAs(staff()) {
+			Event_Attendee__c only = [SELECT Status__c FROM Event_Attendee__c WITH USER_MODE];
+			Assert.areEqual('Registered', only.Status__c, 'The one guest is not marked in');
+			Assert.areEqual(1, [SELECT COUNT() FROM Event_Registration__c WITH USER_MODE], 'No walk-in is stored');
+		}
+	}
 }

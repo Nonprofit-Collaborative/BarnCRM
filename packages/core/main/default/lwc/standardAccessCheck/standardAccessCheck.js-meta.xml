@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+  <apiVersion>67.0</apiVersion>
+  <description>
+    Says which standard Salesforce access a person given a BarnCRM role still lacks, and how to give it in Setup. Nested in
+    accessManager and setupAssistant.
+  </description>
+  <isExposed>false</isExposed>
+</LightningComponentBundle>

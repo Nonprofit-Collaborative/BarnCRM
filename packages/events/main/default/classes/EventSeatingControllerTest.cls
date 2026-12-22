@@ -177,4 +177,72 @@ private class EventSeatingControllerTest {
 			Assert.isNull(after.guests[0].tableId, 'No table');
 		}
 	}
+
+	private static String seatJson(Id attendeeId, Id tableId) {
+		return JSON.serialize(
+			new List<Map<String, Object>>{ new Map<String, Object>{ 'attendeeId' => attendeeId, 'tableId' => tableId } }
+		);
+	}
+
+	@IsTest
+	static void staffWhoAreNoAdministratorsSeatAGuest() {
+		User planner = TestDataFactory.createUser('SeatStaff', new List<String>{ 'BarnCRM_Staff', 'Events_Staff' });
+		System.runAs(planner) {
+			Event__c event = gala();
+			register(event.Id, 'Rivera', 0);
+
+			Test.startTest();
+			Id tableId = EventSeatingController.saveTable(tableJson(event.Id, null, 'Table 1', 2));
+			Id guestId = EventSeatingController.getSeating(event.Id).guests[0].id;
+			EventSeatingController.assignSeats(event.Id, seatJson(guestId, tableId));
+			EventSeatingController.Seating seated = EventSeatingController.getSeating(event.Id);
+			Test.stopTest();
+
+			Assert.isTrue(seated.canEdit && seated.canAddTable, 'Events Staff is enough');
+			Assert.areEqual(tableId, seated.guests[0].tableId, 'The guest has the seat');
+		}
+	}
+
+	@IsTest
+	static void aReaderSeesTheSeatingAndMovesNobody() {
+		Event__c event;
+		Id tableId;
+		System.runAs(staff()) {
+			event = gala();
+			register(event.Id, 'Rivera', 0);
+			tableId = EventSeatingController.saveTable(tableJson(event.Id, null, 'Table 1', 2));
+		}
+		User reader = TestDataFactory.createUser(
+			'SeatReader',
+			new List<String>{ 'BarnCRM_Read_Only', 'Events_Read_Only' }
+		);
+		EventSeatingController.Seating shown;
+		String noTable;
+		String noSeat;
+
+		Test.startTest();
+		System.runAs(reader) {
+			shown = EventSeatingController.getSeating(event.Id);
+			try {
+				EventSeatingController.saveTable(tableJson(event.Id, null, 'Table 2', 8));
+			} catch (AuraHandledException refused) {
+				noTable = refused.getMessage();
+			}
+			try {
+				EventSeatingController.assignSeats(event.Id, seatJson(shown.guests[0].id, tableId));
+			} catch (AuraHandledException refused) {
+				noSeat = refused.getMessage();
+			}
+		}
+		Test.stopTest();
+
+		Assert.isFalse(shown.canEdit || shown.canAddTable, 'A reader is offered no change');
+		Assert.isTrue(String.isNotBlank(noTable), 'A new table is refused in words');
+		Assert.isTrue(String.isNotBlank(noSeat), 'And so is a seat');
+		System.runAs(staff()) {
+			EventSeatingController.Seating after = EventSeatingController.getSeating(event.Id);
+			Assert.areEqual(1, after.tables.size(), 'Still one table');
+			Assert.isNull(after.guests[0].tableId, 'With nobody at it');
+		}
+	}
 }

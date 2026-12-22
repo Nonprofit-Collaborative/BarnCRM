@@ -1,11 +1,11 @@
-// Scholarships and Outbound Grants journey: a new award program started from Scholarships Home.
+// Scholarships and Outbound Grants journey: a new award program started from Grantmaking Home.
 
 const { test, expect, skipUnlessInOrg } = require('../fixtures');
 const { fillNewForm } = require('../lib/workflow');
 
 const APP = 'BarnCRM';
 
-test('Scholarships: start a new award program from Scholarships Home', async ({
+test('Grantmaking: start a new award program from Grantmaking Home', async ({
   sf,
   org,
   api,

@@ -3,6 +3,7 @@ import PEOPLE from '@salesforce/label/c.Core_SettingsGroup_People';
 import DATA from '@salesforce/label/c.Core_Settings_NavGroup_Data';
 import FUNDRAISING from '@salesforce/label/c.Core_Settings_NavGroup_Fundraising';
 import PROGRAMS from '@salesforce/label/c.Core_Settings_NavGroup_Programs';
+import ACTIVITIES from '@salesforce/label/c.Core_Settings_NavGroup_Activities';
 import MORE from '@salesforce/label/c.Core_Settings_NavGroup_More';
 import SYSTEM from '@salesforce/label/c.Core_Settings_NavGroup_System';
 
@@ -18,6 +19,7 @@ const GROUPS = [
   { name: 'data', label: DATA },
   { name: 'fundraising', label: FUNDRAISING },
   { name: 'programs', label: PROGRAMS },
+  { name: 'activities', label: ACTIVITIES },
   { name: 'more', label: MORE },
   { name: 'system', label: SYSTEM }
 ];

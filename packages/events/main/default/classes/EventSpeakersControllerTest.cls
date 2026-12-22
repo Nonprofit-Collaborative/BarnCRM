@@ -184,4 +184,63 @@ private class EventSpeakersControllerTest {
 			Assert.areEqual(1, [SELECT COUNT() FROM Event_Session__c], 'The session stays');
 		}
 	}
+
+	@IsTest
+	static void staffWhoAreNoAdministratorsRemoveASpeaker() {
+		User programmer = TestDataFactory.createUser(
+			'SpeakerStaff',
+			new List<String>{ 'BarnCRM_Staff', 'Events_Staff' }
+		);
+		System.runAs(programmer) {
+			Event__c event = conference('Community Dreamin');
+			Id speakerId = addSpeaker(event.Id, person().Id);
+			assign(session(event, 'Keynote').Id, speakerId, 'Speaker');
+
+			Test.startTest();
+			EventSpeakersController.Speakers before = EventSpeakersController.getSpeakers(event.Id);
+			EventSpeakersController.removeSpeaker(speakerId);
+			EventSpeakersController.Speakers after = EventSpeakersController.getSpeakers(event.Id);
+			Test.stopTest();
+
+			Assert.isTrue(before.canAdd && before.canAssign, 'Events Staff is enough');
+			Assert.areEqual(1, before.speakers[0].assignments.size(), 'The speaker had a session');
+			Assert.areEqual(0, after.speakers.size(), 'And is gone from the event');
+		}
+	}
+
+	@IsTest
+	static void aReaderSeesTheSpeakersAndRemovesNone() {
+		Event__c event;
+		Id speakerId;
+		System.runAs(staff()) {
+			event = conference('Community Dreamin');
+			speakerId = addSpeaker(event.Id, person().Id);
+			assign(session(event, 'Keynote').Id, speakerId, 'Speaker');
+		}
+		User reader = TestUsers.standardUserWith(
+			'SpeakerReader',
+			new List<String>{ 'BarnCRM_Read_Only', 'Events_Read_Only' }
+		);
+		EventSpeakersController.Speakers shown;
+		String message;
+
+		Test.startTest();
+		System.runAs(reader) {
+			shown = EventSpeakersController.getSpeakers(event.Id);
+			try {
+				EventSpeakersController.removeSpeaker(speakerId);
+			} catch (AuraHandledException refused) {
+				message = refused.getMessage();
+			}
+		}
+		Test.stopTest();
+
+		Assert.areEqual(1, shown.speakers.size(), 'A reader sees the speaker');
+		Assert.isFalse(shown.canAdd || shown.canAssign, 'And is offered no change');
+		Assert.isTrue(String.isNotBlank(message), 'Removing is refused in words');
+		System.runAs(staff()) {
+			Assert.areEqual(1, [SELECT COUNT() FROM Event_Speaker__c WITH USER_MODE], 'The speaker stays');
+			Assert.areEqual(1, [SELECT COUNT() FROM Session_Speaker__c WITH USER_MODE], 'With the session');
+		}
+	}
 }

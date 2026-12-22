@@ -319,6 +319,7 @@
     "Events_Portal_NoPaymentLink": "There is no payment link to send for this registration.",
     "Events_Portal_PaymentLinkSent": "Your payment link is on its way to your email.",
     "Events_Payment_NothingToPay": "This registration owes nothing, is already paid or is cancelled, so no payment link was made.",
+    "Events_Payment_PaymentStands": "This registration still has a payment (Amount Paid, less any refund), so no payment link was made: a new link would charge the full amount again. If the registrant owes more, collect the difference another way.",
     "Events_Payment_NotReady": "Payments is turned off or not set up, so no payment link can be made.",
     "Events_Payment_Description": "{0}: registration {1}",
     "Events_Gift_BenefitDescription": "Tickets to {0}",

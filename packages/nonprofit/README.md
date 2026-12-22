@@ -33,7 +33,7 @@ Install it after Core.
   [Gift Transaction Sync](../../docs/admin-guide/gift-transaction-mirror.md),
   [Volunteers](../../docs/admin-guide/volunteers.md), [Programs](../../docs/admin-guide/programs.md),
   [Logic Models](../../docs/admin-guide/logic-models.md), [Grants](../../docs/admin-guide/funders.md),
-  [Scholarships and Awards](../../docs/admin-guide/scholarships.md); the inbound gift API contract
+  [Grantmaking](../../docs/admin-guide/scholarships.md); the inbound gift API contract
   is [docs/api/inbound-gift-api.md](../../docs/api/inbound-gift-api.md)
 - Feature catalog: [Fundraising](../../docs/barncrm-features.md#fundraising),
   [Gift Syncs](../../docs/barncrm-features.md#gift-syncs),

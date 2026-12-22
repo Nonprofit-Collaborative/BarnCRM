@@ -127,4 +127,36 @@ private class EventCalendarControllerTest {
 			}
 		}
 	}
+
+	@IsTest
+	static void anEventsReaderSeesTheCalendarAndNobodyElseDoes() {
+		Datetime noon = Datetime.newInstance(Date.today().addDays(2), Time.newInstance(12, 0, 0, 0));
+		System.runAs(staff()) {
+			session(event('Community Dreamin', noon, noon.addHours(8)), 'Opening Keynote', noon);
+		}
+		User reader = TestUsers.standardUserWith(
+			'CalendarReader',
+			new List<String>{ 'BarnCRM_Read_Only', 'Events_Read_Only' }
+		);
+		User outsider = TestUsers.standardUserWith('CalendarOutsider', new List<String>{ 'BarnCRM_Read_Only' });
+		EventCalendarController.Calendar shown;
+		String message;
+
+		Test.startTest();
+		System.runAs(reader) {
+			shown = EventCalendarController.getCalendar(Date.today(), Date.today().addDays(7), true);
+		}
+		System.runAs(outsider) {
+			try {
+				EventCalendarController.getCalendar(Date.today(), Date.today().addDays(7), true);
+			} catch (AuraHandledException refused) {
+				message = refused.getMessage();
+			}
+		}
+		Test.stopTest();
+
+		Assert.areEqual('Community Dreamin', shown.events[0].name, 'A reader sees the event');
+		Assert.areEqual('Opening Keynote', shown.sessions[0].name, 'And its session');
+		Assert.areEqual(BarnHelp.text('Events', 'Events_Calendar_LoadFailed'), message, 'Others are told in words');
+	}
 }

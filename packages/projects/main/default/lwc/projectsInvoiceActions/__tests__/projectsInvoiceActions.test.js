@@ -3,6 +3,7 @@ import ProjectsInvoiceActions from 'c/projectsInvoiceActions';
 import getInvoiceActions from '@salesforce/apex/ProjectBillingController.getInvoiceActions';
 import sendInvoice from '@salesforce/apex/ProjectBillingController.sendInvoice';
 import markPaid from '@salesforce/apex/ProjectBillingController.markPaid';
+import undoPaid from '@salesforce/apex/ProjectBillingController.undoPaid';
 import voidInvoice from '@salesforce/apex/ProjectBillingController.voidInvoice';
 import printInvoice from '@salesforce/apex/ProjectBillingController.printInvoice';
 import sendPaymentLink from '@salesforce/apex/ProjectBillingController.sendPaymentLink';
@@ -16,6 +17,9 @@ jest.mock('@salesforce/apex/ProjectBillingController.sendInvoice', () => ({ defa
   virtual: true
 });
 jest.mock('@salesforce/apex/ProjectBillingController.markPaid', () => ({ default: jest.fn() }), {
+  virtual: true
+});
+jest.mock('@salesforce/apex/ProjectBillingController.undoPaid', () => ({ default: jest.fn() }), {
   virtual: true
 });
 jest.mock('@salesforce/apex/ProjectBillingController.voidInvoice', () => ({ default: jest.fn() }), {
@@ -94,7 +98,7 @@ describe('c-projects-invoice-actions', () => {
   });
 
   it('asks before voiding, prints, and shows a failure', async () => {
-    getInvoiceActions.mockResolvedValue({ canManage: true, status: 'Paid' });
+    getInvoiceActions.mockResolvedValue({ canManage: true, status: 'Sent' });
     voidInvoice.mockResolvedValue();
     printInvoice.mockRejectedValue({ body: { message: 'No access' } });
     const element = mount();
@@ -108,6 +112,32 @@ describe('c-projects-invoice-actions', () => {
     find(element, 'print').click();
     await flush();
     expect(find(element, 'error-message').message).toBe('No access');
+  });
+
+  it('offers Undo Mark Paid in place of Void on a Paid invoice, then Void once it is Sent', async () => {
+    getInvoiceActions
+      .mockResolvedValueOnce({ canManage: true, status: 'Paid' })
+      .mockResolvedValueOnce({ canManage: true, status: 'Sent', balance: 100, online: false });
+    undoPaid.mockResolvedValue();
+    const element = mount();
+    await flush();
+    expect(find(element, 'void')).toBeNull();
+    expect(find(element, 'print')).not.toBeNull();
+    find(element, 'undo-paid').click();
+    await flush();
+    expect(undoPaid).toHaveBeenCalledWith({ invoiceId: INVOICE });
+    expect(find(element, 'undo-paid')).toBeNull();
+    expect(find(element, 'void')).not.toBeNull();
+  });
+
+  it('shows why a payment made online is not undone', async () => {
+    getInvoiceActions.mockResolvedValue({ canManage: true, status: 'Paid' });
+    undoPaid.mockRejectedValue({ body: { message: 'Refund it in Stripe or PayPal' } });
+    const element = mount();
+    await flush();
+    find(element, 'undo-paid').click();
+    await flush();
+    expect(find(element, 'error-message').message).toBe('Refund it in Stripe or PayPal');
   });
 
   it('shows nothing to people who cannot manage projects', async () => {

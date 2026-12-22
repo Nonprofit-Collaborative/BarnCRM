@@ -87,7 +87,10 @@ private class PersonErasureControllerTest {
 			Contact person = jordan();
 
 			PersonErasure.Result preview = PersonErasureController.preview(person.Id);
+			// The screen previews and erases in two requests, each with its own limits.
+			Test.startTest();
 			PersonErasure.Result done = PersonErasureController.erase(person.Id, 'Jordan Lee', 'PR-1');
+			Test.stopTest();
 
 			Assert.areEqual('Jordan Lee', preview.personName, 'The preview names the person to type');
 			Assert.isFalse(preview.erased, 'The preview erased nothing');
@@ -111,6 +114,40 @@ private class PersonErasureControllerTest {
 					'Its own words'
 				);
 			}
+		}
+	}
+
+	/** Editing a person is not enough: staff who own the record still need Erase People. */
+	@IsTest
+	static void staffWhoMayEditThePersonCannotPreviewOrErase() {
+		User staff = TestUsers.standardUserWith('EraseStaff', new List<String>{ 'BarnCRM_Staff' });
+		List<String> refusals = new List<String>();
+		Id personId;
+
+		Test.startTest();
+		System.runAs(staff) {
+			ModuleExtensions.stubForTest(PersonErasureExtension.class, 'None', null, true);
+			personId = jordan().Id;
+			for (Boolean erasing : new List<Boolean>{ false, true }) {
+				try {
+					if (erasing) {
+						PersonErasureController.erase(personId, 'Jordan Lee', 'PR-3');
+					} else {
+						PersonErasureController.preview(personId);
+					}
+				} catch (AuraHandledException refused) {
+					refusals.add(refused.getMessage());
+				}
+			}
+		}
+		Test.stopTest();
+
+		String noPermission = BarnHelp.text('Core', 'Core_Erase_NoPermission');
+		Assert.areEqual(new List<String>{ noPermission, noPermission }, refusals, 'Both are refused in plain words');
+		System.runAs(TestUsers.admin()) {
+			Contact person = [SELECT FirstName, LastName FROM Contact WHERE Id = :personId];
+			Assert.areEqual('Jordan Lee', person.FirstName + ' ' + person.LastName, 'The person is untouched');
+			Assert.areEqual(0, [SELECT COUNT() FROM Erasure__c], 'And no erasure was recorded');
 		}
 	}
 }

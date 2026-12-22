@@ -183,3 +183,20 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 | 4 | Open the Founders Consulting Group gift. | **Matched Gift** names Harper's gift; **Soft Credits**: Harper Garcia, **Matched Donor**, 600.00, once. |
 
 **Cleanup:** none.
+
+## T-CRED-13: A Merged Person's Giving Moves to the Kept Person's Household
+
+**Purpose:** confirm the gifts and pledges of a person who is merged away count in the kept person's household, and that giving credited elsewhere and issued receipts do not change.
+**Prerequisites:** admin. Two new contacts, each saved with no account so each gets a household of its own: `Zztest Kay Keeper` and `Zztest Kay Double`. A second member in the first household: `Zztest Sam Keeper`. From Kay Double: a Received gift of `50` with a receipt issued (note its number), and an Active pledge of `120`. From Kay Double's household itself (**Donor Account**): a Received gift of `10`.
+
+| Step | Action | Expected result |
+|---|---|---|
+| 1 | Open the `50` gift. | **Household** names Kay Double's household. **Soft Credits** is empty. |
+| 2 | Merge the two Kays with Salesforce's **Compare and merge**, keeping **Zztest Kay Keeper** and that record's account. | One Kay remains. |
+| 3 | Open the `50` gift again after a minute. | **Donor Contact** is Zztest Kay Keeper and **Household** is that person's household. **Soft Credits** lists Zztest Sam Keeper, **Household Member**, 50.00, **Automatic**. The receipt number is the one you noted. |
+| 4 | Open the pledge. | **Household** is the kept person's household. |
+| 5 | Open the kept person's household, then the other one. | **Total Giving** is 50 on the first and 10 on the second. |
+| 6 | Open the `10` gift. | It still names the other household, which gave it. |
+| 7 | Open the receipt and its file. | Its number, amount, date and household are unchanged. |
+
+**Cleanup:** Void the receipt, then delete the Zztest gifts, pledge, contacts and households.

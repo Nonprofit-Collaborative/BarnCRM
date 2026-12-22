@@ -119,7 +119,9 @@ public with sharing class MembershipService {
 	/**
 	 * A new term for each renewal, the renewed term marked Renewed. `asSystem` is true
 	 * for the nightly run and the payment listener, which act for the organization; staff renew
-	 * in user mode. Returns the new terms in the order asked.
+	 * in user mode, and what a request says paid for the term is used only when `asSystem` is
+	 * true, because staff can read those links but not set them. Returns the new terms in the
+	 * order asked.
 	 */
 	public static List<Membership_Term__c> renew(List<Renewal> requests, Boolean asSystem) {
 		List<Membership_Term__c> made = new List<Membership_Term__c>();
@@ -130,9 +132,28 @@ public with sharing class MembershipService {
 			update as system closed;
 		} else {
 			insert as user made;
+			carryCommitments(made);
 			update as user closed;
 		}
 		return made;
+	}
+
+	/**
+	 * Copies the recurring gift behind each renewed term to the term staff just made from it. In
+	 * system mode: the link is BarnCRM's own, staff can only read it, and it is copied from a term
+	 * the person renewed in user mode to one they created.
+	 */
+	private static void carryCommitments(List<Membership_Term__c> made) {
+		List<Membership_Term__c> linked = [
+			SELECT Id, Previous_Term__r.Commitment_Id__c
+			FROM Membership_Term__c
+			WHERE Id IN :made AND Previous_Term__r.Commitment_Id__c != NULL
+			WITH SYSTEM_MODE
+		];
+		for (Membership_Term__c term : linked) {
+			term.Commitment_Id__c = term.Previous_Term__r.Commitment_Id__c;
+		}
+		update as system linked;
 	}
 
 	/**
@@ -222,28 +243,30 @@ public with sharing class MembershipService {
 			}
 			Boolean continues = old.Status__c != LAPSED && old.End_Date__c != null;
 			Date starts = continues ? old.End_Date__c.addDays(1) : (request.onDate != null ? request.onDate : today());
-			made.add(
-				new Membership_Term__c(
-					Level__c = level.Id,
-					Contact__c = old.Contact__c,
-					Account__c = old.Account__c,
-					Status__c = CURRENT,
-					Start_Date__c = starts,
-					End_Date__c = endOf(starts, level),
-					Member_Since__c = old.Member_Since__c != null ? old.Member_Since__c : old.Start_Date__c,
-					Previous_Term__c = old.Id,
-					Origin__c = continues ? 'Renewal' : 'Rejoin',
-					Source__c = request.source,
-					Dues__c = level.Dues__c,
-					Amount_Paid__c = request.amountPaid,
-					Gift_Id__c = request.giftId,
-					Commitment_Id__c = request.commitmentId != null ? request.commitmentId : old.Commitment_Id__c,
-					Payment_Id__c = request.paymentId,
-					Directory_Opt_In__c = old.Directory_Opt_In__c,
-					Directory_Location__c = old.Directory_Location__c,
-					Directory_Bio__c = old.Directory_Bio__c
-				)
+			Membership_Term__c next = new Membership_Term__c(
+				Level__c = level.Id,
+				Contact__c = old.Contact__c,
+				Account__c = old.Account__c,
+				Status__c = CURRENT,
+				Start_Date__c = starts,
+				End_Date__c = endOf(starts, level),
+				Member_Since__c = old.Member_Since__c != null ? old.Member_Since__c : old.Start_Date__c,
+				Previous_Term__c = old.Id,
+				Origin__c = continues ? 'Renewal' : 'Rejoin',
+				Source__c = request.source,
+				Dues__c = level.Dues__c,
+				Amount_Paid__c = request.amountPaid,
+				Directory_Opt_In__c = old.Directory_Opt_In__c,
+				Directory_Location__c = old.Directory_Location__c,
+				Directory_Bio__c = old.Directory_Bio__c
 			);
+			if (asSystem) {
+				// Staff cannot set these, and naming one, even empty, would refuse their save.
+				next.Gift_Id__c = request.giftId;
+				next.Commitment_Id__c = request.commitmentId != null ? request.commitmentId : old.Commitment_Id__c;
+				next.Payment_Id__c = request.paymentId;
+			}
+			made.add(next);
 			closed.add(new Membership_Term__c(Id = old.Id, Status__c = RENEWED));
 		}
 	}

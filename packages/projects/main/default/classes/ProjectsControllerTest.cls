@@ -186,4 +186,53 @@ private class ProjectsControllerTest {
 			}
 		}
 	}
+
+	@IsTest
+	static void staffLogTimeAndAReaderOnlySeesTheBoard() {
+		Project__c project;
+		System.runAs(ProjectsTestData.admin()) {
+			project = ProjectsTestData.project('Active', null);
+		}
+		User staff = TestUsers.standardUserWith('BoardStaff', new List<String>{ 'BarnCRM_Staff', 'Projects_Staff' });
+		User reader = TestUsers.standardUserWith(
+			'BoardReader',
+			new List<String>{ 'BarnCRM_Read_Only', 'Projects_Read_Only' }
+		);
+		ProjectsController.Board forStaff;
+		ProjectsController.Board forReader;
+		String noTime;
+		String noUpdate;
+
+		Test.startTest();
+		System.runAs(staff) {
+			ProjectsController.logTime(project.Id, null, Date.today(), 2, true, 'Setup');
+			ProjectsController.draftStatusUpdate(project.Id);
+			forStaff = ProjectsController.getBoard(project.Id);
+		}
+		System.runAs(reader) {
+			forReader = ProjectsController.getBoard(project.Id);
+			try {
+				ProjectsController.logTime(project.Id, null, Date.today(), 5, true, 'Not mine');
+			} catch (AuraHandledException refused) {
+				noTime = refused.getMessage();
+			}
+			try {
+				ProjectsController.draftStatusUpdate(project.Id);
+			} catch (AuraHandledException refused) {
+				noUpdate = refused.getMessage();
+			}
+		}
+		Test.stopTest();
+
+		Assert.isTrue(forStaff.canCreateTime && forStaff.canCreateExpense, 'Projects Staff is enough');
+		Assert.isFalse(forReader.canCreateTime || forReader.canCreateExpense, 'A reader is offered no button');
+		Assert.isTrue(String.isNotBlank(noTime), 'Logging time is refused in words');
+		Assert.isTrue(String.isNotBlank(noUpdate), 'And so is a status update');
+		System.runAs(ProjectsTestData.admin()) {
+			List<Time_Entry__c> entries = [SELECT User__c, Hours__c FROM Time_Entry__c];
+			Assert.areEqual(1, entries.size(), 'Only the staff time is stored');
+			Assert.areEqual(staff.Id, entries[0].User__c, 'In their own name');
+			Assert.areEqual(1, [SELECT COUNT() FROM Project_Status_Update__c], 'With one status update');
+		}
+	}
 }

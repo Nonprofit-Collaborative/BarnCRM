@@ -122,4 +122,60 @@ private class ShiftScheduleControllerTest {
 		Assert.areEqual('12:00', settings.now, 'Noon in the org time zone.');
 		Assert.areEqual(VolunteerSettings.shiftHorizonWeeks(), settings.horizonWeeks, 'The horizon the run uses.');
 	}
+
+	private static Id savedByTheAdministrator() {
+		Id scheduleId;
+		System.runAs(TestUsers.adminWith(VolunteersTestData.ADMIN)) {
+			useClock();
+			VolunteersTestData.shiftHorizonWeeks(2);
+			scheduleId = saved(true).Id;
+		}
+		return scheduleId;
+	}
+
+	@IsTest
+	static void staffCreateTheMissingShifts() {
+		Id scheduleId = savedByTheAdministrator();
+		User staff = TestUsers.standardUserWith(
+			'ScheduleStaff',
+			new List<String>{ VolunteersTestData.CORE_STAFF, 'Volunteers_Staff' }
+		);
+		ShiftScheduleController.Preview after;
+
+		Test.startTest();
+		System.runAs(staff) {
+			after = ShiftScheduleController.createNow(scheduleId);
+		}
+		Test.stopTest();
+
+		Assert.areEqual(4, shiftCount(scheduleId), 'Two weekends of shifts.');
+		Assert.areEqual(0, after.missing, 'Nothing is left to create.');
+	}
+
+	@IsTest
+	static void aReaderSeesWhatIsMissingAndCreatesNothing() {
+		Id scheduleId = savedByTheAdministrator();
+		User reader = TestUsers.standardUserWith(
+			'ScheduleReader',
+			new List<String>{ 'BarnCRM_Read_Only', 'Volunteers_Read_Only' }
+		);
+		ShiftScheduleController.Preview preview;
+		String message;
+
+		Test.startTest();
+		System.runAs(reader) {
+			preview = ShiftScheduleController.getPreview(scheduleId);
+			try {
+				ShiftScheduleController.createNow(scheduleId);
+			} catch (AuraHandledException refused) {
+				message = refused.getMessage();
+			}
+		}
+		Test.stopTest();
+
+		Assert.areEqual(4, preview.missing, 'A reader sees what is missing.');
+		Assert.isFalse(preview.canCreate, 'And is offered no button.');
+		Assert.areEqual(BarnHelp.text('Volunteers', 'Volunteers_Schedule_CreateFailed'), message, 'Refused in words.');
+		Assert.areEqual(0, shiftCount(scheduleId), 'No shift was created.');
+	}
 }

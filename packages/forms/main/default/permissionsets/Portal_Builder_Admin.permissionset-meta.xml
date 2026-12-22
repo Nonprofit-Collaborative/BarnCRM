@@ -12,6 +12,11 @@
   </applicationVisibilities>
   <fieldPermissions>
     <editable>true</editable>
+    <field>Contact.Description</field>
+    <readable>true</readable>
+  </fieldPermissions>
+  <fieldPermissions>
+    <editable>true</editable>
     <field>Portal__c.Session_Hours__c</field>
     <readable>true</readable>
   </fieldPermissions>

@@ -16,7 +16,7 @@
     </values>
     <values>
         <field>Group__c</field>
-        <value xsi:type="xsd:string">Programs</value>
+        <value xsi:type="xsd:string">Activities</value>
     </values>
     <values>
         <field>Module__c</field>

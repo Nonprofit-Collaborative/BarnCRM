@@ -166,4 +166,45 @@ private class CampaignSyncControllerTest {
 			);
 		}
 	}
+
+	@IsTest
+	static void staffReadTheStatusButCannotSyncEveryAppeal() {
+		User staff = TestUsers.standardUserWith(
+			'CampaignStaff',
+			new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff', 'Salesforce_Records_Sync' }
+		);
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			switchOn(false);
+			insert new Appeal__c(Name = 'Spring appeal', Active__c = true);
+			switchOn(true);
+		}
+		CampaignSyncController.Status status;
+		String message;
+
+		Test.startTest();
+		System.runAs(staff) {
+			status = CampaignSyncController.getStatus();
+			try {
+				CampaignSyncController.syncAll();
+			} catch (AuraHandledException refused) {
+				message = refused.getMessage();
+			}
+		}
+		Test.stopTest();
+
+		Assert.areEqual(1, status.appealCount, 'Staff see how many appeals there are.');
+		Assert.isFalse(status.canManage, 'And are offered no Sync button.');
+		Assert.areEqual(
+			CampaignSyncService.isAvailable()
+				? BarnHelp.text('Giving', 'Mirror_CampaignSync_NoManagePermission')
+				: BarnHelp.text('Giving', 'Mirror_CampaignSync_Unavailable'),
+			message,
+			'A crafted call is refused in words.'
+		);
+		Assert.areEqual(
+			0,
+			[SELECT COUNT() FROM Appeal__c WHERE Campaign_Id__c != NULL WITH SYSTEM_MODE],
+			'No appeal was given a Campaign.'
+		);
+	}
 }

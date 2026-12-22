@@ -190,4 +190,62 @@ private class GrantOutcomeTest {
 			Assert.isNull(stored(requirement.Id), 'Cleared');
 		}
 	}
+
+	@IsTest
+	static void grantsStaffLinkAnOutcomeOfAModelTheyMayRead() {
+		Grant_Requirement__c requirement;
+		Map<String, Id> ids;
+		System.runAs(TestUsers.adminWithInstalledModules()) {
+			requirement = requirement();
+			ids = logicModel();
+		}
+		User staff = TestUsers.standardUserWith(
+			'OutcomeStaff',
+			new List<String>{ 'BarnCRM_Staff', 'Grants_Staff', 'Logic_Model_Builder_Read_Only' }
+		);
+		GrantOutcomeController.OutcomeCard card;
+
+		Test.startTest();
+		System.runAs(staff) {
+			GrantOutcomeController.setOutcome(requirement.Id, String.valueOf(ids.get('outcome')));
+			card = GrantOutcomeController.getOutcomes(requirement.Grant__c);
+		}
+		Test.stopTest();
+
+		Assert.isTrue(card.canEdit, 'Grants Staff may choose');
+		Assert.areEqual(1, card.options.size(), 'From the outcomes of the model');
+		Assert.areEqual(String.valueOf(ids.get('outcome')), card.rows[0].outcomeId, 'And the choice is saved');
+	}
+
+	@IsTest
+	static void aGrantsReaderCannotLinkAnOutcome() {
+		Grant_Requirement__c requirement;
+		Map<String, Id> ids;
+		System.runAs(TestUsers.adminWithInstalledModules()) {
+			requirement = requirement();
+			ids = logicModel();
+		}
+		User reader = TestUsers.standardUserWith(
+			'OutcomeReader',
+			new List<String>{ 'BarnCRM_Read_Only', 'Grants_Read_Only', 'Logic_Model_Builder_Read_Only' }
+		);
+		GrantOutcomeController.OutcomeCard card;
+		String message;
+
+		Test.startTest();
+		System.runAs(reader) {
+			card = GrantOutcomeController.getOutcomes(requirement.Grant__c);
+			try {
+				GrantOutcomeController.setOutcome(requirement.Id, String.valueOf(ids.get('outcome')));
+			} catch (AuraHandledException refused) {
+				message = refused.getMessage();
+			}
+		}
+		Test.stopTest();
+
+		Assert.areEqual(1, card.rows.size(), 'A reader sees the requirement');
+		Assert.isFalse(card.canEdit, 'And is offered no choice');
+		Assert.areEqual(BarnHelp.text('Funders', 'Funders_Pipeline_ErrorNoPermission'), message, 'Refused in words');
+		Assert.isNull(stored(requirement.Id), 'Nothing was linked');
+	}
 }

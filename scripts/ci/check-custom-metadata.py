@@ -60,7 +60,15 @@ VALUE_FOR = (
 CONSOLE = "packages/core/main/default/lwc/settingsConsole/settingsConsole.js"
 SETUP_VALUE_SELECTOR = "packages/core/main/default/classes/SetupValueSelector.cls"
 CONSOLE_CASE = re.compile(r"case '([A-Za-z0-9_]+)':")
-NAVIGATION_GROUPS = ("Organization", "People", "Data", "Fundraising", "Programs", "System")
+NAVIGATION_GROUPS = (
+    "Organization",
+    "People",
+    "Data",
+    "Fundraising",
+    "Programs",
+    "Activities",
+    "System",
+)
 # The boxes shown last and closed until opened: read from CLOSED_BOXES in settingsGroups.js, so
 # the list is written in one place.
 SETTINGS_GROUPS = "packages/core/main/default/lwc/settingsConsole/settingsGroups.js"

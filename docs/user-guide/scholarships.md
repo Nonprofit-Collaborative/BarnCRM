@@ -1,13 +1,13 @@
-# Scholarships and Awards
+# Grantmaking
 
 Grantmaking (Scholarships and Awards) tracks the money your organization gives: applications, reviews,
 awards, payments and the reports recipients owe. Your admin turns it on; the setup is in the Admin
 Guide's [Grantmaking (Scholarships and Awards)](../admin-guide/scholarships.md) page.
 
-## Scholarships Home
+## Grantmaking Home
 
 Open the **BarnCRM Console** app (or **BarnCRM Grants**, if you work in grants too) and its
-**Scholarships Home** tab. Before your organization's first award program, it
+**Grantmaking Home** tab. Before your organization's first award program, it
 opens with **Set Up Your First Award Program** and a **New Award Program** button. After that,
 **New Award Program** is in the page header, above four figures you click to open their lists:
 **Active Award Programs**, **My Reviews to Do**, **Applications in Review** and **Awards This
@@ -78,6 +78,6 @@ so copy it from the record when you send it yourself.
 
 ## On a Person or Organization Page
 
-In the **BarnCRM Console** app, a recipient's page has a **Scholarships at a Glance** card:
+In the **BarnCRM Console** app, a recipient's page has a **Grantmaking at a Glance** card:
 **Awards Held** (Accepted or Active), **Amount Awarded** and **Amount Paid** on their awards that
 are not declined or cancelled. A recipient organization's page has it too.

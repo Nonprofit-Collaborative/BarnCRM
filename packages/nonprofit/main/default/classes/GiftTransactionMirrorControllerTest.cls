@@ -171,4 +171,33 @@ private class GiftTransactionMirrorControllerTest {
 			}
 		}
 	}
+
+	@IsTest
+	static void staffWithTheSyncSetReadTheStatusButCannotRunOrStopIt() {
+		User staff = TestUsers.standardUserWith(
+			'MirrorStaff',
+			new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff', 'Salesforce_Records_Sync' }
+		);
+		System.runAs(staff) {
+			GiftTransactionMirrorSchema.useStandIns();
+
+			Test.startTest();
+			GiftTransactionMirrorController.Status status = GiftTransactionMirrorController.getStatus();
+			Assert.areEqual('Pending', status.paidStatus, 'Staff see how the mirror is set.');
+			Assert.isFalse(status.canManage, 'And are offered no button.');
+			for (String action : new List<String>{ 'run', 'schedule', 'stop' }) {
+				Assert.areEqual(
+					BarnHelp.text('Giving', 'Mirror_OpportunityMirror_NoManagePermission'),
+					refusalOf(new Action(action)),
+					action
+				);
+			}
+			Test.stopTest();
+		}
+		Assert.areEqual(
+			0,
+			[SELECT COUNT() FROM AsyncApexJob WHERE CreatedById = :staff.Id WITH SYSTEM_MODE],
+			'No run started.'
+		);
+	}
 }
