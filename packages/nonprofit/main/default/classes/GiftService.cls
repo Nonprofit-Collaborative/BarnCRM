@@ -225,8 +225,8 @@ public with sharing class GiftService {
 			Boolean locked =
 				gift.Amount__c != previous.Amount__c ||
 				gift.Gift_Date__c != previous.Gift_Date__c ||
-				gift.Donor_Contact__c != previous.Donor_Contact__c ||
-				gift.Donor_Account__c != previous.Donor_Account__c ||
+				!MergedDonorHouseholds.isSameDonor(previous.Donor_Contact__c, gift.Donor_Contact__c) ||
+				!MergedDonorHouseholds.isSameDonor(previous.Donor_Account__c, gift.Donor_Account__c) ||
 				gift.In_Kind_Description__c != previous.In_Kind_Description__c;
 			if (!locked) {
 				continue;

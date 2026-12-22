@@ -10,7 +10,9 @@
  * as they are.
  *
  * Only Household__c is written. A receipt keeps the numbers, the wording and the household it was
- * issued with, and the posting lock and the receipt lock do not cover this field.
+ * issued with, and the posting lock and the receipt lock do not cover this field. Until the merge
+ * is committed, though, a save shows the donor changing as well, so both locks ask `isSameDonor`
+ * and let that one change by.
  *
  * DOCUMENTED EXCEPTION to the user-mode rule, on the ground GivingHouseholdDependentsExtension
  * gives: whose household a gift counts in is a fact about the org, not about what the person
@@ -38,6 +40,9 @@ public without sharing class MergedDonorHouseholds implements Queueable {
 	/** The person kept, by each person merged into them in this transaction. */
 	private static final Map<Id, Id> SURVIVOR_BY_MERGED = new Map<Id, Id>();
 
+	/** The record behind each id a gift may name one of these people by (`recordsByPerson`). */
+	private static final Map<Id, Id> RECORD_BY_PERSON = new Map<Id, Id>();
+
 	private class Noted {
 		private final Id household;
 		private final List<Id> giving = new List<Id>();
@@ -64,6 +69,7 @@ public without sharing class MergedDonorHouseholds implements Queueable {
 			if (recordByPerson.isEmpty()) {
 				return;
 			}
+			RECORD_BY_PERSON.putAll(recordByPerson);
 			Map<Id, Id> householdByRecord = HouseholdService.getHouseholdIdsFor(new Set<Id>(recordByPerson.values()));
 			Set<Id> households = new Set<Id>(householdByRecord.values());
 			households.remove(null);
@@ -109,16 +115,36 @@ public without sharing class MergedDonorHouseholds implements Queueable {
 	 */
 	public static void follow(List<SObject> records) {
 		Set<Id> merged = new Set<Id>();
+		List<SObject> survivors = new List<SObject>();
 		for (SObject record : records) {
 			Id survivorId = (Id) record.get('MasterRecordId');
 			if (survivorId != null && NOTED_BY_PERSON.containsKey(record.Id)) {
 				SURVIVOR_BY_MERGED.put(record.Id, survivorId);
+				survivors.add(survivorId.getSObjectType().newSObject(survivorId));
 				merged.add(record.Id);
 			}
 		}
 		if (!merged.isEmpty()) {
+			RECORD_BY_PERSON.putAll(recordsByPerson(survivors));
 			TriggerDispatcher.afterHandlers(new Follow(merged, false));
 		}
+	}
+
+	/**
+	 * Whether two donors are one: the same id, or a person merged away in this transaction and
+	 * the person kept. The platform makes that change of donor itself, past every trigger, but
+	 * until the merge is committed a save of the gift shows it as if the save had made it.
+	 */
+	public static Boolean isSameDonor(Id before, Id after) {
+		if (before == after) {
+			return true;
+		}
+		Id person = RECORD_BY_PERSON.get(before);
+		// The person kept by one merge may be merged away by the next.
+		while (SURVIVOR_BY_MERGED.containsKey(person)) {
+			person = SURVIVOR_BY_MERGED.get(person);
+		}
+		return person != null && person == RECORD_BY_PERSON.get(after);
 	}
 
 	/**

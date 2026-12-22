@@ -397,15 +397,23 @@ private without sharing class MergedDonorHouseholdsTest {
 		Contact ana;
 		Contact bea;
 		Gift__c beas;
+		User merging = TestDataFactory.createUser('NoGiving', new List<String>());
 		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ana = ana();
 			bea = bea();
 			beas = GivingTestDataFactory.buildGift(bea.Id, 50);
 			insert beas;
+			// Salesforce lets only the owner, or somebody above them, merge a person away.
+			update as system new List<SObject>{
+				new Account(Id = ana.AccountId, OwnerId = merging.Id),
+				new Account(Id = bea.AccountId, OwnerId = merging.Id),
+				new Contact(Id = ana.Id, OwnerId = merging.Id),
+				new Contact(Id = bea.Id, OwnerId = merging.Id)
+			};
 		}
 		GivingRollupTestData.nextSave();
 
-		System.runAs(TestDataFactory.createUser('NoGiving', new List<String>())) {
+		System.runAs(merging) {
 			Assert.isFalse(Schema.SObjectType.Gift__c.isUpdateable(), 'Set up: no access to gifts');
 			Test.startTest();
 			Database.merge(ana, bea.Id, true, AccessLevel.SYSTEM_MODE);
@@ -422,7 +430,7 @@ private without sharing class MergedDonorHouseholdsTest {
 			Contact ana = ana();
 			Contact chidi = RecognitionTestData.person('Chidi', 'Okafor', ana.AccountId);
 			Contact bea = bea();
-			Contact luis = RecognitionTestData.person('Luis', 'Lindqvist', bea.AccountId);
+			RecognitionTestData.person('Luis', 'Lindqvist', bea.AccountId);
 			Gift__c beas = GivingTestDataFactory.buildGift(bea.Id, 50);
 			insert beas;
 			GivingRollupTestData.nextSave();
@@ -439,9 +447,9 @@ private without sharing class MergedDonorHouseholdsTest {
 
 			Assert.areEqual(ana.AccountId, householdOf(beas), 'The gift followed within the run');
 			Assert.areEqual(0, jobsInTheRun, 'The run queues no recompute of its own');
-			Assert.areEqual(new Set<Id>{ luis.Id }, creditedInTheRun, 'So the credits wait');
+			Assert.areEqual(new Set<Id>{ chidi.Id }, creditedInTheRun, 'Saving the gift moved its own credits');
 			Assert.areEqual(new Set<Id>{ ana.AccountId }, touched, 'The household the end of the run asks for');
-			Assert.areEqual(new Set<Id>{ chidi.Id }, creditedOn(beas), 'And then they follow the gift');
+			Assert.areEqual(new Set<Id>{ chidi.Id }, creditedOn(beas), 'And the recompute leaves them there');
 		}
 	}
 }
