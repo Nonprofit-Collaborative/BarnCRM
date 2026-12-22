@@ -246,4 +246,93 @@ private class ProjectStaffingControllerTest {
 			Assert.areEqual(6, after[0].logged, 'Counted time only');
 		}
 	}
+
+	@IsTest
+	static void staffFillARequestAndAReaderDoesNot() {
+		Resource_Request__c wanted;
+		Resource_Request__c waiting;
+		System.runAs(ProjectsTestData.admin()) {
+			turnOn();
+			Project__c project = ProjectsTestData.project('Active', null);
+			wanted = request(project.Id, Date.today(), Date.today().addDays(4));
+			waiting = request(project.Id, Date.today(), Date.today().addDays(4));
+		}
+		User staff = TestUsers.standardUserWith('StaffingStaff', new List<String>{ 'BarnCRM_Staff', 'Projects_Staff' });
+		User reader = TestUsers.standardUserWith(
+			'StaffingReader',
+			new List<String>{ 'BarnCRM_Read_Only', 'Projects_Read_Only' }
+		);
+		Id assignmentId;
+		Integer shown;
+		String notFilled;
+		String notSaved;
+
+		Test.startTest();
+		System.runAs(staff) {
+			ProjectStaffingController.saveResource(staff.Id, 'Data Migration', 32, null, true);
+			assignmentId = ProjectStaffingController.fill(wanted.Id, staff.Id);
+		}
+		System.runAs(reader) {
+			shown = ProjectStaffingController.getStaffing().requests.size();
+			try {
+				ProjectStaffingController.fill(waiting.Id, staff.Id);
+			} catch (AuraHandledException refused) {
+				notFilled = refused.getMessage();
+			}
+			try {
+				ProjectStaffingController.saveResource(reader.Id, null, 40, null, true);
+			} catch (AuraHandledException refused) {
+				notSaved = refused.getMessage();
+			}
+		}
+		Test.stopTest();
+
+		Assert.areEqual(1, shown, 'A reader sees the request still open');
+		Assert.isTrue(String.isNotBlank(notFilled), 'Filling it is refused in words');
+		Assert.isTrue(String.isNotBlank(notSaved), 'And so is adding a person');
+		System.runAs(ProjectsTestData.admin()) {
+			List<Project_Assignment__c> assignments = [SELECT Id FROM Project_Assignment__c];
+			Assert.areEqual(1, assignments.size(), 'Only the staff choice is stored');
+			Assert.areEqual(assignmentId, assignments[0].Id, 'For the request they filled');
+			Assert.areEqual(
+				'Open',
+				[SELECT Status__c FROM Resource_Request__c WHERE Id = :waiting.Id].Status__c,
+				'The other request stays open'
+			);
+			Assert.areEqual(1, [SELECT COUNT() FROM Project_Resource__c], 'And one person is listed');
+		}
+	}
+
+	@IsTest
+	static void aReaderSeesUtilizationAndExportsNothing() {
+		System.runAs(ProjectsTestData.admin()) {
+			ProjectsTestData.time(ProjectsTestData.project('Active', null).Id, 6, true);
+		}
+		User reader = TestUsers.standardUserWith(
+			'ReportingReader',
+			new List<String>{ 'BarnCRM_Read_Only', 'Projects_Read_Only' }
+		);
+		List<ProjectReporting.Utilization> people;
+		String message;
+
+		Test.startTest();
+		System.runAs(reader) {
+			people = ProjectReporting.utilization(Date.today(), Date.today());
+			try {
+				ProjectReporting.exportBillable(Date.today(), Date.today(), false);
+			} catch (Projects.ProjectsException refused) {
+				message = refused.getMessage();
+			}
+		}
+		Test.stopTest();
+
+		Assert.areEqual(6, people[0].logged, 'A reader sees the hours');
+		Assert.areEqual(BarnHelp.text('Projects', 'Projects_Error_NoPermission'), message, 'And may not export');
+		System.runAs(ProjectsTestData.admin()) {
+			Assert.isNull(
+				[SELECT Exported_Date__c FROM Time_Entry__c LIMIT 1].Exported_Date__c,
+				'No entry is marked as exported'
+			);
+		}
+	}
 }
