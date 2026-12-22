@@ -1,0 +1,52 @@
+<template>
+    <template lwc:if={helpReady}>
+        <div class="slds-var-m-top_small slds-is-relative" aria-live="polite">
+            <template lwc:if={checking}>
+                <lightning-spinner alternative-text={labels.checking} size="small"></lightning-spinner>
+            </template>
+            <template lwc:if={answered}>
+                <template lwc:if={problem}>
+                    <c-barn-notice variant="info" message={problem} data-id="standard-problem"></c-barn-notice>
+                </template>
+                <template lwc:elseif={isMissing}>
+                    <c-barn-notice
+                        variant="warning"
+                        title={labels.neededTitle}
+                        message={missingMessage}
+                        data-id="standard-missing"
+                    >
+                        <ul class="slds-list_dotted">
+                            <template for:each={missing} for:item="line">
+                                <li key={line} data-id="standard-missing-line">{line}</li>
+                            </template>
+                        </ul>
+                    </c-barn-notice>
+                    <ol class="slds-list_ordered slds-var-m-top_x-small">
+                        <template for:each={steps} for:item="step">
+                            <li key={step} data-id="standard-step">{step}</li>
+                        </template>
+                    </ol>
+                    <p class="slds-var-m-top_x-small">
+                        <a href={permissionSetsUrl} target="_blank" rel="noopener noreferrer" data-id="standard-setup-link"
+                            >{labels.openInSetup}<lightning-icon class="slds-var-m-left_xx-small" icon-name="utility:new_window" size="xx-small"></lightning-icon
+                            ><span class="slds-assistive-text">{labels.newTab}</span></a
+                        >
+                    </p>
+                </template>
+                <template lwc:else>
+                    <c-barn-notice
+                        variant="success"
+                        message={completeMessage}
+                        data-id="standard-complete"
+                    ></c-barn-notice>
+                </template>
+                <lightning-button
+                    class="slds-show slds-var-m-top_x-small"
+                    label={labels.checkAgain}
+                    data-id="standard-check-again"
+                    onclick={handleCheckAgain}
+                ></lightning-button>
+            </template>
+        </div>
+    </template>
+</template>

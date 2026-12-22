@@ -201,6 +201,12 @@ to as many colleagues as you like, one at a time. The roles are:
 | Team Member | Priya: day to day work with people and households, plus each installed module's staff access, such as programs, shifts and hours |
 | Read Only | Tom and Jen: see everything, change nothing |
 
+A role brings BarnCRM's own access. Access to accounts, contacts and reports comes from your org's
+profiles and permission sets, so the step then checks the person you chose: either nothing is
+missing, or it lists what they still lack and the Setup steps that give it, with a **Check Again**
+button for when you are done. See
+[BarnCRM tells you what is missing](access.md#barncrm-tells-you-what-is-missing).
+
 The person has to exist as a Salesforce user first. If someone is missing from the list, click
 **Create a User in Setup**, create them there, come back, and refresh the step.
 

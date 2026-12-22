@@ -38,7 +38,7 @@ ALLOWED_LITERALS = {
     "ModuleManagerServiceTest.cls": "asserts the admin permission set a module's access sync names",
     "NamespaceUtilTest.cls": "resolves a module object name without the module",
     "LinkedRecords.cls": "the optional-module objects a link may name, found by describe",
-    "TestStandardAccess.cls": "the standard access each shipped set declares, for test users (generated)",
+    "StandardAccessNeeds.cls": "the standard access each shipped set declares, matched by name to the sets a person holds (generated)",
     "RollupTemplates.cls": "the Fundraising starter rollups, offered only when describe finds their objects",
     "RollupTemplatesTest.cls": "asserts the Fundraising starter rollups and who may add them",
     "RollupDefinitionGuardTest.cls": "a rollup definition that names a module object as text",

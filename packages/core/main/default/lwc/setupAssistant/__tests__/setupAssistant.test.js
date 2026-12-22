@@ -49,6 +49,11 @@ jest.mock(
   { virtual: true }
 );
 jest.mock(
+  '@salesforce/apex/AccessController.getMissingStandardAccess',
+  () => ({ default: jest.fn(() => Promise.resolve({ success: true, missingStandardAccess: [] })) }),
+  { virtual: true }
+);
+jest.mock(
   '@salesforce/label/c.Core_SetupAssistant_ElapsedLabel',
   () => ({ default: 'Time taken: {0} minutes' }),
   { virtual: true }
@@ -652,6 +657,24 @@ describe('c-setup-assistant', () => {
 
     expect(byId(element, 'access-granted')).not.toBeNull();
     expect(picker.clearSelection).toHaveBeenCalled();
+    // And says what standard access that colleague still lacks, though the picker is empty.
+    expect(byId(element, 'standard-access').userId).toBe('005000000000001');
+  });
+
+  it('checks no standard access when the role could not be given', async () => {
+    getState.mockResolvedValue(state({ completedKeys: ['start', 'households', 'moduledefaults'] }));
+    assignAccess.mockRejectedValue({ body: { message: 'Refused.' } });
+    const element = build();
+    await settle();
+
+    element.shadowRoot
+      .querySelector('[data-id="user-picker"]')
+      .dispatchEvent(new CustomEvent('change', { detail: { recordId: '005000000000001' } }));
+    click(element, 'give-access');
+    await settle();
+
+    expect(assignAccess).toHaveBeenCalled();
+    expect(byId(element, 'standard-access')).toBeNull();
   });
 
   it('shows the summary and how long setup took once every step is done', async () => {

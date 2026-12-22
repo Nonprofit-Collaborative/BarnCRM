@@ -168,6 +168,8 @@ export default class AccessManager extends LightningElement {
   highlightedIndex = -1;
   selectedUser;
   selectedRole = '';
+  /** The person just given access, whose standard Salesforce access the page checks. */
+  checkedUserId;
 
   overviewResult;
   pendingSearchTerm;
@@ -642,6 +644,7 @@ export default class AccessManager extends LightningElement {
    */
   run(action) {
     this.working = true;
+    this.checkedUserId = undefined;
     let request;
     if (action.isAddOn) {
       const call = action.isAssign ? assignAddOnApex : removeAddOnApex;
@@ -657,6 +660,7 @@ export default class AccessManager extends LightningElement {
             format(this.wordingFor(action).success, [action.userName, action.roleLabel])
           );
           this.resetChooser();
+          this.checkedUserId = action.isAssign ? action.userId : undefined;
           return refreshApex(this.overviewResult);
         }
         this.showError(result ? result.message : helpText('Core', 'Core_Access_ErrorUnexpected'));

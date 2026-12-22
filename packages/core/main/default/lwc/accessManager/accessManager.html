@@ -162,6 +162,14 @@
                     </template>
                 </template>
 
+                <template lwc:if={checkedUserId}>
+                    <c-standard-access-check
+                        class="slds-show"
+                        user-id={checkedUserId}
+                        data-id="standard-access"
+                    ></c-standard-access-check>
+                </template>
+
                 <p class="slds-var-m-top_small slds-text-body_small">
                     {labels.createUserHelp}
                     <a href={setupUsersPage} target="_blank" rel="noopener noreferrer" data-id="setup-link"
