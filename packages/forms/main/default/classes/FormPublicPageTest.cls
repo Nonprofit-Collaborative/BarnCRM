@@ -406,4 +406,39 @@ private class FormPublicPageTest {
 			Assert.areEqual(0, [SELECT COUNT() FROM Form_Submission__c WITH USER_MODE], 'Nothing was stored');
 		}
 	}
+
+	@IsTest
+	static void aVisitorWhoMayReadNoRecordUsesThePublicPage() {
+		Form__c open;
+		Form__c internal;
+		System.runAs(admin()) {
+			open = FormsTestData.publicVolunteerInterest(50);
+			internal = FormsTestData.volunteerInterest();
+		}
+		User visitor = TestUsers.minimumAccessUserWith('PageVisitor', new List<String>{ 'Form_Builder_Public_Guest' });
+		FormIntakeService.PublicForm shown;
+		FormIntakeService.PublicForm hidden;
+		FormIntakeService.Receipt receipt;
+		Boolean readsSubmissions;
+
+		Test.startTest();
+		System.runAs(visitor) {
+			readsSubmissions = Schema.SObjectType.Form_Submission__c.isAccessible();
+			shown = FormPublicController.getForm(open.Id, null, null);
+			hidden = FormPublicController.getForm(internal.Id, null, null);
+			FormIntakeService.clockShiftMs = 10000;
+			receipt = FormPublicController.submit(shown.ticket, JSON.serialize(donor()), '', null, null, null);
+		}
+		Test.stopTest();
+
+		Assert.isFalse(readsSubmissions, 'The public set opens no record');
+		Assert.isFalse(shown.definition.contains('LastName'), 'The form is shown without its field names');
+		Assert.isNull(hidden, 'A form that is not public is not');
+		Assert.areEqual(FormIntakeService.RECEIVED, receipt.status, 'The answers are taken');
+		System.runAs(admin()) {
+			Form_Submission__c stored = [SELECT Form__c, Status__c FROM Form_Submission__c WITH USER_MODE];
+			Assert.areEqual(open.Id, stored.Form__c, 'For the form they answered');
+			Assert.areEqual(FormIntakeService.RECEIVED, stored.Status__c, 'Waiting for processing');
+		}
+	}
 }

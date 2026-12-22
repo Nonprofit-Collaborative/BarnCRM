@@ -459,4 +459,40 @@ private class FormIntakeServiceTest {
 			);
 		}
 	}
+
+	@IsTest
+	static void aVisitorIsServedAndStoredOnlyWhatIsPublic() {
+		Form__c open;
+		Form__c internal;
+		System.runAs(admin()) {
+			open = FormsTestData.publicVolunteerInterest(50);
+			internal = FormsTestData.volunteerInterest();
+		}
+		User visitor = TestUsers.minimumAccessUserWith(
+			'IntakeVisitor',
+			new List<String>{ 'Form_Builder_Public_Guest' }
+		);
+		FormIntakeService.PublicForm hidden;
+		FormIntakeService.Receipt sent;
+		FormIntakeService.Receipt forged;
+
+		Test.startTest();
+		System.runAs(visitor) {
+			hidden = FormIntakeService.load(internal.Id);
+			String ticket = ticketAfterWaiting(open.Id);
+			sent = submit(ticket, sam(), null, null);
+			forged = submit(ticket.reverse(), sam(), null, null);
+		}
+		Test.stopTest();
+
+		Assert.isNull(hidden, 'A form that is not public is not served');
+		Assert.areEqual(FormIntakeService.RECEIVED, sent.status, 'A public one takes answers');
+		Assert.areEqual(FormIntakeService.EXPIRED, forged.status, 'A made-up ticket does not');
+		System.runAs(admin()) {
+			List<Form_Submission__c> stored = submissions();
+			Assert.areEqual(1, stored.size(), 'Only the real answers are stored');
+			Assert.areEqual('Received', stored[0].Status__c, 'Waiting for processing');
+			Assert.isNull(stored[0].Person__c, 'The visitor matched nobody');
+		}
+	}
 }
