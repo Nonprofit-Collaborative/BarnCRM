@@ -12,7 +12,7 @@ import runTonight from '@salesforce/apex/RollupController.runTonight';
 import deleteRollup from '@salesforce/apex/RollupController.deleteRollup';
 import exportDefinitions from '@salesforce/apex/RollupDefinitionTransfer.exportDefinitions';
 import importDefinitions from '@salesforce/apex/RollupDefinitionTransfer.importDefinitions';
-import LightningConfirm from 'lightning/confirm';
+import BarnConfirmModal from 'c/barnConfirmModal';
 import { setHelpTextForTest } from 'c/barnHelpText';
 
 setHelpTextForTest({
@@ -446,12 +446,12 @@ describe('c-rollup-definitions', () => {
     }
 
     it('turns on only after the admin says she will switch DLRS off', async () => {
-      LightningConfirm.open = jest.fn().mockResolvedValue(true);
+      BarnConfirmModal.open = jest.fn().mockResolvedValue(true);
       turnOnSwitchingOffDlrs.mockResolvedValue(PAGE);
 
       await switchOn();
 
-      expect(LightningConfirm.open).toHaveBeenCalledWith(
+      expect(BarnConfirmModal.open).toHaveBeenCalledWith(
         expect.objectContaining({
           message: expect.stringContaining('The DLRS rollup Giving also fills it.')
         })
@@ -461,7 +461,7 @@ describe('c-rollup-definitions', () => {
     });
 
     it('stays off when the admin says no', async () => {
-      LightningConfirm.open = jest.fn().mockResolvedValue(false);
+      BarnConfirmModal.open = jest.fn().mockResolvedValue(false);
 
       const toggle = await switchOn();
 

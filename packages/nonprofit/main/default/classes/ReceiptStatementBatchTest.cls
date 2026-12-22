@@ -228,4 +228,54 @@ private class ReceiptStatementBatchTest {
 			Assert.isNotNull(stored.Run_Id__c, 'The run names the job, so a stuck one can be found.');
 		}
 	}
+
+	/**
+	 * A gift receipt and a year end statement for the same year take different numbers: both come
+	 * from the year's one counter, and a receipt number is unique.
+	 */
+	@IsTest
+	static void aStatementNeverTakesTheNumberOfAGiftReceiptFromTheSameYear() {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			System.runAs(ReceiptTestDataFactory.issuer()) {
+				ReceiptTestDataFactory.setUpReceipting();
+				Contact reyes = GivingTestDataFactory.insertHouseholdContact('The Reyes Family', 'Ana', 'Reyes');
+				Gift__c gift = ReceiptTestDataFactory.plainCashGift(reyes.Id, 100, Date.newInstance(YEAR, 2, 1));
+				insert gift;
+				Receipt__c perGift = ReceiptService.issueForGift(gift.Id);
+
+				Job_Run__c run = new Job_Run__c(
+					Kind__c = ReceiptRunService.KIND,
+					Receipt_Type__c = ReceiptNumberSequence.TYPE_STATEMENT,
+					Statement_Year__c = YEAR,
+					Status__c = ReceiptRunService.STATUS_QUEUED,
+					Processed__c = 0,
+					Produced__c = 0,
+					Errors__c = 0
+				);
+				insert as system run;
+
+				Test.startTest();
+				Database.executeBatch(new ReceiptStatementBatch(YEAR, run.Id), ReceiptStatementBatch.SCOPE);
+				Test.stopTest();
+
+				List<Receipt__c> statements = [
+					SELECT Receipt_Number__c, Status__c
+					FROM Receipt__c
+					WHERE Type__c = :ReceiptNumberSequence.TYPE_STATEMENT
+				];
+				Assert.areEqual(1, statements.size(), 'One statement, and no Void record for a lost number.');
+				Assert.areEqual(ReceiptService.STATUS_ISSUED, statements[0].Status__c, 'The statement was issued.');
+				Assert.areNotEqual(
+					perGift.Receipt_Number__c,
+					statements[0].Receipt_Number__c,
+					'The statement carries its own number, not the gift receipt\'s.'
+				);
+				Assert.areEqual(
+					0,
+					[SELECT Errors__c FROM Job_Run__c WHERE Id = :run.Id].Errors__c,
+					'The run had no duplicate number failure.'
+				);
+			}
+		}
+	}
 }

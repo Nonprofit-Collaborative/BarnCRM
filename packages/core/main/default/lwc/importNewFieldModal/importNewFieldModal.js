@@ -1,5 +1,6 @@
 import LightningModal from 'lightning/modal';
 import { api } from 'lwc';
+import { messageFrom } from 'c/findCsv';
 import getConnection from '@salesforce/apex/ImportNewFieldController.getConnection';
 import getPermissionSets from '@salesforce/apex/ImportNewFieldController.getPermissionSets';
 import createField from '@salesforce/apex/ImportNewFieldController.createField';
@@ -301,6 +302,6 @@ export default class ImportNewFieldModal extends LightningModal {
   }
 
   errorText(error) {
-    return (error && error.body && error.body.message) || UNEXPECTED;
+    return messageFrom(error, UNEXPECTED);
   }
 }

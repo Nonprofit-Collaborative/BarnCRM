@@ -34,6 +34,6 @@ export function picklistRows(settings, labels) {
     choices: (picklist.values || []).join(', '),
     defaultText: picklist.defaultValue ? format(labels.defaultValue, picklist.defaultValue) : '',
     setupUrl: picklist.setupUrl,
-    linkLabel: format(labels.changeFor, picklist.label)
+    linkLabel: [format(labels.changeFor, picklist.label), labels.newTab].filter(Boolean).join(' ')
   }));
 }

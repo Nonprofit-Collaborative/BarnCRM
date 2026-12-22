@@ -30,10 +30,10 @@ app of the module you work in: **BarnCRM Fundraising** for gifts, **BarnCRM Volu
 volunteers, **BarnCRM Members and Partners** for members. **BarnCRM Admin Console** is for
 administrators only.
 
-**BarnCRM Console** has **Home**, **Contacts**, **Households**, **Organizations**,
-**Addresses**, **Relationships**, **Affiliations**, **Household Members** and **Data
-Manager**, then the pages of installed modules that have no app of their own, such as **Form
-Submissions**, and the Grantmaking (Scholarships and Awards) pages. If your admin chose
+**BarnCRM Console** has **BarnCRM Home**, **Contacts**, **Households**, **Organizations**,
+**Addresses**, **Relationships**, **Affiliations**, **Household Members**, **Payments** and **Data
+Manager**. Your admin can add the pages of installed modules that have no app of their own,
+such as **Form Submissions**, and the Grantmaking (Scholarships and Awards) pages. If your admin chose
 the standard **Accounts** tab instead, you see **Accounts** in place of **Households** and
 **Organizations**: open its list view menu for **Households** or **Organizations** (or both
 kinds of tab, if your admin chose Both). **BarnCRM Admin Console**
@@ -44,19 +44,8 @@ module's admin pages. You see only the tabs your access allows, so your menu may
 **Super Importer** and **Bulk Editor** are not in the navigation: open them from their
 cards on the **Data Manager** tab. A finished import's **See Every Row** link opens the list
 of its rows, which has no tab of its own in BarnCRM Admin Console. Every tab, including those Fundraising, Volunteers and Programs add,
-has its own icon, so a tab is easy to spot in the menu. Administrators also find a **Data
-Dictionary** section inside **Org Optimizer**, which lists every field (and, when asked, the
-flows and Apex triggers that run on each kind of record) and downloads it as a CSV, with an
-**AI-Readiness Export** button, which downloads a zip that explains your data to an AI tool of
-their choice, and an **Access Explorer** section that shows who can see or change what, and why, compares two
-people side by side and lists who holds Modify All Data. Its **Field Usage** section also
-shows, for any picklist, how many records hold each value and when they were last changed.
-Storage and limits, setup nobody uses, and Apex and flows on old API versions are findings in
-**Org Checkup**. Org Optimizer lists its sections on the left, like
-BarnCRM Settings; on a phone, choose a section in the **Show** box at the top.
-Each field row in the Data Dictionary, Field Usage and the Record Inspector has a **Where
-Used** action, which lists the BarnCRM setup (saved queries, import mappings, rollups and more)
-that uses the field and walks an administrator through retiring it safely. If you import files, the
+has its own icon, so a tab is easy to spot in the menu. Administrators also have **Org Optimizer** for data quality and access
+checks (see [BarnCRM Apps](../admin-guide/barncrm-app.md#org-optimizer-and-the-data-dictionary)). If you import files, the
 **Check Columns** step shows a few example values beside each column, so you can see each
 column lands in the right field before anything loads; a column matched from a near spelling
 (`Frist Name`) shows a **Best Guess, Check It** badge, and you accept it or choose another
@@ -82,8 +71,8 @@ the first gift is saved, **Record Your First Gift** offers **Enter a Gift** and 
 File**. Below are two charts, **Giving by Month** and **Open Asks by Stage**; click a chart to
 open its report.
 
-The **BarnCRM Volunteers** app has **Volunteers Home**, **Volunteer Jobs**, **Volunteer
-Shifts**, **Volunteer Sign-Ups**, **Volunteer Hours**, **Approve Hours**, **Volunteer Letter
+The **BarnCRM Volunteers** app has **Volunteers Home**, **Contacts**, **Volunteer Jobs**, **Volunteer
+Shifts**, **Volunteer Sign-Ups**, **Volunteer Hours**, **Approve Hours**, **Log Hours**, **Volunteer Letter
 Templates**, **Skills**, **Volunteer Requirements**, **Reports** and **Dashboards**. It opens on **Volunteers Home**:
 approved hours this month, hours waiting for approval and shifts that still need people, each
 a figure you click to open its list, above a chart of this year's hours by job. Before the first
@@ -93,10 +82,10 @@ a File**) instead; after that, **New Volunteer Job** is in its header. The modul
 **BarnCRM Members and Partners** opens on **Governance Hub Home** (or **Memberships Home** when
 Governance Hub is off) and holds every Governance Hub and Memberships page. **BarnCRM
 Grants** opens on **Grants Home**; with Grantmaking (Scholarships and Awards) installed, **Scholarships
-Home**, **Award Programs**, **Award Applications** and **Awards** follow the grant pages (they are in
-**BarnCRM Console** too).
-**Forms** and **Form Submissions** are in **BarnCRM Console**; building forms, portals and Integration Builder are
-in **BarnCRM Admin Console**. The **Rollup Builder** is in **BarnCRM Admin Console**; anyone
+Home**, **Award Programs**, **Award Applications** and **Awards** follow the grant pages (your admin
+can add them to **BarnCRM Console** too).
+Your admin adds **Forms** and **Form Submissions** to **BarnCRM Console**, and building forms, portals and
+Integration Builder to **BarnCRM Admin Console**. The **Rollup Builder** is in **BarnCRM Admin Console**; anyone
 else who may view one of these pages opens it by typing its name in the App Launcher.
 
 ## To Open an App
@@ -105,7 +94,7 @@ else who may view one of these pages opens it by typing its name in the App Laun
 2. Type `BarnCRM` (or `BarnCRM Fundraising`) and choose the app.
 3. Optional: click the star next to the app name to open it by default.
 
-You should see: the app's first tab. In **BarnCRM Console** that is **Home**; in a module app it
+You should see: the app's first tab. In **BarnCRM Console** that is **BarnCRM Home**; in a module app it
 is the module's home.
 
 ## To Work with Records in Console Tabs
@@ -126,7 +115,7 @@ On a phone, the Salesforce mobile app shows BarnCRM Console as an ordinary app w
 
 ## To Use the Home Page
 
-Open the **BarnCRM Console** app and choose **Home**. As a staff member you see:
+Open the **BarnCRM Console** app and choose **BarnCRM Home**. As a staff member you see:
 
 - **What's New in BarnCRM**: what changed in the latest upgrade, with a headline and a few
   lines for each change. Read it, then click **Dismiss**. It comes back only when a later

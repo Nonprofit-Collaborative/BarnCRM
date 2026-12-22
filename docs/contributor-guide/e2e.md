@@ -87,7 +87,12 @@ any test data a test could not clean up, with its marker.
 The alias is any sf CLI alias for a test org whose default user has the BarnCRM admin permission
 sets, where BarnCRM is turned on (Getting Started, Turn On BarnCRM), a default fund is set and
 the default user's profile has the Household record type visible (no BarnCRM permission set gives
-it, by design; the household merge and rollup tests create households through the API). Use `barn-sales` for development runs; never point it at a production org or a sandbox
+it, by design; the household merge and rollup tests create households through the API).
+`scripts/org/create-scratch-org.sh` does all of this; for an older test org, run
+`scripts/org/turn-on-barncrm.apex` and `scripts/org/grant-household-record-type.sh <alias>`.
+An org gate deploys with no post-install steps, so an org whose modules arrived through
+`run-org-tests.sh` has no starting fund: run `new GivingPostInstall().runSetup(UserInfo.getUserId());`
+as anonymous Apex before loading sample data (with sample data already loaded, remove it first). Use `barn-sales` for development runs; never point it at a production org or a sandbox
 you have not been cleared to open. The script prints a pass, fail and skip count, the skip
 reasons, and each failure. Full results are in `e2e-results/results.json`, with a screenshot of
 each failure under `e2e-results/artifacts/`. The smoke tests take a few minutes on `barn-sales`;

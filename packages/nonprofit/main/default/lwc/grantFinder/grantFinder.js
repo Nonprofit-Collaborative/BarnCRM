@@ -6,6 +6,7 @@ import save from '@salesforce/apex/GrantFinderController.save';
 import { messageFrom } from 'c/findCsv';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
 import { iconFor } from 'c/barnIcons';
+import NEW_TAB from '@salesforce/label/c.Core_Kit_NewTab';
 
 /**
  * The Grant Finder tab: searches open federal funding listings on
@@ -58,7 +59,8 @@ export default class GrantFinder extends LightningElement {
           opens: helpText('Funders', 'Funders_Finder_Opens'),
           closes: helpText('Funders', 'Funders_Finder_Closes'),
           listing: helpText('Funders', 'Funders_Finder_Listing'),
-          saved: helpText('Funders', 'Funders_Finder_Saved')
+          saved: helpText('Funders', 'Funders_Finder_Saved'),
+          newTab: NEW_TAB
         }
       : {};
   }
@@ -151,7 +153,8 @@ export default class GrantFinder extends LightningElement {
       this.dispatchEvent(
         new ShowToastEvent({
           title: messageFrom(error, helpText('Funders', 'Funders_Shared_NotSaved')),
-          variant: 'error'
+          variant: 'error',
+          mode: 'sticky'
         })
       );
     } finally {

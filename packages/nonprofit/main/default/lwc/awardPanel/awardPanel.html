@@ -37,7 +37,7 @@
                 <span class="slds-var-m-left_x-small">{p.status}</span>
                 <lightning-formatted-date-time value={p.scheduled} class="slds-var-m-left_x-small"></lightning-formatted-date-time>
                 <span class="slds-var-m-left_x-small">{p.payee}</span>
-                <template lwc:if={p.held}><span class="slds-badge slds-var-m-left_x-small" data-id="held">{labels.held}</span></template>
+                <template lwc:if={p.held}><c-barn-status-badge class="slds-var-m-left_x-small" status="pending" label={labels.held} data-id="held"></c-barn-status-badge></template>
                 <template lwc:if={p.isPaying}>
                   <div class="slds-grid slds-gutters slds-wrap slds-grid_vertical-align-end">
                     <lightning-input class="slds-col" type="date" label={labels.paidOn} value={paidOn} data-field="paidOn" onchange={handleField}></lightning-input>
@@ -67,7 +67,7 @@
                 <lightning-formatted-date-time value={r.dueDate} class="slds-var-m-left_x-small"></lightning-formatted-date-time>
                 <span class="slds-var-m-left_x-small slds-text-color_weak">{r.blocks}</span>
                 <template lwc:if={r.formLink}>
-                  <a href={r.formLink} target="_blank" class="slds-var-m-left_x-small">{labels.reportLink}</a>
+                  <a href={r.formLink} target="_blank" rel="noopener noreferrer" class="slds-var-m-left_x-small">{labels.reportLink}<span class="slds-assistive-text">{labels.newTab}</span></a>
                 </template>
                 <template lwc:if={r.isOpen}>
                   <lightning-button class="slds-var-m-left_x-small" data-row-id={r.id} data-status="Met" data-id="met" label={labels.met} disabled={isWorking} onclick={handleRequirement}></lightning-button>

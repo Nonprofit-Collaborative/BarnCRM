@@ -179,6 +179,89 @@ private class MembershipRenewalsTest {
 	}
 
 	/**
+	 * A term that cannot be saved (its member was deleted, so it fails the Needs Member rule) is
+	 * logged with its id; every other ended term still moves or renews.
+	 */
+	@IsTest
+	static void oneTermThatCannotBeSavedIsLoggedAndTheRestStillMove() {
+		System.runAs(TestUsers.adminWith(ADMIN)) {
+			MembershipService.todayOverride = TODAY;
+			Id level = levels().get('Individual').Id;
+			Contact gone = person('Zzmem Gone');
+			Contact monthly = person('Zzmem Monthly');
+			Contact brokenGone = person('Zzmem Broken Gone');
+			Contact brokenMonthly = person('Zzmem Broken Monthly');
+			String commitment = String.valueOf(FakeIds.of(Membership_Level__c.SObjectType, 9));
+			List<Membership_Term__c> terms = new List<Membership_Term__c>{
+				new Membership_Term__c(
+					Level__c = level,
+					Contact__c = gone.Id,
+					Status__c = 'Current',
+					Start_Date__c = TODAY.addYears(-1).addDays(-60)
+				),
+				new Membership_Term__c(
+					Level__c = level,
+					Contact__c = monthly.Id,
+					Status__c = 'Current',
+					Start_Date__c = TODAY.addYears(-1).addDays(-5),
+					Commitment_Id__c = commitment
+				),
+				new Membership_Term__c(
+					Level__c = level,
+					Contact__c = brokenGone.Id,
+					Status__c = 'Current',
+					Start_Date__c = TODAY.addYears(-1).addDays(-60)
+				),
+				new Membership_Term__c(
+					Level__c = level,
+					Contact__c = brokenMonthly.Id,
+					Status__c = 'Current',
+					Start_Date__c = TODAY.addYears(-1).addDays(-5),
+					Commitment_Id__c = commitment
+				)
+			};
+			insert as user terms;
+			delete as user new List<Contact>{ brokenGone, brokenMonthly };
+			MembershipRenewals.activeCommitmentsOverride = new Set<String>{ commitment.left(15) };
+
+			Test.startTest();
+			Integer moved = MembershipRenewals.lapse();
+			Test.stopTest();
+
+			Assert.areEqual(2, moved, 'the two terms that can be saved moved');
+
+			Assert.areEqual('Lapsed', termsOf(gone.Id)[0].Status__c, 'past the grace days');
+			Assert.areEqual(2, termsOf(monthly.Id).size(), 'the recurring gift renewed it');
+			Set<Id> brokenIds = new Set<Id>{ terms[2].Id, terms[3].Id };
+			Set<String> brokenRefs = new Set<String>{ String.valueOf(terms[2].Id), String.valueOf(terms[3].Id) };
+			Map<Id, Membership_Term__c> broken = new Map<Id, Membership_Term__c>(
+				[SELECT Id, Status__c FROM Membership_Term__c WHERE Id IN :brokenIds WITH USER_MODE]
+			);
+			Assert.areEqual('Current', broken.get(terms[2].Id).Status__c, 'the failed move left the term as it was');
+			Assert.areEqual('Current', broken.get(terms[3].Id).Status__c, 'the failed renewal left the term as it was');
+			Assert.areEqual(
+				0,
+				[SELECT COUNT() FROM Membership_Term__c WHERE Previous_Term__c = :terms[3].Id WITH USER_MODE],
+				'no half-made renewal'
+			);
+			// Failures with the same message fold into one Error Log row that lists every record.
+			Set<String> logged = new Set<String>();
+			for (Error_Log__c entry : [
+				SELECT Record_Reference__c, Other_Record_Ids__c
+				FROM Error_Log__c
+				WHERE Context__c = 'MembershipRenewals.lapse'
+				WITH SYSTEM_MODE
+			]) {
+				logged.add(entry.Record_Reference__c);
+				if (String.isNotBlank(entry.Other_Record_Ids__c)) {
+					logged.addAll(entry.Other_Record_Ids__c.split(','));
+				}
+			}
+			Assert.isTrue(logged.containsAll(brokenRefs), 'each failure is logged with its term: ' + logged);
+		}
+	}
+
+	/**
 	 * A user in another time zone, near midnight for the org, gets the org's date
 	 * for renewal and expiry. The user is at least 11 hours from the org, so for most of the day
 	 * their own date is a day ahead or behind; the old user-date rule then lapses the term that

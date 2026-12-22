@@ -13,7 +13,7 @@ import panelStateKey from '@salesforce/apex/DataManagerController.panelStateKey'
 import getToolLinks from '@salesforce/apex/DataManagerController.getToolLinks';
 import BarnConfirmModal from 'c/barnConfirmModal';
 
-import UNEXPECTED_ERROR from '@salesforce/label/c.Core_UnexpectedError';
+import { messageFrom } from 'c/findCsv';
 import TITLE from '@salesforce/label/c.Core_DataManager_Title';
 import GROUP_BRING_IN from '@salesforce/label/c.Core_DataManager_GroupBringIn';
 import GROUP_FIND_CHANGE from '@salesforce/label/c.Core_DataManager_GroupFindChange';
@@ -228,7 +228,7 @@ export default class DataManager extends NavigationMixin(LightningElement) {
       this.mappingsError = undefined;
     } else if (error) {
       this.mappings = [];
-      this.mappingsError = (error && error.body && error.body.message) || UNEXPECTED_ERROR;
+      this.mappingsError = messageFrom(error);
     }
   }
 

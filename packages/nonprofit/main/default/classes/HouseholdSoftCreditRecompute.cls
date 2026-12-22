@@ -3,10 +3,12 @@
  * household's gifts back into line after its membership changed.
  *
  * Queueable rather than inline, because a household's giving history has no bound and moving one
- * person between households must not fail on the size of it. A job takes households in turn,
- * each recomputed and caught on its own so that a failure names the household it happened on,
- * and chains the rest once it has taken `HOUSEHOLDS_PER_JOB` or used half of any limit a
- * recompute spends, so that a change touching several households cannot blow its limits.
+ * person between households must not fail on the size of it. A job takes households a slice at a
+ * time, and chains the rest once it has used half of any limit a recompute spends, so that a
+ * change touching any number of households, a data load included, recomputes every one of them
+ * without blowing its limits. A slice whose households have more gifts between them than one
+ * recompute reads, or that fails, is taken again one household at a time, so that a failure
+ * names the household it happened on.
  *
  * A job that cannot be queued at all (an org already at its chaining limit, a trigger context
  * that forbids it) is reported to the Error Log rather than swallowed: recognition that quietly
@@ -16,19 +18,21 @@ public with sharing class HouseholdSoftCreditRecompute implements Queueable {
 	private static final String CONTEXT = 'Household soft credit recompute';
 
 	/**
-	 * How many households one save may queue a recompute for. One save that moves one person
-	 * touches two households; a data load that moves five thousand people is what this bounds,
-	 * because a job chained per household would run for as long as the load did.
+	 * How many households one recompute call takes together. Small households, the usual case,
+	 * share one gift query and one set of credit writes; the gift cap in
+	 * `SoftCreditService.recomputeForHouseholds` keeps a slice no dearer than one large household.
 	 */
-	public static final Integer HOUSEHOLDS_PER_TRANSACTION_CAP = 50;
-
-	/** The most households one job recomputes; the rest go to the next job in the chain. */
-	private static final Integer HOUSEHOLDS_PER_JOB = 10;
+	@TestVisible
+	private static final Integer HOUSEHOLDS_PER_SLICE = 20;
 
 	private final List<Id> pending;
 
-	private HouseholdSoftCreditRecompute(List<Id> pending) {
+	/** How many households at the front of `pending` are to be taken one at a time. */
+	private final Integer oneAtATime;
+
+	private HouseholdSoftCreditRecompute(List<Id> pending, Integer oneAtATime) {
 		this.pending = pending;
+		this.oneAtATime = oneAtATime;
 	}
 
 	/**
@@ -49,27 +53,9 @@ public with sharing class HouseholdSoftCreditRecompute implements Queueable {
 		if (pending.isEmpty()) {
 			return;
 		}
-		if (pending.size() > HOUSEHOLDS_PER_TRANSACTION_CAP) {
-			// A bulk load of people is the case this bounds. Recrediting every household it
-			// touches would chain a job per household for as long as the load ran, so past this
-			// point the work is left to the next save of each gift and the fact is recorded.
-			ErrorLogger.logMessage(
-				BarnHelp.text(
-					'Giving',
-					'Giving_SoftCredits_RecomputeDeferred',
-					new List<Object>{ pending.size() - HOUSEHOLDS_PER_TRANSACTION_CAP }
-				),
-				CONTEXT,
-				'Warning'
-			);
-			List<Id> capped = new List<Id>();
-			for (Integer index = 0; index < HOUSEHOLDS_PER_TRANSACTION_CAP; index++) {
-				capped.add(pending[index]);
-			}
-			pending = capped;
-		}
 		if (System.isFuture() || Limits.getQueueableJobs() >= Limits.getLimitQueueableJobs()) {
-			// No async slot to take. The credits are corrected the next time each gift is saved.
+			// No async slot to take. A gift's credits are corrected the next time its amount,
+			// donor or status changes.
 			ErrorLogger.logMessage(
 				BarnHelp.text('Giving', 'Giving_SoftCredits_RecomputeDeferred', new List<Object>{ pending.size() }),
 				CONTEXT,
@@ -77,7 +63,7 @@ public with sharing class HouseholdSoftCreditRecompute implements Queueable {
 			);
 			return;
 		}
-		System.enqueueJob(new HouseholdSoftCreditRecompute(pending));
+		System.enqueueJob(new HouseholdSoftCreditRecompute(pending, 0));
 	}
 
 	public void execute(QueueableContext jobContext) {
@@ -90,27 +76,55 @@ public with sharing class HouseholdSoftCreditRecompute implements Queueable {
 		// no one but the platform's own failure email. The finalizer is the net under that
 		// one path.
 		System.attachFinalizer(new RecomputeFinalizer(CONTEXT));
-		List<Id> remaining = new List<Id>(pending);
-		Integer taken = 0;
+		Integer next = 0;
+		Integer single = oneAtATime == null ? 0 : oneAtATime;
 		do {
-			Id householdId = remaining.remove(0);
-			taken++;
-			try {
-				SoftCreditService.recomputeForHouseholds(new Set<Id>{ householdId });
-			} catch (Exception failure) {
-				ErrorLogger.log(failure, CONTEXT, householdId);
+			Integer size = single > 0 ? 1 : Math.min(HOUSEHOLDS_PER_SLICE, pending.size() - next);
+			List<Id> slice = new List<Id>();
+			for (Integer index = next; index < next + size; index++) {
+				slice.add(pending[index]);
 			}
-		} while (!remaining.isEmpty() && taken < HOUSEHOLDS_PER_JOB && underHalf());
+			if (recomputed(slice)) {
+				next += size;
+				single = Math.max(0, single - size);
+			} else {
+				// Taken again from the same place, one household at a time.
+				single = slice.size();
+			}
+		} while (next < pending.size() && underHalf());
+		List<Id> remaining = new List<Id>();
+		for (Integer index = next; index < pending.size(); index++) {
+			remaining.add(pending[index]);
+		}
 		if (
 			!remaining.isEmpty() &&
 			!Test.isRunningTest() &&
 			Limits.getQueueableJobs() < Limits.getLimitQueueableJobs()
 		) {
-			System.enqueueJob(new HouseholdSoftCreditRecompute(remaining));
+			System.enqueueJob(new HouseholdSoftCreditRecompute(remaining, single));
 		} else if (remaining.isEmpty()) {
 			// The chain has ended. The rollup engine queued the soft credit totals without
 			// taking this job's one chained job, so they are calculated now.
 			RollupService.startQueuedRecalculation();
+		}
+	}
+
+	/**
+	 * Recomputes one slice. False, with nothing left changed, when the slice is to be taken again
+	 * one household at a time: its households have too many gifts between them, or the recompute
+	 * failed. One household is always done here: its failure is logged against it.
+	 */
+	private static Boolean recomputed(List<Id> slice) {
+		System.Savepoint beforeSlice = Database.setSavepoint();
+		try {
+			return SoftCreditService.recomputeForHouseholds(new Set<Id>(slice));
+		} catch (Exception failure) {
+			Database.rollback(beforeSlice);
+			if (slice.size() > 1) {
+				return false;
+			}
+			ErrorLogger.log(failure, CONTEXT, slice[0]);
+			return true;
 		}
 	}
 

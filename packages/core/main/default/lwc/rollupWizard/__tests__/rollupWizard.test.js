@@ -8,7 +8,7 @@ import getParentFields from '@salesforce/apex/RollupBuilderController.getParentF
 import save from '@salesforce/apex/RollupBuilderController.save';
 import preview from '@salesforce/apex/RollupBuilderController.preview';
 import saveSwitchingOffDlrs from '@salesforce/apex/RollupBuilderController.saveSwitchingOffDlrs';
-import LightningConfirm from 'lightning/confirm';
+import BarnConfirmModal from 'c/barnConfirmModal';
 import previewSamples from '@salesforce/apex/RollupBuilderController.previewSamples';
 import generateField from '@salesforce/apex/RollupFieldGenerator.generate';
 import { jsonContaining } from 'barn/jsonText';
@@ -370,7 +370,7 @@ describe('c-rollup-wizard', () => {
   it('asks before saving over a DLRS rollup and saves on yes', async () => {
     save.mockResolvedValue({ confirmation: 'The DLRS rollup Giving also fills Account.Total.' });
     saveSwitchingOffDlrs.mockResolvedValue({ recordId: DRAFT.recordId, notice: 'Rollup saved.' });
-    LightningConfirm.open = jest.fn().mockResolvedValue(true);
+    BarnConfirmModal.open = jest.fn().mockResolvedValue(true);
     const element = await build(DRAFT);
     const saved = jest.fn();
     element.addEventListener('saved', saved);
@@ -380,7 +380,7 @@ describe('c-rollup-wizard', () => {
     await flush();
     await flush();
 
-    expect(LightningConfirm.open).toHaveBeenCalledWith(
+    expect(BarnConfirmModal.open).toHaveBeenCalledWith(
       expect.objectContaining({
         message: expect.stringContaining('The DLRS rollup Giving also fills Account.Total.')
       })
@@ -394,7 +394,7 @@ describe('c-rollup-wizard', () => {
 
   it('saves nothing over a DLRS rollup when the admin says no', async () => {
     save.mockResolvedValue({ confirmation: 'The DLRS rollup Giving also fills Account.Total.' });
-    LightningConfirm.open = jest.fn().mockResolvedValue(false);
+    BarnConfirmModal.open = jest.fn().mockResolvedValue(false);
     const element = await build(DRAFT);
     const saved = jest.fn();
     element.addEventListener('saved', saved);

@@ -11,6 +11,7 @@ import inspect from '@salesforce/apex/RecordInspectorController.inspect';
 import { filterRows, parseRecordId } from './inspectorRows';
 import RECORD_INPUT from '@salesforce/label/c.Core_RecordInspector_RecordInput';
 import GO from '@salesforce/label/c.Core_RecordInspector_Go';
+import NEW_TAB from '@salesforce/label/c.Core_Kit_NewTab';
 
 import TITLE from '@salesforce/label/c.Core_RecordInspector_Title';
 import INSPECT from '@salesforce/label/c.Core_RecordInspector_Inspect';
@@ -191,6 +192,7 @@ export default class RecordInspector extends NavigationMixin(LightningElement) {
   }
 
   labels = {
+    newTab: NEW_TAB,
     title: TITLE,
     inspect: INSPECT,
     recordInput: RECORD_INPUT,

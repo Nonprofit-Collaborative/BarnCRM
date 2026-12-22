@@ -19,7 +19,7 @@
           </p>
         </template>
         <template lwc:if={formLink}>
-          <p class="slds-var-m-bottom_small" data-id="form-link">{labels.formLink} <a href={formLink} target="_blank">{formLink}</a></p>
+          <p class="slds-var-m-bottom_small" data-id="form-link">{labels.formLink} <a href={formLink} target="_blank" rel="noopener noreferrer">{formLink}<span class="slds-assistive-text">{labels.newTab}</span></a></p>
         </template>
         <template lwc:if={hasRows}>
           <ol class="slds-has-dividers_bottom-space">

@@ -1144,7 +1144,12 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
     for module in "${SETUP_MODULES[@]}"; do
       echo ""
       echo "== Running the ${module} module's setup steps =="
-      if ! printf '%s\n' "new ${module}PostInstall().runSetup(UserInfo.getUserId());" |
+      # Areas with no setup class of their own run Core's default steps, as their install does.
+      setup_call="new ${module}PostInstall().runSetup(UserInfo.getUserId());"
+      case "$module" in
+        Portal | Reporting | Migration) setup_call="ModuleSetups.runDefault('${module}', UserInfo.getUserId());" ;;
+      esac
+      if ! printf '%s\n' "$setup_call" |
         sf apex run --target-org "$ALIAS"; then
         echo "The ${module} module's setup steps did not run. Run them from Org Checkup or the"
         echo "Modules page with Finish Setup, which runs exactly the same steps."
@@ -1152,7 +1157,7 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
     done
     echo ""
     echo "== Running Payments' setup steps =="
-    if ! printf '%s\n' 'if (FeatureSwitchService.isOn(FeatureSwitchService.PAYMENTS)) { new PaymentsPostInstall().runSetup(UserInfo.getUserId()); }' |
+    if ! printf '%s\n' 'if (FeatureSwitchService.isOn(FeatureSwitchService.PAYMENTS)) { ModuleSetups.runDefault(FeatureSwitchService.PAYMENTS, UserInfo.getUserId()); }' |
       sf apex run --target-org "$ALIAS"; then
       echo "Payments' setup steps did not run. Turning Payments off and on in BarnCRM Settings"
       echo "gives its permission sets to BarnCRM's roles."

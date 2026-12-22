@@ -307,7 +307,8 @@ export default class EventBudget extends LightningElement {
       this.dispatchEvent(
         new ShowToastEvent({
           title: messageFrom(error, helpText('Events', 'Events_Shared_NotSaved')),
-          variant: 'error'
+          variant: 'error',
+          mode: 'sticky'
         })
       );
     } finally {

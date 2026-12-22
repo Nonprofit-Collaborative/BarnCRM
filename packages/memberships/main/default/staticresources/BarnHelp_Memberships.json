@@ -14,7 +14,7 @@
     "Memberships_Nightly_Step": "Memberships: renew from gifts, lapse and remind",
     "Memberships_Panel_CannotRenew": "This membership has been renewed or cancelled, so there is nothing to renew here.",
     "Memberships_Panel_EmailLink": "Email Payment Link",
-    "Memberships_Panel_Failed": "Something went wrong. Try again, or check the Error Log.",
+    "Memberships_Panel_Failed": "Something went wrong. Try again. If it happens again, ask your BarnCRM admin to check the Error Log.",
     "Memberships_Panel_Level": "Level",
     "Memberships_Panel_LinkQueued": "The payment link email is on its way to the member.",
     "Memberships_Panel_NoEmail": "Add an email address to the member's contact to email a payment link.",

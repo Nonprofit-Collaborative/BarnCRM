@@ -174,6 +174,41 @@ private class GiftAllocationTriggerHandlerTest {
 		}
 	}
 
+	/**
+	 * A save that moves no money, here a change of fund, is not checked against the gift's total:
+	 * it cannot change it. The gift is out of balance on purpose, so a check would refuse it.
+	 */
+	@IsTest
+	static void aSaveThatMovesNoMoneyIsNotCheckedAgainstTheTotal() {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			Gift__c gift = giftOf(250, true);
+			Fund__c scholarship = GivingTestDataFactory.buildFund('Scholarship', false);
+			Fund__c building = GivingTestDataFactory.buildFund('Building', false);
+			insert new List<Fund__c>{ scholarship, building };
+			Gift_Allocation__c original = [SELECT Id FROM Gift_Allocation__c WHERE Gift__c = :gift.Id];
+			try {
+				GiftService.deferAllocationTotalCheck = true;
+				insert new Gift_Allocation__c(Gift__c = gift.Id, Fund__c = scholarship.Id, Amount__c = 50);
+			} finally {
+				GiftService.deferAllocationTotalCheck = false;
+			}
+
+			Test.startTest();
+			Database.SaveResult saved = Database.update(
+				new Gift_Allocation__c(Id = original.Id, Fund__c = building.Id),
+				false
+			);
+			Test.stopTest();
+
+			Assert.isTrue(saved.isSuccess(), 'A fund change is not refused for a total it did not change.');
+			Assert.areEqual(
+				building.Id,
+				[SELECT Fund__c FROM Gift_Allocation__c WHERE Id = :original.Id].Fund__c,
+				'The allocation is in the new fund.'
+			);
+		}
+	}
+
 	@IsTest
 	static void deletingTheOnlyAllocationIsRefused() {
 		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {

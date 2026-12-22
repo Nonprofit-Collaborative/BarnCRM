@@ -409,6 +409,35 @@ private class SoftCreditServiceTest {
 		}
 	}
 
+	/**
+	 * An undeleted gift has its household credit again, once, beside the credit staff entered,
+	 * which the undelete restored itself.
+	 */
+	@IsTest
+	static void anUndeletedGiftGetsItsHouseholdCreditBackOnce() {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			RecognitionTestData.setAutomaticHouseholdCredits(true);
+			Test.startTest();
+			Account garcias = RecognitionTestData.household('The Garcia Family');
+			Contact ana = RecognitionTestData.person('Ana', 'Garcia', garcias.Id);
+			Contact luis = RecognitionTestData.person('Luis', 'Garcia', garcias.Id);
+			Contact solicitor = RecognitionTestData.person('Tom', 'Alvarez', null);
+			Gift__c gift = RecognitionTestData.gift(ana.Id, null, 500);
+			RecognitionTestData.manualCredit(gift.Id, solicitor.Id, 'Solicitor', 500);
+			Test.stopTest();
+
+			delete new Gift__c(Id = gift.Id);
+			undelete new Gift__c(Id = gift.Id);
+
+			List<Soft_Credit__c> credits = RecognitionTestData.creditsFor(gift.Id);
+			List<Soft_Credit__c> automatic = automaticIn(credits);
+			System.assertEquals(2, credits.size(), 'Tom by hand and Luis automatically, no more');
+			System.assertEquals(1, automatic.size(), 'One household credit');
+			System.assertEquals(luis.Id, automatic[0].Contact__c, 'Luis is credited again');
+			System.assertEquals(500, automatic[0].Amount__c, 'For the whole gift');
+		}
+	}
+
 	private static List<Soft_Credit__c> automaticIn(List<Soft_Credit__c> credits) {
 		List<Soft_Credit__c> automatic = new List<Soft_Credit__c>();
 		for (Soft_Credit__c credit : credits) {

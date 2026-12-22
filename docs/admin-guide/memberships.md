@@ -29,9 +29,9 @@ they are installed.
 
 ### Installing
 
-Install it from **Module Manager** (see [Module Manager](module-manager.md)). When the install
+Install it from **BarnCRM Settings**, **Modules** (see [Module Manager](module-manager.md)). When the install
 finishes, BarnCRM gives you, the person who installed it, the **Memberships Admin** permission
-set. Like every module it is installed **off**: turn it on in Module Manager when you are ready.
+set. Like every module it is installed **off**: turn it on in BarnCRM Settings, Modules when you are ready.
 Its pages are in **BarnCRM Members and Partners**, a Core app shared with Governance Hub and
 shown to everyone with a Memberships permission set: Governance Hub's pages when it is turned on
 (the app then opens on Governance Hub Home), then Memberships Home, Memberships and Membership
@@ -177,7 +177,8 @@ your org's own address when you have no Site).
 When the processor reports the payment as paid (up to 15 minutes later), BarnCRM dates the
 membership on the payment: a **Pending** membership becomes Current from the payment date, and
 any other membership is renewed, the new term carrying the payment. A refunded payment cancels
-the term it paid. A failed or abandoned checkout changes nothing.
+the term it paid; when that term was a renewal, the membership it renewed goes back to the status
+its own dates give (Current, Grace or Lapsed), so the member is left as they were before paying. A failed or abandoned checkout changes nothing.
 
 To sign up a new member who pays online: add a membership with Status **Pending**, then click
 **Email Payment Link**.
@@ -187,7 +188,9 @@ To sign up a new member who pays online: add a membership with Status **Pending*
 The **Memberships** step of [BarnCRM Nightly Jobs](nightly-jobs.md) (6:55 AM) does, in order: renewals from gifts, renewals from active
 recurring gifts, then lapse handling (Current to Grace to Lapsed by the level's grace days), then
 reminders. A membership with no end date never lapses. Each part handles up to 2,000 memberships
-a morning; any more are handled the next morning. A reminder is only kept as sent once the email
+a morning; any more are handled the next morning. A membership that cannot be saved during lapse
+handling or a recurring-gift renewal (for example, one whose member was deleted) is logged in the
+Error Log with its record, and the rest are still handled. A reminder is only kept as sent once the email
 goes out: if the org's daily email limit refuses the send, the reminders are tried again the next
 morning.
 

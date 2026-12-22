@@ -1,4 +1,5 @@
 import { LightningElement, track } from 'lwc';
+import { messageFrom } from 'c/findCsv';
 import Toast from 'lightning/toast';
 import BarnConfirmModal from 'c/barnConfirmModal';
 import hasManageSettings from '@salesforce/customPermission/Manage_BarnCRM_Settings';
@@ -365,9 +366,6 @@ export default class HouseholdNamingSettings extends LightningElement {
     if (!error) {
       return undefined;
     }
-    if (error.body && error.body.message) {
-      return error.body.message;
-    }
-    return error.message;
+    return messageFrom(error, error.message);
   }
 }

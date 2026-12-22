@@ -30,8 +30,10 @@
  * is a no-op here, whatever they chose.
  *
  * Rollup Builder's setup (`RollupsPostInstall`) runs at every install and upgrade: its run-state
- * rows, the shipped Rollup Definitions and its access sets. Payments' setup
- * (`PaymentsPostInstall`) runs while its switch is shown and on, as Governance Hub's does while on.
+ * rows, the shipped Rollup Definitions and its access sets. Payments' setup, the setup marker
+ * and its access sync (`ModuleSetups.runDefault`), runs while its switch is shown and on, as
+ * Governance Hub's does while on. Processing is scheduled from Org Checkup and no key ships, so
+ * a fresh install takes no payment.
  *
  * The third is to create the switch rows of the Automation page, one per automation the
  * shipped registry names, so the page lists every automation from the first install rather
@@ -218,7 +220,7 @@ public with sharing class CorePostInstall implements InstallHandler, ModuleSetup
 			new RollupsPostInstall().runSetup(installerId);
 			// Payments, while shown and on, gives its sets to BarnCRM's roles (queued). It never throws.
 			if (FeatureSwitchService.isOn(FeatureSwitchService.PAYMENTS)) {
-				new PaymentsPostInstall().runSetup(installerId);
+				ModuleSetups.runDefault(FeatureSwitchService.PAYMENTS, installerId);
 			}
 			SettingsService.markRanWhenSaved(ModuleSetups.CORE);
 			if (installerId != null) {

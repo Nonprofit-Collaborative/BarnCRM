@@ -15,8 +15,8 @@ With Fundraising installed Getting Started has six steps; with Core alone it has
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | As admin, open **Contacts** and create `Hold Test`. Open the contact. | No household is made: the automation is held until Turn On BarnCRM. |
-| 2 | As staff, open the **BarnCRM Console** app, **Home**. | No **Getting Started** card. Staff sees **Welcome to BarnCRM** and **Quick Links**. |
-| 3 | As admin, open the **BarnCRM Console** app, **Home**. | A **Getting Started** card, "0 of 6 steps done", with step 1, **Turn On BarnCRM**, open. "Checking that Salesforce accepts BarnCRM's settings saves." shows for a few seconds, then goes. |
+| 2 | As staff, open the **BarnCRM Console** app, **BarnCRM Home**. | No **Getting Started** card. Staff sees **Welcome to BarnCRM** and **Quick Links**. |
+| 3 | As admin, open the **BarnCRM Console** app, **BarnCRM Home**. | A **Getting Started** card, "0 of 6 steps done", with step 1, **Turn On BarnCRM**, open. "Checking that Salesforce accepts BarnCRM's settings saves." shows for a few seconds, then goes. |
 | 4 | Read step 1. | "This step finishes when you click Turn On BarnCRM." A **Show Nonprofit Modules** checkbox, ticked, with a help icon. **What should BarnCRM turn on?** with eight ticked boxes: **Data Manager**, **Duplicate Manager**, **Governance Hub**, **Households**, **Addresses**, **Relationships**, **Affiliations**, **Preferred Email and Phone**, each with a help icon. "You can turn each one on or off later in BarnCRM Settings." There is a **Turn On BarnCRM** button and a **Skip for Now** button, and no **Next**. |
 | 5 | Click **Turn On BarnCRM**. | Step 1 shows **Done** and step 2, **Households**, opens. |
 | 6 | Open **BarnCRM Settings**, **People and Households**. | **Turn on households**, **Turn on relationships**, **Turn on affiliations** and **Turn on preferred email and phone** are ticked, and so is every other **Turn on** switch. |
@@ -33,7 +33,7 @@ With Fundraising installed Getting Started has six steps; with Core alone it has
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open the **BarnCRM Console** app, **Home**. Untick **Show Nonprofit Modules**, **Data Manager** and **Duplicate Manager**. Click **Turn On BarnCRM**. | Step 1 shows **Done**. |
+| 1 | Open the **BarnCRM Console** app, **BarnCRM Home**. Untick **Show Nonprofit Modules**, **Data Manager** and **Duplicate Manager**. Click **Turn On BarnCRM**. | Step 1 shows **Done**. |
 | 2 | Open **BarnCRM Settings**, **Data Manager** and **Duplicate Manager**. | **Turn on Data Manager** and **Turn on Duplicate Manager** are unticked; the other six **Turn on** switches are ticked. Only **Turn on Data Manager** shows on **Import**; the section's other rows are hidden. |
 | 3 | Open the app's navigation menu, then the **Data Manager** tab. | **Data Manager** is listed (it comes with the BarnCRM Admin role). The page says "Data Manager is turned off. An administrator can turn it on: Turn on Data Manager, in BarnCRM Settings, Data Manager." An **Open BarnCRM Settings** button opens the **Data Manager** section. |
 | 4 | Open **BarnCRM Settings**, **Modules**. | Core and the modules every organization can use; the **Nonprofit Modules** section shows only its **Show Nonprofit Modules** checkbox, unticked, and no nonprofit module rows. The Home page **Modules** card lists no nonprofit module either (none is installed in this org). |
@@ -48,7 +48,7 @@ With Fundraising installed Getting Started has six steps; with Core alone it has
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open the **BarnCRM Console** app, **Home**. | After "Checking that Salesforce accepts BarnCRM's settings saves.", step 1 shows **Turn On One Setting in Setup**: "Salesforce did not accept a test save of BarnCRM's settings, so no setting can be saved yet. In Setup, open Apex Settings, turn on Deploy Metadata from Non-Certified Package Versions via Apex, and save. Then come back here and click Check Again." **Open in Setup** and **Check Again** sit under it. **Turn On BarnCRM** is greyed out. |
+| 1 | Open the **BarnCRM Console** app, **BarnCRM Home**. | After "Checking that Salesforce accepts BarnCRM's settings saves.", step 1 shows **Turn On One Setting in Setup**: "Salesforce did not accept a test save of BarnCRM's settings, so no setting can be saved yet. In Setup, open Apex Settings, turn on Deploy Metadata from Non-Certified Package Versions via Apex, and save. Then come back here and click Check Again." **Open in Setup** and **Check Again** sit under it. **Turn On BarnCRM** is greyed out. |
 | 2 | Click **Check Again** without changing anything. | The same message comes back. |
 | 3 | Click **Open in Setup**. | Setup, **Apex Settings** opens in a new tab. Turn the setting on and save. |
 | 4 | Back on Home, click **Check Again**. | The message goes and **Turn On BarnCRM** is enabled. |
@@ -63,7 +63,7 @@ With Fundraising installed Getting Started has six steps; with Core alone it has
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open the **BarnCRM Console** app, **Home**. | A **Getting Started** card listing all six steps, each with a progress ring and a **Done**, **Skipped** or **To Do** badge; step 1 has a check mark and **Done**. Only the first step not done (usually step 2) is open. **Getting Started** shows once, as the card title, and the only count is "{n} of 6 steps done". Step names are in Title Case. There is no **Back** button. |
+| 1 | Open the **BarnCRM Console** app, **BarnCRM Home**. | A **Getting Started** card listing all six steps, each with a progress ring and a **Done**, **Skipped** or **To Do** badge; step 1 has a check mark and **Done**. Only the first step not done (usually step 2) is open. **Getting Started** shows once, as the card title, and the only count is "{n} of 6 steps done". Step names are in Title Case. There is no **Back** button. |
 | 2 | Read step 2, **Households**. | "Your org uses Person Accounts, so BarnCRM tracks household membership with one record per person and everything you have keeps working." (On the platform-only shape: "This looks like a fresh org with no other household model and no Person Accounts, so BarnCRM runs on its own." On the NPSP shape: "NPSP is installed in this org, so BarnCRM builds its own households and leaves NPSP's alone.") Under it the household naming panel and its preview, and "This step is marked done as soon as you save an answer." Nothing asks you to confirm a mode. |
 | 3 | Open **BarnCRM Settings**, **People and Households**. | **How people belong to a household** reads the flexible way (one record per person), chosen at install because the org has Person Accounts. |
 | 4 | Back on Home, click **Next**. | Step 3 (with Fundraising, the default fund and appeal step; with Core alone, **Access**). |
@@ -99,8 +99,8 @@ With Fundraising installed Getting Started has six steps; with Core alone it has
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Go to step 6, **Bring In Data**. | **Load the Sample Data** and **Open Super Importer**. With Fundraising, an **Enter Your First Gift** control too. The forward button reads **Finish**. |
-| 2 | Click **Load the Sample Data**. | The **Sample Data** tab opens with status **Loaded** and **Load Sample Data** disabled. Go back to **Home**. |
-| 3 | Click **Open Super Importer**. | Super Importer opens. Go back to **Home**. |
+| 2 | Click **Load the Sample Data**. | The **Sample Data** tab opens with status **Loaded** and **Load Sample Data** disabled. Go back to **BarnCRM Home**. |
+| 3 | Click **Open Super Importer**. | Super Importer opens. Go back to **BarnCRM Home**. |
 
 **Cleanup:** None.
 
@@ -112,7 +112,7 @@ With Fundraising installed Getting Started has six steps; with Core alone it has
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | On step 6, click **Finish**. | A check illustration with **You Are Ready** and "Time taken: {n} minutes", each step with a **Done** badge, and **Reopen Getting Started** as the only button. |
-| 2 | Reload **Home**. | A **Getting Started Complete** tile shows "6 of 6 steps done" and **Reopen Getting Started**. The welcome reads "Your households, people and organizations are in the tabs above." |
+| 2 | Reload **BarnCRM Home**. | A **Getting Started Complete** tile shows "6 of 6 steps done" and **Reopen Getting Started**. The welcome reads "Your households, people and organizations are in the tabs above." |
 | 3 | Click **Reopen Getting Started**. | Getting Started opens on step 1 with your answers intact, and a **Start Over** link sits under the steps. |
 | 4 | Click **Start Over**, then **Cancel**. | A window asked "Clear every step's Done and Skipped mark? Your settings stay as they are."; after **Cancel** nothing changed. |
 | 5 | Click **Start Over** and confirm with **Start Over**. | The checklist starts from step 1. Steps whose setting already has a value (for example the Organization step) still show as done. No setting is emptied: **BarnCRM Settings**, **Organization** still shows Riverside Test Trust. |
@@ -166,7 +166,7 @@ With Fundraising installed Getting Started has six steps; with Core alone it has
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | As read-only, open the App Launcher and search for "Sample Data". | No **Sample Data** tab: of the roles, only BarnCRM Admin gives it. |
-| 2 | Open **Home**. | No **Getting Started** card and no **Getting Started Complete** tile. |
+| 2 | Open **BarnCRM Home**. | No **Getting Started** card and no **Getting Started Complete** tile. |
 | 3 | Repeat steps 1 and 2 as staff. | The same. |
 | 4 | As admin, open the **Access** page, choose the staff user, and give **Sample Data** under **Extra Permissions**. As staff, open the **Sample Data** tab. | The extra permission's sentence says it opens the Sample Data tab. The card shows its status and counts, and "You need the Manage BarnCRM Settings permission to load or remove sample data." There is no **Load Sample Data** or **Remove Sample Data**. |
 
@@ -179,7 +179,7 @@ With Fundraising installed Getting Started has six steps; with Core alone it has
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As staff, open the **BarnCRM Console** app and, under **Quick Links** on **Home**, click **BarnCRM Settings**. | A docked panel at the bottom right headed **BarnCRM tips**, titled **Getting Around BarnCRM Settings**. |
+| 1 | As staff, open the **BarnCRM Console** app and, under **Quick Links** on **BarnCRM Home**, click **BarnCRM Settings**. | A docked panel at the bottom right headed **BarnCRM tips**, titled **Getting Around BarnCRM Settings**. |
 | 2 | Minimize the panel and reload. | It does not come back. |
 | 3 | At least 24 hours later, open the **Record Finder** tab. | A floating tip, **Find Exactly the Records You Need**, with **Got it**. |
 | 4 | Click **Got it** and reload. | The tip does not come back. |

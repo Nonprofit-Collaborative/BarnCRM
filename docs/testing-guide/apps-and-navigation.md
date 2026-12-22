@@ -70,7 +70,7 @@ takes the apps in a queued job: wait a minute and reload before checking the App
 | 7 | Open **BarnCRM Console**, then **Households**, **Organizations** and an address. | People for households, a building for organizations, a map for the address. |
 | 8 | In **BarnCRM Admin Console**, open **Automation**. | The name **Automation** shows once, followed by its purpose line "Everything BarnCRM does for you in the background. ..." in the same page header style as Data Manager; the **Pause and Catch Up** card follows, without that line repeated in it. |
 | 9 | Open a sample Contact and click **Inspect This Record**. | The **Record Inspector** page opens with the page header: the large title **Record Inspector**, the line "See every field you can read on any record, with its API name and value." and **Refresh** on the right. No small card title. |
-| 10 | Open the **BarnCRM Console** app, **Home** tab. | The top of the page is the same page header style: Patch (on a wide screen), the large title **Welcome to BarnCRM**, the welcome line under it, and **New Person** and **New Household** on the right. The other Home tiles stay cards. |
+| 10 | Open the **BarnCRM Console** app, **BarnCRM Home** tab. | The top of the page is the same page header style: Patch (on a wide screen), the large title **Welcome to BarnCRM**, the welcome line under it, and **New Person** and **New Household** on the right. The other Home tiles stay cards. |
 
 **Cleanup:** none.
 
@@ -145,7 +145,7 @@ Console instead. Every org, scratch and Developer Edition included, gets all nin
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | As admin, open the App Launcher and type `Events`. | **BarnCRM Events** is listed with Patch in a party hat. |
-| 2 | Open it and its navigation menu. | Console navigation with the Barn Navy header. Tabs: **Events Home**, **Event Calendar**, **Events**, **Event Speakers**, **Venues**, **Reports**, **Error Log** (last). |
+| 2 | Open it and its navigation menu. | Console navigation with the Barn Navy header. Tabs: **Events Home**, **Contacts**, **Event Calendar**, **Events**, **Event Speakers**, **Venues**, **Reports**, **Error Log** (last). |
 | 3 | Open an event from **Events**. | It opens as a workspace tab on the event record page (with its tabs). |
 | 4 | Open **BarnCRM Console** and **BarnCRM Fundraising**. | Neither lists an Events page. |
 | 5 | As staff, open the App Launcher and type `Events`. | **BarnCRM Events** is listed. A user with no Events permission set does not see it. |
@@ -195,7 +195,7 @@ Console instead. Every org, scratch and Developer Edition included, gets all nin
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | As admin, open the App Launcher and type `Projects`. | **BarnCRM Projects** is listed with Patch in a hard hat, holding a clipboard. |
-| 2 | Open it and its navigation menu. | Console navigation with the Barn Navy header. Tabs: **Projects Home**, **Timesheet**, **Approvals**, **Requests**, **Projects**, **Time Entries**, **Project Expenses**, **Project Resources**, **Staffing**, **Project Rates**, **Project Invoices**, **Reports**, **Error Log** (last). |
+| 2 | Open it and its navigation menu. | Console navigation with the Barn Navy header. Tabs: **Projects Home**, **Contacts**, **My Timesheet**, **Approve Time**, **Project Requests**, **Projects**, **Time Entries**, **Project Expenses**, **Project Resources**, **Staffing**, **Project Rates**, **Project Invoices**, **Reports**, **Error Log** (last). |
 | 3 | Open a project. | It opens on the project record page with its board. |
 | 4 | Open **BarnCRM Admin Console**. | **Project Rates** and **Project Invoices** are there too, before **Error Log**. |
 | 5 | As staff, open the App Launcher and type `Projects`. | **BarnCRM Projects** is listed. |
@@ -232,7 +232,7 @@ a Platform-only scratch org).
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As admin, open **BarnCRM Grants** and its navigation menu. | It opens on **Grants Home**. After the grant pages: **Scholarships Home**, **Award Programs**, **Award Applications**, **Awards**, then **Reports**, **Dashboards** (last). No **Error Log** tab. |
+| 1 | As admin, open **BarnCRM Grants** and its navigation menu. | It opens on **Grants Home**, then **Contacts** and **Organizations**. After the grant pages: **Scholarships Home**, **Award Programs**, **Award Applications**, **Awards**, then **Reports**, **Dashboards** (last). No **Error Log** tab. |
 | 2 | Open an award application. | It opens as a workspace tab on the application record page. |
 | 3 | Open **Dashboards**. | The Scholarships and Awards dashboard is listed. |
 | 4 | On BarnCRM Home, find Grantmaking (Scholarships and Awards) under **Modules**. | Its **Open the App** link opens **BarnCRM Grants**. |

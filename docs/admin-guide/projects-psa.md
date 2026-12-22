@@ -57,9 +57,9 @@ Do this as Maria, with the sample data loaded. It takes time from logged to invo
    the **Person**, with a **Bill Rate** and a start date.
 3. Open **Projects Home** and click **Apply Rates**. Time logged before you turned rates on
    now has its rates.
-4. Open the **Timesheet** page, fill in the week on one of the sample projects and click
+4. Open the **My Timesheet** page, fill in the week on one of the sample projects and click
    **Submit Week**.
-5. Open **Approvals** as the project's owner and approve the entry. Only approved time counts
+5. Open **Approve Time** as the project's owner and approve the entry. Only approved time counts
    in Actual Hours.
 6. On the project page set **Billing Type** to Time and Materials, then click **New
    Invoice** and choose the period. A **Draft** invoice is built with one line per person and
@@ -114,9 +114,9 @@ costs you; Projects Admin only).
 
 With **Approve timesheets before time counts** on:
 
-- New time starts **Open**. People fill in the week on the **Timesheet** page (Monday to Sunday)
+- New time starts **Open**. People fill in the week on the **My Timesheet** page (Monday to Sunday)
   and **Submit Week**; they can **Recall** it until it is decided.
-- The project owner opens **Approvals** and approves or rejects each entry or a person's whole
+- The project owner opens **Approve Time** and approves or rejects each entry or a person's whole
   week. A rejection needs a reason, and the person fixes and resubmits.
 - **Submitted** time can be changed only by the project owner or Projects Admin. **Approved**
   time is locked: only Projects Admin can change it. **Invoiced** time cannot change at all until

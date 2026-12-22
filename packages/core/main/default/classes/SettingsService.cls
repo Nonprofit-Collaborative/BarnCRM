@@ -893,7 +893,7 @@ public with sharing class SettingsService {
 		if (
 			jsonByKey.get('payments_enabled__c') == 'true' && FeatureSwitchService.isOn(FeatureSwitchService.PAYMENTS)
 		) {
-			modulesOn.add(PaymentsPostInstall.MODULE_KEY);
+			modulesOn.add(FeatureSwitchService.PAYMENTS);
 		}
 		// One queued job for the tabs and the modules: this transaction may not queue many.
 		Boolean tabs = jsonByKey.containsKey('account_tabs__c');

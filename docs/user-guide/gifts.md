@@ -149,7 +149,7 @@ When an employer matches an employee's gift, the employer is the donor of its ow
 3. Open the employer's gift and click **Edit**.
 4. In **Matched Gift**, choose the employee's gift. Click **Save**.
 
-You should see: on the employer's gift, the employee in **Soft Credits** as **Matched Donor**, marked **Automatic**. The employee's gift shows the link in its own **Matched Gift**. You enter the link once, from the employer's side. To undo it, clear **Matched Gift**.
+You should see: on the employer's gift, the employee in **Soft Credits** as **Matched Donor**, marked **Automatic**. The employee's gift shows the link in its own **Matched Gift**. You enter the link once, from the employer's side. To undo it, clear **Matched Gift**. If you change the employer's gift amount, the credit changes with it. A deleted gift restored from the Recycle Bin gets its link and its automatic credits back.
 
 Quicker, when you enter the employer's gift in Quick Gift Entry: with the organization as donor, open **Matches an Employee's Gift** under **Fund** and choose the employee's gift from the list (gifts from people whose **Employer** is this organization, not matched yet, newest first). Saving the gift links both sides.
 

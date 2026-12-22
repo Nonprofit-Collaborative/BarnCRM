@@ -15,7 +15,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | 1 | Open the **Contacts** tab, select **New**, enter Salutation `Ms.`, First Name `Ada`, Last Name `Testwell`, leave the account blank, and save. | The person saves. In the simple way the account field names **The Testwell Family**; in the flexible way it stays blank. |
 | 2 | Look at the **Household** panel on Ada's page. | It links to **The Testwell Family**, reads **1 member**, and shows **Formal greeting: Ms. Ada Testwell**. |
 | 3 | Select the household name in the panel. | The household page opens. The **Members** panel lists Ada Testwell with a **Primary** badge. **Name and Greetings** shows Formal Greeting **Ms. Ada Testwell**, Informal Greeting **Ada**, Member Count **1**, Primary Contact **Ada Testwell**. |
-| 4 | Open **Home**, then select **New Household**. | A household named **New Household** is created and its page opens, with no record type prompt. Delete it. |
+| 4 | Open **BarnCRM Home**, then select **New Household**. | A household named **New Household** is created and its page opens, with no record type prompt. Delete it. |
 
 **Cleanup:** keep Ada and The Testwell Family for T-HH-02 to T-HH-07.
 
@@ -150,9 +150,10 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | 2 | Switch **How people belong to a household** to the other way and save. | Refused with a message starting **You cannot switch to the flexible way of belonging yet.** (or **...to the simple way...**) naming how many people it affects. The setting is unchanged. |
 | 3 | Tick **Delete households left empty** and save. | Saved. |
 | 4 | Create contact `Dee` `Testempty`, then move Dee into The Testwell Family with **Move to Another Household**. | Dee's own household is deleted (it is gone from the **Households** tab). |
-| 5 | Untick **Delete households left empty** and save. | Saved. |
+| 5 | Create contact `Dot` `Testkeep`, open her household and log a task on it (**New Task**, any subject), then move Dot into The Testwell Family the same way. | Dot's own household stays, with Member Count **0**, and the task is still on it. The Error Log has an Info entry naming that household and saying records still point at it. |
+| 6 | Untick **Delete households left empty** and save. | Saved. |
 
-**Cleanup:** delete Dee Testempty.
+**Cleanup:** delete Dee Testempty, Dot Testkeep and Dot's household with its task.
 
 ## T-HH-10: Read-Only User on People and Households
 

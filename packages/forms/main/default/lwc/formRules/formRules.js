@@ -305,6 +305,42 @@ const INPUT_TYPES = Object.freeze({
   date: 'date'
 });
 
+const AUTOCOMPLETE_FIELDS = Object.freeze({
+  firstname: 'given-name',
+  lastname: 'family-name',
+  email: 'email',
+  phone: 'tel',
+  mobilephone: 'tel',
+  homephone: 'tel'
+});
+
+const AUTOCOMPLETE_ADDRESS = Object.freeze({
+  street: 'street-address',
+  city: 'address-level2',
+  state: 'address-level1',
+  statecode: 'address-level1',
+  postalcode: 'postal-code',
+  country: 'country',
+  countrycode: 'country'
+});
+
+/**
+ * The browser autofill token for a question mapped to a standard Contact or Account field
+ * (given-name, email, tel, address parts), or undefined when the target is not one the browser
+ * knows, so a question gets no token rather than a wrong one.
+ */
+export function autocompleteFor(target) {
+  const name = target && typeof target.field === 'string' ? target.field.toLowerCase() : '';
+  if (AUTOCOMPLETE_FIELDS[name]) {
+    return AUTOCOMPLETE_FIELDS[name];
+  }
+  const address =
+    /^(?:mailing|billing|other|shipping)?(street|city|statecode|state|postalcode|countrycode|country)$/.exec(
+      name
+    );
+  return address ? AUTOCOMPLETE_ADDRESS[address[1]] : undefined;
+}
+
 /**
  * The questions of one step as a page draws them: the shown fields with their answer, input
  * type, options and problem (`{ code, args }` or null). The staff runner and the public page
@@ -329,6 +365,7 @@ export function questionViews(definition, stepIndex, answers, problems) {
       isFile: field.type === 'file',
       isInput: Boolean(INPUT_TYPES[field.type]),
       inputType: INPUT_TYPES[field.type],
+      autocomplete: INPUT_TYPES[field.type] ? autocompleteFor(field.target) : undefined,
       options: (field.options || []).map((option) => ({
         value: String(option.value),
         label: option.label || String(option.value)

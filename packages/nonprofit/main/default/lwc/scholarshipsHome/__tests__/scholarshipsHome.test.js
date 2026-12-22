@@ -66,7 +66,9 @@ describe('c-scholarships-home', () => {
     await flush();
     expect(find(element, 'reviews').querySelectorAll('li')).toHaveLength(1);
     expect(find(element, 'cycles').querySelectorAll('li')).toHaveLength(1);
-    expect(find(element, 'due').querySelector('.slds-badge')).not.toBeNull();
+    expect(
+      find(element, 'due').querySelector('c-barn-status-badge[data-id="held"]')
+    ).not.toBeNull();
     find(element, 'export-button').click();
     await flush();
     expect(exportDisbursements).toHaveBeenCalled();

@@ -5,7 +5,9 @@
 The Module Manager is one list of the BarnCRM modules your org is offered, with what each one
 is doing and the one thing you can do next with it: install it, turn it on, turn it off, or
 see what removing it would delete. It lives in BarnCRM Settings, so you never have to look for
-a module's state in Salesforce Setup.
+a module's state in Salesforce Setup. In the app, open **BarnCRM Settings** and choose **Modules**
+in the left navigation: "Module Manager" is this guide's name for that section, and no page or
+tab in the app carries that title.
 
 Each installed module shows its logo beside its name (the logo its package ships, named on its
 catalog record), or its main tab's icon when it has none.
@@ -65,9 +67,12 @@ Transaction Sync Comes With BarnCRM Nonprofit** finding.
 
 An installed module whose package adds pages lists them on its row: **Add to the module's app if
 they are not there, or to BarnCRM Console for a module with no app:** and **Add to BarnCRM Admin
-Console:**, each followed by the pages' names. Under the list, a line says how: in App Manager,
-edit an app, add the pages to its Navigation Items and save. A package cannot add pages to an
-app it does not own, so this is the one step a module install leaves to you.
+Console: ...,** each followed by the pages' names; the admin line ends with "then drag Error Log
+back to the bottom of the list", because Error Log is always the last item of an app that has
+it. Under the list, a line says how: in App Manager, edit an app, add the pages to its
+Navigation Items and save. A package cannot add pages to an
+app it does not own, so this is the one step a module install leaves to you. Beside the list,
+**Open App Manager** opens Setup, App Manager, in a new tab.
 
 No module is installed with Core or by Getting Started: a module is installed only when you
 install it from this section. An installed module's row links to its own app, where it has
@@ -101,9 +106,10 @@ cleans up her data, and check what removing a module would cost.
    BarnCRM permissions; see [Installing BarnCRM](installing.md#installing-a-barncrm-package)), click
    **Install**, and wait for Salesforce's email. Come back and click **Check again**: the row
    says **Installed**. If a row says "No install link is published for this module yet.", there is
-   no version to install; read about it with **What this module does**. Until BarnCRM
-   publishes package versions, every **Not installed** row says this and none has an **Install**
-   link; the link appears once a version exists. If it says "Install these
+   no version to install yet; click **See the Versions Page** beside it to see what is
+   published, and read about the module with **What this module does**. A package's areas share
+   one install link: a version Id set on any one area row of a package (the catalog's **Install
+   Version Id**) links every area of that package. If it says "Install these
    first: ... This module needs them.", install the modules it names first.
 3. On the **Fundraising** row, click **Turn Off**. A window asks first: "Turn off BarnCRM Fundraising?
    Its automation stops (for example totals stop updating), its public pages and webhooks stop

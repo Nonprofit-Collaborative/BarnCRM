@@ -23,7 +23,7 @@ own Stripe or PayPal checkout page and recorded on the registration (see Paid Re
 
 ### Installing
 
-Install it from **Module Manager** (see [Module Manager](module-manager.md)). The install:
+Install it from **BarnCRM Settings**, **Modules** (see [Module Manager](module-manager.md)). The install:
 
 - gives the installing administrator the **Events Admin** permission set, and
 - gives each BarnCRM role its Events set: **Events Admin** to BarnCRM Admin holders,
@@ -32,7 +32,7 @@ Install it from **Module Manager** (see [Module Manager](module-manager.md)). Th
   [Access](access.md)).
 
 A copy of the module deployed by hand (not installed) is finished from **Org Checkup** or the
-**Module Manager** with **Finish Setup**, which runs the same steps.
+**BarnCRM Settings**, **Modules** with **Finish Setup**, which runs the same steps.
 
 ### Roles
 

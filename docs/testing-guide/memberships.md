@@ -44,7 +44,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 **Purpose:** confirm a payment link and a membership dated on payment.
 **Prerequisites:** Payments in Stripe test mode with processing scheduled; a Pending membership whose contact has your email address.
 **Steps:** 1. Click Email Payment Link. 2. Open the email's link and pay with Stripe's test card 4242 4242 4242 4242. 3. Wait for processing (up to 15 minutes). 4. Email a link for the now Current membership and pay it. 5. Refund the second payment in Stripe and wait for processing.
-**Expected:** 1. Email received; Payment Link set on the membership. 3. The membership is Current from the payment date, Payment ID set, Amount Paid 120. 4. A Renewal term carrying the new payment. 5. That term is Cancelled.
+**Expected:** 1. Email received; Payment Link set on the membership. 3. The membership is Current from the payment date, Payment ID set, Amount Paid 120. 4. A Renewal term carrying the new payment. 5. That term is Cancelled, and the term it renewed is Current again.
 
 ## T-MEM-07: Member Directory Portal
 

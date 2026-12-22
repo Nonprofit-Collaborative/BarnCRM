@@ -1,4 +1,5 @@
 import { LightningElement, wire } from 'lwc';
+import { messageFrom } from 'c/findCsv';
 import { CurrentPageReference } from 'lightning/navigation';
 import getConnections from '@salesforce/apex/ConnectorConnectionsController.getConnections';
 import checkConnection from '@salesforce/apex/ConnectorConnectionsController.checkConnection';
@@ -315,6 +316,6 @@ export default class SuperConnector extends LightningElement {
   }
 
   messageOf(failure) {
-    return (failure && failure.body && failure.body.message) || text('Connector_Error_Unexpected');
+    return messageFrom(failure, text('Connector_Error_Unexpected'));
   }
 }

@@ -60,7 +60,7 @@ in its own section (see "Turn On Switches" below).
 
 ## Turn On Switches
 
-Core's five tools and five feature groups come with BarnCRM Core. Each has its own **Turn
+Core's tools and feature groups come with BarnCRM Core. Each has its own **Turn
 on** checkbox, an ordinary setting in the section it belongs to. On a new install every switch
 is off until you tick it, in Turn On BarnCRM or here, except **Turn on Rollup Builder** and
 **Turn on Payments**, which are on from the start; you can untick any of them at any time.
@@ -86,6 +86,8 @@ are, and ticking it again brings everything back.
 | **Turn on households** | People and Households | Creating, naming and tidying households | Its three automations and the household naming and tidy-up rows |
 | **Turn on multiple addresses** | Addresses | Address capture, the primary address, and the addresses of deleted records | Its five automations, the Addresses section and the Addresses card on every record page that shows it |
 | **Turn on relationships** | People and Households | Keeping both sides of a relationship in step | Its automation, the Relationships box on People and Households, the Relationships card on a person's Connections tab, the Relationships tile on the Sample Data card, the Relationship types list in Lists You Can Add To, and import mappings that load relationships (in Data Manager and the Import wizard; kept, and listed again when it is turned back on) |
+| **Turn on seasonal addresses** | Addresses (Seasonal Addresses box; shown only while multiple addresses is on) | A seasonal address taking over on the day its season starts and giving way to the previous address when it ends, checked nightly | Its nightly job (saving it on schedules the job, saving it off stops it); seasonal addresses stay as they are |
+| **Turn on field history** | Field History | Keeping every change to the fields you choose on BarnCRM records, beyond Salesforce's 20 tracked fields, with who and when | The history is not recorded, and the Field History card and restores have nothing new to show; choose the fields on the Lists You Can Add To page under History Fields |
 | **Turn on affiliations** | People and Households | The primary affiliation | Its automation and the Affiliations card on every record page that shows it |
 | **Turn on preferred email and phone** | People and Households | Copying the preferred email into the standard email and the preferred phone into the standard phone | Its three automations |
 
@@ -277,9 +279,17 @@ Batch size for bulk edit and delete, the trial import's rows, the most rows Reco
 exports, the Bulk Editor and Bulk Delete run limits, how long an import can be undone, when
 import rows are deleted, and how many days to keep import and bulk job history, merge
 history, Error Log entries, field history and setting change history. A module with values of
-the same kind has its own box on its section: Payments has a Limits and Retention box, Org
-Optimizer has Thresholds and Retention, Portals and Forms have Limits, and Projects has
-Request Due Dates.
+the same kind has its own box on its section, last and closed like the General one:
+
+| Section | Box | Settings in it |
+|---|---|---|
+| Payments | Limits and Retention | Days to keep processor messages |
+| Forms | Limits | Save-for-later emails per hour |
+| Portals | Limits | Minutes a sign-in code works; Code requests per person per hour; Code emails per portal per hour; Wrong tries per code; Wrong codes before lockout; Minutes a lockout lasts; Idle minutes before signing in again |
+| Org Optimizer | Thresholds and Retention | Backup runs to keep in Files; Years unchanged before flagging a person; Days without login to flag a user; Days without a run to flag a report; Days to keep field usage counts; API version below which code is old |
+| Projects | Request Due Dates | Urgent, High, Medium and Low requests due in (weekdays) |
+
+The other settings on each of those sections sit in the section's first box.
 
 ### Org Checkup and Error Log
 

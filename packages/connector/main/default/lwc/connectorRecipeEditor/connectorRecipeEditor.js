@@ -14,7 +14,7 @@ import rollBack from '@salesforce/apex/ConnectorRecipesController.rollBack';
 import discardDraft from '@salesforce/apex/ConnectorRecipesController.discardDraft';
 import exportRecipe from '@salesforce/apex/ConnectorRecipesController.exportRecipe';
 import BarnConfirmModal from 'c/barnConfirmModal';
-import { saveBlob } from 'c/findCsv';
+import { saveBlob, messageFrom } from 'c/findCsv';
 import { exportName } from 'c/connectorFileRules';
 import {
   TRIGGERS,
@@ -1285,8 +1285,7 @@ export default class ConnectorRecipeEditor extends LightningElement {
     try {
       await call();
     } catch (failure) {
-      this.error =
-        (failure && failure.body && failure.body.message) || text('Connector_Error_Unexpected');
+      this.error = messageFrom(failure, text('Connector_Error_Unexpected'));
     } finally {
       this.working = false;
     }

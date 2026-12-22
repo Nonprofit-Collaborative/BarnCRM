@@ -12,9 +12,15 @@ public with sharing class FormPublicProcessor implements Schedulable {
 	public static final String JOB_NAME = 'BarnCRM Forms Public Processing';
 	@TestVisible
 	private static final List<Integer> MINUTES = new List<Integer>{ 5, 20, 35, 50 };
-	/** Submissions per transaction: each may run several matcher queries and writes. */
+	/**
+	 * Submissions per transaction: at least `PER_RUN`, then more while the run is under half of
+	 * its query, write and CPU limits, up to `MAX_PER_RUN`. Each may run several matcher queries
+	 * and writes.
+	 */
 	@TestVisible
 	private static final Integer PER_RUN = 5;
+	@TestVisible
+	private static final Integer MAX_PER_RUN = 25;
 	private static final String CONTEXT = 'FormPublicProcessor';
 
 	/** The name of the job at one minute past the hour. */
@@ -83,13 +89,16 @@ public with sharing class FormPublicProcessor implements Schedulable {
 		}
 	}
 
-	/** Processes up to PER_RUN waiting submissions, then enqueues itself while more wait. */
+	/**
+	 * Processes waiting submissions (see `PER_RUN` and `MAX_PER_RUN`), then enqueues itself
+	 * while more wait.
+	 */
 	public with sharing class Run implements Queueable {
 		public void execute(QueueableContext job) {
-			List<Form_Submission__c> batch = waiting(PER_RUN + 1);
+			List<Form_Submission__c> batch = waiting(MAX_PER_RUN + 1);
 			Integer done = 0;
 			for (Form_Submission__c submission : batch) {
-				if (done == PER_RUN) {
+				if (!takeAnother(done, underHalf())) {
 					break;
 				}
 				done++;
@@ -103,10 +112,26 @@ public with sharing class FormPublicProcessor implements Schedulable {
 			}
 			// A processed submission may have used the one chained slot (Events starts a checkout
 			// job); the next scheduled run picks up the rest rather than failing this one.
-			if (batch.size() > PER_RUN && canChain() && !Test.isRunningTest()) {
+			if (batch.size() > done && canChain() && !Test.isRunningTest()) {
 				System.enqueueJob(new Run());
 			}
 		}
+	}
+
+	/** Whether a run that has taken `done` submissions takes another. */
+	@TestVisible
+	private static Boolean takeAnother(Integer done, Boolean underHalf) {
+		return done < MAX_PER_RUN && (done < PER_RUN || underHalf);
+	}
+
+	/** True while the run has used under half of each query, write and CPU limit. */
+	@TestVisible
+	private static Boolean underHalf() {
+		return Limits.getQueries() * 2 < Limits.getLimitQueries() &&
+			Limits.getQueryRows() * 2 < Limits.getLimitQueryRows() &&
+			Limits.getDmlStatements() * 2 < Limits.getLimitDmlStatements() &&
+			Limits.getDmlRows() * 2 < Limits.getLimitDmlRows() &&
+			Limits.getCpuTime() * 2 < Limits.getLimitCpuTime();
 	}
 
 	/** True while this transaction may still enqueue another job. */

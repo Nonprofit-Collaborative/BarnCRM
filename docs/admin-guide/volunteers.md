@@ -43,7 +43,7 @@ screen and recurring shifts.
 
 ## Installing
 
-Install it from **Module Manager** (see [Module Manager](module-manager.md)). When the install
+Install it from **BarnCRM Settings**, **Modules** (see [Module Manager](module-manager.md)). When the install
 finishes, BarnCRM does five things on its own:
 
 1. Creates the switch rows for the module's automations on the **Automation** page.
@@ -56,7 +56,7 @@ finishes, BarnCRM does five things on its own:
    shipped template you do not have, and never changes one you edited.
 
 Open the **BarnCRM Volunteers** app from the App Launcher. It has the tabs **Volunteers Home**,
-**Volunteer Jobs**, **Volunteer Shifts**, **Volunteer Hours**, **Skills**, **Dashboards** and
+**Contacts**, **Volunteer Jobs**, **Volunteer Shifts**, **Volunteer Hours**, **Log Hours**, **Skills**, **Dashboards** and
 **Reports** for everyone with a Volunteers set, **Approve Hours** and **Volunteer Requirements**
 for coordinators and admins, and **Document Templates** for admins only. The module's
 settings are in the **Volunteers** section of **BarnCRM Settings**.
@@ -467,7 +467,7 @@ beside them a **Volunteer Shifts** card that says what the next run creates, for
 shifts will be created through 27 Apr 2026", or that every shift is already created through a
 day. **Create Shifts Now** on that card creates the missing shifts at once, with the same rules
 as the nightly job, instead of waiting for it. The card says how many it created. An inactive
-schedule, or Volunteers turned off in Module Manager, creates nothing, and the card says why.
+schedule, or Volunteers turned off in BarnCRM Settings, Modules, creates nothing, and the card says why.
 The button needs create access to shifts, which the Volunteers Admin, Coordinator and Staff sets
 give.
 
@@ -857,7 +857,7 @@ run, or at once with **Recalculate All** on the Rollups page.
 
 ## Turning It Off
 
-Turning Volunteers off in Module Manager stops its automations; the records stay. Hours and
+Turning Volunteers off in BarnCRM Settings, Modules stops its automations; the records stay. Hours and
 sign-ups saved while it is off are counted in the totals at the next nightly run, or when you
 click **Recalculate All** on the Rollups page. No Volunteers set is given while it is off.
 

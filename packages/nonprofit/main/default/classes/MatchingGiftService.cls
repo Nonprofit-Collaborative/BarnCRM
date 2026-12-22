@@ -33,6 +33,31 @@
  */
 public with sharing class MatchingGiftService {
 	/**
+	 * Gifts being deleted in this transaction. Clearing a deleted gift's partner fires this
+	 * service again for the partner, which would otherwise clear the deleted gift's own side
+	 * too; that side is what an undelete restores the link from, so it is left as it is.
+	 */
+	private static Set<Id> deleting = new Set<Id>();
+
+	/** The delete path: clears the partners' side of the links these gifts are leaving. */
+	public static void clearLinksForDelete(List<Gift__c> deleted, Map<Id, Gift__c> priorById) {
+		List<Gift__c> cleared = new List<Gift__c>();
+		for (Gift__c gift : deleted) {
+			if (gift.Matched_Gift__c != null) {
+				cleared.add(new Gift__c(Id = gift.Id, Matched_Gift__c = null));
+				deleting.add(gift.Id);
+			}
+		}
+		try {
+			applyLinkChanges(cleared, priorById);
+		} finally {
+			for (Gift__c gift : cleared) {
+				deleting.remove(gift.Id);
+			}
+		}
+	}
+
+	/**
 	 * The trigger path: someone typed into Matched Gift on a gift record, or an import did.
 	 * Refuses a link the rules do not allow, writes the other side of the one they do, and
 	 * maintains the matched donor credit either way.
@@ -78,9 +103,13 @@ public with sharing class MatchingGiftService {
 				continue;
 			}
 			creditsToRemoveFor.add(giftId);
-			creditsToRemoveFor.add(oldPartnerId);
 			Gift__c oldPartner = giftById.get(oldPartnerId);
-			if (oldPartner != null && oldPartner.Matched_Gift__c == giftId) {
+			// The old partner's credit came from this link only while it points back here. One
+			// already linked to another gift keeps the credit that link earned.
+			if (oldPartner == null || oldPartner.Matched_Gift__c == giftId) {
+				creditsToRemoveFor.add(oldPartnerId);
+			}
+			if (oldPartner != null && oldPartner.Matched_Gift__c == giftId && !deleting.contains(oldPartnerId)) {
 				updateById.put(oldPartnerId, new Gift__c(Id = oldPartnerId, Matched_Gift__c = null));
 			}
 		}
@@ -159,6 +188,77 @@ public with sharing class MatchingGiftService {
 			wanted,
 			SoftCreditSelector.selectAutomaticForGifts(reversalGiftIds, SoftCreditService.ROLE_MATCHED_DONOR)
 		);
+	}
+
+	/**
+	 * Puts back the links of undeleted gifts. The delete wrote the partner's side of the link
+	 * away and removed the matched donor credit, while the undeleted gift still names its
+	 * partner. A link the rules still accept is restored as if it had just been made: the
+	 * partner's side written again and the credit created, never twice. One they refuse now (the
+	 * partner deleted, linked to another gift, or refunded) is cleared from the undeleted gift
+	 * rather than refusing the undelete, so the gift never claims a link its partner does not.
+	 */
+	public static void restoreLinks(List<Gift__c> gifts) {
+		List<Gift__c> linked = new List<Gift__c>();
+		for (Gift__c gift : gifts) {
+			if (gift.Matched_Gift__c != null) {
+				// A copy, so a refused link marks the copy rather than failing the undelete.
+				linked.add(new Gift__c(Id = gift.Id, Matched_Gift__c = gift.Matched_Gift__c));
+			}
+		}
+		if (linked.isEmpty()) {
+			return;
+		}
+		applyLinkChanges(linked, new Map<Id, Gift__c>());
+		List<Gift__c> refused = new List<Gift__c>();
+		for (Gift__c gift : linked) {
+			if (gift.hasErrors()) {
+				refused.add(new Gift__c(Id = gift.Id, Matched_Gift__c = null));
+			}
+		}
+		if (!refused.isEmpty()) {
+			update as user refused;
+		}
+	}
+
+	/**
+	 * Brings the matched donor credits these gifts carry back to each gift's amount. The credit
+	 * is the whole of the employer's gift, so an edited amount moves it. A refund's negative
+	 * credit is left to `syncReversalCredits`, which prorates it to what came back.
+	 */
+	public static void syncMatchedDonorAmounts(List<Gift__c> gifts) {
+		Map<Id, Gift__c> giftById = new Map<Id, Gift__c>();
+		for (Gift__c gift : gifts) {
+			if (gift.Original_Gift__c == null) {
+				giftById.put(gift.Id, gift);
+			}
+		}
+		if (giftById.isEmpty()) {
+			return;
+		}
+		List<Soft_Credit__c> existing = SoftCreditSelector.selectAutomaticForGifts(
+			giftById.keySet(),
+			SoftCreditService.ROLE_MATCHED_DONOR
+		);
+		if (existing.isEmpty()) {
+			return;
+		}
+		Map<String, Soft_Credit__c> wanted = new Map<String, Soft_Credit__c>();
+		for (Soft_Credit__c credit : existing) {
+			Id creditedId = credit.Contact__c != null ? credit.Contact__c : credit.Account__c;
+			Gift__c gift = giftById.get(credit.Gift__c);
+			wanted.put(
+				SoftCreditService.automaticCreditKey(gift.Id, creditedId),
+				SoftCreditService.buildAutomaticCredit(
+					gift.Id,
+					creditedId,
+					SoftCreditService.ROLE_MATCHED_DONOR,
+					gift.Amount__c,
+					gift.Amount__c
+				)
+			);
+		}
+		SoftCreditService.reconcileAutomaticCredits(wanted, existing);
 	}
 
 	/**

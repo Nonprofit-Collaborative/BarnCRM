@@ -75,6 +75,98 @@ private class ReceiptNumberSequenceTest {
 		}
 	}
 
+	/**
+	 * Gift receipts and statements in the same year share one counter, so neither type ever hands
+	 * out a number the other already gave out. A receipt number is unique on Receipt and Gift.
+	 */
+	@IsTest
+	static void perGiftAndStatementNumbersInOneYearNeverRepeat() {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			Test.startTest();
+			String firstReceipt = ReceiptNumberSequence.allocateOne(ReceiptNumberSequence.TYPE_PER_GIFT, YEAR);
+			List<String> statements = ReceiptNumberSequence.allocate(ReceiptNumberSequence.TYPE_STATEMENT, YEAR, 2);
+			String secondReceipt = ReceiptNumberSequence.allocateOne(ReceiptNumberSequence.TYPE_PER_GIFT, YEAR);
+			Test.stopTest();
+
+			Assert.areEqual('HFH-2026-000001', firstReceipt, 'The year starts at the counter in settings.');
+			Assert.areEqual('HFH-2026-000002', statements[0], 'A statement continues the same counter.');
+			Assert.areEqual('HFH-2026-000003', statements[1], 'And so does the rest of its block.');
+			Assert.areEqual('HFH-2026-000004', secondReceipt, 'The next gift receipt continues after the block.');
+			Assert.areEqual(
+				ReceiptNumberSequence.seriesKeyFor(ReceiptNumberSequence.TYPE_PER_GIFT, YEAR),
+				ReceiptNumberSequence.seriesKeyFor(ReceiptNumberSequence.TYPE_STATEMENT, YEAR),
+				'Both types of one year name the same series.'
+			);
+		}
+	}
+
+	/** A new year series starts past any number another series row of the same year handed out. */
+	@IsTest
+	static void aNewSeriesStartsPastNumbersAnotherRowOfTheYearHandedOut() {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			insert as system new Receipt_Number_Sequence__c(
+				Name = 'Other-' + YEAR,
+				Series_Key__c = 'Other-' + YEAR,
+				Statement_Year__c = YEAR,
+				Prefix__c = 'HFH',
+				First_Counter__c = 1,
+				Next_Counter__c = 8
+			);
+
+			Test.startTest();
+			String next = ReceiptNumberSequence.allocateOne(ReceiptNumberSequence.TYPE_STATEMENT, YEAR);
+			Test.stopTest();
+
+			Assert.areEqual('HFH-2026-000008', next, 'Numbers 1 to 7 are already held, so the series starts at 8.');
+		}
+	}
+
+	/**
+	 * A gift receipt issued while a statement run is going sits inside the run's range. It has its
+	 * receipt, so the run's reconciliation leaves it alone and accounts only for the lost statement
+	 * number.
+	 */
+	@IsTest
+	static void reconcilingCountsAGiftReceiptInsideTheRunsRangeAsIssued() {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			Integer runStart = 1;
+			String lostStatement = ReceiptNumberSequence.allocate(ReceiptNumberSequence.TYPE_STATEMENT, YEAR, 1)[0];
+			String perGiftNumber = ReceiptNumberSequence.allocateOne(ReceiptNumberSequence.TYPE_PER_GIFT, YEAR);
+			Contact donor = GivingTestDataFactory.insertHouseholdContact('The Osei Family', 'Kofi', 'Osei');
+			Gift__c gift = ReceiptTestDataFactory.plainCashGift(donor.Id, 80, Date.newInstance(YEAR, 3, 4));
+			insert gift;
+			insert as system new Receipt__c(
+				Receipt_Number__c = perGiftNumber,
+				Type__c = ReceiptNumberSequence.TYPE_PER_GIFT,
+				Gift__c = gift.Id,
+				Status__c = ReceiptService.STATUS_ISSUED,
+				Statement_Year__c = YEAR,
+				Donor_Contact__c = donor.Id,
+				Total_Amount__c = 80,
+				Issue_Date__c = Date.today(),
+				Series_Key__c = ReceiptNumberSequence.seriesKeyFor(ReceiptNumberSequence.TYPE_PER_GIFT, YEAR)
+			);
+
+			Test.startTest();
+			Integer accountedFor = ReceiptNumberSequence.reconcile(
+				ReceiptNumberSequence.TYPE_STATEMENT,
+				YEAR,
+				null,
+				runStart
+			);
+			Test.stopTest();
+
+			Assert.areEqual(1, accountedFor, 'Only the lost statement number is accounted for.');
+			Receipt__c voided = [
+				SELECT Type__c, Status__c
+				FROM Receipt__c
+				WHERE Receipt_Number__c = :lostStatement
+			];
+			Assert.areEqual(ReceiptNumberSequence.TYPE_STATEMENT, voided.Type__c, 'The Void record is a statement.');
+			Assert.areEqual(ReceiptService.STATUS_VOID, voided.Status__c, 'It is void.');
+		}
+	}
+
 	/** A run reconciles only the numbers it consumed: an earlier number with no receipt is left alone. */
 	@IsTest
 	static void reconcilingFromACounterLeavesEarlierNumbersAlone() {

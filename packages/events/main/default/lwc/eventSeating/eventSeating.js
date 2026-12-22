@@ -257,6 +257,9 @@ export default class EventSeating extends LightningElement {
     return this.guestList.map((guest) => ({
       ...guest,
       tableValue: guest.tableId || NO_TABLE,
+      tableLabel: helpText('Events', 'Events_Seating_TableFor', guest.name),
+      dietaryLabel: helpText('Events', 'Events_Seating_DietaryFor', guest.name),
+      accessLabel: helpText('Events', 'Events_Seating_AccessFor', guest.name),
       href: `/lightning/r/${guest.id}/view`
     }));
   }

@@ -4,7 +4,7 @@
     Requests and issues: log, triage, assign and resolve requests, with comments and the tasks and
     change requests they become.
   </description>
-  <label>Requests</label>
+  <label>Project Requests</label>
   <lwcComponent>projectsRequests</lwcComponent>
   <motif>Custom23: Envelope</motif>
 </CustomTab>

@@ -3,7 +3,7 @@
   <fullName>Receipt_Type__c</fullName>
   <externalId>false</externalId>
   <inlineHelpText>
-    The receipt type this series numbers.
+    Blank when the series numbers every receipt type of its year.
   </inlineHelpText>
   <label>Receipt Type</label>
   <length>40</length>

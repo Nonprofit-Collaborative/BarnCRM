@@ -47,7 +47,7 @@ is the answer to that question. You start in **BarnCRM Console**.
 |---|---|
 | People, households, organizations | **BarnCRM Console** |
 | Record Finder, Import and Bulk Editor | The **Data Manager** tab, in BarnCRM Console or BarnCRM Admin Console |
-| Getting Started, What's new | The **Home** tab of **BarnCRM Console** |
+| Getting Started, What's new | The **BarnCRM Home** tab of **BarnCRM Console** |
 | Org Checkup | The **Org Checkup** tab in **BarnCRM Admin Console** |
 | BarnCRM Settings, Access, Module Manager | **BarnCRM Settings** tab in **BarnCRM Admin Console** |
 | Org Optimizer, Duplicate Manager, Automation Control, Job History, Messages (the log of thank-yous and reminders sent), Sample Data, Error Log | **BarnCRM Admin Console** |
@@ -75,6 +75,21 @@ installed one **On** or **Off**, and gives it an **Open the App** link to the ap
 Grantmaking (Scholarships and Awards). Form Builder, Portal Builder, Integration Builder and
 the smaller modules have no app of their own: their pages are in BarnCRM Console and BarnCRM
 Admin Console.
+
+### Org Optimizer and the Data Dictionary
+
+Administrators also find a **Data Dictionary** section inside **Org Optimizer**, which lists
+every field (and, when asked, the flows and Apex triggers that run on each kind of record) and
+downloads it as a CSV, with an **AI-Readiness Export** button, which downloads a zip that
+explains your data to an AI tool of their choice, and an **Access Explorer** section that shows
+who can see or change what, and why, compares two people side by side and lists who holds
+Modify All Data. Its **Field Usage** section also shows, for any picklist, how many records
+hold each value and when they were last changed. Storage and limits, setup nobody uses, and
+Apex and flows on old API versions are findings in **Org Checkup**. Org Optimizer lists its
+sections on the left, like BarnCRM Settings; on a phone, choose a section in the **Show** box
+at the top. Each field row in the Data Dictionary, Field Usage and the Record Inspector has a
+**Where Used** action, which lists the BarnCRM setup (saved queries, import mappings, rollups
+and more) that uses the field and walks an administrator through retiring it safely.
 
 ### The Module Apps
 

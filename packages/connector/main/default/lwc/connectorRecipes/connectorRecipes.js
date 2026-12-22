@@ -1,4 +1,5 @@
 import { LightningElement, api } from 'lwc';
+import { messageFrom } from 'c/findCsv';
 import getRecipes from '@salesforce/apex/ConnectorRecipesController.getRecipes';
 import getRecipeAccess from '@salesforce/apex/ConnectorRecipesController.getRecipeAccess';
 import saveRecipeAccess from '@salesforce/apex/ConnectorRecipesController.saveRecipeAccess';
@@ -272,6 +273,6 @@ export default class ConnectorRecipes extends LightningElement {
   }
 
   messageOf(failure) {
-    return (failure && failure.body && failure.body.message) || text('Connector_Error_Unexpected');
+    return messageFrom(failure, text('Connector_Error_Unexpected'));
   }
 }

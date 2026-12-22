@@ -53,7 +53,7 @@ PersonErasureExtension: ProgramsErasureExtension</value>
   </values>
   <values>
     <field>Quick_Links__c</field>
-    <value xsi:type="xsd:string">Enrollment__c.new:Enroll:Core_HubHome_QuickLinkEnrollLine</value>
+    <value xsi:type="xsd:string">Enrollment__c.new:Enroll:Core_HubHome_QuickLinkEnrollLine;Log_A_Service:Log a Service:Core_HubHome_QuickLinkLogServiceLine</value>
   </values>
   <values>
     <field>Beta__c</field>

@@ -16,6 +16,7 @@ import RETIRE_TITLE from '@salesforce/label/c.Core_WhereUsed_RetireTitle';
 import OPEN_FIND from '@salesforce/label/c.Core_DataHygiene_OpenInFind';
 import PROGRESS from '@salesforce/label/c.Core_SetupAssistant_ProgressFormat';
 import CLOSE from '@salesforce/label/c.Core_BulkUpdate_Close';
+import NEW_TAB from '@salesforce/label/c.Core_Kit_NewTab';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
 
 const STEP_TEXT = () => ({
@@ -54,6 +55,7 @@ export default class WhereUsedModal extends LightningModal {
   @api fieldLabel;
 
   labels = {
+    newTab: NEW_TAB,
     loading: LOADING,
     get notChecked() {
       return helpText('Core', 'Core_WhereUsed_NotChecked');

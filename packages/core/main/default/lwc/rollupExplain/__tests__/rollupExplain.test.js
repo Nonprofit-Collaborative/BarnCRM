@@ -37,16 +37,27 @@ const EXPLAINED = {
   }
 };
 
-async function build(result) {
-  explain.mockResolvedValue(result);
+/** What the card asks once an administrator clicks Recalculate Without Saving. */
+const ASKED_NOW = { recordId: '003000000000001AAA', calculateNow: true };
+
+const query = (element, id) => element.shadowRoot.querySelector(`[data-id="${id}"]`);
+
+function mount() {
   const element = createElement('c-rollup-explain', { is: RollupExplain });
   element.recordId = '003000000000001AAA';
   document.body.appendChild(element);
-  await flush();
   return element;
 }
 
-const query = (element, id) => element.shadowRoot.querySelector(`[data-id="${id}"]`);
+/** Mounts the card and clicks Explain These Totals. */
+async function build(result) {
+  explain.mockResolvedValue(result);
+  const element = mount();
+  await flush();
+  query(element, 'explain').click();
+  await flush();
+  return element;
+}
 
 describe('c-rollup-explain', () => {
   afterEach(() => {
@@ -56,10 +67,22 @@ describe('c-rollup-explain', () => {
     jest.clearAllMocks();
   });
 
+  it('reads nothing until Explain These Totals is clicked', async () => {
+    const element = mount();
+    await flush();
+
+    expect(explain).not.toHaveBeenCalled();
+    expect(query(element, 'explain')).not.toBeNull();
+    expect(query(element, 'refresh')).toBeNull();
+    expect(query(element, 'empty')).toBeNull();
+  });
+
   it('explains each total with its counts, last calculation and records read (U5)', async () => {
     const element = await build({ totals: [EXPLAINED] });
 
-    expect(explain).toHaveBeenCalledWith({ recordId: '003000000000001AAA' });
+    expect(explain).toHaveBeenCalledWith({ recordId: '003000000000001AAA', calculateNow: false });
+    expect(query(element, 'explain')).toBeNull();
+    expect(query(element, 'calculate-now')).toBeNull();
     expect(query(element, 'heading').textContent).toBe('Total Giving: 4,250');
     expect(query(element, 'sentence').textContent).toBe(EXPLAINED.sentence);
     expect(query(element, 'counts').textContent).toBe(EXPLAINED.counts);
@@ -72,8 +95,12 @@ describe('c-rollup-explain', () => {
     expect(query(element, 'seen')).not.toBeNull();
   });
 
-  it('shows an administrator what it would calculate now, and a household note', async () => {
-    const element = await build({
+  it('shows an administrator what it would calculate now only on a second click, and a household note', async () => {
+    const element = await build({ totals: [EXPLAINED], canCalculateNow: true });
+    expect(query(element, 'admin')).toBeNull();
+
+    explain.mockResolvedValue({
+      canCalculateNow: true,
       totals: [
         {
           ...EXPLAINED,
@@ -82,12 +109,20 @@ describe('c-rollup-explain', () => {
         }
       ]
     });
+    query(element, 'calculate-now').click();
+    await flush();
 
+    expect(explain).toHaveBeenLastCalledWith(ASKED_NOW);
+    expect(query(element, 'calculate-now')).toBeNull();
     expect(query(element, 'admin').textContent).toBe(
       'For admins: Calculated: 4,300. On the record now: 4,250.'
     );
     expect(element.shadowRoot.querySelectorAll('[data-id="row"]')).toHaveLength(0);
     expect(query(element, 'rows-note').textContent).toBe('Read through a household.');
+
+    query(element, 'refresh').click();
+    await flush();
+    expect(explain).toHaveBeenLastCalledWith(ASKED_NOW);
   });
 
   it('notes the totals left unexplained when the page ran short of reads', async () => {
@@ -121,9 +156,9 @@ describe('c-rollup-explain', () => {
 
   it('shows the reason when the totals cannot be read', async () => {
     explain.mockRejectedValue({ body: { message: 'No access.' } });
-    const element = createElement('c-rollup-explain', { is: RollupExplain });
-    element.recordId = '003000000000001AAA';
-    document.body.appendChild(element);
+    const element = mount();
+    await flush();
+    query(element, 'explain').click();
     await flush();
     expect(query(element, 'error').message).toBe('No access.');
   });

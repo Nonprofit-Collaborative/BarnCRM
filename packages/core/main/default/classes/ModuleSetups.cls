@@ -16,6 +16,11 @@
  * `ModuleSetup`, so it is never flagged; its next upgrade runs its steps and adds its key. That
  * is the backfill: an org that ran setup before this change keeps a clean report.
  *
+ * An area whose install does nothing beyond the marker and its access sync ships no class of
+ * its own (Payments, Portal Builder, Advanced Reporting, Migration Assistant): its package's
+ * install handler calls `runDefault`, and Finish Setup runs the same two steps for any catalog
+ * area that names permission sets and has no setup class.
+ *
  * The marker holds one entry per package key.
  */
 @NamespaceAccessible
@@ -70,6 +75,32 @@ public with sharing class ModuleSetups {
 			SettingsService.saveBookkeeping(new Map<String, Object>{ MARKER_KEY => String.join(entries, ',') });
 		} catch (Exception e) {
 			ErrorLogger.log(e, CONTEXT);
+		}
+	}
+
+	/**
+	 * The install steps of an area with no setup class of its own: marks it as run, then gives
+	 * the installer its admin sets and BarnCRM's roles its sets (queued). Never throws.
+	 *
+	 * @param moduleKey the area's catalog key, for example `Reporting`
+	 * @param installerId the person to give the admin sets, or null for nobody
+	 */
+	@NamespaceAccessible
+	public static void runDefault(String moduleKey, Id installerId) {
+		markRan(moduleKey);
+		ModuleAccessSyncs.setUp(moduleKey, installerId);
+	}
+
+	/** `runDefault` as a setup, for Finish Setup. */
+	private class DefaultSetup implements ModuleSetup {
+		private final String moduleKey;
+
+		public DefaultSetup(String moduleKey) {
+			this.moduleKey = moduleKey;
+		}
+
+		public void runSetup(Id installerId) {
+			runDefault(moduleKey, installerId);
 		}
 	}
 
@@ -190,7 +221,10 @@ public with sharing class ModuleSetups {
 		return finish(keys);
 	}
 
-	/** The package's setup, or null when this version of it ships none Core can run. */
+	/**
+	 * The package's setup, or null when this version of it ships none Core can run. An area
+	 * with no class of its own whose catalog row names permission sets gets `runDefault`.
+	 */
 	private static ModuleSetup setupFor(String moduleKey) {
 		if (overrides.containsKey(moduleKey)) {
 			return overrides.get(moduleKey);
@@ -201,7 +235,7 @@ public with sharing class ModuleSetups {
 		try {
 			Type setupType = NamespaceUtil.resolveType(moduleKey + CLASS_SUFFIX);
 			if (setupType == null) {
-				return null;
+				return ModuleExtensions.modulesWithAccess().contains(moduleKey) ? new DefaultSetup(moduleKey) : null;
 			}
 			Object candidate = setupType.newInstance();
 			return candidate instanceof ModuleSetup ? (ModuleSetup) candidate : null;

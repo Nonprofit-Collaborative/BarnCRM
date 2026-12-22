@@ -38,10 +38,14 @@ public with sharing class SoftCreditService {
 	 * The number that matters is not gifts but the soft credit rows they imply: one household of
 	 * ten people means nine credits per gift, and the transaction limit is ten thousand rows.
 	 * Five hundred gifts leaves headroom for a household larger than any real one. Recognition on
-	 * a household that has given more than that is corrected by the next save of the gift itself,
-	 * which is the same path every other correction takes.
+	 * an older gift of a household that has given more than that is corrected when the gift's
+	 * amount, donor or status next changes, which is the same path every other correction takes.
 	 */
 	public static final Integer GIFTS_PER_HOUSEHOLD_CAP = 500;
+
+	/** The cap one recompute call reads, lowered by tests so a few gifts can pass it. */
+	@TestVisible
+	private static Integer giftsPerRecompute = GIFTS_PER_HOUSEHOLD_CAP;
 
 	/**
 	 * Whether this org wants household members credited automatically. Default on, and a missing
@@ -170,23 +174,35 @@ public with sharing class SoftCreditService {
 	 * stop being credited on them.
 	 *
 	 * A household's gift history is unbounded, so this is deliberately capped and deliberately
-	 * asynchronous: `HouseholdSoftCreditRecompute` calls it one chunk of gifts at a time. A
-	 * household with more gifts than `GIFTS_PER_HOUSEHOLD_CAP` has the most recent that many
-	 * recomputed and the overflow reported to the Error Log, because silently doing part of the
-	 * job is worse than saying which part was left.
+	 * asynchronous: `HouseholdSoftCreditRecompute` calls it a slice of households at a time. One
+	 * call reads at most `GIFTS_PER_HOUSEHOLD_CAP` gifts however many households it is given, so a
+	 * slice costs no more than one large household. Several households with more gifts than that
+	 * between them are left untouched and false is returned, so the caller takes them one at a
+	 * time. One household with more has its most recent that many recomputed and the overflow
+	 * reported to the Error Log, because silently doing part of the job is worse than saying which
+	 * part was left.
 	 */
-	public static void recomputeForHouseholds(Set<Id> householdIds) {
+	public static Boolean recomputeForHouseholds(Set<Id> householdIds) {
 		if (householdIds == null || householdIds.isEmpty()) {
-			return;
+			return true;
 		}
-		List<Gift__c> gifts = GiftLookupSelector.selectForHouseholds(
-			householdIds,
-			GIFTS_PER_HOUSEHOLD_CAP * householdIds.size()
-		);
-		if (gifts.isEmpty()) {
-			return;
+		List<Gift__c> gifts = GiftLookupSelector.selectForHouseholds(householdIds, giftsPerRecompute + 1);
+		if (gifts.size() > giftsPerRecompute) {
+			if (householdIds.size() > 1) {
+				return false;
+			}
+			gifts.remove(gifts.size() - 1);
+			ErrorLogger.logMessage(
+				BarnHelp.text('Giving', 'Giving_SoftCredits_RecomputeOverflow', new List<Object>{ giftsPerRecompute }),
+				'Household soft credit recompute',
+				ErrorLogger.SEVERITY_WARNING,
+				new List<Id>(householdIds)[0]
+			);
 		}
-		createHouseholdMemberCredits(gifts);
+		if (!gifts.isEmpty()) {
+			createHouseholdMemberCredits(gifts);
+		}
+		return true;
 	}
 
 	/**

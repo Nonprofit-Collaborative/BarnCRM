@@ -43,8 +43,13 @@ them leaves you with one empty household rather than with none.
 
 **What happens to the empty household after a split.** If "Delete a household when the last
 person leaves" is on (BarnCRM Settings, People and Households), a household that a split empties is
-deleted for you. If it is off, the empty household stays and you delete it yourself. The
-setting is off when Core is installed.
+deleted for you, unless other records still point at it (see "A household with nobody in it
+was not deleted" in [Households](households.md)). If it is off, the empty household stays and
+you delete it yourself. The setting is off when Core is installed.
+
+**Who a split can move.** Only people in the household being split. If anybody you pick is no
+longer in it (someone else moved them while the page was open), the split is refused and nobody
+moves: refresh the page and pick again.
 
 **People who belong to more than one household.** In the flexible way of belonging a person
 can be in two households at once, such as a child of separated parents. A merge or a split

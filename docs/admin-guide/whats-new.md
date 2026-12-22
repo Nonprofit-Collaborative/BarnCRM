@@ -31,7 +31,7 @@ the first upgrade that ships notes.
 
 ## A Five-Minute Walkthrough
 
-1. After an upgrade that ships notes, open the **BarnCRM Console** app and the **Home** tab.
+1. After an upgrade that ships notes, open the **BarnCRM Console** app and the **BarnCRM Home** tab.
    Result: at the top of the page, a card
    headed "What's New in BarnCRM" lists the notes for the current release under "Version" and
    the release number.

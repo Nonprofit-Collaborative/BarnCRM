@@ -1860,6 +1860,153 @@ private class HouseholdServiceTest {
 		}
 	}
 
+	/** A task logged on the household keeps it when the last person moves out. */
+	@IsTest
+	static void anEmptyHouseholdWithATaskIsKeptAndReportedInContactMode() {
+		System.runAs(TestUsers.admin()) {
+			HouseholdTestDataFactory.settings(HouseholdTestDataFactory.MODE_CONTACT);
+			Contact maria = HouseholdTestDataFactory.newContact('Ms.', 'Maria', 'Garcia');
+			Contact wei = HouseholdTestDataFactory.newContact('Mr.', 'Wei', 'Lee');
+			insert new List<Contact>{ maria, wei };
+			Id fromHousehold = [SELECT AccountId FROM Contact WHERE Id = :maria.Id].AccountId;
+			Id toHousehold = [SELECT AccountId FROM Contact WHERE Id = :wei.Id].AccountId;
+			Task call = new Task(WhatId = fromHousehold, Subject = 'Thank-you call', Status = 'Completed');
+			Database.insert(call, AccessLevel.SYSTEM_MODE);
+			HouseholdSelector.accountsWithNativeDependentsOverride = new Set<Id>();
+
+			Test.startTest();
+			HouseholdService.moveContact(maria.Id, toHousehold);
+			Test.stopTest();
+
+			Assert.areEqual(
+				1,
+				[SELECT COUNT() FROM Account WHERE Id = :fromHousehold],
+				'Deleting the household would have deleted the task logged on it'
+			);
+			Assert.areEqual(1, [SELECT COUNT() FROM Task WHERE Id = :call.Id], 'The task is still there');
+			List<Error_Log__c> reported = [
+				SELECT Message__c
+				FROM Error_Log__c
+				WHERE Severity__c = :ErrorLogger.SEVERITY_INFO
+			];
+			Assert.areEqual(1, reported.size(), 'The household that was kept was reported once');
+			Assert.isTrue(
+				reported[0].Message__c.contains(String.valueOf(fromHousehold)),
+				'The message names the household an administrator has to go and look at'
+			);
+		}
+	}
+
+	/**
+	 * In junction mode a person keeps the household as their account after moving out of it.
+	 * Deleting the emptied household would delete the person with it, so it is kept.
+	 */
+	@IsTest
+	static void anEmptyHouseholdThatIsStillSomebodysAccountIsKeptInJunctionMode() {
+		System.runAs(TestUsers.admin()) {
+			HouseholdTestDataFactory.junctionSettingsWithoutAutomaticHouseholds();
+			Account garcia = HouseholdTestDataFactory.newHousehold('The Garcia Family');
+			Account lee = HouseholdTestDataFactory.newHousehold('The Lee Family');
+			Database.insert(new List<Account>{ garcia, lee }, AccessLevel.SYSTEM_MODE);
+			Contact maria = HouseholdTestDataFactory.newContact('Ms.', 'Maria', 'Garcia');
+			maria.AccountId = garcia.Id;
+			Contact wei = HouseholdTestDataFactory.newContact('Mr.', 'Wei', 'Lee');
+			wei.AccountId = lee.Id;
+			insert new List<Contact>{ maria, wei };
+			HouseholdSelector.accountsWithNativeDependentsOverride = new Set<Id>();
+
+			Test.startTest();
+			HouseholdService.moveContact(maria.Id, lee.Id);
+			Test.stopTest();
+
+			Assert.areEqual(
+				2,
+				[SELECT Member_Count__c FROM Account WHERE Id = :lee.Id].Member_Count__c,
+				'Maria moved into the Lee household'
+			);
+			Assert.areEqual(
+				0,
+				[SELECT Member_Count__c FROM Account WHERE Id = :garcia.Id].Member_Count__c,
+				'The household she left is empty, and still there'
+			);
+			Assert.areEqual(
+				1,
+				[SELECT COUNT() FROM Contact WHERE Id = :maria.Id],
+				'Maria was not deleted with the household that is still her account'
+			);
+		}
+	}
+
+	/** With too little room left in the save to check, an empty household is kept and reported. */
+	@IsTest
+	static void anEmptyHouseholdThatCannotBeCheckedIsKept() {
+		System.runAs(TestUsers.admin()) {
+			HouseholdTestDataFactory.settings(HouseholdTestDataFactory.MODE_CONTACT);
+			Contact maria = HouseholdTestDataFactory.newContact('Ms.', 'Maria', 'Garcia');
+			Contact wei = HouseholdTestDataFactory.newContact('Mr.', 'Wei', 'Lee');
+			insert new List<Contact>{ maria, wei };
+			Id fromHousehold = [SELECT AccountId FROM Contact WHERE Id = :maria.Id].AccountId;
+			Id toHousehold = [SELECT AccountId FROM Contact WHERE Id = :wei.Id].AccountId;
+			HouseholdSelector.accountsWithNativeDependentsOverride = new Set<Id>();
+			// More relationships than any save has subqueries for.
+			List<String> tooMany = new List<String>();
+			for (Integer i = 0; i < Limits.getLimitAggregateQueries(); i++) {
+				tooMany.add('Contacts');
+			}
+			EmptyHouseholdTidyBatch.relationshipsOverride = tooMany;
+
+			Test.startTest();
+			HouseholdService.moveContact(maria.Id, toHousehold);
+			Test.stopTest();
+
+			Assert.areEqual(1, [SELECT COUNT() FROM Account WHERE Id = :fromHousehold], 'Not checked, so kept');
+			// Message__c is a long text area, which SOQL cannot filter: match it here.
+			Integer reported = 0;
+			for (Error_Log__c entry : [
+				SELECT Message__c
+				FROM Error_Log__c
+				WHERE Severity__c = :ErrorLogger.SEVERITY_INFO
+			]) {
+				if (entry.Message__c != null && entry.Message__c.contains(String.valueOf(fromHousehold))) {
+					reported++;
+				}
+			}
+			Assert.areEqual(1, reported, 'The household left unchecked is reported');
+		}
+	}
+
+	/** A bypass the caller already holds is still held after a move stands the handlers down. */
+	@IsTest
+	static void aMoveLeavesABypassItDidNotSetInPlace() {
+		System.runAs(TestUsers.admin()) {
+			HouseholdTestDataFactory.settings(HouseholdTestDataFactory.MODE_CONTACT);
+			TestDataFactory.putSetting('Delete_Empty_Households__c', false);
+			Contact maria = HouseholdTestDataFactory.newContact('Ms.', 'Maria', 'Garcia');
+			Contact wei = HouseholdTestDataFactory.newContact('Mr.', 'Wei', 'Lee');
+			insert new List<Contact>{ maria, wei };
+			Id toHousehold = [SELECT AccountId FROM Contact WHERE Id = :wei.Id].AccountId;
+			AutomationControl.bypass('ContactTriggerHandler');
+			AutomationControl.bypass('HouseholdMemberTriggerHandler');
+
+			Test.startTest();
+			HouseholdService.moveMembersWithoutUpkeep(new Set<Id>{ maria.Id }, toHousehold, null, false);
+			HouseholdService.removeMembershipsWithoutUpkeep(new Set<Id>{ wei.Id });
+			Test.stopTest();
+
+			Assert.areEqual(toHousehold, [SELECT AccountId FROM Contact WHERE Id = :maria.Id].AccountId, 'Maria moved');
+			Assert.isTrue(
+				AutomationControl.isBypassed('ContactTriggerHandler'),
+				'The person handler bypass the caller set is still in place'
+			);
+			Assert.isTrue(
+				AutomationControl.isBypassed('HouseholdMemberTriggerHandler'),
+				'The membership handler bypass the caller set is still in place'
+			);
+			AutomationControl.clearBypass('ContactTriggerHandler');
+			AutomationControl.clearBypass('HouseholdMemberTriggerHandler');
+		}
+	}
+
 	// ------------------------------------- Contacts to Multiple Accounts
 
 	/**

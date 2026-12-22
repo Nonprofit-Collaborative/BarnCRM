@@ -130,7 +130,9 @@ public with sharing class CommitmentService {
 	/**
 	 * The schedule a commitment implies, as unsaved installments in sequence order.
 	 * Nothing is queried and nothing is saved, so the same method serves the preview on
-	 * screen and the generation behind it.
+	 * screen and the generation behind it. A recurring gift running long enough to pass
+	 * MAX_SCHEDULE_LENGTH installments gets the last that many, numbered where they fall in the
+	 * whole schedule.
 	 */
 	public static List<Scheduled_Payment__c> buildSchedule(Commitment__c commitment) {
 		List<Scheduled_Payment__c> plan = new List<Scheduled_Payment__c>();
@@ -144,7 +146,7 @@ public with sharing class CommitmentService {
 		if (count <= 0) {
 			return plan;
 		}
-		for (Integer index = 0; index < count; index++) {
+		for (Integer index = firstScheduledIndex(count); index < count; index++) {
 			Date dueDate = dueDateFor(commitment, index);
 			if (commitment.End_Date__c != null && dueDate > commitment.End_Date__c) {
 				break;
@@ -210,20 +212,52 @@ public with sharing class CommitmentService {
 			}
 			return 0;
 		}
-		// Recurring: as many installments as fit between the start date and the horizon.
+		// Recurring: as many installments as fit between the start date and the horizon, however
+		// long ago the gift started. buildSchedule builds only the last MAX_SCHEDULE_LENGTH of
+		// them, so a gift running for decades keeps its next year planned.
+		if (commitment.Start_Date__c == null) {
+			return 0;
+		}
 		Date horizon = Date.today().addMonths(horizonMonths());
 		if (commitment.End_Date__c != null && commitment.End_Date__c < horizon) {
 			horizon = commitment.End_Date__c;
 		}
-		Integer count = 0;
-		while (count < MAX_SCHEDULE_LENGTH) {
-			Date dueDate = dueDateFor(commitment, count);
-			if (dueDate > horizon) {
-				break;
-			}
+		Integer count = countBelowHorizon(commitment, horizon);
+		while (dueDateFor(commitment, count) <= horizon) {
 			count++;
 		}
 		return count;
+	}
+
+	/**
+	 * A count of installments certain to fall on or before the horizon, a little under the real
+	 * one, so `plannedCount` walks only the last few dates rather than every one since the start.
+	 */
+	private static Integer countBelowHorizon(Commitment__c commitment, Date horizon) {
+		Date start = commitment.Start_Date__c;
+		if (horizon < start) {
+			return 0;
+		}
+		String frequency = commitment.Frequency__c;
+		Integer estimate;
+		if ('Weekly'.equals(frequency)) {
+			estimate = start.daysBetween(horizon) / 7;
+		} else if ('Every two weeks'.equals(frequency)) {
+			estimate = start.daysBetween(horizon) / 14;
+		} else {
+			estimate = start.monthsBetween(horizon) / monthStepOf(frequency);
+		}
+		// Two under the estimate covers the month a Day of Month can add.
+		return Math.max(0, estimate - 2);
+	}
+
+	/**
+	 * The position the schedule starts from: the first, or for a schedule longer than
+	 * MAX_SCHEDULE_LENGTH the one that keeps the last that many. Earlier positions are history the
+	 * schedule no longer builds or rewrites.
+	 */
+	private static Integer firstScheduledIndex(Integer count) {
+		return Math.max(0, count - MAX_SCHEDULE_LENGTH);
 	}
 
 	/**
@@ -241,18 +275,24 @@ public with sharing class CommitmentService {
 		if ('Every two weeks'.equals(frequency)) {
 			return start.addDays(14 * index);
 		}
-		Integer monthStep = 1;
-		if ('Quarterly'.equals(frequency)) {
-			monthStep = 3;
-		} else if ('Twice a year'.equals(frequency)) {
-			monthStep = 6;
-		} else if ('Yearly'.equals(frequency)) {
-			monthStep = 12;
-		}
 		// A Day of Month earlier than the start puts the first one on the first such day after the
 		// start, a month on; every later one is counted from that first.
 		Integer lead = monthlyDate(start, 0, commitment.Day_of_Month__c) < start ? 1 : 0;
-		return monthlyDate(start, lead + monthStep * index, commitment.Day_of_Month__c);
+		return monthlyDate(start, lead + monthStepOf(frequency) * index, commitment.Day_of_Month__c);
+	}
+
+	/** The months between two installments of a month based frequency. */
+	private static Integer monthStepOf(String frequency) {
+		if ('Quarterly'.equals(frequency)) {
+			return 3;
+		}
+		if ('Twice a year'.equals(frequency)) {
+			return 6;
+		}
+		if ('Yearly'.equals(frequency)) {
+			return 12;
+		}
+		return 1;
 	}
 
 	/**
@@ -336,9 +376,13 @@ public with sharing class CommitmentService {
 					);
 				}
 			}
-			// Anything left over sits beyond the schedule the commitment now implies.
+			// Anything left over sits beyond the schedule the commitment now implies, except the
+			// history before a long recurring schedule's first built position, which stays.
+			Integer firstSequence = plan.isEmpty() ? 1 : sequenceOf(plan[0]);
 			for (Scheduled_Payment__c leftOver : existingBySequence.values()) {
-				if (rewriteUnpaid && isUnpaid(leftOver)) {
+				Integer leftOverSequence = sequenceOf(leftOver);
+				Boolean history = leftOverSequence != null && leftOverSequence < firstSequence;
+				if (rewriteUnpaid && isUnpaid(leftOver) && !history) {
 					toDelete.add(leftOver);
 				}
 			}

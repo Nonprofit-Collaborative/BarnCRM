@@ -1,4 +1,5 @@
 import { LightningElement } from 'lwc';
+import { messageFrom } from 'c/findCsv';
 import importFile from '@salesforce/apex/ConnectorRecipesController.importFile';
 import { fileProblem } from 'c/connectorFileRules';
 import { kindKey } from 'c/connectorRules';
@@ -138,8 +139,7 @@ export default class ConnectorTemplates extends LightningElement {
     try {
       this.imported = await importFile({ fileText: source });
     } catch (failure) {
-      this.error =
-        (failure && failure.body && failure.body.message) || text('Connector_Error_Unexpected');
+      this.error = messageFrom(failure, text('Connector_Error_Unexpected'));
     } finally {
       this.working = false;
     }

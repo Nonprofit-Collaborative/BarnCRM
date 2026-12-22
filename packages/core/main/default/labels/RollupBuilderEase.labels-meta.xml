@@ -337,6 +337,14 @@
         <value>Explain These Totals</value>
     </labels>
     <labels>
+        <fullName>Rollups_RollupEase_ExplainCalculateNow</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Explain These Totals: admin button, recalculates without saving.</shortDescription>
+        <value>Recalculate Without Saving</value>
+    </labels>
+    <labels>
         <fullName>Rollups_RollupEase_TplButton</fullName>
         <categories>Rollups</categories>
         <language>en_US</language>

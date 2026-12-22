@@ -1,5 +1,6 @@
-# @AuraEnabled methods that do something risky (system mode, email, callout, bulk delete,
-# settings change, or a system-mode write, bulk delete, email or callout reached through the
+# Entry points (@AuraEnabled, @InvocableMethod, @RestResource and global methods) that do
+# something risky (system mode, email, callout, bulk delete, settings change, metadata deploy,
+# or a system-mode write, bulk delete, email, callout or metadata deploy reached through the
 # classes they call) and call no custom-permission guard. One
 # `Class.method | reason` per line; the reason is mandatory. Checked by
 # scripts/ci/check-auraenabled-guards.py: an entry fails once the method is guarded or gone.
@@ -33,3 +34,12 @@ SessionScheduleController.removeFutureSessions | the sessions are deleted in use
 ShiftScheduleController.createNow | after a user-mode read of the schedule and Volunteer_Shift__c create and Shift_Schedule__c update access: shifts inserted as user; system mode only for the schedule's bookkeeping (Created_Through__c, Shifts_Kept__c, Rebuild_Pending__c), a Rebuild Pending schedule's own unbooked future shifts (no sign-up or hours), and standing sign-ups copied onto the new shifts, all as the nightly run does
 StewardshipStartController.startPlan | Stewardship_Plan__c create access is checked and the donor must be visible in user mode before StewardshipWriter inserts the plan and its template's tasks in system mode (tasks go to the donor's owner)
 WhatsNewController.dismiss | the caller's own row only: WhatsNewSeenWriter upserts Value__c, the shipped version, on the BarnCRM_State__c row keyed by the caller's user Id; no other user's row is read or written
+ConnectorWebhookRest.receive | public webhook on a Site guest user, which holds no permission to check: the gate is the recipe token (found by its hash, 404 otherwise), the module switch, the size and hourly caps; it only stores one Received run in system mode (ConnectorRunStore), which the recipe's own identity runs later
+PaymentWebhookRest.receive | public webhook on a Site guest user, which holds no permission to check: the gate is the random path token, the processor being connected, the event shape and the hourly cap; it only stores one Received Payment Event in system mode, and the processing job re-fetches or verifies the event before acting
+FormPublicRest.submit | the public form intake for a signed-in integration user, the same intake as the Site page: the form's signed ticket and trap are checked, the submission and a saved draft are stored in system mode as Received for staff review, and the only delete is the one draft its resume token names (forget)
+PortalApi.doGet | the portal API for the off-platform client's integration user, which holds no BarnCRM permission: PortalAuth is the security boundary (hashed one-time code, second factor, session token on every route but sign-in); its system-mode writes are that person's own session and access rows, and the email is the one-time sign-in code
+PortalApi.doPost | as PortalApi.doGet: every route but the three sign-in ones needs a valid portal session, and the writes are the person's own session and access rows
+CreatePersonAction.create | invocable for flows and agents: the contact is inserted and joined with the running user's own access; the only delete is HouseholdService.removeRelationsLeftBehind, a user-mode delete (AccessLevel.USER_MODE) of the moved contacts' indirect household relations, as HouseholdOfPersonController.addNewPerson
+RollupApi.recalculate | global developer API: it only queues Rollup_Queue__c bookkeeping rows in system mode (RollupQueue.insertEntries) for totals the processor recalculates, as any save through a packaged trigger does; no record the caller cannot see is shown or changed by the caller
+RollupInstantTrigger.run | global, called by a generated trigger on a save the platform already allowed: its system-mode writes are BarnCRM bookkeeping (Field History rows from FieldHistoryService.capture, rollup queue rows), as every packaged trigger writes
+RollupRecalcRecordAction.recalculate | global Flow action, as RollupApi.recalculate: it only queues Rollup_Queue__c bookkeeping rows in system mode for the processor to recalculate

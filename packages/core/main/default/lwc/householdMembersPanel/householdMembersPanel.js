@@ -1,4 +1,5 @@
 import { LightningElement, api, wire, track } from 'lwc';
+import { messageFrom } from 'c/findCsv';
 import { NavigationMixin } from 'lightning/navigation';
 import { EnclosingTabId } from 'lightning/platformWorkspaceApi';
 import HouseholdAddMemberModal from 'c/householdAddMemberModal';
@@ -402,9 +403,6 @@ export default class HouseholdMembersPanel extends NavigationMixin(LightningElem
     if (!error) {
       return undefined;
     }
-    if (error.body && error.body.message) {
-      return error.body.message;
-    }
-    return error.message;
+    return messageFrom(error, error.message);
   }
 }

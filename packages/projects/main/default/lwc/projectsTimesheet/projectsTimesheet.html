@@ -38,7 +38,7 @@
                     <th scope="row">{row.label}</th>
                     <template for:each={row.cells} for:item="cell">
                       <td key={cell.id}>
-                        <lightning-input type="number" variant="label-hidden" label={row.label} step="0.25" min="0" max="24" value={cell.shown} disabled={cell.locked} title={cell.title} data-cell={cell.id} data-id="cell" onchange={handleCell}></lightning-input>
+                        <lightning-input type="number" variant="label-hidden" label={cell.cellLabel} step="0.25" min="0" max="24" value={cell.shown} disabled={cell.locked} title={cell.title} data-cell={cell.id} data-id="cell" onchange={handleCell}></lightning-input>
                       </td>
                     </template>
                     <td class="slds-text-align_right" data-id="row-total">{row.total}</td>

@@ -19,12 +19,12 @@ module, your admin gives **Fundraising Read Only** separately, if you should see
 | Addresses, relationships, affiliations | Read them on the cards and their tabs | Add, set as primary, make primary, remove (the cards do not show these buttons) |
 | Household members | See the **Members** card and the **Household Members** tab | Add, move or make primary (the card does not show these buttons) |
 | Household merge and split | Open **Merge or Split** and read it | Merge or split |
-| Home tab | **What's New in BarnCRM**, the welcome and **Quick Links** | Use **New Person** or **New Household** (they are hidden) |
+| BarnCRM Home tab | **What's New in BarnCRM**, the welcome and **Quick Links** | Use **New Person** or **New Household** (they are hidden) |
 | BarnCRM Settings | Read every setting and its **Learn More** link | Change anything |
 | Error Log | Read entries (open it from the navigation menu if it is not shown) | Change entries |
 | Record Finder, Data Manager, Org Optimizer | Nothing, unless your admin also gives the **BarnCRM Record Finder and Export** add-on | Run Bulk Editor or bulk delete |
 
-Tabs you see in the **BarnCRM Console** app: **Home**, **Households** and **Organizations**, plus
+Tabs you see in the **BarnCRM Console** app: **BarnCRM Home**, **Households** and **Organizations**, plus
 **Contacts** if your Salesforce profile shows it. **BarnCRM Console** adds **Addresses**,
 **Relationships**, **Affiliations** and **Household Members**. **BarnCRM Settings** and
 **Error Log** are in BarnCRM Admin Console, which you do not see; open them by typing their name in

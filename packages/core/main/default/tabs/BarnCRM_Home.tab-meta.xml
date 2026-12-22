@@ -4,6 +4,6 @@
     The BarnCRM home page: what to do next, and whether anything went wrong.
   </description>
   <flexiPage>BarnCRM_Home</flexiPage>
-  <label>Home</label>
+  <label>BarnCRM Home</label>
   <motif>Custom1: Heart</motif>
 </CustomTab>

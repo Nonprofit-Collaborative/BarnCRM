@@ -13,6 +13,7 @@ import PRIVACY_SHARED from '@salesforce/label/c.Programs_Settings_PrivacyShared'
 import PRIVACY_PRIVATE from '@salesforce/label/c.Programs_Settings_PrivacyPrivate';
 import PRIVACY_DEFAULT from '@salesforce/label/c.Programs_Settings_PrivacyDefault';
 import LOADING from '@salesforce/label/c.Core_AccessExplorer_Loading';
+import NEW_TAB from '@salesforce/label/c.Core_Kit_NewTab';
 
 import { PRIVATE, picklistRows, privacyOptions, storedPrivacy } from './settingsRows';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
@@ -97,7 +98,11 @@ export default class ProgramsSettings extends LightningElement {
   }
 
   get picklists() {
-    return picklistRows(this.settings, { defaultValue: DEFAULT_VALUE, changeFor: CHANGE_FOR });
+    return picklistRows(this.settings, {
+      defaultValue: DEFAULT_VALUE,
+      changeFor: CHANGE_FOR,
+      newTab: NEW_TAB
+    });
   }
 
   /** One unsaved change while the chosen preset differs from the stored one; the save bar shows. */

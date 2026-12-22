@@ -1,4 +1,5 @@
 import { LightningElement, api } from 'lwc';
+import { messageFrom } from 'c/findCsv';
 import { NavigationMixin } from 'lightning/navigation';
 import { CloseActionScreenEvent } from 'lightning/actions';
 import { RefreshEvent } from 'lightning/refresh';
@@ -183,6 +184,6 @@ export default class PersonErasure extends NavigationMixin(LightningElement) {
   }
 
   messageOf(failure) {
-    return (failure && failure.body && failure.body.message) || String(failure);
+    return messageFrom(failure, String(failure));
   }
 }

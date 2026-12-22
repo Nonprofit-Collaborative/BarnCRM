@@ -94,7 +94,8 @@ export default class GrantRenewals extends NavigationMixin(LightningElement) {
       this.dispatchEvent(
         new ShowToastEvent({
           title: messageFrom(error, helpText('Funders', 'Funders_Shared_NotSaved')),
-          variant: 'error'
+          variant: 'error',
+          mode: 'sticky'
         })
       );
     } finally {

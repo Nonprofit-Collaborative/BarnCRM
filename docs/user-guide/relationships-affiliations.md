@@ -97,7 +97,8 @@ An affiliation never moves a person between households.
   one." It exists, but you cannot see it. Ask your admin.
 - Problem: "A relationship needs two different people." You picked the same person.
 - Problem: "BarnCRM could not update the other side of this relationship, so nothing was
-  saved. The Error Log has the details." Tell your admin.
+  saved. If it happens again, ask your BarnCRM admin to check the Error Log." Try once more,
+  then tell your admin.
 - Problem: "... already has an affiliation with ... as ... covering those dates. Open ... to
   change it." Same person, organization and role with overlapping dates. End the first one
   (fill in its **End Date**) before you add the second, or give them dates that do not

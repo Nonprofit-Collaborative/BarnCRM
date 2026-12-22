@@ -200,6 +200,24 @@ public with sharing class ModuleDetectionService {
 	}
 
 	/**
+	 * The published version Id for each package folder: the first valid one among the catalog
+	 * rows that share the folder, so setting it on any one row of a package is enough. A folder
+	 * with no valid Id is left out.
+	 */
+	private static Map<String, String> versionIdsByFolder(List<BarnCRM_Module__mdt> rows) {
+		Map<String, String> byFolder = new Map<String, String>();
+		for (BarnCRM_Module__mdt row : rows) {
+			if (String.isBlank(row.Package_Folder__c) || byFolder.containsKey(row.Package_Folder__c)) {
+				continue;
+			}
+			if (installUrl(row.Install_Version_Id__c) != null) {
+				byFolder.put(row.Package_Folder__c, row.Install_Version_Id__c);
+			}
+		}
+		return byFolder;
+	}
+
+	/**
 	 * The BarnCRM packages this org is offered, each saying whether it is here: Core, then
 	 * every module the catalog says the Standard Edition offers, the Nonprofit Edition's too
 	 * while Show Nonprofit Modules is ticked, and any module that is already installed whatever
@@ -209,7 +227,7 @@ public with sharing class ModuleDetectionService {
 		Set<String> announced = announcedModules();
 		String edition = offeredEdition();
 		List<ModuleInfo> offered = new List<ModuleInfo>{
-			module(new BarnCRM_Module__mdt(DeveloperName = MODULE_CORE, Package_Folder__c = 'core'), true, null)
+			module(new BarnCRM_Module__mdt(DeveloperName = MODULE_CORE, Package_Folder__c = 'core'), true, null, null)
 		};
 		List<BarnCRM_Module__mdt> rows = new List<BarnCRM_Module__mdt>();
 		for (BarnCRM_Module__mdt row : catalog()) {
@@ -231,10 +249,11 @@ public with sharing class ModuleDetectionService {
 		}
 		Map<String, String> appIds = appIds(hereRows);
 		Map<String, String> tabLabels = tabLabels(hereRows);
+		Map<String, String> versionIds = versionIdsByFolder(rows);
 		for (BarnCRM_Module__mdt row : rows) {
 			Boolean present = presentByName.get(row.DeveloperName);
 			if (present || offeredIn(row, edition)) {
-				ModuleInfo info = module(row, present, appIds);
+				ModuleInfo info = module(row, present, appIds, versionIds);
 				info.installFirst = present ? null : missing(row, presentByName, labelByName);
 				info.staffTabs = present ? labelsOf(row.Staff_Tabs__c, tabLabels) : null;
 				info.adminTabs = present ? labelsOf(row.Admin_Tabs__c, tabLabels) : null;
@@ -413,7 +432,12 @@ public with sharing class ModuleDetectionService {
 		return names;
 	}
 
-	private static ModuleInfo module(BarnCRM_Module__mdt row, Boolean present, Map<String, String> appIds) {
+	private static ModuleInfo module(
+		BarnCRM_Module__mdt row,
+		Boolean present,
+		Map<String, String> appIds,
+		Map<String, String> versionIds
+	) {
 		ModuleInfo info = new ModuleInfo();
 		info.name = row.DeveloperName;
 		info.label = labelOf(row);
@@ -423,7 +447,10 @@ public with sharing class ModuleDetectionService {
 		info.logo = String.isBlank(row.Logo__c) ? null : row.Logo__c.trim();
 		info.iconTab = String.isBlank(row.Icon_Tab__c) ? null : row.Icon_Tab__c.trim();
 		info.docsUrl = DOCS_BASE + row.Package_Folder__c + '/README.md';
-		info.installUrl = present ? null : installUrl(row.Install_Version_Id__c);
+		String versionId = versionIds != null && versionIds.containsKey(row.Package_Folder__c)
+			? versionIds.get(row.Package_Folder__c)
+			: row.Install_Version_Id__c;
+		info.installUrl = present ? null : installUrl(versionId);
 		info.appUrl = present && String.isNotBlank(row.App_Name__c) ? appUrl(row.App_Name__c.trim(), appIds) : null;
 		return info;
 	}

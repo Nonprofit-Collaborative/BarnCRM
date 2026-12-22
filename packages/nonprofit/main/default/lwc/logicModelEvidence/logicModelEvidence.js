@@ -4,6 +4,9 @@ import remove from '@salesforce/apex/LogicModelBuilderController.remove';
 import { LABELS, messageFrom } from 'c/logicModelText';
 import BarnConfirmModal from 'c/barnConfirmModal';
 
+/** The suite status word each evidence strength is drawn with; an unknown strength is neutral. */
+const STRENGTH_STATUS = { Strong: 'success', Moderate: 'info', Weak: 'neutral' };
+
 /**
  * One arrow's evidence log: what supports its assumption, each with its source, link,
  * date and strength, newest first, as the model holds it. Staff add, change and remove
@@ -40,7 +43,8 @@ export default class LogicModelEvidence extends LightningElement {
     const link = this.link;
     return ((link && link.evidence) || []).map((item) => ({
       ...item,
-      strengthLabel: (this.strengths.find((option) => option.value === item.strength) || {}).label
+      strengthLabel: (this.strengths.find((option) => option.value === item.strength) || {}).label,
+      strengthStatus: STRENGTH_STATUS[item.strength] || 'neutral'
     }));
   }
 

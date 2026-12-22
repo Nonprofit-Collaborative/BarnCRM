@@ -1,4 +1,5 @@
 import { LightningElement, api } from 'lwc';
+import { messageFrom } from 'c/findCsv';
 import getStatus from '@salesforce/apex/CampaignSyncController.getStatus';
 import syncAll from '@salesforce/apex/CampaignSyncController.syncAll';
 import title from '@salesforce/label/c.Mirror_CampaignSync_Title';
@@ -168,9 +169,6 @@ export default class CampaignSync extends LightningElement {
   }
 
   messageOf(failure) {
-    return (
-      (failure && failure.body && failure.body.message) ||
-      helpText('Giving', 'Mirror_CampaignSync_ErrorFailed')
-    );
+    return messageFrom(failure, helpText('Giving', 'Mirror_CampaignSync_ErrorFailed'));
   }
 }

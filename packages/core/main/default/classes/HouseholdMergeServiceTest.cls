@@ -1092,6 +1092,42 @@ private class HouseholdMergeServiceTest {
 		}
 	}
 
+	/**
+	 * A split naming one member and one person from another household moves nobody: the
+	 * other person is never pulled out of the household they are really in.
+	 */
+	@IsTest
+	static void splittingAMemberWithSomebodyFromElsewhereMovesNobody() {
+		System.runAs(TestUsers.admin()) {
+			HouseholdTestDataFactory.settings(HouseholdTestDataFactory.MODE_CONTACT);
+			Contact maria = HouseholdTestDataFactory.newContact('Ms.', 'Maria', 'Garcia');
+			Contact wei = HouseholdTestDataFactory.newContact('Mr.', 'Wei', 'Lee');
+			insert new List<Contact>{ maria, wei };
+			Id garcia = householdOf(maria.Id);
+			Id lee = householdOf(wei.Id);
+			Contact ana = HouseholdTestDataFactory.newContact('Ms.', 'Ana', 'Garcia');
+			ana.AccountId = garcia;
+			insert ana;
+
+			String message;
+			Test.startTest();
+			try {
+				HouseholdMergeService.split(garcia, new Set<Id>{ ana.Id, wei.Id }, null);
+			} catch (HouseholdException e) {
+				message = e.getMessage();
+			}
+			Test.stopTest();
+
+			Assert.areEqual(
+				BarnHelp.text('Core', 'Core_HouseholdMerge_ErrorSplitNotMembers'),
+				message,
+				'The refusal says the people are not all in this household'
+			);
+			Assert.areEqual(lee, householdOf(wei.Id), 'Wei stays in his own household');
+			Assert.areEqual(garcia, householdOf(ana.Id), 'Ana stays where she was');
+		}
+	}
+
 	@IsTest
 	static void splittingNobodyIsRefused() {
 		System.runAs(TestUsers.admin()) {

@@ -206,7 +206,7 @@
                   <lightning-combobox
                     data-id={row.id}
                     data-action="seat"
-                    label={labels.table}
+                    label={row.tableLabel}
                     variant="label-hidden"
                     options={tableOptions}
                     value={row.tableValue}
@@ -218,7 +218,7 @@
                   <lightning-input
                     data-id={row.id}
                     data-field="dietary"
-                    label={labels.dietary}
+                    label={row.dietaryLabel}
                     variant="label-hidden"
                     value={row.dietary}
                     maxlength="255"
@@ -230,7 +230,7 @@
                   <lightning-input
                     data-id={row.id}
                     data-field="access"
-                    label={labels.access}
+                    label={row.accessLabel}
                     variant="label-hidden"
                     value={row.access}
                     maxlength="255"

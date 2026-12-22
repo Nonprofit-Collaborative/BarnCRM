@@ -1,4 +1,5 @@
 import { LightningElement, api } from 'lwc';
+import { messageFrom } from 'c/findCsv';
 import getRuns from '@salesforce/apex/ConnectorRecipesController.getRuns';
 import getRun from '@salesforce/apex/ConnectorRecipesController.getRun';
 import retryRun from '@salesforce/apex/ConnectorRecipesController.retryRun';
@@ -168,6 +169,6 @@ export default class ConnectorRuns extends LightningElement {
   }
 
   messageOf(failure) {
-    return (failure && failure.body && failure.body.message) || text('Connector_Error_Unexpected');
+    return messageFrom(failure, text('Connector_Error_Unexpected'));
   }
 }

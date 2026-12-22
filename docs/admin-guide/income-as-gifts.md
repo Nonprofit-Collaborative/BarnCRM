@@ -41,7 +41,7 @@ It is on by default, one setting for each source. To keep a source out of giving
 
 Turning a setting off writes no new gifts for that source. Gifts already written stay and still
 follow their payments. Each setting applies only when its module is installed; turning
-Fundraising off in the Module Manager stops all three.
+Fundraising off in BarnCRM Settings, Modules stops all three.
 
 ## A Five-Minute Walkthrough
 

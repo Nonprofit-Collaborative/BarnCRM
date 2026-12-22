@@ -298,6 +298,50 @@ private class CommitmentServiceTest {
 		}
 	}
 
+	/**
+	 * A weekly gift that started eleven years ago has passed the schedule's length. It still has
+	 * the coming year planned, because the schedule keeps its last positions, not its first.
+	 */
+	@IsTest
+	static void aLongRunningRecurringGiftKeepsItsComingYearPlanned() {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			Commitment__c weekly = new Commitment__c(
+				Type__c = 'Recurring',
+				Status__c = 'Active',
+				Amount__c = 10,
+				Frequency__c = 'Weekly',
+				Start_Date__c = Date.today().addYears(-11)
+			);
+
+			Test.startTest();
+			Integer planned = CommitmentService.plannedCount(weekly);
+			List<Scheduled_Payment__c> plan = CommitmentService.buildSchedule(weekly);
+			Test.stopTest();
+
+			Assert.isTrue(planned > 520, 'Every week since the start counts: ' + planned);
+			Assert.areEqual(520, plan.size(), 'The schedule builds its last 520 positions.');
+			Assert.areEqual(
+				planned,
+				plan[plan.size() - 1].Sequence__c.intValue(),
+				'The last position is the whole count.'
+			);
+			Assert.areEqual(
+				planned - 519,
+				plan[0].Sequence__c.intValue(),
+				'Positions keep their place in the whole schedule.'
+			);
+			Assert.isTrue(
+				plan[plan.size() - 1].Due_Date__c > Date.today().addMonths(6),
+				'Installments are planned ahead of today: ' + plan[plan.size() - 1].Due_Date__c
+			);
+			Assert.areEqual(
+				weekly.Start_Date__c.addDays(7 * (planned - 1)),
+				plan[plan.size() - 1].Due_Date__c,
+				'The last date is on the weekly rhythm from the start.'
+			);
+		}
+	}
+
 	@IsTest
 	static void generatesForTwoHundredCommitmentsInOneInsert() {
 		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {

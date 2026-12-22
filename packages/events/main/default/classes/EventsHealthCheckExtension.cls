@@ -56,6 +56,15 @@ public with sharing class EventsHealthCheckExtension implements HealthCheckExten
 	}
 
 	private static void addFindings(List<HealthCheckService.Finding> found) {
+		// Read in user mode: an administrator who does not hold the Events sets yet (Finish
+		// Setup not run) cannot read these fields, so there is nothing to check for them.
+		if (
+			!Schema.SObjectType.Event__c.fields.Public_Page__c.isAccessible() ||
+			!Schema.SObjectType.Event__c.fields.Status__c.isAccessible() ||
+			!Schema.SObjectType.Event__c.fields.Registration_Form_Key__c.isAccessible()
+		) {
+			return;
+		}
 		Integer published = 0;
 		Integer withoutForm = 0;
 		for (Event__c event : [

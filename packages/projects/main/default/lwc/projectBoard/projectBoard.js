@@ -189,6 +189,7 @@ export default class ProjectBoard extends NavigationMixin(LightningElement) {
           ...task,
           href: `/lightning/r/${task.id}/view`,
           owner: task.assignedToName,
+          statusLabel: helpText('Projects', 'Projects_Board_StatusFor', task.name),
           late: isOpen(task) && task.dueDate && task.dueDate < localIsoDate(),
           options: STATUSES.map((value) => ({ label: value, value }))
         }))

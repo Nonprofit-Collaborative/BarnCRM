@@ -1,4 +1,5 @@
 import { LightningElement, api } from 'lwc';
+import { messageFrom } from 'c/findCsv';
 import LOCALE from '@salesforce/i18n/locale';
 import CURRENCY from '@salesforce/i18n/currency';
 import TIME_ZONE from '@salesforce/i18n/timeZone';
@@ -406,9 +407,6 @@ export default class MirrorPage extends LightningElement {
   }
 
   messageOf(failure) {
-    return (
-      (failure && failure.body && failure.body.message) ||
-      helpText('Giving', 'Mirror_OpportunityMirror_ErrorFailed')
-    );
+    return messageFrom(failure, helpText('Giving', 'Mirror_OpportunityMirror_ErrorFailed'));
   }
 }

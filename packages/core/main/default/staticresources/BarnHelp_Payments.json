@@ -9,6 +9,7 @@
     "Payments_Detail_Refunded": "Refunded at the processor.",
     "Payments_Detail_Reversed": "The payment was reversed at PayPal, for example by a chargeback.",
     "Payments_Error_BadAmount": "Enter an amount greater than zero.",
+    "Payments_Error_ThreeDecimals": "Payments cannot charge in {0}, a currency with three decimal places. Choose another currency.",
     "Payments_Error_TurnedOff": "Online payments are turned off. An administrator can turn Payments back on in BarnCRM Settings.",
     "Payments_Error_BadCurrency": "Use a three letter currency code, like USD.",
     "Payments_Error_BadProcessor": "Choose Stripe or PayPal.",
