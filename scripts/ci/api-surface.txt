@@ -1312,6 +1312,8 @@ forms/PortalApi.cls | global static void doGet()
 forms/PortalApi.cls | global static void doPost()
 forms/PortalSessionCleanup.cls | public PortalSessionCleanup()
 forms/PortalSessionCleanup.cls | public class PortalSessionCleanup
+forms/PortalTemplateGuard.cls | public PortalTemplateGuard()
+forms/PortalTemplateGuard.cls | public class PortalTemplateGuard
 memberships/EssentialsMigrationKit.cls | public EssentialsMigrationKit()
 memberships/EssentialsMigrationKit.cls | public List<Map<String,Object>> rows(String,List<Map<String,Object>>)
 memberships/EssentialsMigrationKit.cls | public MigrationCheck verify(String)

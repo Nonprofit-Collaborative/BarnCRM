@@ -5,10 +5,12 @@
 @IsTest(testFor='ApexClass:PortalApi')
 private class PortalApiTest {
 	private static final String EMAIL = 'pat.zzapi@example.org';
+	private static final String CLIENT = 'Zzportalclient';
 
 	@TestSetup
 	static void createTestUser() {
 		TestUsers.adminWith('Portal_Builder_Admin');
+		TestUsers.minimumAccessUserWith(CLIENT, new List<String>{ 'Portal_Builder_Integration' });
 	}
 
 	private static Map<String, Object> call(String method, String route, Map<String, Object> body, String token) {
@@ -90,6 +92,63 @@ private class PortalApiTest {
 			Assert.areEqual(
 				'Prefers mornings',
 				[SELECT Description FROM Contact WHERE Id = :pat.Id].Description,
+				'The change is in Salesforce'
+			);
+		}
+	}
+
+	/** The guide's setup: the client's user holds Portal Builder Integration and no object access. */
+	@IsTest
+	static void theIntegrationUserServesAPortalWithoutObjectAccess() {
+		Contact pat;
+		System.runAs(TestUsers.adminWith('Portal_Builder_Admin')) {
+			PortalTestData.enable();
+			Portal__c portal = PortalTestData.portal('Invited', 'Off');
+			pat = PortalTestData.person('Zzapi', EMAIL);
+			PortalTestData.access(portal, pat);
+		}
+
+		Map<String, Object> me;
+		Map<String, Object> saved;
+		Test.startTest();
+		System.runAs(TestUsers.fromSetup(CLIENT)) {
+			Assert.isFalse(Schema.SObjectType.Contact.isAccessible(), 'The user cannot open contacts');
+			Map<String, Object> started = call(
+				'POST',
+				'login/start',
+				new Map<String, Object>{ 'portal' => PortalTestData.KEY, 'email' => EMAIL },
+				null
+			);
+			Map<String, Object> verified = call(
+				'POST',
+				'login/verify',
+				new Map<String, Object>{
+					'challenge' => started.get('challenge'),
+					'code' => PortalAuth.lastCodeForTest
+				},
+				null
+			);
+			String token = (String) verified.get('session');
+			me = call('GET', 'me', null, token);
+			saved = call(
+				'POST',
+				'page/save',
+				new Map<String, Object>{
+					'page' => 'profile',
+					'recordId' => pat.Id,
+					'values' => new Map<String, Object>{ 'Description' => 'Prefers mornings' }
+				},
+				token
+			);
+		}
+		Test.stopTest();
+
+		Assert.areEqual('Pat', me.get('firstName'), 'The person sees their portal: ' + me);
+		Assert.areEqual(pat.Id, saved.get('id'), 'and saves a field the template lets them edit: ' + saved);
+		System.runAs(TestUsers.adminWith('Portal_Builder_Admin')) {
+			Assert.areEqual(
+				'Prefers mornings',
+				[SELECT Description FROM Contact WHERE Id = :pat.Id WITH USER_MODE].Description,
 				'The change is in Salesforce'
 			);
 		}

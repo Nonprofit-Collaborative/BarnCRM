@@ -88,8 +88,11 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | 7 | Click **Remove**. | "Staff Tester no longer has the Read Only role." The name leaves the card. **Staff Tester** is still on the **Team Member** card. |
 | 8 | Click **Create a User in Setup**. | Setup, Users opens in a new tab. |
 | 9 | Back on **Access**, read the **Needs a Change in Setup** note. | It says "Core's extra permissions and every permission set a module lists here are given on this page; any other is assigned in Setup.", numbers three steps starting "Click the module's permission set.", and has **Open in Setup**. |
+| 10 | In an org that installed BarnCRM as packages: create a user on **Minimum Access - Salesforce** and give them **Team Member**. | Under the buttons, **Standard Access Still Needed** lists "Accounts: Read, Create, Edit", "Contacts: Read, Create, Edit" and "Contact fields (Read, Edit): Account Name", then five steps, **Open in Setup** and **Check Again**. With Volunteers installed, **Check Again** a minute later also lists the report permissions. |
+| 11 | Follow the steps, but leave out Edit on Contacts. Select **Check Again**. | Only "Contacts: Edit" is left. |
+| 12 | Add it and put the permission set in a permission set group; assign the group to the user in place of the set. Select **Check Again**. | "Nothing is missing", with the user's name. BarnCRM created and assigned no permission set of its own accord. |
 
-**Cleanup:** None.
+**Cleanup:** deactivate the user from step 10; delete the permission set and group.
 
 ## T-SET-05: Extra Permissions, and the Last Admin Is Protected
 

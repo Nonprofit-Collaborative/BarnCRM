@@ -49,6 +49,12 @@ public with sharing class AccessController {
 		/** The record type new organizations use, by the name an administrator sees. */
 		@AuraEnabled
 		public String organizationTypeLabel;
+		/** The person `getMissingStandardAccess` checked, by name. */
+		@AuraEnabled
+		public String userName;
+		/** The standard Salesforce access that person lacks, one line per kind; empty for none. */
+		@AuraEnabled
+		public List<String> missingStandardAccess;
 
 		/**
 		 * Starts a successful result that already knows who is looking at the page and
@@ -303,6 +309,39 @@ public with sharing class AccessController {
 			result.success = false;
 			result.errorCode = ERROR_FAILED;
 			result.message = e.getMessage();
+		}
+		return result;
+	}
+
+	/**
+	 * What standard Salesforce access one person still lacks for the BarnCRM access they hold.
+	 * Asked in a call of its own after access is given, so a failure here never hides that the
+	 * role was given, and again when the admin has fixed it in Setup. Changes nothing.
+	 *
+	 * @param userId the person, as an Id in text form
+	 * @return their name and one line per kind of missing access, or a structured error
+	 */
+	@AuraEnabled
+	public static AccessResult getMissingStandardAccess(String userId) {
+		AccessResult result = new AccessResult();
+		Id personId = toUserId(userId);
+		if (!result.canManage || personId == null) {
+			result.success = false;
+			result.errorCode = result.canManage ? ERROR_INVALID_INPUT : ERROR_NO_PERMISSION;
+			result.message = result.canManage
+				? BarnHelp.text('Core', 'Core_Access_ErrorInvalidInput')
+				: BarnHelp.text('Core', 'Core_Access_ErrorRolesNotVisible');
+			return result;
+		}
+		try {
+			StandardAccessCheck.Result found = StandardAccessCheck.forUser(personId);
+			result.userName = found.userName;
+			result.missingStandardAccess = found.missing;
+		} catch (Exception e) {
+			ErrorLogger.log(e, 'AccessController.getMissingStandardAccess');
+			result.success = false;
+			result.errorCode = ERROR_FAILED;
+			result.message = BarnHelp.text('Core', 'Core_Access_StandardUnreadable');
 		}
 		return result;
 	}

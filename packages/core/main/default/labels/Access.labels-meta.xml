@@ -121,6 +121,14 @@
         <value>Type a name or an email address</value>
     </labels>
     <labels>
+        <fullName>Core_Access_StandardNeededTitle</fullName>
+        <categories>Access</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Access check: heading of the list of missing standard access</shortDescription>
+        <value>Standard Access Still Needed</value>
+    </labels>
+    <labels>
         <fullName>Core_Access_ToastErrorTitle</fullName>
         <categories>Access</categories>
         <language>en_US</language>

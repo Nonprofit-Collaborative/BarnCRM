@@ -9,6 +9,10 @@ public with sharing class SavedQueryMarks {
 	/** The document key that makes a saved query a Backup Set. */
 	@NamespaceAccessible
 	public static final String BACKUP_KEY = 'backup';
+	/** The document key that holds a saved query's archive rule (`ArchiveRules.KEY`). */
+	private static final String ARCHIVE_KEY = 'archive';
+	/** Inside the `backup` value: how often the set runs by itself. */
+	private static final String SCHEDULE_KEY = 'schedule';
 
 	/** Whether a query document carries the `backup` key. */
 	@NamespaceAccessible
@@ -47,5 +51,30 @@ public with sharing class SavedQueryMarks {
 			: new Map<String, Object>();
 		result.put('version', 1);
 		return result;
+	}
+
+	/**
+	 * Whether writing `afterJson` over `beforeJson` (null for a new record) schedules a Backup Set
+	 * or changes anything about one that is scheduled: its query, its days or where it saves.
+	 * Taking the schedule off is no such change, and neither is an archive rule, which has its own
+	 * permission and shares the document.
+	 */
+	public static Boolean changesSchedule(String beforeJson, String afterJson) {
+		String after = scheduledPart(afterJson);
+		// equals, because Apex != ignores letter case, which a filter value may not.
+		return after != null && !after.equals(scheduledPart(beforeJson));
+	}
+
+	/** The document without its archive rule, or null when no schedule starts it. */
+	private static String scheduledPart(String queryJson) {
+		if (!isBackupSet(queryJson)) {
+			return null;
+		}
+		Map<String, Object> document = (Map<String, Object>) JSON.deserializeUntyped(queryJson);
+		if (backupOf(document).get(SCHEDULE_KEY) == null) {
+			return null;
+		}
+		document.remove(ARCHIVE_KEY);
+		return JSON.serialize(document);
 	}
 }

@@ -20,7 +20,7 @@
  * whatever sets it holds. And a packaged permission set keeps only access to BarnCRM's own
  * components: Salesforce drops its standard object, standard field and user permissions. So
  * every builder here also gives the user, from a permission set built in the test, the
- * standard access the source permission sets it holds declare (`TestStandardAccess`, kept
+ * standard access the source permission sets it holds declare (`StandardAccessNeeds`, kept
  * equal to the XML by scripts/ci/check-test-standard-access.py), and a test passes the same
  * way in a source org and in a customer org. A test that needs standard access no BarnCRM set
  * declares (tasks, opportunities, Customize Application) builds it with `grantAccess`. A test
@@ -593,7 +593,7 @@ public class TestUsers {
 	 * and an org's own System Administrator profile may hide some (a real org can grant only the
 	 * fields it uses), and a test that inserts or queries one then fails with "fields being
 	 * inaccessible" or "No such column". The standard fields BarnCRM's features need are the ones
-	 * its permission sets declare (`TestStandardAccess`); this is the test data's own access.
+	 * its permission sets declare (`StandardAccessNeeds`); this is the test data's own access.
 	 */
 	private static final List<String> STANDARD_FIELD_OBJECTS = new List<String>{ 'Contact', 'Account' };
 
@@ -818,7 +818,7 @@ public class TestUsers {
 
 	/**
 	 * Gives a user, from a permission set built in the test, the standard access the source
-	 * permission sets named here declare (`TestStandardAccess`): for a user built outside
+	 * permission sets named here declare (`StandardAccessNeeds`): for a user built outside
 	 * `TestUsers` and given those sets or a role that holds them, since a packaged set carries no
 	 * standard access. The builders here already do this for the sets they assign.
 	 *
@@ -859,7 +859,7 @@ public class TestUsers {
 	/**
 	 * Gives a user standard access no BarnCRM permission set declares, from a permission set
 	 * built in the test, for a test whose subject needs it (Edit Tasks for a feature that logs a
-	 * task, Customize Application for setup). Entries as in `TestStandardAccess`:
+	 * task, Customize Application for setup). Entries as in `StandardAccessNeeds`:
 	 * `object:Task:R`, `object:Contact:RCED`, `field:Contact.Department:RE`,
 	 * `user:EditTask`, and `field:Individual.*:RE` for every permissionable field of an object.
 	 * A user permission's dependencies are added as Salesforce names them.
@@ -967,11 +967,11 @@ public class TestUsers {
 		}
 	}
 
-	/** The `TestStandardAccess` entries of the sets named, in order, without repeats. */
+	/** The `StandardAccessNeeds` entries of the sets named, in order, without repeats. */
 	private static List<String> declaredEntries(List<String> permissionSetNames) {
 		List<String> entries = new List<String>();
 		for (String name : permissionSetNames) {
-			List<String> declared = TestStandardAccess.GRANTS.get(name);
+			List<String> declared = StandardAccessNeeds.GRANTS.get(name);
 			if (declared != null) {
 				entries.addAll(declared);
 			}
@@ -1001,7 +1001,7 @@ public class TestUsers {
 		insert as system new PermissionSetAssignment(AssigneeId = person.Id, PermissionSetId = setId);
 	}
 
-	/** Object permission letters, in the order `TestStandardAccess` writes them. */
+	/** Object permission letters, in the order `StandardAccessNeeds` writes them. */
 	private static final Map<String, String> OBJECT_FLAG_FIELDS = new Map<String, String>{
 		'R' => 'PermissionsRead',
 		'C' => 'PermissionsCreate',
@@ -1182,7 +1182,8 @@ public class TestUsers {
 
 	/**
 	 * Each permissionable field of the object under its own name and, for a part of a compound
-	 * field, under the compound field's name too.
+	 * field, under the compound field's name too. Salesforce grants a standard address as a whole
+	 * and refuses a grant on its parts, which the lenient insert passes over.
 	 */
 	private static Map<String, List<Schema.DescribeFieldResult>> permissionableFieldsOf(String objectName) {
 		Map<String, List<Schema.DescribeFieldResult>> byName = new Map<String, List<Schema.DescribeFieldResult>>();
@@ -1192,7 +1193,7 @@ public class TestUsers {
 		}
 		for (Schema.SObjectField candidate : objectType.getDescribe().fields.getMap().values()) {
 			Schema.DescribeFieldResult described = candidate.getDescribe();
-			if (!described.isPermissionable() || described.getType() == Schema.DisplayType.ADDRESS) {
+			if (!described.isPermissionable()) {
 				continue;
 			}
 			List<String> names = new List<String>{ described.getName().toLowerCase() };

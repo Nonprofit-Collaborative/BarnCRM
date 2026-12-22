@@ -100,7 +100,8 @@ queries**. Queries shared with you show the sharer's name, for example "Springfi
 
 An administrator can make a saved query a **Backup Set**, so a copy of its records is saved to
 files when they choose or on a schedule ([Backup Sets](../admin-guide/backup-sets.md)). Saving the
-query again in Record Finder keeps it a Backup Set, with its schedule.
+query again in Record Finder keeps it a Backup Set, with its schedule. Changing a scheduled one needs
+the Manage BarnCRM Settings permission; without it, use **Save As** to keep your own copy.
 
 ## To Delete a Saved Query
 

@@ -24,7 +24,8 @@ Backup Sets come with the optional **BarnCRM Admin and Data Management** package
 ([Installing](installing.md)). You need two permissions, both in **BarnCRM Admin Console**:
 
 - **Manage BarnCRM Settings**, because the files hold every field of many records and restoring
-  them is an import;
+  them is an import, and because a scheduled set runs as another user (see [Who can schedule a
+  set](#who-can-schedule-a-set));
 - **Record Finder and Export Records**, to save and run Record Finder queries.
 
 Each run saves at most the **Most rows in a Record Finder export** (BarnCRM Settings, General, Limits and Retention; default 50,000).
@@ -73,6 +74,19 @@ How scheduled runs work:
   with Run Now keeps every file.
 - Every run, scheduled or not, is listed under **Recent Runs** for the person who ran it, and in
   **Job History**, with a log line saying which schedule started it.
+
+### Who Can Schedule a Set
+
+A scheduled set saves what the nightly jobs' user can see, which may be more than its owner can. So
+scheduling a set, or changing the query, the days or the destination of one that is scheduled,
+needs **Manage BarnCRM Settings** wherever it is done: in Backup Sets, in Record Finder, through
+the API or in a data load. Without it the change is refused with "This Backup Set runs on a
+schedule, so scheduling it or changing what it includes needs the Manage BarnCRM Settings
+permission."
+
+The owner of a scheduled set can always rename or delete it in Record Finder. Bringing a deleted
+scheduled set back from the Recycle Bin needs the permission, because it would start running again.
+Sets scheduled earlier keep running.
 
 ## Sending Backups Off Platform
 

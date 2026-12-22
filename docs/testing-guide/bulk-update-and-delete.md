@@ -334,8 +334,10 @@ Test contacts for the delete scripts: create three contacts with first names `De
 | 5 | Press **Run Now** on `Baktest people` twice, waiting for each to complete. | After the second, **Recent Runs** shows the oldest of the three runs with no file, and its log (Job History) ends "Files removed: a scheduled set keeps the files of its newest 2 runs." Its file is gone from Files; the two newest files remain. |
 | 6 | Turn the nightly jobs' **Backup Sets** step off. Reopen Backup Sets. | A warning says the nightly jobs are not scheduled or their Backup Sets step is off. Turn the step back on. |
 | 7 | **Edit Schedule** on `Baktest people`, choose **Not scheduled**, **Save Schedule**, then **Run Now** twice. | Every run keeps its file: a set run only on demand keeps every file. |
+| 8 | Give `Baktest other` a **Daily** schedule. As the admin, change its owner to a user with **BarnCRM Record Finder and Export** but not Manage BarnCRM Settings. As that user, open it in Record Finder, add a column and **Save**. Then choose **Save As** with a new name. | **Save** is refused: "This Backup Set runs on a schedule, so scheduling it or changing what it includes needs the Manage BarnCRM Settings permission." **Save As** saves a copy that is not a Backup Set. |
+| 9 | As the same user, through the API (for example Data Loader), put the scheduled set's **Query** value into the copy's. | Refused with the same message; the copy is unchanged. |
 
-**Cleanup:** delete the runs' files and `Baktest other`; set **Backup runs to keep in Files** back to 7; then T-BULK-17's cleanup.
+**Cleanup:** delete the runs' files, the copy and `Baktest other`; set **Backup runs to keep in Files** back to 7; then T-BULK-17's cleanup.
 
 ## T-BULK-20: Off-Platform Backups and Archives
 
