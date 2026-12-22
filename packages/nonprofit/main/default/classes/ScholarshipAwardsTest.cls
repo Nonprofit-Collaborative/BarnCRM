@@ -325,4 +325,53 @@ private class ScholarshipAwardsTest {
 			Assert.areEqual(award.Id, renewal.Renewal_Of__c, 'Linked');
 		}
 	}
+
+	@IsTest
+	static void staffScheduleAnAwardAndAReaderDoesNot() {
+		Award__c scheduled;
+		Award__c untouched;
+		System.runAs(ScholarshipsTestData.admin()) {
+			Award_Cycle__c cycle = ScholarshipsTestData.cycle(null, null);
+			scheduled = ScholarshipsTestData.award(cycle.Id, null, null, 500);
+			untouched = ScholarshipsTestData.award(cycle.Id, null, null, 500);
+		}
+		User staff = TestUsers.standardUserWith(
+			'ScheduleStaff',
+			new List<String>{ 'BarnCRM_Staff', 'Grantmaking_Staff' }
+		);
+		User reader = TestUsers.standardUserWith(
+			'ScheduleReader',
+			new List<String>{ 'BarnCRM_Read_Only', 'Grantmaking_Read_Only' }
+		);
+		Boolean refused = false;
+
+		Test.startTest();
+		System.runAs(staff) {
+			ScholarshipAwards.buildSchedule(scheduled.Id, 2, Date.today(), 1);
+		}
+		System.runAs(reader) {
+			Assert.areEqual(2, ScholarshipAwards.payments(scheduled.Id).size(), 'A reader sees the schedule');
+			try {
+				ScholarshipAwards.buildSchedule(untouched.Id, 2, Date.today(), 1);
+			} catch (Exception expected) {
+				// The platform's own refusal: its type depends on which right is missing.
+				refused = true;
+			}
+		}
+		Test.stopTest();
+
+		Assert.isTrue(refused, 'And may not make one');
+		System.runAs(ScholarshipsTestData.admin()) {
+			Assert.areEqual(
+				0,
+				[SELECT COUNT() FROM Disbursement__c WHERE Award__c = :untouched.Id],
+				'No payment was stored'
+			);
+			Assert.areEqual(
+				'Accepted',
+				[SELECT Status__c FROM Award__c WHERE Id = :untouched.Id].Status__c,
+				'And the award is as it was'
+			);
+		}
+	}
 }

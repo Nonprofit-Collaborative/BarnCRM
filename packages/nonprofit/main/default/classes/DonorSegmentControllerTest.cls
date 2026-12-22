@@ -296,4 +296,71 @@ private class DonorSegmentControllerTest {
 		DonorSegmentService.andCondition(withLogic, DonorSegmentService.condition('Email', 'equals', 'a'));
 		Assert.areEqual('(1 OR 7) AND 8', withLogic.get('logic'), 'Numbered after the highest.');
 	}
+
+	@IsTest
+	static void staffWithFindUseTheirOwnSegmentsAndNobodyElsesPrivateOnes() {
+		Id privateToMaria;
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			privateToMaria = DonorSegmentController.saveFromTemplate('new', 'Contact', 'Board prospects').savedId;
+		}
+		User staff = TestDataFactory.createUser(
+			'SegmentStaff',
+			new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff', 'BarnCRM_Record_Finder_And_Export' }
+		);
+		System.runAs(staff) {
+			insertDonors(new List<SObject>{ donor('Lapsed', 100, 0) });
+
+			Test.startTest();
+			DonorSegmentController.PageModel page = DonorSegmentController.saveFromTemplate(
+				'lapsed',
+				'Contact',
+				'My lapsed donors'
+			);
+			Test.stopTest();
+
+			Assert.areEqual(DonorSegmentTemplates.all().size(), page.templates.size(), 'Every template is offered.');
+			Assert.areEqual(1, page.segments.size(), 'Only their own segment is listed.');
+			Assert.areEqual(1, DonorSegmentService.countRecords(page.savedId).count, 'It finds the lapsed donor.');
+			Assert.areEqual(
+				'lapsed@example.org',
+				DonorSegmentController.exportPage(page.savedId, 'mailchimp', null).rows[0].get('Email'),
+				'And exports them.'
+			);
+			String message;
+			try {
+				DonorSegmentController.exportPage(privateToMaria, 'all', null);
+			} catch (AuraHandledException refused) {
+				message = refused.getMessage();
+			}
+			Assert.areEqual(
+				BarnHelp.text('Giving', 'Giving_Segments_ErrorNotFound'),
+				message,
+				'A segment kept private by someone else cannot be exported by its Id.'
+			);
+		}
+	}
+
+	@IsTest
+	static void staffWithoutFindSaveNoSegment() {
+		User staffOnly = TestUsers.standardUserWith(
+			'SegmentNoFind',
+			new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff' }
+		);
+		String message;
+
+		Test.startTest();
+		System.runAs(staffOnly) {
+			try {
+				DonorSegmentController.saveFromTemplate('lapsed', 'Contact', 'Mine');
+			} catch (AuraHandledException refused) {
+				message = refused.getMessage();
+			}
+		}
+		Test.stopTest();
+
+		Assert.areEqual(BarnHelp.text('Giving', 'Giving_Segments_ErrorNoPermission'), message, 'Find is required.');
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			Assert.areEqual(0, [SELECT COUNT() FROM Saved_Query__c WITH SYSTEM_MODE], 'Nothing was saved.');
+		}
+	}
 }

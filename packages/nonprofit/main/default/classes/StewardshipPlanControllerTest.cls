@@ -353,4 +353,68 @@ private class StewardshipPlanControllerTest {
 			);
 		}
 	}
+
+	@IsTest
+	static void staffReadThePlansAndChangeNone() {
+		User staff = TestUsers.standardUserWith('PlanStaff', new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff' });
+		Id planId;
+		Id stepId;
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			planId = template('First gift welcome', 'welcome', true).Id;
+			Stewardship_Plan_Step__c only = step(planId, 1, 'Call to say thank you');
+			insert only;
+			stepId = only.Id;
+		}
+		StewardshipPlanController.PageModel page;
+		List<String> refusals = new List<String>();
+
+		Test.startTest();
+		System.runAs(staff) {
+			page = StewardshipPlanController.getPage();
+			for (String action : new List<String>{ 'rename', 'off', 'add', 'delete', 'reorder' }) {
+				try {
+					switch on action {
+						when 'rename' {
+							StewardshipPlanController.saveTemplate(modelJson(planId, 'Changed', null));
+						}
+						when 'off' {
+							StewardshipPlanController.setActive(planId, false);
+						}
+						when 'add' {
+							StewardshipPlanController.saveStep(planId, stepModelJson('Send the packet'));
+						}
+						when 'delete' {
+							StewardshipPlanController.deleteStep(stepId);
+						}
+						when else {
+							StewardshipPlanController.reorderSteps(planId, new List<Id>{ stepId });
+						}
+					}
+				} catch (AuraHandledException refused) {
+					refusals.add(refused.getMessage());
+				}
+			}
+		}
+		Test.stopTest();
+
+		String notPermitted = BarnHelp.text('Giving', 'Giving_Stewardship_ErrorNotPermitted');
+		Assert.areEqual('First gift welcome', page.templates[0].name, 'Staff see the plan they start.');
+		Assert.areEqual(1, page.templates[0].steps.size(), 'With its step.');
+		Assert.isFalse(page.canEdit, 'And no edit button.');
+		Assert.areEqual(
+			new List<String>{ notPermitted, notPermitted, notPermitted, notPermitted, notPermitted },
+			refusals,
+			'Every change is refused in plain words.'
+		);
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			Stewardship_Plan_Template__c after = [
+				SELECT Name, Active__c, (SELECT Id FROM Steps__r)
+				FROM Stewardship_Plan_Template__c
+				WHERE Id = :planId
+			];
+			Assert.areEqual('First gift welcome', after.Name, 'The name is kept.');
+			Assert.isTrue(after.Active__c, 'The plan is still on.');
+			Assert.areEqual(1, after.Steps__r.size(), 'With its one step.');
+		}
+	}
 }

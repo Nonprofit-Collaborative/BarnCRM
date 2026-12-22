@@ -78,4 +78,98 @@ private class PledgeReminderControllerTest {
 			Assert.areEqual('Sent', marked.reminders[0].status);
 		}
 	}
+
+	/** Reminders on, without the send permission override `enable` sets. */
+	private static void turnOnReminders() {
+		ModuleSettings.setForTest('Giving_Pledge_Reminders_Enabled', true);
+		insert PledgeReminderTestData.buildStep('Final letter', 7, 'Letter', null);
+	}
+
+	@IsTest
+	static void staffFileAndConfirmTheLettersForTheirOwnPledge() {
+		User staff = TestDataFactory.createUser(
+			'ReminderStaff',
+			new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff' }
+		);
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			turnOnReminders();
+		}
+		System.runAs(staff) {
+			Contact donor = GivingTestDataFactory.insertHouseholdContact('The Byron Household', 'Ada', 'Byron');
+			Commitment__c pledge = PledgeReminderTestData.insertPledge(donor.Id, 7);
+			PledgeReminderService.process(
+				new List<Scheduled_Payment__c>{
+					PledgeReminderTestData.installmentDue(pledge.Id, Date.today().addDays(-7))
+				}
+			);
+
+			Test.startTest();
+			PledgeReminderController.PageView filed = PledgeReminderController.produceLetters();
+			PledgeReminderController.PageView marked = PledgeReminderController.markLettersSent();
+			Test.stopTest();
+
+			Assert.isTrue(filed.canSend, 'Fundraising Staff may send.');
+			Assert.isFalse(filed.canManage, 'The steps and the schedule stay with the administrator.');
+			Assert.areEqual(1, filed.lettersAwaitingConfirmation, 'The letter is in a file.');
+			Assert.areEqual('Sent', marked.reminders[0].status, 'And marked sent.');
+			Assert.areEqual(
+				GivingEmailTemplates.options().size(),
+				filed.templates.size(),
+				'The page lists the email templates staff may use.'
+			);
+		}
+	}
+
+	@IsTest
+	static void aReaderCanNeitherSendFileNorSchedule() {
+		User reader = TestUsers.standardUserWith(
+			'ReminderReader',
+			new List<String>{ 'BarnCRM_Read_Only', 'Fundraising_Read_Only' }
+		);
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			turnOnReminders();
+		}
+		PledgeReminderController.PageView page;
+		List<String> refusals = new List<String>();
+
+		Test.startTest();
+		System.runAs(reader) {
+			page = PledgeReminderController.getPage();
+			for (String action : new List<String>{ 'send', 'letters', 'mark', 'schedule' }) {
+				try {
+					switch on action {
+						when 'send' {
+							PledgeReminderController.sendNow();
+						}
+						when 'letters' {
+							PledgeReminderController.produceLetters();
+						}
+						when 'mark' {
+							PledgeReminderController.markLettersSent();
+						}
+						when else {
+							PledgeReminderController.setSchedule(true);
+						}
+					}
+				} catch (AuraHandledException refused) {
+					refusals.add(refused.getMessage());
+				}
+			}
+		}
+		Test.stopTest();
+
+		String noPermission = BarnHelp.text('Giving', 'Giving_PledgeReminders_NoPermission');
+		Assert.areEqual(1, page.steps.size(), 'A reader sees the steps.');
+		Assert.isFalse(page.canSend || page.canManage, 'And is offered no button.');
+		Assert.areEqual(
+			new List<String>{ noPermission, noPermission, noPermission, noPermission },
+			refusals,
+			'Every action is refused in plain words.'
+		);
+		Assert.areEqual(
+			0,
+			[SELECT COUNT() FROM AsyncApexJob WHERE CreatedById = :reader.Id WITH SYSTEM_MODE],
+			'No run or schedule started.'
+		);
+	}
 }

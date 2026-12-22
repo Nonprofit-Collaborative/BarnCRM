@@ -434,4 +434,73 @@ private without sharing class OpportunityMirrorControllerTest {
 			);
 		}
 	}
+
+	/** Opportunity access always comes from the person's profile, so it is granted here. */
+	@IsTest
+	static void staffWithTheSyncSetCompareTheirOwnGift() {
+		if (!OpportunityMirrorService.isAvailable()) {
+			return; // An org without Opportunities has nothing to compare.
+		}
+		User staff = TestUsers.grantAccess(
+			TestUsers.standardUserWith(
+				'CompareStaff',
+				new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff', 'Salesforce_Records_Sync' }
+			),
+			new List<String>{
+				'object:Contact:R',
+				'object:Account:R',
+				'object:Opportunity:R',
+				'field:Opportunity.Amount:R'
+			}
+		);
+		System.runAs(staff) {
+			Contact donor = GivingTestDataFactory.insertHouseholdContact('The Lee Household', 'Wei', 'Lee');
+			Gift__c gift = GivingTestDataFactory.buildGift(donor.Id, 40);
+			gift.Gift_Date__c = FROM_DATE;
+			insert gift;
+
+			Test.startTest();
+			OpportunityMirrorReconciliation.Comparison result = OpportunityMirrorReconciliation.compare(
+				FROM_DATE,
+				TO_DATE
+			);
+			Test.stopTest();
+
+			Assert.areEqual(1, result.giftCount, 'The gift is counted.');
+			Assert.areEqual(40, result.giftTotal);
+			Assert.areEqual(0, result.opportunityCount, 'No Opportunity was won.');
+			Assert.areEqual(1, result.differenceCount, 'So the gift is the one difference.');
+			Assert.areEqual(gift.Id, result.differences[0].giftId);
+		}
+	}
+
+	@IsTest
+	static void staffWithoutTheSyncSetAreRefusedTheComparison() {
+		User staff = TestUsers.standardUserWith(
+			'CompareNoSync',
+			new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff' }
+		);
+		String fromTheScreen;
+		String fromTheService;
+
+		Test.startTest();
+		System.runAs(staff) {
+			fromTheScreen = refusalOf(new Action('compare'));
+			try {
+				OpportunityMirrorReconciliation.compare(FROM_DATE, TO_DATE);
+			} catch (OpportunityMirrorReconciliation.ReconciliationException refused) {
+				fromTheService = refused.getMessage();
+			}
+		}
+		Test.stopTest();
+
+		Assert.areEqual(BarnHelp.text('Giving', 'Mirror_OpportunityMirror_NoUsePermission'), fromTheScreen);
+		Assert.areEqual(
+			OpportunityMirrorService.isAvailable()
+				? BarnHelp.text('Giving', 'Mirror_OpportunityMirror_NoLinkAccess')
+				: BarnHelp.text('Giving', 'Mirror_OpportunityMirror_Unavailable'),
+			fromTheService,
+			'The link to an Opportunity is readable only with the sync set.'
+		);
+	}
 }
