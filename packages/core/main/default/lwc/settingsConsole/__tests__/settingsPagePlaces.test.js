@@ -1,3 +1,4 @@
+/* global __dirname */
 // Which navigation group the shipped rows put a page in: every row of a page agrees.
 import { readdirSync, readFileSync } from 'fs';
 import { join } from 'path';
