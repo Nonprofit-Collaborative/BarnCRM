@@ -5,13 +5,14 @@
  * A merge run is given the pair references the preview found; each chunk reads its pairs again
  * and merges those still exact (AutoMergeService.candidatesFor). An undo run is given the
  * journal rows of one run still marked Merged. Small chunks: each pair costs one query per
- * related-record link, a merge and a few writes. The summary goes to the Error Log and the
- * bell, as the duplicate scan's does.
+ * related-record link, a merge and the writes each module makes to follow it. A module's upkeep
+ * that needs a job of its own waits for the end of the run (PersonMergeRun). The summary goes to
+ * the Error Log and the bell, as the duplicate scan's does.
  */
 public with sharing class AutoMergeJob implements Database.Batchable<String>, Database.Stateful {
 	public static final String LOG_CONTEXT = 'Auto-merge';
 	@TestVisible
-	private static final Integer MERGE_CHUNK = 10;
+	private static final Integer MERGE_CHUNK = 5;
 	private static final Integer UNDO_CHUNK = 20;
 	/** Stands for the job's error count in a test, which cannot make the platform stop a chunk. */
 	@TestVisible
@@ -26,6 +27,8 @@ public with sharing class AutoMergeJob implements Database.Batchable<String>, Da
 	private Integer skipped = 0;
 	@TestVisible
 	private Integer failed = 0;
+	/** The people this run kept, for the upkeep at its end. */
+	private final Set<Id> survivorIds = new Set<Id>();
 
 	@TestVisible
 	private AutoMergeJob(Boolean undoing, List<String> work, String runId) {
@@ -61,8 +64,15 @@ public with sharing class AutoMergeJob implements Database.Batchable<String>, Da
 		}
 		Integer failuresBefore = AutoMergeService.failureCount;
 		List<AutoMergeService.Candidate> pairs = AutoMergeService.candidatesFor(scope);
-		Integer merged = AutoMergeService.mergeAll(pairs, runId);
-		done += merged;
+		for (AutoMergeService.Candidate pair : pairs) {
+			survivorIds.add(pair.survivorId);
+		}
+		PersonMergeRun.start();
+		try {
+			done += AutoMergeService.mergeAll(pairs, runId);
+		} finally {
+			PersonMergeRun.stop();
+		}
 		failed += AutoMergeService.failureCount - failuresBefore;
 		skipped += scope.size() - pairs.size();
 	}
@@ -115,5 +125,6 @@ public with sharing class AutoMergeJob implements Database.Batchable<String>, Da
 			summary,
 			JobNotifier.SECTION_DUPLICATE_MATCHING
 		);
+		PersonMergeRun.finish(survivorIds);
 	}
 }

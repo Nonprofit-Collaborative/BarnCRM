@@ -92,6 +92,9 @@ Garcia household: Harper Garcia, her spouse Luis Garcia, and their son Diego.
   once, such as a data load, recredits every one of them, a batch at a time. A household
   that has given more than 500 gifts has its most recent 500 recredited, the Error Log
   notes it, and an older gift follows the next time its amount, donor or status changes.
+  Merging two people does the same: the merged person's gifts are recredited to the
+  household of the person you kept. An Auto-Merge run recredits all its households once, when
+  the run ends.
 - **Worrying about credits when you restore a deleted gift.** A gift brought back from the
   Recycle Bin gets its automatic credits back, worked out from the household as it is now,
   alongside any credits entered by hand.

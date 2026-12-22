@@ -30,6 +30,10 @@ Within a minute or so, without you doing anything:
 
 - The kept person joins any household the other one belonged to, and their totals are
   recalculated.
+- With Fundraising, the other person's gifts, pledges and recurring gifts count in the kept
+  person's household, in its totals, its soft credits and its next year-end statement. A gift
+  that was credited to a different household stays there, and a receipt already sent does not
+  change.
 - One primary address stays.
 - A relationship the two records had with each other is removed, and so is a second copy of a
   relationship both had with the same person.

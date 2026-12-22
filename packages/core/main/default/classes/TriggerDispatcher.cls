@@ -204,6 +204,7 @@ public with sharing class TriggerDispatcher {
 	 * trigger run is under way (a handler run directly, or a call from outside a trigger). A
 	 * failure is logged and reported as a handler's is.
 	 */
+	@NamespaceAccessible
 	public static void afterHandlers(Deferred work) {
 		if (work == null) {
 			return;

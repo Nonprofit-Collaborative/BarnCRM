@@ -220,11 +220,12 @@ public with sharing class PersonRecordSelector {
 	 * account, because that field is a lookup to Contact and accepts it.
 	 *
 	 * An upkeep read under the package's system mode rule, on the same four conditions getPersons gives: its only
-	 * caller is household upkeep, its only input is ids upkeep gathered, it reads one field,
-	 * and the answer is saved by HouseholdWriter, never shown. An account that holds no
-	 * person, and every account in an org that does not store people as accounts, is absent
-	 * from the answer rather than mapped to null.
+	 * callers are upkeep (a household's, and that of giving after a merge), its only input is ids
+	 * upkeep gathered, it reads one field, and the answer is written by upkeep or matched on,
+	 * never shown. An account that holds no person, and every account in an org that does not
+	 * store people as accounts, is absent from the answer rather than mapped to null.
 	 */
+	@NamespaceAccessible
 	public static Map<Id, Id> getPersonContactIds(Set<Id> personRecordIds) {
 		Map<Id, Id> result = new Map<Id, Id>();
 		if (personRecordIds == null || personRecordIds.isEmpty()) {

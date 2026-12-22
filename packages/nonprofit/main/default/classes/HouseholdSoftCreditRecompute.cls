@@ -39,10 +39,12 @@ public with sharing class HouseholdSoftCreditRecompute implements Queueable {
 	 * Queues the recompute for these households. Does nothing when the org has turned automatic
 	 * household credits off and there is therefore nothing to keep in line, and nothing in a
 	 * context that cannot queue work, which is what a test doing its own DML inside
-	 * `Test.startTest` looks like.
+	 * `Test.startTest` looks like. Nor inside a run that merges many people, where the one job a
+	 * batch may queue is taken: the end of the run asks for all its households at once
+	 * (`GivingPersonMergeExtension`).
 	 */
 	public static void enqueue(Set<Id> householdIds) {
-		if (householdIds == null || householdIds.isEmpty()) {
+		if (householdIds == null || householdIds.isEmpty() || PersonMergeRun.isUnderWay()) {
 			return;
 		}
 		// A household with no gifts has no credits to put right, and its next gift credits its
