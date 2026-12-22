@@ -382,7 +382,9 @@ online** in the Events settings; it ships off.
 - **From the Registrations tab.** **Send Payment Link** in a registration's menu emails a new link
   for any registration that owes money and is not paid. It works only for a registration the
   person can edit (Events Staff and Events Admin can edit every registration). A registration
-  made by staff is not held for payment: it stays Registered and only records the payment.
+  made by staff is not held for payment: it stays Registered and only records the payment. While
+  any payment stands (**Amount Paid** above 0, as after a partial refund) no link is made, because
+  a link always asks for the full amount owed; collect a difference another way.
 - **From the portal.** A portal template can offer the action `Events.SendPaymentLink` on a
   person's own registrations; it emails their current link again (it makes no new one).
 
@@ -403,7 +405,7 @@ reads **Failed** and the **Error Log** says why; fix the cause and use **Send Pa
 | Paid | The processor confirmed the payment (up to 15 minutes later). **Amount Paid** is set. | Pending Payment becomes Registered. |
 | Failed | The card was declined. The payer can try again on the same page. | Still waits. |
 | Cancelled | The current link's checkout was abandoned (after two days) or expired. An older link's cancellation changes nothing. | A registration waiting for payment is cancelled and its seats freed. |
-| Partly Refunded | Part of the payment was refunded in Stripe or PayPal. | Unchanged; Amount Paid is lowered. |
+| Partly Refunded | Part of the payment was refunded in Stripe or PayPal. | Unchanged; Amount Paid is lowered. No new payment link can be sent. |
 | Refunded | All of it was refunded. | Cancelled. |
 
 BarnCRM issues no refunds and stores no card details: refund in your Stripe or PayPal dashboard

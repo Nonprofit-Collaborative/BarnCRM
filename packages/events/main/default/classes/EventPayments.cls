@@ -67,8 +67,12 @@ public with sharing class EventPayments {
 	 * Starts a checkout for the registration's amount owed and emails the registrant the link.
 	 * The callout comes first, so nothing may be written before it in the transaction.
 	 *
+	 * A checkout always asks for the whole amount owed, so none starts while any payment stands:
+	 * after a partial refund it would charge the registrant the full amount again.
+	 *
 	 * @return how the email went, an `EventTemplateMail` outcome
-	 * @throws PaymentLinkException when there is nothing to pay or no checkout can be started
+	 * @throws PaymentLinkException when there is nothing to pay, a payment still stands or no
+	 * checkout can be started
 	 */
 	public static String sendLink(Id registrationId) {
 		List<Event_Registration__c> found = [
@@ -77,6 +81,7 @@ public with sharing class EventPayments {
 				Name,
 				Status__c,
 				Amount_Owed__c,
+				Amount_Paid__c,
 				Payment_Status__c,
 				Contact__c,
 				Contact__r.Name,
@@ -97,6 +102,9 @@ public with sharing class EventPayments {
 			found[0].Status__c == EventRegistrationService.STATUS_CANCELLED
 		) {
 			throw new PaymentLinkException(BarnHelp.text('Events', 'Events_Payment_NothingToPay'));
+		}
+		if (found[0].Amount_Paid__c > 0) {
+			throw new PaymentLinkException(BarnHelp.text('Events', 'Events_Payment_PaymentStands'));
 		}
 		Callable payments = api();
 		if (payments == null) {

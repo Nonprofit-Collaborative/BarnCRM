@@ -14,13 +14,14 @@ export const NO_SHOW = 'No-Show';
 /** A registration's status while an online payment is awaited. */
 export const PENDING_PAYMENT = 'Pending Payment';
 export const PAID = 'Paid';
+export const PARTLY_REFUNDED = 'Partly Refunded';
 
 const PAYMENT_WORDS = {
   Unpaid: 'pending',
   'Link Sent': 'pending',
   [PAID]: 'complete',
   Failed: 'not-met',
-  'Partly Refunded': 'pending',
+  [PARTLY_REFUNDED]: 'pending',
   Refunded: 'inactive',
   Cancelled: 'inactive'
 };
@@ -85,8 +86,8 @@ export function summarize(attendees, capacity) {
  * The status changes offered for an attendee, as `{ value, target }`: the value names the
  * action, the target the status it sets. `cancelRegistration` is offered while the
  * registration is not cancelled. `editBadge` is always offered; `sendPaymentLink` when
- * `options.canSendPaymentLink` and the registration owes money, is not paid and is not cancelled.
- *
+ * `options.canSendPaymentLink` and the registration owes money, has no payment standing (paid, or
+ * paid and partly refunded) and is not cancelled.
  */
 export function actionsFor(attendee, options) {
   const actions = [];
@@ -125,7 +126,8 @@ export function actionsFor(attendee, options) {
     options &&
     options.canSendPaymentLink &&
     Number(attendee.amountOwed) > 0 &&
-    attendee.paymentStatus !== PAID
+    attendee.paymentStatus !== PAID &&
+    attendee.paymentStatus !== PARTLY_REFUNDED
   ) {
     add('sendPaymentLink', null);
   }
