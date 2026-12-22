@@ -7,8 +7,9 @@ everything about how BarnCRM behaves is changed: how households are named, which
 automations run, who has access, and how this org fits alongside anything you already had.
 Settings are grouped into sections on the left, and on each section's page into boxes, each
 with its own heading (see "Sections and their boxes" below). The section list is grouped under
-short headings (Organization, People, Data, Fundraising, Programs, System), and each section
-has its own icon. Under each setting's name, one short line in grey says what it does; a
+short headings (Organization, People, Data, Fundraising, Programs, Activities, System), and
+each section has its own icon. **Payments** is under Organization, **Events** and **Projects**
+are under Activities, and a heading with nothing installed under it does not show. Under each setting's name, one short line in grey says what it does; a
 screen reader reads it with the setting. The longer plain-language description is behind the
 info icon under the setting, and **Learn More** beside the icon opens this guide's page for it
 in a new tab. There is a search box for when you remember the word but not the section.

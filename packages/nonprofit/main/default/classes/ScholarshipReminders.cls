@@ -1,5 +1,5 @@
 /**
- * The Scholarships step of BarnCRM's nightly run: moves cycles on by their dates,
+ * The Grantmaking step of BarnCRM's nightly run: moves cycles on by their dates,
  * fills the signed form links on Draft applications and open requirements that are blank
  * or a week old (signed links expire), and sends the program owner one bell reminder per
  * due date for each open requirement coming due, with an optional email to the recipient carrying

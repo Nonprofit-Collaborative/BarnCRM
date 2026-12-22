@@ -124,8 +124,10 @@ describe('c-hub-quick-links', () => {
     });
   });
 
-  it('opens People as the Contacts list', async () => {
+  it('names the first link Contacts and opens the Contacts list', async () => {
     const element = await build({ canEdit: false });
+
+    expect(tiles(element)[0].label).toBe('c.Core_HubHome_QuickLinkContacts');
 
     select(element, 'People');
     expect(mockNavigate).toHaveBeenCalledWith({

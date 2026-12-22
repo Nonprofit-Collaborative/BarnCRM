@@ -32,6 +32,7 @@ public with sharing class SettingsController {
 		'Data',
 		'Fundraising',
 		'Programs',
+		'Activities',
 		'',
 		'System'
 	};

@@ -31,7 +31,7 @@ Migration Assistant (see [Moving From Outbound Funds](#moving-from-outbound-fund
 
 1. Deploy or install the `BarnCRM Nonprofit` package after Core. Grantmaking is part of it.
 2. In BarnCRM Settings, **Modules**, turn on **BarnCRM Grantmaking**. It ships off.
-3. The Scholarships Home, Award Programs, Award Applications and Awards tabs are added to
+3. The Grantmaking Home, Award Programs, Award Applications and Awards tabs are added to
    **BarnCRM Grants**, after the grant pages and before Reports and Dashboards, and to
    the end of the BarnCRM Console app (in a package install the admin adds them in App
    Manager; the Module Manager lists the tab names). The Grantmaking permission sets show
@@ -44,7 +44,7 @@ For applications with files, also install BarnCRM Form Builder and set up its pu
 
 Do this as Maria, who holds Manage Scholarships, with the module on and the sample data loaded.
 
-1. Open the **BarnCRM Grants** app and **Scholarships Home**. The figures **Active Award
+1. Open the **BarnCRM Grants** app and **Grantmaking Home**. The figures **Active Award
    Programs**, **My Reviews to Do**, **Applications in Review** and **Awards This Year** are
    shown.
 2. Open **Award Programs** and then **Neighborhood Small Awards**. Open its cycle, which is in
@@ -56,7 +56,7 @@ Do this as Maria, who holds Manage Scholarships, with the module on and the samp
    payments and the months between them. Equal payments are listed.
 6. On the first payment press **Mark Paid** and enter the date, method and reference. A payment
    marked this way is recorded only: BarnCRM moves no money.
-7. On **Scholarships Home** press **Export Disbursements**, choose a date range that includes the
+7. On **Grantmaking Home** press **Export Disbursements**, choose a date range that includes the
    payment and download the CSV. The payment's Exported Date is stamped.
 
 ## Access
@@ -88,13 +88,13 @@ Changes](barncrm-settings.md#saving-your-changes)). Each setting's description t
 | Days before a deadline to remind | 14 | How far ahead. |
 | Also email award recipients | Off | Also emails the award's Recipient their own report link. Uses your org's daily email limit. |
 
-The reminders are the **Scholarships reminders** step of [BarnCRM Nightly Jobs](nightly-jobs.md)
+The reminders are the **Grantmaking reminders** step of [BarnCRM Nightly Jobs](nightly-jobs.md)
 (6:50 AM). The same step opens a Planned cycle on its Open Date and moves an Open cycle to
 Reviewing after its Close Date.
 
 ## Programs and Cycles
 
-Until the org has an award program, **Scholarships Home** opens with **Set Up Your First Award
+Until the org has an award program, **Grantmaking Home** opens with **Set Up Your First Award
 Program** for anyone who may create one. Its **New Award Program**
 button opens the new program form, step 1 below. It goes away once the first program is saved.
 From then on, **New Award Program** is in the page header for anyone who may create programs,
@@ -178,7 +178,7 @@ Staff can also add an application on the cycle's Applications related list.
 
 ## Reviews and Decisions
 
-- A reviewer opens an application from the Scholarships Home tab (**My Reviews**). The
+- A reviewer opens an application from the Grantmaking Home tab (**My Reviews**). The
   review panel shows the rubric; **Save** keeps a draft, **Submit Review** counts it, **Recuse**
   steps aside with a reason. Only the reviewer, or a holder of Manage Scholarships, can change a
   review.
@@ -217,7 +217,7 @@ Record the answer with **Accepted** or **Declined** on the award, or let the rec
   payment record or an import). **Met** and **Waive** on a condition release it. A payment
   scheduled before the award was declined or cancelled stays on record; cancel it by setting its
   Status to Cancelled.
-- **Export Disbursements** on the Scholarships Home tab downloads a CSV of the payments
+- **Export Disbursements** on the Grantmaking Home tab downloads a CSV of the payments
   scheduled or paid in a date range (number, award, recipient, payee, amount, dates, method,
   reference, program, cycle) and stamps their Exported Date. Import it into your accounting
   system. One file holds up to 2,000 payments; a range with more is refused (nothing is stamped),
@@ -289,10 +289,10 @@ field it could not find.
 
 **Applications arrive as Submitted when you expected Eligible or Ineligible.** The cycle has no **Eligibility Rules**, or the rules could not be read and were ignored (the Error Log says so). Fix the list and check each rule names an answer by its field key.
 
-## Scholarships at a Glance
+## Grantmaking at a Glance
 
 In the **BarnCRM Console** app, a person or organization opens on Core's page. Grantmaking adds
-a **Scholarships at a Glance** card to that page's glance area for an
+a **Grantmaking at a Glance** card to that page's glance area for an
 award's recipient or **Recipient Organization**: **Awards Held** (Accepted or Active), **Amount
 Awarded** and **Amount Paid**, over the awards that are not declined or cancelled. It reads the
 awards themselves, so an awards report shows the same. A record with no awards gets no card, and

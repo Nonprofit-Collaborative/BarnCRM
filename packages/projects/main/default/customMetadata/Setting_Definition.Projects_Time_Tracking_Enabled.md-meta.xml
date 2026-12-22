@@ -7,7 +7,7 @@
     <values><field>Section__c</field><value xsi:type="xsd:string">Projects</value></values>
     <values>
         <field>Group__c</field>
-        <value xsi:type="xsd:string">Programs</value>
+        <value xsi:type="xsd:string">Activities</value>
     </values>
     <values>
         <field>Section_Icon__c</field>

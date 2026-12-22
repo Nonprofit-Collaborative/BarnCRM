@@ -1,4 +1,6 @@
 import { createElement } from 'lwc';
+import { readFileSync } from 'fs';
+import { join } from 'path';
 import ScholarshipsHome from 'c/scholarshipsHome';
 import getHome from '@salesforce/apex/ScholarshipsController.getHome';
 import exportDisbursements from '@salesforce/apex/ScholarshipsController.exportDisbursements';
@@ -44,6 +46,19 @@ function mount() {
 }
 
 const find = (element, id) => element.shadowRoot.querySelector(`[data-id="${id}"]`);
+
+describe('Grantmaking Home naming', () => {
+  const root = join(__dirname, '..', '..', '..');
+  const read = (path) => readFileSync(join(root, path), 'utf8');
+
+  it('names the tab, the page title and the glance card after the module', () => {
+    const help = read('staticresources/BarnHelp_Scholarships.json');
+
+    expect(read('tabs/Scholarships.tab-meta.xml')).toContain('<label>Grantmaking Home</label>');
+    expect(help).toContain('"Scholarships_Home_Title": "Grantmaking Home"');
+    expect(help).toContain('"Scholarships_Glance_Title": "Grantmaking at a Glance"');
+  });
+});
 
 describe('c-scholarships-home', () => {
   afterEach(() => {

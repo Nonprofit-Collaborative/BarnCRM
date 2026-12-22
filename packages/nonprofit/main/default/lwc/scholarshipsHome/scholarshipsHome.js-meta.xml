@@ -2,11 +2,11 @@
 <LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
   <apiVersion>67.0</apiVersion>
   <description>
-    Scholarships Home: my reviews, open cycles, disbursements due and Export
+    Grantmaking Home: my reviews, open cycles, disbursements due and Export
     Disbursements for managers.
   </description>
   <isExposed>true</isExposed>
-  <masterLabel>Scholarships Home</masterLabel>
+  <masterLabel>Grantmaking Home</masterLabel>
   <targets>
     <target>lightning__AppPage</target>
     <target>lightning__Tab</target>

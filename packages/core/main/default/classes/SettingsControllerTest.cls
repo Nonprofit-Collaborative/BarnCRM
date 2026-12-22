@@ -276,6 +276,53 @@ private class SettingsControllerTest {
 		}
 	}
 
+	@IsTest
+	static void activitiesIsListedAfterProgramsAndBeforeSystem() {
+		System.runAs(TestUsers.admin()) {
+			SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>{
+				pageRow('Test_System', 'Alpha', 'System'),
+				pageRow('Test_Activities', 'Bravo', 'Activities'),
+				pageRow('Test_Programs', 'Charlie', 'Programs')
+			};
+
+			List<SettingsController.SectionModel> sections = SettingsController.getConsoleModel().sections;
+
+			Assert.areEqual('Charlie', sections[0].name, 'Programs comes first of the three');
+			Assert.areEqual('Bravo', sections[1].name, 'Then Activities');
+			Assert.areEqual('Alpha', sections[2].name, 'System is last');
+		}
+	}
+
+	@IsTest
+	static void paymentsIsListedUnderOrganization() {
+		System.runAs(TestUsers.admin()) {
+			List<Setting_Definition__mdt> rows = [
+				SELECT DeveloperName, Group__c
+				FROM Setting_Definition__mdt
+				WHERE Section__c = 'Payments'
+				WITH USER_MODE
+			];
+
+			Assert.isFalse(rows.isEmpty(), 'Core ships the Payments page');
+			for (Setting_Definition__mdt row : rows) {
+				Assert.areEqual('Organization', row.Group__c, row.DeveloperName);
+			}
+		}
+	}
+
+	private static Setting_Definition__mdt pageRow(String name, String section, String groupName) {
+		return new Setting_Definition__mdt(
+			DeveloperName = name,
+			MasterLabel = name,
+			Section__c = section,
+			Group__c = groupName,
+			Module__c = 'Core',
+			Data_Type__c = 'Component',
+			Component__c = 'automationControl',
+			Sort_Order__c = 1
+		);
+	}
+
 	/** The Error Log section opens the Error Log tab, and only for someone who may read the log. */
 	@IsTest
 	static void theErrorLogButtonShowsOnlyToSomeoneWhoCanReadTheLog() {

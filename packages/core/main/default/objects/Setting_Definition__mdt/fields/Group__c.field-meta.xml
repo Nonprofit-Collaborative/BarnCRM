@@ -37,6 +37,11 @@
         <label>Programs</label>
       </value>
       <value>
+        <fullName>Activities</fullName>
+        <default>false</default>
+        <label>Activities</label>
+      </value>
+      <value>
         <fullName>System</fullName>
         <default>false</default>
         <label>System</label>
