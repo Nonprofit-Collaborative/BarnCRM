@@ -75,7 +75,7 @@ refused, whatever page or tool they use. To hand a project to another manager, c
 
 | Permission set | PSA access |
 |---|---|
-| Projects Admin | Everything: rates, invoices (build, send, mark paid, void, print, export, payment links), Apply Rates, Recognize Revenue, cost and margin |
+| Projects Admin | Everything: rates, invoices (build, send, mark paid and undo it, void, print, export, payment links), Apply Rates, Recognize Revenue, cost and margin |
 | Projects Staff | Timesheets, expenses, resources, resource requests and change requests; read rates (bill rates only), invoices and revenue; no cost or margin |
 | Projects Read Only | Read everything except cost and margin |
 
@@ -180,9 +180,16 @@ invoice is Draft.
 2. Check the lines, then **Send**: the Invoice Date and Due Date (plus Days until an invoice is due) are filled
    in and the lines are locked.
 3. **Print** saves a PDF of the invoice to its Files, to email from Salesforce or your mail.
-4. When the client pays you directly, **Mark Paid** with the Paid Date; Amount Paid is set to the invoice total. **Void** cancels an invoice
-   and frees its work to be billed again; a void invoice stays void.
-5. **Export Invoices** on Projects Home downloads sent and paid invoices with their lines as a
+4. When the client pays you directly, **Mark Paid** with the Paid Date; Amount Paid is set to the
+   invoice total. **Undo Mark Paid** sets a Paid invoice back to Sent and clears the Paid Date and
+   what Mark Paid recorded, for one marked by mistake or whose money you returned. It keeps any part
+   paid online, and it is refused when the whole invoice was paid online (refund that in Stripe or
+   PayPal instead). If a payment link was ever sent, it needs someone who can also open Payments,
+   because BarnCRM checks that payment first.
+5. **Void** cancels a Draft or Sent invoice and frees its work to be billed again; a void invoice
+   stays void. A **Paid** invoice cannot be voided, from the button or by changing its Status: set it
+   back to Sent first, with **Undo Mark Paid** or a refund of the online payment.
+6. **Export Invoices** on Projects Home downloads sent and paid invoices with their lines as a
    CSV for your accounting system (up to 500 lines for each invoice).
 
 Invoice numbers are automatic (INV-000001 and up) and never reused.

@@ -142,6 +142,9 @@ private class ProjectBillingTest {
 			];
 			ProjectBillingController.markPaid(invoiceId, Date.today().addDays(-1));
 			Map<String, Object> actions = ProjectBillingController.getInvoiceActions(invoiceId);
+			Project_Invoice__c paid = reload(invoiceId);
+			ProjectBillingController.undoPaid(invoiceId);
+			Project_Invoice__c undone = reload(invoiceId);
 			ProjectBillingController.voidInvoice(invoiceId);
 			Test.stopTest();
 
@@ -150,14 +153,13 @@ private class ProjectBillingTest {
 			Assert.areEqual(Date.today().addDays(30), sent.Due_Date__c, 'Due after 30 days');
 			Assert.areEqual('Paid', actions.get('status'), 'Marked paid');
 			Assert.isTrue((Boolean) actions.get('canManage'), 'Admin acts');
-			Project_Invoice__c voided = [
-				SELECT Status__c, Paid_Date__c, Amount_Paid__c, (SELECT Id FROM Lines__r)
-				FROM Project_Invoice__c
-				WHERE Id = :invoiceId
-			];
-			Assert.areEqual(300, voided.Amount_Paid__c, 'Mark Paid records the full total paid');
-			Assert.areEqual('Void', voided.Status__c, 'Void from Paid');
-			Assert.areEqual(Date.today().addDays(-1), voided.Paid_Date__c, 'Paid Date as entered');
+			Assert.areEqual(300, paid.Amount_Paid__c, 'Mark Paid records the full total paid');
+			Assert.areEqual(Date.today().addDays(-1), paid.Paid_Date__c, 'Paid Date as entered');
+			Assert.areEqual('Sent', undone.Status__c, 'Undo Mark Paid sets it back to Sent');
+			Assert.isNull(undone.Amount_Paid__c, 'It owes the full total again');
+			Assert.isNull(undone.Paid_Date__c, 'It has no Paid Date');
+			Project_Invoice__c voided = reload(invoiceId);
+			Assert.areEqual('Void', voided.Status__c, 'Void from Sent');
 			Assert.areEqual(1, voided.Lines__r.size(), 'A void invoice keeps its lines');
 			Assert.areEqual(
 				0,
@@ -170,6 +172,60 @@ private class ProjectBillingTest {
 			} catch (AuraHandledException expected) {
 				Assert.isTrue(expected.getMessage().contains('Void'), 'Says it is void');
 			}
+		}
+	}
+
+	private static Project_Invoice__c reload(Id invoiceId) {
+		return [
+			SELECT Status__c, Paid_Date__c, Amount_Paid__c, (SELECT Id FROM Lines__r)
+			FROM Project_Invoice__c
+			WHERE Id = :invoiceId
+		];
+	}
+
+	@IsTest
+	static void aPaidInvoiceCannotBeVoidedFromTheButtonOrTheRecord() {
+		User staff = ProjectsTestData.staff('Undoer');
+		Id invoiceId;
+		System.runAs(ProjectsTestData.admin()) {
+			billing(true);
+			Project__c project = project('Time and Materials');
+			insert entry(project.Id, 3, 100, Date.today());
+			invoiceId = ProjectBilling.build(project.Id, Date.today(), Date.today());
+			ProjectBilling.send(invoiceId);
+			ProjectBilling.markPaid(invoiceId, Date.today());
+
+			String refused;
+			try {
+				ProjectBillingController.voidInvoice(invoiceId);
+			} catch (AuraHandledException e) {
+				refused = e.getMessage();
+			}
+			Database.SaveResult edited = Database.update(
+				new Project_Invoice__c(Id = invoiceId, Status__c = 'Void'),
+				false,
+				AccessLevel.USER_MODE
+			);
+
+			Assert.areEqual(BarnHelp.text('Projects', 'Projects_Invoice_VoidPaid'), refused, 'Says what to do first');
+			Assert.isFalse(edited.isSuccess(), 'A direct status edit is refused too');
+			Assert.isTrue(edited.getErrors()[0].getMessage().contains('Undo Mark Paid'), 'And names the step');
+			Assert.areEqual('Paid', reload(invoiceId).Status__c, 'It stays Paid');
+			Assert.areEqual(
+				1,
+				[SELECT COUNT() FROM Time_Entry__c WHERE Invoice_Line__r.Invoice__c = :invoiceId],
+				'Its work stays billed'
+			);
+		}
+		System.runAs(staff) {
+			Test.startTest();
+			try {
+				ProjectBillingController.undoPaid(invoiceId);
+				Assert.fail('Staff cannot undo a payment');
+			} catch (AuraHandledException expected) {
+				Assert.isTrue(expected.getMessage().contains('Manage Projects'), 'Says why');
+			}
+			Test.stopTest();
 		}
 	}
 
@@ -479,6 +535,11 @@ private class ProjectBillingTest {
 				failed.put('paid', true);
 			}
 			try {
+				ProjectBillingController.undoPaid(missing);
+			} catch (AuraHandledException e) {
+				failed.put('undo', true);
+			}
+			try {
 				ProjectBillingController.voidInvoice(missing);
 			} catch (AuraHandledException e) {
 				failed.put('void', true);
@@ -495,7 +556,7 @@ private class ProjectBillingTest {
 			}
 			Test.stopTest();
 
-			Assert.areEqual(6, failed.size(), 'Every action answers with a message, not a stack');
+			Assert.areEqual(7, failed.size(), 'Every action answers with a message, not a stack');
 			Assert.isTrue(failed.get('actions'), 'An unexpected error shows the generic message');
 		}
 	}

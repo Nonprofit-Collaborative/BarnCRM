@@ -245,8 +245,10 @@ and Track change requests are off.
 | 2 | New Invoice for this month. | One Milestone line of 1000. |
 | 3 | Set another project to Retainer with Retainer Amount 500 and a Start Date last month; New Invoice from the first of last month to today. | Two Retainer lines of 500. Running it again for the same months adds none. |
 | 4 | Send both; on one, Mark Paid with yesterday's date. | Paid, with that Paid Date and an Amount Paid equal to the Total. Deleting either Sent or Paid invoice is refused with a message to Void it instead. |
-| 5 | Projects Home, Export Invoices for this month. | A CSV with one row per line and the invoice columns; the invoices' Exported Date is today. Exporting again gives only the heading line unless Include invoices already exported is checked. |
-| 6 | Set a project to Not Billed and open it. | No New Invoice. |
+| 5 | Open the Paid invoice's actions, then edit the record and set Status to Void. | Undo Mark Paid and Print show, and no Void. The edit is refused with a message to use Undo Mark Paid first. |
+| 6 | Undo Mark Paid, then Mark Paid again. | Sent, with Paid Date and Amount Paid blank, and Void shows; then Paid again. |
+| 7 | Projects Home, Export Invoices for this month. | A CSV with one row per line and the invoice columns; the invoices' Exported Date is today. Exporting again gives only the heading line unless Include invoices already exported is checked. |
+| 8 | Set a project to Not Billed and open it. | No New Invoice. |
 
 **Cleanup:** None.
 
@@ -258,7 +260,7 @@ and Track change requests are off.
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Give a Sent invoice a Bill To Contact with your email; Send Payment Link. | A message that the link was emailed; Payment Link and Payment Key are filled. |
-| 2 | Open the email and pay with a Stripe or PayPal test card. | After Payments processes the event: Amount Paid equals Total, Status Paid, Paid Date the payment's date. |
+| 2 | Open the email and pay with a Stripe or PayPal test card. | After Payments processes the event: Amount Paid equals Total, Status Paid, Paid Date the payment's date. As a person with Projects Admin and Payments Admin, Undo Mark Paid is refused with a message to refund the payment. With Projects Admin only, it is refused with a message to ask someone who can open Payments. |
 | 3 | Refund part of the payment in the processor. | After processing: Amount Paid drops by the refund and the invoice is Sent again. |
 | 4 | Turn Take invoice payments online off (or untick **Turn on Payments** in BarnCRM Settings). | Send Payment Link does not show. |
 
