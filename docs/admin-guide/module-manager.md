@@ -18,7 +18,8 @@ from the **Beta** checkbox on the module's record in the module catalog (BarnCRM
 metadata): clear it on a record and that module's badge goes away.
 
 Modules come in packages: some packages hold one module, BarnCRM Nonprofit holds six,
-BarnCRM Forms and Portals two and BarnCRM Admin and Data Management four. A module that is not installed leaves nothing behind in
+BarnCRM Forms and Portals two and BarnCRM Admin and Data Management three. A module that is off
+does nothing and gives no one access; a package that is not installed leaves nothing behind in
 your org. BarnCRM never installs or removes a package for you: Salesforce does not let one
 app do that, and you should see and approve what goes into your org.
 

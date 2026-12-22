@@ -1,6 +1,6 @@
 # Admin Guide
 
-Applies to: BarnCRM main at ce531d0a. Pre-release: Beta package versions only, none released; this tracks the newest code on main. The page list is in the [Index](#index).
+Applies to: BarnCRM main at dd40af2a. Pre-release: Beta package versions only, none released; this tracks the newest code on main. The page list is in the [Index](#index).
 
 > **Not for production orgs:** BarnCRM is in Beta. We do not recommend installing Beta versions in a production Salesforce org. Use a sandbox, a free Developer Edition org or a scratch org.
 
