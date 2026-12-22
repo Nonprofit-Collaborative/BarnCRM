@@ -1182,7 +1182,8 @@ public class TestUsers {
 
 	/**
 	 * Each permissionable field of the object under its own name and, for a part of a compound
-	 * field, under the compound field's name too.
+	 * field, under the compound field's name too. Salesforce grants a standard address as a whole
+	 * and refuses a grant on its parts, which the lenient insert passes over.
 	 */
 	private static Map<String, List<Schema.DescribeFieldResult>> permissionableFieldsOf(String objectName) {
 		Map<String, List<Schema.DescribeFieldResult>> byName = new Map<String, List<Schema.DescribeFieldResult>>();
@@ -1192,7 +1193,7 @@ public class TestUsers {
 		}
 		for (Schema.SObjectField candidate : objectType.getDescribe().fields.getMap().values()) {
 			Schema.DescribeFieldResult described = candidate.getDescribe();
-			if (!described.isPermissionable() || described.getType() == Schema.DisplayType.ADDRESS) {
+			if (!described.isPermissionable()) {
 				continue;
 			}
 			List<String> names = new List<String>{ described.getName().toLowerCase() };

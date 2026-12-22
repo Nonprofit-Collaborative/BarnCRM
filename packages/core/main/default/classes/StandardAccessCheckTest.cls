@@ -205,7 +205,7 @@ private class StandardAccessCheckTest {
 			}
 			Test.stopTest();
 
-			Assert.isTrue(allowed.success, allowed.message);
+			Assert.isTrue(allowed.success, 'An admin gets an answer: ' + allowed.message);
 			Assert.areEqual(4, allowed.missingStandardAccess.size(), 'One line per kind');
 			Assert.isTrue(allowed.userName.contains(PARTLY));
 			Assert.areEqual(AccessController.ERROR_INVALID_INPUT, invalid.errorCode);
