@@ -87,7 +87,10 @@ private class PersonErasureControllerTest {
 			Contact person = jordan();
 
 			PersonErasure.Result preview = PersonErasureController.preview(person.Id);
+			// The screen previews and erases in two requests, each with its own limits.
+			Test.startTest();
 			PersonErasure.Result done = PersonErasureController.erase(person.Id, 'Jordan Lee', 'PR-1');
+			Test.stopTest();
 
 			Assert.areEqual('Jordan Lee', preview.personName, 'The preview names the person to type');
 			Assert.isFalse(preview.erased, 'The preview erased nothing');

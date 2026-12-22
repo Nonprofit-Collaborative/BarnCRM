@@ -300,7 +300,7 @@ private class SettingsControllerTest {
 				SELECT DeveloperName, Group__c
 				FROM Setting_Definition__mdt
 				WHERE Section__c = 'Payments'
-				WITH USER_MODE
+				WITH SYSTEM_MODE
 			];
 
 			Assert.isFalse(rows.isEmpty(), 'Core ships the Payments page');
