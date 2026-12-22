@@ -59,6 +59,7 @@ public class TestStandardAccess {
 			'user:ViewPublicReports'
 		},
 		'Inbound_Gifts' => new List<String>{ 'object:Account:R', 'object:Contact:R', 'field:Contact.Email:R' },
+		'Portal_Builder_Admin' => new List<String>{ 'field:Contact.Description:RE' },
 		'Portal_Builder_Integration' => new List<String>{ 'user:ApexRestServices', 'user:ApiEnabled' },
 		'Volunteers_Admin' => new List<String>{
 			'user:RunReports',

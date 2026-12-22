@@ -138,6 +138,12 @@ Three more ship with the Fundraising module:
   in a closed period. See [Posting and Closed Periods](posting-and-closed-periods.md); that
   lock has its own override, Override Posting Lock.
 
+One ships with Portal Builder:
+
+- **Portal: only what its author can see** refuses a portal whose template opens objects or
+  fields the person saving it cannot use themselves. See
+  [Portal Builder](portal-builder.md#you-can-open-only-what-you-can-see).
+
 With Fundraising, if you genuinely have to change a receipted gift, there is a way, and it is deliberately
 not on this page. It is the Override Receipt Lock permission, described under "Lifting the
 receipt lock" on the [Gifts page](gifts.md). Every change made with it is written to the

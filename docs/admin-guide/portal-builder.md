@@ -225,6 +225,31 @@ A template is JSON in the portal's Template field. The sample in
   scanning needs the browser's barcode reader: Chrome and Edge have it; iPhone Safari and Firefox
   do not, so those people type the code.
 
+### You Can Open Only What You Can See
+
+A portal shows and changes records for the people who sign in, whatever its author's own access.
+So BarnCRM checks the template against **your** access when you save it, and again when anyone
+sets the portal's **Status** to Active:
+
+- you can read every object the pages use, and every field they show, filter or sort by,
+  including a parent's fields (`Parent__r.Name`) and the fields of a `personScope`;
+- you can edit every field marked `edit: true`, and the object of every page with `update`;
+- you can create the object of every page with `create`.
+
+If something is missing, nothing is saved and one message names each object and field. Ask your
+Salesforce admin for that access, or take those parts out. The check is on objects and fields,
+not on single records: a page still shows each person their own records even where your org's
+sharing settings hide those records from you.
+
+A portal saved earlier keeps working as it is. Changing its other settings, or setting it
+Inactive, is never checked. A template with a mistake, or one for a module that is not installed yet, can be
+saved while the portal is Inactive, but the portal cannot be Active until the template is
+right. The Automation page lists this check as **Portal: only what its author can see**; it always runs, so it also
+covers the API and data loads.
+
+The ready-made templates need no more than BarnCRM Admin, the module's Admin set and the
+[standard access](access.md#standard-salesforce-access-each-role-needs) listed for them.
+
 ### Installable App
 
 Add `app="yes"` to the shortcode, and optionally a `name`, to let people save the portal to their

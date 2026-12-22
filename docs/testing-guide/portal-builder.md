@@ -232,3 +232,19 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 | 1 | Wait a few minutes after the install, then open your user's permission set assignments. | You hold **Form Builder Admin** and **Portal Builder Admin**. |
 | 2 | Open the second user's permission set assignments. | They hold Portal Builder Admin too. |
 | 3 | Open BarnCRM Settings, **Portals**, and the **Error Log** tab. | **Let people sign in to portals** is off and no portal exists. The Error Log shows no install error. |
+
+## T-PB-21: A Template Opens Only What Its Author Can See
+
+**Purpose:** confirm a portal is refused when its template shows or changes something the person saving it cannot, and that a portal saved earlier is left alone.
+**Prerequisites:** an admin with BarnCRM Admin and Portal Builder Admin; a second user on Minimum Access with BarnCRM Read Only and Portal Builder Admin; an Active portal using `sample.json`, saved by the admin and then given to the second user (**Change Owner**).
+**Smoke:** no
+
+| Step | Action | Expected result |
+|---|---|---|
+| 1 | As the admin, save an Inactive portal with `sample.json` as its **Template**, then set it Active. | Both saves work. |
+| 2 | As the second user, save a new portal with the same template. | Refused in one message that names what is missing by label, such as "edit Contacts" and "edit the field Role on Affiliations". Nothing is saved. |
+| 3 | As the second user, change **Session Hours** on the portal given to them, then set it Inactive. | Both saves work: the template did not change. |
+| 4 | Set it Active again, then change one word of its template. | Both are refused with the same kind of message. |
+| 5 | As the admin, save an Inactive portal whose template names an object that does not exist. Set it Active. | The Inactive save works. Active is refused, and the message names the page with the mistake. |
+
+**Cleanup:** delete the portals.
