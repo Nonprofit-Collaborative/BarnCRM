@@ -49,7 +49,7 @@
     "husky": "9.1.7",
     "lint-staged": "17.6.3",
     "prettier": "3.10.3",
-    "prettier-plugin-apex": "2.4.0",
+    "prettier-plugin-apex": "3.0.0",
     "yaml": "2.9.1"
   }
 }
